@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.42.0] - 2026-12-01
+
+### Added
+- **New stories:** added 1,732 stories and 1,795 recordings from Radio România's open “Noapte bună, copii!” archive on Culturalia (1959–2004) with Romanian and English plot summaries, credits, and direct audio streaming, plus 13 Culturalia direct audio links added to existing recordings and new Wikipedia and Goodreads entries for authors and performers.
+
 ## [1.41.10] - 2026-11-28
 
 ### Changed

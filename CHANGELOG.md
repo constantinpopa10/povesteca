@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.42.0] - 2026-12-01
+
+### Added
+- **Povești noi:** 1.732 de povești și 1.795 de înregistrări din arhiva deschisă Radio România „Noapte bună, copii!” de pe Culturalia (1959–2004), cu rezumate în română și engleză, distribuție și sursă audio directă, plus 13 linkuri Culturalia adăugate la înregistrări existente și legături noi spre Wikipedia și Goodreads pentru autori și actori.
+
 ## [1.41.10] - 2026-11-28
 
 ### Changed
