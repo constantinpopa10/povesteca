@@ -74657,5 +74657,497 @@
     },
     "age": 6,
     "addedAt": "2026-12-01"
+  },
+  {
+    "id": "sfarleaza-cu-fofeaza",
+    "title": "Sfârlează cu fofează",
+    "author": "Victor Ion Popa",
+    "genre": "roman",
+    "origin": "romanian",
+    "themes": [
+      "prietenie",
+      "perseverenta",
+      "copilarie",
+      "curaj"
+    ],
+    "characters": [
+      "Toader Mândruță",
+      "Cioârlan",
+      "Matale"
+    ],
+    "summary": {
+      "ro": "Toader Mândruță și bunii lui prieteni meșteresc cu râvnă la școala de zbor, visând să ridice în văzduh propriul lor aparat. Între boacăne, încercări curajoase și lecții ale mecanicilor, dorința lor de a zbura prinde aripi.",
+      "en": "Young Toader Mândruță and his friends tinker tirelessly at a flight school, determined to get their homemade flying machine off the ground despite mishaps and strict instructors."
+    }
+  },
+  {
+    "id": "danila-ursul-si-vulpea",
+    "title": "Dănilă, ursul și vulpea",
+    "author": "folclor românesc",
+    "genre": "poveste",
+    "origin": "romanian",
+    "themes": [
+      "animale",
+      "istetime",
+      "umor",
+      "padure"
+    ],
+    "characters": [
+      "Dănilă",
+      "Moș Martine",
+      "Vulpea"
+    ],
+    "summary": {
+      "ro": "Întâlnindu-se în pădure cu ursul și cu vulpea cea vicleană, un țăran pe nume Dănilă scapă din încurcătură folosindu-și istețimea și întorcându-le șiretlicurile pe dos.",
+      "en": "Cornered in the woods by a bear and a sly fox, a peasant named Dănilă uses quick wit and rural humor to turn their tricks upside down."
+    }
+  },
+  {
+    "id": "lacul-cu-elefanti",
+    "title": "Lacul cu elefanți",
+    "author": "Mihai Tican Rumano",
+    "genre": "roman",
+    "origin": "romanian",
+    "themes": [
+      "aventura",
+      "calatorie",
+      "animale",
+      "prietenie"
+    ],
+    "characters": [
+      "Mihai",
+      "Pierre",
+      "Dangu"
+    ],
+    "summary": {
+      "ro": "Trei exploratori pornesc într-o expediție temerară prin Africa, în căutarea unui lac tainic unde să găsească urmele elefanților. Pe drum înfruntă primejdii neprevăzute și își dovedesc inventivitatea în mijlocul sălbăticiei.",
+      "en": "Explorers Mihai, Dangu, and Pierre set off on an expedition deep into Africa to find a mysterious lake frequented by elephants, facing wild rivers and unexpected perils along the way."
+    }
+  },
+  {
+    "id": "prichindel-si-fat-frumos",
+    "title": "Prichindel și Făt-Frumos",
+    "author": "folclor românesc",
+    "genre": "basm",
+    "origin": "romanian",
+    "themes": [
+      "curaj",
+      "zmei",
+      "aventura",
+      "prietenie"
+    ],
+    "characters": [
+      "Prichindel",
+      "Făt-Frumos"
+    ],
+    "summary": {
+      "ro": "Nedespărțiți la bine și la greu, Făt-Frumos și tovarășul său mic dar ager la minte, Prichindel, străbat lumea basmelor înfruntând zmei și încercări grele pentru a restabili pacea în împărăție.",
+      "en": "Prince Charming and his tiny, quick-witted companion Prichindel set off side by side through enchanted lands to overcome monstrous foes and restore peace to the realm."
+    }
+  },
+  {
+    "id": "fiul-faraonului",
+    "title": "Fiul faraonului",
+    "author": "poveste populară egipteană",
+    "genre": "basm",
+    "origin": "egyptian",
+    "themes": [
+      "aventura",
+      "curaj",
+      "calatorie"
+    ],
+    "characters": [
+      "Prințul",
+      "Tibu"
+    ],
+    "summary": {
+      "ro": "Însoțit de credinciosul slujitor Tibu, fiul faraonului pleacă din palat în lumea largă ca să-și încerce norocul și să înfrunte semnele ursitei cu mintea trează și cu inimă neînfricată.",
+      "en": "Accompanied by his loyal servant Tibu, the pharaoh’s son leaves the palace for the wider world to test his courage and face the prophecies laid over his life."
+    }
+  },
+  {
+    "id": "printesa-de-zapada-si-tanarul-aprilie",
+    "title": "Prințesa de Zăpadă și Tânărul Aprilie",
+    "author": "Guido Gozzano",
+    "genre": "basm",
+    "origin": "italian",
+    "themes": [
+      "iarna",
+      "natura",
+      "dragoste",
+      "magie"
+    ],
+    "characters": [
+      "Prințesa de Zăpadă",
+      "Tânărul Aprilie",
+      "Regele Ianuarie"
+    ],
+    "summary": {
+      "ro": "Fiica de gheață a Regelui Ianuarie, Prințesa de Zăpadă, prinde drag de blândul Aprilie. Călătoria lor împreună prin lume o poartă însă spre căldura primăverii, unde gheața începe să se topească.",
+      "en": "The Snow Princess, icy daughter of King January, falls in love with gentle Young April. Their journey together leads her toward spring sunshine, where winter melts away."
+    }
+  },
+  {
+    "id": "seicul-din-alexandria",
+    "title": "Șeicul din Alexandria și robii lui",
+    "author": "Wilhelm Hauff",
+    "genre": "poveste",
+    "origin": "german",
+    "themes": [
+      "intelepciune",
+      "bunatate",
+      "dor",
+      "calatorie"
+    ],
+    "characters": [
+      "Ali Banu"
+    ],
+    "summary": {
+      "ro": "Șeicul Ali Banu din Alexandria duce o viață îmbelșugată, dar tânjește după fiul său pierdut cu ani în urmă. În fiecare an le dăruiește libertatea robilor săi și îi ascultă depănând povești pline de tâlc.",
+      "en": "Wealthy Sheikh Ali Banu of Alexandria lives in splendor while quietly grieving for his long-lost son. Each year he frees his captives on their arrival anniversary and gathers them to share stories."
+    }
+  },
+  {
+    "id": "crizantema-de-aur",
+    "title": "Crizantema de aur",
+    "author": "poveste populară japoneză",
+    "genre": "basm",
+    "origin": "japanese",
+    "themes": [
+      "calatorie",
+      "curaj",
+      "magie",
+      "prietenie"
+    ],
+    "characters": [
+      "Torito"
+    ],
+    "summary": {
+      "ro": "Împovărat de tristețe în ciuda avuției sale, un tânăr pleacă împreună cu slujitorul său Torito să caute o crizantemă fermecată de aur, trecând prin păduri și încercări greu de imaginat.",
+      "en": "Burdened by sorrow despite his wealth, a young man sets off with his loyal servant Torito to seek a legendary golden chrysanthemum across enchanted mountains and forests."
+    }
+  },
+  {
+    "id": "pescarel-imparat",
+    "title": "Pescărel împărat",
+    "author": "Virgil Stoenescu",
+    "genre": "basm",
+    "origin": "romanian",
+    "themes": [
+      "pescuit",
+      "magie",
+      "animale",
+      "curaj"
+    ],
+    "characters": [
+      "Pescărel",
+      "Peștișorul cu solzi de aur",
+      "Vulpea"
+    ],
+    "summary": {
+      "ro": "Un pescar nevoiaș prinde un peștișor cu solzi de aur și, ajutat de o vulpe isteață, pornește la curtea împărătească. Prin trei încercări fermecate își câștigă norocul și mâna fiicei de împărat.",
+      "en": "A humble fisherman catches a golden-scaled fish and, guided by a clever fox, journeys to the royal court where he passes magic trials to win the princess’s hand."
+    }
+  },
+  {
+    "id": "cause-de-ghinda",
+    "title": "Căușe de ghindă",
+    "author": "Nicolae Coban",
+    "genre": "basm",
+    "origin": "romanian",
+    "themes": [
+      "aventura",
+      "padure",
+      "spiridusi"
+    ],
+    "characters": [
+      "Vântul-a-Lume",
+      "Piti-Goi"
+    ],
+    "year": 1983,
+    "summary": {
+      "ro": "Vântul-a-Lume străbate pădurea trecând de încercările lui Piti-Goi și ale neamurilor de pitici din căușele lor de ghindă, până când izbutește să se întoarcă acasă la marele ospăț.",
+      "en": "Vântul-a-Lume journeys through the forest past the trials set by Piti-Goi and the acorn-cup folk, making his way home in time for the grand feast."
+    }
+  },
+  {
+    "id": "magari-vargati-si-pisici-cu-buline",
+    "title": "Măgari vărgați și pisici cu buline",
+    "author": "Ina Sterescu",
+    "genre": "poveste",
+    "origin": "romanian",
+    "themes": [
+      "imaginatie",
+      "prietenie",
+      "copilarie",
+      "animale"
+    ],
+    "characters": [
+      "Fetița",
+      "Măgarii vărgați",
+      "Pisicile cu buline"
+    ],
+    "summary": {
+      "ro": "Într-o seară liniștită, desenele năstrușnice făcute de o fetiță pe pereții odăii prind viață. Măgarii vărgați și pisicile cu buline pornesc împreună cu ea într-o joacă plină de veselie prin toată camera.",
+      "en": "One quiet evening, a little girl’s whimsical drawings on her bedroom walls come to life. Striped donkeys and polka-dot cats turn her room into a lively world of play and mischief."
+    }
+  },
+  {
+    "id": "inima-rece",
+    "title": "Inima rece",
+    "author": "Wilhelm Hauff",
+    "genre": "basm",
+    "origin": "german",
+    "themes": [
+      "harnicie",
+      "egoism",
+      "padure",
+      "intelepciune"
+    ],
+    "characters": [
+      "Peter Cărbunarul",
+      "Lizbet",
+      "Micuțul Olandez"
+    ],
+    "year": 1827,
+    "summary": {
+      "ro": "Nemulțumit de sărăcia din Pădurea Neagră, tânărul cărbunar Peter își dă inima caldă pe una de piatră în schimbul aurului oferit de Micuțul Olandez. Lipsit de bucurie și milă, înțelege curând cât de scump a plătit și pornește să-și recâștige inima.",
+      "en": "Discontent with his humble life in the Black Forest, charcoal-burner Peter trades his warm heart for one of stone in return for wealth from Dutch Michael. Finding himself joyless, he fights to win back his true heart."
+    }
+  },
+  {
+    "id": "costachel-imparat",
+    "title": "Costăchel împărat",
+    "author": "Anghel Trandafir",
+    "genre": "basm",
+    "origin": "romanian",
+    "themes": [
+      "pescuit",
+      "umor",
+      "magie",
+      "familie"
+    ],
+    "characters": [
+      "Costăchel",
+      "Moșul",
+      "Baba"
+    ],
+    "summary": {
+      "ro": "Un moșneag și o babă săracă scot din năvod un peștișor vorbitor — însuși Costăchel, împăratul apelor. Dorințele lor tot mai năstrușnice stârnesc o sumedenie de încurcături vesele în gospodărie.",
+      "en": "A poor old couple net a talking little fish who turns out to be Emperor Costăchel of the waters, sparking a series of comical household upheavals as their wishes spiral."
+    }
+  },
+  {
+    "id": "furnicuta-calatoare",
+    "title": "Furnicuța călătoare",
+    "author": "poveste populară",
+    "genre": "poveste",
+    "origin": "romanian",
+    "themes": [
+      "curiozitate",
+      "calatorie",
+      "natura",
+      "animale"
+    ],
+    "characters": [
+      "Furnicuța"
+    ],
+    "summary": {
+      "ro": "Sătulă de cărările știute ale mușuroiului, o furnicuță curioasă pornește hoinar prin lume. Întâlnirile cu gâze, ape și oameni o fac să vadă lumea largă cu alți ochi.",
+      "en": "Curious to see more than the trails around her anthill, a little ant travels out into the wider world, meeting insects, streams, and villagers before heading home."
+    }
+  },
+  {
+    "id": "porcarul",
+    "title": "Porcarul",
+    "author": "Hans Christian Andersen",
+    "genre": "poveste",
+    "origin": "danish",
+    "themes": [
+      "mandrie",
+      "printese",
+      "istetime",
+      "muzica"
+    ],
+    "characters": [
+      "Prințul",
+      "Prințesa"
+    ],
+    "year": 1839,
+    "summary": {
+      "ro": "Respins de o prințesă mofturoasă care disprețuiește darurile adevărate — un trandafir și o privighetoare — un prinț se tocmește porcar la curtea împărătească și făurește jucării muzicale ca să-i dea o lecție.",
+      "en": "Scorned by a spoiled princess who prefers trinkets over a real rose and a nightingale, a prince disguises himself as a swineherd at her father’s court to teach her a lesson."
+    }
+  },
+  {
+    "id": "calul-balan-si-dascalul-badita-vasile",
+    "title": "Calul Bălan și dascălul Bădița Vasile",
+    "author": "Ion Creangă",
+    "genre": "poveste",
+    "origin": "romanian",
+    "themes": [
+      "scoala",
+      "copilarie",
+      "umor",
+      "amintiri"
+    ],
+    "characters": [
+      "Nică",
+      "Bădița Vasile",
+      "Părintele Ioan",
+      "Calul Bălan"
+    ],
+    "summary": {
+      "ro": "Întâmplări vesele din anii de școală ai lui Nică la Humulești: de la băncile domoale ale dascălului Bădița Vasile și colacul sfânt până la spaima copiilor de Calul Bălan și Sfântul Nicolai.",
+      "en": "Lively episodes from young Nică’s first school days in Humulești under teacher Bădița Vasile, complete with the notorious wooden punishing bench called Calul Bălan."
+    }
+  },
+  {
+    "id": "ulciorul-cu-omenie",
+    "title": "Ulciorul cu omenie",
+    "author": "Mircea Sântimbreanu",
+    "genre": "basm",
+    "origin": "romanian",
+    "themes": [
+      "bunatate",
+      "curaj",
+      "calatorie",
+      "intelepciune"
+    ],
+    "characters": [
+      "Feciorul",
+      "Pasărea măiastră"
+    ],
+    "summary": {
+      "ro": "Îndrumat de o pasăre fermecată, un flăcău străbate ținuturi neștiute și trece prin încercări grele ca să găsească un ulcior vrăjit plin cu omenie și să readucă belșugul în țara lui.",
+      "en": "Guided by a magic bird, a young traveler journeys across distant realms to find a fabled pitcher filled with kindness and restore prosperity to his homeland."
+    }
+  },
+  {
+    "id": "ionica-cel-viteaz",
+    "title": "Ionică cel viteaz",
+    "author": "folclor românesc",
+    "genre": "basm",
+    "origin": "romanian",
+    "themes": [
+      "zmei",
+      "curaj",
+      "calatorie",
+      "prietenie"
+    ],
+    "characters": [
+      "Ionică",
+      "Iliana",
+      "Căluțul"
+    ],
+    "summary": {
+      "ro": "Când un zmeu prădalnic răpește turmele și pe Iliana, fata împăratului, Ionică încalecă pe căluțul său năzdrăvan și pleacă după ei până dincolo de hotarele împărăției ca să o scape.",
+      "en": "When a dragon steals the royal flocks and abducts Princess Iliana, brave Ionică mounts his faithful horse and rides beyond the kingdom’s borders to rescue her."
+    }
+  },
+  {
+    "id": "fiul-vanatorului",
+    "title": "Fiul vânătorului",
+    "author": "Petre Ispirescu",
+    "genre": "basm",
+    "origin": "romanian",
+    "themes": [
+      "curaj",
+      "calatorie",
+      "zmei",
+      "istetime"
+    ],
+    "characters": [
+      "Fiul vânătorului"
+    ],
+    "summary": {
+      "ro": "După ce își descoperă puterea armelor moștenite de la tatăl său, feciorul vânătorului pornește în lume să își măsoare vitejia cu fiare năzdrăvane și zmei, revenind victorios.",
+      "en": "Upon discovering the power of his father’s weapons, a hunter’s son sets out to prove his mettle against mythical beasts and dragons before returning in triumph."
+    }
+  },
+  {
+    "id": "norocul-omului",
+    "title": "Norocul omului",
+    "author": "Anghel Trandafir",
+    "genre": "basm",
+    "origin": "romanian",
+    "themes": [
+      "bunatate",
+      "animale",
+      "generozitate"
+    ],
+    "characters": [
+      "Pădurarul",
+      "Sora",
+      "Împărăteasa"
+    ],
+    "summary": {
+      "ro": "Un pădurar necăjit și sora lui își iau lumea în cap și întâlnesc pe drum o împărăteasă care le pune bunătatea la încercare. Cu ajutorul unui câine credincios, traiul lor se schimbă din temelii.",
+      "en": "A struggling woodsman and his sister set off down the road and cross paths with an empress who tests their kindness, turning their fortunes around with the help of a loyal dog."
+    }
+  },
+  {
+    "id": "diamantul-domnitei",
+    "title": "Diamantul domniței",
+    "author": "Nicolae Batzaria",
+    "genre": "poveste",
+    "origin": "romanian",
+    "themes": [
+      "dragoste",
+      "perseverenta",
+      "calatorie",
+      "animale"
+    ],
+    "characters": [
+      "Domnița",
+      "Logodnicul",
+      "Corbii"
+    ],
+    "summary": {
+      "ro": "Un corb răpește diamantul cel mai de preț din cutiuța unei domnițe. Logodnicul ei pleacă neînfricat în urmărirea păsării prin codri și țări îndepărtate ca să recupereze piatra și să-și țină cuvântul.",
+      "en": "When a raven snatches a princess’s prized diamond from her golden casket, her betrothed sets off across forests and distant lands to recover the jewel and keep his promise."
+    }
+  },
+  {
+    "id": "a-fost-odata-o-baba-dochie",
+    "title": "A fost odată o babă Dochie",
+    "author": "Ina Sterescu",
+    "genre": "poveste",
+    "origin": "romanian",
+    "themes": [
+      "iarna",
+      "traditii",
+      "umor",
+      "natura"
+    ],
+    "characters": [
+      "Baba Dochia"
+    ],
+    "summary": {
+      "ro": "În pragul primăverii, Baba Dochia pornește la drum îmbrăcată cu cele nouă cojoace ale ei, punând la încercare toanele vremii schimbătoare din primele zile ale lui martie.",
+      "en": "At the threshold of spring, old Baba Dochia sets out wrapped in her nine sheepskin coats, testing the fickle weather of early March."
+    }
+  },
+  {
+    "id": "broasca-testoasa-cea-fermecata",
+    "title": "Broasca țestoasă cea fermecată",
+    "author": "Petre Ispirescu",
+    "genre": "basm",
+    "origin": "romanian",
+    "themes": [
+      "magie",
+      "frati",
+      "bunatate",
+      "transformare"
+    ],
+    "characters": [
+      "Împăratul",
+      "Feciorul cel mic",
+      "Broasca țestoasă"
+    ],
+    "summary": {
+      "ro": "Un împărat își trimite cei trei feciori să-și găsească mirese după zborul săgeților. Săgeata mezinului cade la o broască țestoasă fermecată, care își arată curând adevărata înfățișare de domniță.",
+      "en": "An emperor sends his three sons to seek brides where their arrows land. The youngest finds only an enchanted tortoise, who soon surprises the entire court by revealing her true form."
+    }
   }
 ]

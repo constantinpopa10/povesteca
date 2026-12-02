@@ -418,5 +418,25 @@
       "ro": "Povești scurte pentru copii scrise de Leon Magdan și inspirate din proverbe românești, difuzate la Itsy Bitsy FM.",
       "en": "Short children’s stories written by Leon Magdan and inspired by Romanian proverbs, broadcast by Itsy Bitsy FM."
     }
+  },
+  {
+    "id": "arhiva-teatru-radiofonic-povesti",
+    "name": "Arhiva Teatru Radiofonic – Povești (Internet Archive)",
+    "type": "archive",
+    "url": "https://archive.org/details/TeatruRadiofonic-Povesti64kbs",
+    "description": {
+      "ro": "Colecție de spectacole de teatru radiofonic și povești românești și universale din arhivele Radio România, păstrate pe Internet Archive.",
+      "en": "A collection of Romanian and world radio drama productions and classic stories archived on the Internet Archive."
+    }
+  },
+  {
+    "id": "arhiva-povesti-clasice",
+    "name": "Povești clasice și dramatizări (Internet Archive)",
+    "type": "archive",
+    "url": "https://archive.org/details/robert-louis-stevenson-comoara-din-insula",
+    "description": {
+      "ro": "Înregistrări vechi de povești citite și dramatizări radiofonice după autori clasici români și internaționali, păstrate pe Internet Archive.",
+      "en": "Vintage Romanian story readings and radio dramatizations of classic Romanian and world authors hosted on the Internet Archive."
+    }
   }
 ]

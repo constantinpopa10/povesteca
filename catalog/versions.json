@@ -117,6 +117,11 @@
         "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Februarie/Vezeteu/4_XW%20598_03.mp3",
         "page": "https://culturalia.ro/entities/787a0d14-25c2-4dd0-838d-2979320ec9a1/view",
         "via": "Culturalia"
+      },
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Punguta cu doi bani ( varianta 2 ).mp3"
       }
     ],
     "audioVerified": "2026-11-22"
@@ -801,6 +806,11 @@
         "type": "archive",
         "id": "274216143",
         "file": "274216143.mp4"
+      },
+      {
+        "type": "archive",
+        "id": "petre-ispirescu-praslea-cel-voinic-si-merele-de-aur",
+        "file": "Petre Ispirescu/Petre Ispirescu - Tinerete fara batrinete -.mp3"
       }
     ],
     "duration": 1651,
@@ -2836,6 +2846,11 @@
         "start": 1425,
         "end": 2655.16,
         "via": "Povești Audio Vinil"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Balaioara.mp3"
       }
     ],
     "duration": 1205,
@@ -5689,6 +5704,11 @@
         "type": "youtube",
         "id": "BFluMOSAiKs",
         "via": "Teatru pe Vinil"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Peter Pan.mp3"
       }
     ],
     "duration": 3274,
@@ -7742,6 +7762,11 @@
         "url": "https://eteatru.ro/uploads/modules/news/0/2026/3/9/264/1773082506de29d629.mp3",
         "page": "https://eteatru.ro/spectacole/farizada-cu-suras-trandafiriu-id264.html",
         "via": "eTeatru"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/1001 De Nopti - Farizada Cu Suras Trandafiriu.mp3"
       }
     ],
     "duration": 1760,
@@ -12688,6 +12713,16 @@
         "type": "youtube",
         "id": "8sJlQOXfPb0",
         "via": "Costi Filip"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Punguta Cu Doi Bani (Ion Creanga).mp3"
+      },
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Punguta cu doi bani.mp3"
       }
     ],
     "duration": 571,
@@ -13609,6 +13644,11 @@
         "type": "youtube",
         "id": "AI_zdI3Bs3w",
         "via": "Teatru pe Vinil"
+      },
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Povestea Porcului (2007).mp3"
       }
     ],
     "duration": 2627,
@@ -17302,6 +17342,11 @@
         "type": "youtube",
         "id": "cnk6klDH1e0",
         "via": "Teatru pe Vinil"
+      },
+      {
+        "type": "archive",
+        "id": "fratii-grimm-salatica",
+        "file": "Fratii Grimm - Natafleata si gasca de aur ( 2004 ).mp3"
       }
     ],
     "duration": 3284,
@@ -19301,6 +19346,11 @@
         "type": "youtube",
         "id": "sTzqojJpK6Y",
         "via": "Teatru Radiofonic"
+      },
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Nastratin Hogea.mp3"
       }
     ],
     "duration": 3127,
@@ -21748,6 +21798,11 @@
         "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Septembrie/Andra/4_134158_02.mp3",
         "page": "https://culturalia.ro/entities/3e304833-7fa9-4716-a872-e13e5ae4d4e0/view",
         "via": "Culturalia"
+      },
+      {
+        "type": "archive",
+        "id": "petre-ispirescu-praslea-cel-voinic-si-merele-de-aur",
+        "file": "Petre Ispirescu/Petre Ispirescu - Copilul cel istet.mp3"
       }
     ],
     "duration": 438,
@@ -27640,6 +27695,11 @@
         "type": "archive",
         "id": "303552864",
         "file": "303552864.mp4"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Cartea Femecata (Basm Polonez).mp3"
       }
     ],
     "duration": 1504,
@@ -31506,6 +31566,11 @@
         "type": "archive",
         "id": "303585279",
         "file": "303585279.mp4"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Fica Rinului.mp3"
       }
     ],
     "duration": 1061,
@@ -37842,6 +37907,11 @@
         "type": "archive",
         "id": "PovestiClasice63CraiasaZapezilorDeHansChristianAndersen",
         "file": "Povesti Clasice - 63 Craiasa Zapezilor - de Hans Christian Andersen.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Craiasa Zapezilor (Hans Christian Andersen).mp3"
       }
     ],
     "duration": 1682,
@@ -38010,6 +38080,11 @@
         "type": "archive",
         "id": "FratiiGrimmSalatica",
         "file": "Fratii Grimm - Salatica.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "fratii-grimm-salatica",
+        "file": "Fratii Grimm - Salatica.mp3"
       }
     ],
     "duration": 2681,
@@ -38118,6 +38193,11 @@
         "type": "archive",
         "id": "PetreIspirescuCele12FeteDeImparatSiPalatulFermecat",
         "file": "Petre Ispirescu - Cele 12 fete de Imparat si palatul fermecat.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "petre-ispirescu-praslea-cel-voinic-si-merele-de-aur",
+        "file": "Petre Ispirescu/Petre Ispirescu - Cele 12 Fete De Imparat Si Palatul Cel Fermecat.mp3"
       }
     ],
     "duration": 1230,
@@ -48599,6 +48679,11 @@
         "type": "youtube",
         "id": "8_K0m5UyiEY",
         "via": "Teatru pe Vinil"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Istoria Preaînteleptului Arghir (Anton Pann).mp3"
       }
     ],
     "duration": 1688,
@@ -50099,6 +50184,11 @@
         "type": "youtube",
         "id": "iWnrmATEmms",
         "via": "Teatru pe Vinil"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Fata Cu Potirul Pe Cap.mp3"
       }
     ],
     "duration": 1755,
@@ -51315,6 +51405,11 @@
         "type": "youtube",
         "id": "QfkuoPHexwc",
         "via": "Teatru pe Vinil"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Puricele Nazdravan.MP3"
       }
     ],
     "duration": 1475,
@@ -51947,6 +52042,11 @@
         "type": "youtube",
         "id": "RTnXbh5LUiw",
         "via": "Teatru pe Vinil"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Tot Aurul Din Lume.mp3"
       }
     ],
     "duration": 1537,
@@ -52038,6 +52138,16 @@
         "type": "youtube",
         "id": "gd4UaFNFbdY",
         "via": "Teatru pe Vinil"
+      },
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Craiasa zapezii .mp3"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Craiasa Zapezilor.mp3"
       }
     ],
     "duration": 2573,
@@ -54707,6 +54817,11 @@
         "url": "https://static.srr.ro/files/AUDIO/2024/2024-06/2024-06-18/tandarica.mp3",
         "page": "https://radio-arhive.ro/articol/teatrul-national-radiofonic-pentru-copii-lena-constante-tandarica-in-lumea-basmelor-2001/3797421/5171/2",
         "via": "Arhiva Radio România"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Tandarica In Lumea Basmelor (Lena Constante).mp3"
       }
     ],
     "duration": 3241,
@@ -63415,6 +63530,11 @@
         "type": "youtube",
         "id": "Wec04C0LRDY",
         "via": "Teatru pe Vinil"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Trei Purcelusi.mp3"
       }
     ],
     "duration": 2348,
@@ -68370,6 +68490,11 @@
         "type": "youtube",
         "id": "COs9O19YJU4",
         "via": "Teatru Radiofonic"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Domnul Vucea (Barbu Stefanescu-Delavrancea).mp3"
       }
     ],
     "duration": 2306,
@@ -71627,6 +71752,16 @@
         "type": "youtube",
         "id": "oOB2hCqVYNc",
         "via": "Teatru Radiofonic"
+      },
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Fata mosului cea cuminte 1.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Fata babei si fata mosneagului.mp3"
       }
     ],
     "duration": 1257,
@@ -71985,6 +72120,11 @@
         "type": "youtube",
         "id": "pnmh8gtn-Z0",
         "via": "Teatru Radiofonic"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Lebedele (Hans Christian Andersen).mp3"
       }
     ],
     "duration": 1718,
@@ -72455,6 +72595,11 @@
         "type": "youtube",
         "id": "es_bn84AcsE",
         "via": "Teatru Radiofonic"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Sarea In Bucate.mp3"
       }
     ],
     "duration": 1179,
@@ -72849,6 +72994,11 @@
         "type": "archive",
         "id": "302225529",
         "file": "302225529.mp4"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Intoarecerea Cerbilor.mp3"
       }
     ],
     "year": 1984,
@@ -93606,6 +93756,11 @@
         "type": "youtube",
         "id": "hBhWT97gRqk",
         "via": "Clopoțelul Magic"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/NEISPRAVITUL MAGARITA.mp3"
       }
     ],
     "duration": 918,
@@ -99793,6 +99948,11 @@
         "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Septembrie/Marta/4_132985_02.mp3",
         "page": "https://culturalia.ro/entities/03f0bb55-eddc-4d8e-8475-afb2245cf8ca/view",
         "via": "Culturalia"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Neghinita I.mp3"
       }
     ],
     "audioVerified": "2026-12-01"
@@ -99851,6 +100011,11 @@
         "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Septembrie/Marta/4_133003_02.mp3",
         "page": "https://culturalia.ro/entities/5c95607c-f9d1-47a5-b8d7-ac03082c1139/view",
         "via": "Culturalia"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Neghinita Ii.mp3"
       }
     ],
     "audioVerified": "2026-12-01"
@@ -181484,5 +181649,3397 @@
     ],
     "addedAt": "2026-12-01",
     "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "harap-alb-mariela-otoiu-arhiva",
+    "storyId": "harap-alb",
+    "title": "Povestea lui Harap-Alb (adaptare Mariela Oțoiu)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Harap Alb versiunea noua.mp3"
+      }
+    ],
+    "duration": 3284,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "credits": {
+      "adaptation": "Mariela Oțoiu"
+    },
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "sfarleaza-cu-fofeaza-partea-2-arhiva",
+    "storyId": "sfarleaza-cu-fofeaza",
+    "title": "Sfârlează cu fofează – Partea a II-a",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Sfarleaza Cu Fofeaza 2 (Victor Ion Popa).mp3"
+      }
+    ],
+    "duration": 1630,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "intensa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "ileana-sanziana-arhiva-poveste",
+    "storyId": "ileana-sanziana",
+    "title": "Ileana Sânziana",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Ileana Sanziana.mp3"
+      }
+    ],
+    "duration": 626,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 7,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "mica-sirena-zana-cea-mica-arhiva",
+    "storyId": "mica-sirena",
+    "title": "Zâna cea mică (Mica sirenă, teatru radiofonic)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Zana Cea Mica.mp3"
+      }
+    ],
+    "duration": 1533,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "intensa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "danila-ursul-si-vulpea-arhiva",
+    "storyId": "danila-ursul-si-vulpea",
+    "title": "Dănilă, ursul și vulpea",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Danila, ursul si vulpea.mp3"
+      }
+    ],
+    "duration": 757,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "mos-ion-roata-si-voda-cuza-arhiva-2",
+    "storyId": "mos-ion-roata-si-voda-cuza",
+    "title": "Ion Roată și Vodă Cuza",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Ion Roata si Voda Cuza.mp3"
+      }
+    ],
+    "duration": 749,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 8,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "acul-fusul-si-suveica-arhiva-2",
+    "storyId": "acul-fusul-si-suveica",
+    "title": "Acul, fusul și suveica",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "fratii-grimm-salatica",
+        "file": "Fratii Grimm - Acul, Fusul Si Suveica.mp3"
+      }
+    ],
+    "duration": 346,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "lacul-cu-elefanti-partea-2-arhiva",
+    "storyId": "lacul-cu-elefanti",
+    "title": "Lacul cu elefanți – Partea a II-a",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Lacul Cu Elefanti 2 (Mihai Tican Rumano).mp3"
+      }
+    ],
+    "duration": 1556,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "amuzanta",
+      "intensa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "printesa-mofturoasa-arhiva",
+    "storyId": "imparatul-cioc-de-sturz",
+    "title": "Prințesa mofturoasă (Împăratul Cioc-de-Sturz)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Printesa Mofturoasa - Fratii Grimm.mp3"
+      }
+    ],
+    "duration": 801,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "lebedele-integrala-arhiva",
+    "storyId": "lebedele",
+    "title": "Lebedele (lectură integrală)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Lebedele.mp3"
+      }
+    ],
+    "duration": 3095,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "linistitoare"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "ionica-fat-frumos-arhiva-2",
+    "storyId": "ionica-fat-frumos",
+    "title": "Ionică Făt-Frumos (dramatizare)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Ionica Fat-Frumos.mp3"
+      }
+    ],
+    "duration": 1688,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "intensa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "vrajitorul-din-oz-arhiva",
+    "storyId": "vrajitorul-din-oz",
+    "title": "Vrăjitorul din Oz (teatru radiofonic)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Vrajitorul din OZ.mp3"
+      }
+    ],
+    "duration": 3354,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "prichindel-si-fat-frumos-arhiva",
+    "storyId": "prichindel-si-fat-frumos",
+    "title": "Prichindel și Făt-Frumos (dramatizare radiofonică)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Prichindel si Fat Frumos.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Prichindel Si Fat Frumos.mp3"
+      }
+    ],
+    "duration": 3535,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "intensa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "ratusca-cea-urata-arhiva-lunga",
+    "storyId": "ratusca-cea-urata",
+    "title": "Rățușca cea urâtă (teatru radiofonic)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Ratusca Cea Urata.mp3"
+      }
+    ],
+    "duration": 1954,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "linistitoare",
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "fiul-faraonului-arhiva",
+    "storyId": "fiul-faraonului",
+    "title": "Fiul faraonului",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Fiul Faraonului.mp3"
+      }
+    ],
+    "duration": 1339,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "intensa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "frumoasa-asenel-arhiva-2",
+    "storyId": "imparatul-cioc-de-sturz",
+    "title": "Frumoasa Așenel (versiune lungă)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Frumoasa Asenel.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/1001 De Nopti - Frumoasa Asenel.mp3"
+      }
+    ],
+    "duration": 1469,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "printesa-de-zapada-si-tanarul-aprilie-arhiva",
+    "storyId": "printesa-de-zapada-si-tanarul-aprilie",
+    "title": "Prințesa de Zăpadă și Tânărul Aprilie",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Printesa De Zapada Si Tanarul Aprilie.mp3"
+      }
+    ],
+    "duration": 479,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "linistitoare"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "prietenul-devotat-arhiva",
+    "storyId": "prietenul-devotat",
+    "title": "Un prieten adevărat (Prietenul devotat)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Un Prieten Adevarat (Oscar Wilde).mp3"
+      }
+    ],
+    "duration": 1076,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "linistitoare",
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "seicul-din-alexandria-arhiva",
+    "storyId": "seicul-din-alexandria",
+    "title": "Șeicul din Alexandria și robii lui",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/1001 De Nopti - Seicul Din Alexandria (Wilhelm Hauff).mp3"
+      }
+    ],
+    "duration": 1599,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "crizantema-de-aur-arhiva",
+    "storyId": "crizantema-de-aur",
+    "title": "Crizantema de aur",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Crizantema De Aur (Poveste Japoneza).mp3"
+      }
+    ],
+    "duration": 1020,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "prostia-omeneasca-arhiva",
+    "storyId": "prostia-omeneasca",
+    "title": "Prostia omenească",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Povestea Prostiei (Ion Creanga).mp3"
+      }
+    ],
+    "duration": 1533,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "rikki-tikki-tavi-arhiva",
+    "storyId": "rikki-tikki-tavi",
+    "title": "Rikki-Tikki-Tavi (dramatizare radiofonică)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Rikki-Tikki-Tavi.mp3"
+      }
+    ],
+    "duration": 995,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "intensa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "cipollino-arhiva-scurta",
+    "storyId": "cipollino",
+    "title": "Aventurile lui Cipollino",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Aventurile lui Cippolino.MP3"
+      }
+    ],
+    "duration": 1446,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "amuzanta",
+      "magica"
+    ],
+    "age": 5,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "dumbrava-minunata-arhiva-integrala",
+    "storyId": "dumbrava-minunata",
+    "title": "Dumbrava minunată (teatru radiofonic)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Dumbrava Minunata.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Dumbrava Minunata.mp3"
+      }
+    ],
+    "duration": 2869,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "intensa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "punguta-cu-doi-bani-muzicala-arhiva",
+    "storyId": "punguta-cu-doi-bani",
+    "title": "Punguța cu doi bani (poveste muzicală)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Punguta Cu Doi Bani.mp3"
+      }
+    ],
+    "duration": 1011,
+    "kind": "muzicala",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "imparatul-cioc-de-sturz-arhiva-2",
+    "storyId": "imparatul-cioc-de-sturz",
+    "title": "Împăratul Cioc-de-Sturz",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Imparatul Cioc De Strut.mp3"
+      }
+    ],
+    "duration": 893,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "punguta-cu-doi-bani-arhiva-var2",
+    "storyId": "punguta-cu-doi-bani",
+    "title": "Punguța cu doi bani (dramatizare)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Punguta Cu Doi Bani 2 (Ion Creanga).mp3"
+      }
+    ],
+    "duration": 1011,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "pescarel-imparat-arhiva",
+    "storyId": "pescarel-imparat",
+    "title": "Pescărel împărat",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Pescarel Imparat (Virgil Stoenescu).mp3"
+      }
+    ],
+    "duration": 1702,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "cause-de-ghinda-arhiva",
+    "storyId": "cause-de-ghinda",
+    "title": "Căușe de ghindă",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Cause De Ghinda.mp3"
+      }
+    ],
+    "duration": 1651,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "tinerete-fara-batranete-lungeanu-arhiva",
+    "storyId": "tinerete-fara-batranete",
+    "title": "Tinerețe fără bătrânețe și viață fără de moarte (teatru radiofonic)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - De ce s-a stricat ceasul lui Fat-Frumos.mp3"
+      }
+    ],
+    "duration": 3378,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "intensa"
+    ],
+    "age": 7,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "adaptation": "Emil Lungeanu"
+    },
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "lacul-cu-elefanti-partea-1-arhiva",
+    "storyId": "lacul-cu-elefanti",
+    "title": "Lacul cu elefanți – Partea I",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Lacul Cu Elefanti 1 (Mihai Tican Rumano).mp3"
+      }
+    ],
+    "duration": 1555,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "amuzanta",
+      "intensa"
+    ],
+    "age": 8,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "casuta-din-padure-arhiva",
+    "storyId": "casuta-din-padure",
+    "title": "Căsuța din pădure",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Casuta Din Padure.mp3"
+      }
+    ],
+    "duration": 837,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "linistitoare"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "magari-vargati-si-pisici-cu-buline-arhiva",
+    "storyId": "magari-vargati-si-pisici-cu-buline",
+    "title": "Măgari vărgați și pisici cu buline",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Cand Primesti In Dar Ghete.mp3"
+      }
+    ],
+    "duration": 732,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "magica"
+    ],
+    "age": 4,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "insir-te-margarite-arhiva",
+    "storyId": "insir-te-margarite",
+    "title": "Înșir-te mărgărite (teatru radiofonic)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Insira-Te Margarite.mp3"
+      }
+    ],
+    "duration": 5677,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "intensa"
+    ],
+    "age": 7,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "inima-rece-arhiva",
+    "storyId": "inima-rece",
+    "title": "Inima rece (dramatizare radiofonică)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Inima Rece (Wilhelm Hauff).mp3"
+      }
+    ],
+    "duration": 1643,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "amuzanta"
+    ],
+    "age": 7,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "piticul-roscovan-arhiva",
+    "storyId": "piticul-zis-cinabru",
+    "title": "Piticul Roșcovan (E. T. A. Hoffmann)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Piticul Roscovan (Hoffmann).mp3"
+      }
+    ],
+    "duration": 3518,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 7,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "adaptation": "Cristian Pepino"
+    },
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "costachel-imparat-arhiva",
+    "storyId": "costachel-imparat",
+    "title": "Costăchel împărat",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Costachel Imparat (Anghel Trandafir).mp3"
+      }
+    ],
+    "duration": 1574,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "furnicuta-calatoare-arhiva",
+    "storyId": "furnicuta-calatoare",
+    "title": "Furnicuța călătoare",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Furnicuta Calatoare.mp3"
+      }
+    ],
+    "duration": 789,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "educativa",
+      "magica"
+    ],
+    "age": 5,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "capra-cu-trei-iezi-arhiva-2",
+    "storyId": "capra-cu-trei-iezi",
+    "title": "Capra cu trei iezi (dramatizare radiofonică)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Capra Cu Trei Iezi ( varianta 2 ).mp3"
+      }
+    ],
+    "duration": 2133,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "intensa"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "darul-spiridusilor-arhiva",
+    "storyId": "darul-spiridusilor",
+    "title": "Darul spiridușilor",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "fratii-grimm-salatica",
+        "file": "Fratii Grimm - Darul Spiridusilor.mp3"
+      }
+    ],
+    "duration": 408,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "linistitoare"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "pacala-si-tandala-pacaleli-arhiva",
+    "storyId": "pacala-si-tandala-folclor",
+    "title": "Păcală și Tândală (Păcăleli)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Pacala Si Tandala (Pacaleli).mp3"
+      }
+    ],
+    "duration": 450,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "amintiri-din-copilarie-arhiva-lectura",
+    "storyId": "amintiri-din-copilarie",
+    "title": "Amintiri din copilărie (Ion Creangă)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Amintiri din copilarie.mp3"
+      }
+    ],
+    "duration": 2890,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "porcarul-arhiva",
+    "storyId": "porcarul",
+    "title": "Porcarul",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Porcarul.mp3"
+      }
+    ],
+    "duration": 879,
+    "kind": "muzicala",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "harap-alb-arhiva-teatru",
+    "storyId": "harap-alb",
+    "title": "Povestea lui Harap-Alb (teatru radiofonic)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Harap-Alb.mp3"
+      }
+    ],
+    "duration": 3349,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "praslea-cel-voinic-arhiva-clasice",
+    "storyId": "praslea-cel-voinic",
+    "title": "Prâslea cel voinic și merele de aur (teatru radiofonic)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Praslea cel voinic si merele de aur.mp3"
+      }
+    ],
+    "duration": 1735,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "intensa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "micul-cadiu-arhiva",
+    "storyId": "micul-cadiu",
+    "title": "Micul cadiu (Ali Cogia)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/1001 De Nopti - Micul Cadiu.mp3"
+      }
+    ],
+    "duration": 1182,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "intensa"
+    ],
+    "age": 7,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "zana-zorilor-arhiva",
+    "storyId": "zana-zorilor",
+    "title": "Zâna Zorilor (teatru radiofonic)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Zina Zorilor.mp3"
+      }
+    ],
+    "duration": 3644,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "intensa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "fata-mosului-cea-cuminte-ilenuta-arhiva",
+    "storyId": "fata-mosului-cea-cuminte",
+    "title": "Fata moșului cea cuminte (cu Greierașul și Ilenuța)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Fata Mosului Cea Cuminte.mp3"
+      }
+    ],
+    "duration": 1477,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "linistitoare"
+    ],
+    "age": 5,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "pinocchio-arhiva",
+    "storyId": "pinocchio",
+    "title": "Aventurile lui Pinocchio (dramatizare radiofonică)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Pinochio.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Pinocchio.mp3"
+      }
+    ],
+    "duration": 1615,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "amuzanta"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "tom-degetel-arhiva",
+    "storyId": "tom-degetel",
+    "title": "Tom Degețel (teatru radiofonic)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Tom-Degetel.mp3"
+      }
+    ],
+    "duration": 1309,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "amuzanta"
+    ],
+    "age": 5,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "cartea-cu-jucarii-arhiva-2",
+    "storyId": "cartea-cu-jucarii",
+    "title": "Cartea cu jucării (dramatizare radiofonică)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Casuta Cu Jucarii (Tudor Arghezi).mp3"
+      }
+    ],
+    "duration": 3291,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "pupaza-din-tei-arhiva-lectura",
+    "storyId": "pupaza-din-tei",
+    "title": "Pupăza din tei (lectură integrală)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Amintiri din copilarie - pupaza din tei.mp3"
+      }
+    ],
+    "duration": 1472,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "carabusul-de-aur-arhiva",
+    "storyId": "carabusul-de-aur",
+    "title": "Cărăbușul de aur (Comoara din insula Sullivan)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Carabusul de aur.mp3"
+      }
+    ],
+    "duration": 1501,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "misterioasa",
+      "intensa"
+    ],
+    "age": 7,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "cei-trei-ursi-sadoveanu-arhiva",
+    "storyId": "cei-trei-ursi",
+    "title": "Cei trei urși (versiunea Mihail Sadoveanu)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Cei Trei Ursi (Mihail Sadoveanu).mp3"
+      }
+    ],
+    "duration": 274,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "linistitoare"
+    ],
+    "age": 5,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "calul-balan-si-dascalul-badita-vasile-arhiva",
+    "storyId": "calul-balan-si-dascalul-badita-vasile",
+    "title": "Calul Bălan și dascălul Bădița Vasile",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Calul Balan si Dascalul badita Vasile.mp3"
+      }
+    ],
+    "duration": 1456,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "importanta",
+    "moods": [
+      "linistitoare",
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "abu-hassan-arhiva",
+    "storyId": "abu-hassan",
+    "title": "Abu Hassan",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/1001 De Nopti - Abu Hassan.mp3"
+      }
+    ],
+    "duration": 1653,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "baronul-munchhausen-arhiva",
+    "storyId": "aventurile-baronului-munchhausen",
+    "title": "Aventurile baronului Münchhausen (teatru radiofonic)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Povesti-Aventurile baronului Munchhausen.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Baronul Munchhausen.mp3"
+      }
+    ],
+    "duration": 2967,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "fram-ursul-polar-arhiva",
+    "storyId": "fram-ursul-polar",
+    "title": "Fram, ursul polar (teatru radiofonic)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Fram Ursul Polar (Cezar Petrescu).mp3"
+      }
+    ],
+    "duration": 1799,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "intensa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "fat-frumos-din-lacrima-arhiva-var2",
+    "storyId": "fat-frumos-din-lacrima",
+    "title": "Făt-Frumos din lacrimă",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Fat Frumos Din Lacrima Varianta 2.MP3"
+      }
+    ],
+    "duration": 1715,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "intensa"
+    ],
+    "age": 7,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "ulciorul-cu-omenie-arhiva",
+    "storyId": "ulciorul-cu-omenie",
+    "title": "Ulciorul cu omenie (teatru radiofonic)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Ulciorul cu omenie-Mircea Santimbreanu.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Ulciorul Cu Omenie.mp3"
+      }
+    ],
+    "duration": 1704,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "intensa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "ionica-cel-viteaz-arhiva",
+    "storyId": "ionica-cel-viteaz",
+    "title": "Ionică cel viteaz",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Ionica Cel Viteaz.mp3"
+      }
+    ],
+    "duration": 1609,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "ratusca-cea-urata-bobocel-arhiva",
+    "storyId": "ratusca-cea-urata",
+    "title": "Rățușca cea urâtă („Bobocel Urățel”)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Bobocel Uratel [1].mp3"
+      }
+    ],
+    "duration": 715,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "educativa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "mos-ion-roata-si-voda-cuza-arhiva",
+    "storyId": "mos-ion-roata-si-voda-cuza",
+    "title": "Moș Ion Roată și Vodă Cuza",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Moş Ion roată şi Vodă Cuza.mp3"
+      }
+    ],
+    "duration": 536,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "educativa"
+    ],
+    "age": 8,
+    "quality": 3,
+    "cover": false,
+    "credits": {
+      "cast": [
+        {
+          "name": "Ruxandra Sireteanu"
+        },
+        {
+          "name": "Mihai Constantin"
+        },
+        {
+          "name": "Mircea Constantinescu"
+        }
+      ]
+    },
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "micul-muck-muc-cel-mic-arhiva",
+    "storyId": "micul-muck",
+    "title": "Muc cel Mic (teatru radiofonic)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/1001 De Nopti - Muc Cel Mic.mp3"
+      }
+    ],
+    "duration": 2602,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "amuzanta",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "soldatul-de-plumb-arhiva-scurta",
+    "storyId": "soldatul-de-plumb",
+    "title": "Soldatul de plumb",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Soldatul De Plumb.mp3"
+      }
+    ],
+    "duration": 1113,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "intensa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "fata-mosului-cea-cuminte-arhiva-lectura",
+    "storyId": "fata-mosului-cea-cuminte",
+    "title": "Fata babei și fata moșneagului",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Fata Babei Si Fata Mosneagului.mp3"
+      }
+    ],
+    "duration": 1160,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "sfarleaza-cu-fofeaza-partea-1-arhiva",
+    "storyId": "sfarleaza-cu-fofeaza",
+    "title": "Sfârlează cu fofează – Partea I",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Sfarleaza Cu Fofeaza 1 (Victor Ion Popa).mp3"
+      }
+    ],
+    "duration": 1672,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "amuzanta",
+      "magica"
+    ],
+    "age": 7,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "fiul-vanatorului-arhiva",
+    "storyId": "fiul-vanatorului",
+    "title": "Fiul vânătorului",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "petre-ispirescu-praslea-cel-voinic-si-merele-de-aur",
+        "file": "Petre Ispirescu/Petre Ispirescu - Fiul Vanatorului.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Fiul Vanatorului.mp3"
+      }
+    ],
+    "duration": 2340,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "pupaza-din-tei-arhiva-teatru",
+    "storyId": "pupaza-din-tei",
+    "title": "Nică și pupăza din tei (dramatizare)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Nică şi pupăza din tei.MP3"
+      }
+    ],
+    "duration": 1513,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "cast": [
+        {
+          "name": "Mircea Constantinescu"
+        },
+        {
+          "name": "Alexandrina Halic"
+        },
+        {
+          "name": "Monica Ghiuță"
+        }
+      ]
+    },
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "norocul-omului-arhiva",
+    "storyId": "norocul-omului",
+    "title": "Norocul omului",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Norocul Omului (Anghel Trandafir).mp3"
+      }
+    ],
+    "duration": 1582,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "diamantul-domnitei-ivascu-arhiva",
+    "storyId": "diamantul-domnitei",
+    "title": "Diamantul domniței, lectura George Ivașcu",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Diamantul Domnitei.mp3"
+      }
+    ],
+    "duration": 589,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "George Ivașcu"
+      ]
+    },
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "micul-muck-arhiva",
+    "storyId": "micul-muck",
+    "title": "Micul Muck",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Micul Muck (Wilhelm Hauff).mp3"
+      }
+    ],
+    "duration": 1710,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "amuzanta",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "inelul-fermecat-brentano-arhiva",
+    "storyId": "inelul-fermecat-brentano",
+    "title": "Inelul fermecat (Clemens Brentano)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Inelul Fermecat (Clemens Brentano).mp3"
+      }
+    ],
+    "duration": 3439,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "frumoasa-din-padurea-adormita-arhiva",
+    "storyId": "frumoasa-din-padurea-adormita",
+    "title": "Frumoasa adormită (teatru radiofonic)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Frumoasa Adormita.Mp3"
+      },
+      {
+        "type": "archive",
+        "id": "fratii-grimm-salatica",
+        "file": "Fratii Grimm - Frumoasa Adormita.mp3"
+      }
+    ],
+    "duration": 824,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "ladita-de-aur-arhiva",
+    "storyId": "ladita-de-aur",
+    "title": "Lădița de aur (Vulturul și Mezina)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Ladita de aur.mp3"
+      }
+    ],
+    "duration": 1446,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "linistitoare"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "cocoselul-de-aur-arhiva",
+    "storyId": "cocoselul-de-aur",
+    "title": "Cocoșelul de aur",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Cocoselul De Aur (A.s.puskin).mp3"
+      }
+    ],
+    "duration": 1530,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "apolodor-pinguinul-calator-lungeanu-arhiva",
+    "storyId": "apolodor-pinguinul-calator",
+    "title": "Apolodor, pinguinul călător (regia Mihai Lungeanu)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Apolodor pinguinul calator de Gelu Naum.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Apolodor Pinguinul Calator De Gelu Naum.mp3"
+      }
+    ],
+    "duration": 3230,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "credits": {
+      "director": "Mihai Lungeanu",
+      "cast": [
+        {
+          "name": "Eugen Cristea"
+        },
+        {
+          "name": "Virgil Ogășanu"
+        },
+        {
+          "name": "Dragoș Lungu"
+        },
+        {
+          "name": "Mircea Constantinescu"
+        },
+        {
+          "name": "Crina Mureșan"
+        },
+        {
+          "name": "Mihai Călin"
+        },
+        {
+          "name": "Maria Varsami"
+        },
+        {
+          "name": "Anne-Marie Ziegler"
+        },
+        {
+          "name": "Nicolae Stângaciu"
+        },
+        {
+          "name": "Adina Cristescu"
+        },
+        {
+          "name": "Alexandru Jitea"
+        }
+      ]
+    },
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "ale-lui-pacala-arhiva",
+    "storyId": "pacala-si-tandala-folclor",
+    "title": "Ale lui Păcală (Păcală și Tândală)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Ale Lu Ipacala.Mp3"
+      }
+    ],
+    "duration": 2352,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "aleodor-imparat-arhiva-2",
+    "storyId": "aleodor-imparat",
+    "title": "Aleodor Împărat (teatru radiofonic)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Aleodor Imparat.mp3"
+      }
+    ],
+    "duration": 1833,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "capra-cu-trei-iezi-arhiva-tr",
+    "storyId": "capra-cu-trei-iezi",
+    "title": "Capra cu trei iezi (dramatizare)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Capra Cu Trei Iezi (Ion Creanga).mp3"
+      }
+    ],
+    "duration": 1302,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "doi-copii-cu-parul-de-aur-arhiva-2",
+    "storyId": "doi-copii-cu-parul-de-aur",
+    "title": "Doi copii cu părul de aur",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "petre-ispirescu-praslea-cel-voinic-si-merele-de-aur",
+        "file": "Petre Ispirescu/Petre Ispirescu - Doi copii cu parul de aur.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Doi Copii Cu Parul De Aur (Petre Ispirescu).mp3"
+      }
+    ],
+    "duration": 1361,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "afin-si-dafin-omul-de-piatra-arhiva",
+    "storyId": "povestea-zanei-chiralina-a-printului-dafin-si-a-prietenului-sau-afin",
+    "title": "Povestea lui Afin și Dafin („Omul de piatră”)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Omul De Piatra.mp3"
+      }
+    ],
+    "duration": 1692,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "intensa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "cufarul-zburator-arhiva",
+    "storyId": "cufarul-zburator",
+    "title": "Cufărul zburător (teatru radiofonic)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Cufarul Zburator.mp3"
+      }
+    ],
+    "duration": 1097,
+    "kind": "muzicala",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "linistitoare"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "voinicul-parsion-arhiva",
+    "storyId": "voinicul-parsion",
+    "title": "Voinicul Pârșion",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Voinicul Parsion.mp3"
+      }
+    ],
+    "duration": 1509,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "linistitoare"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "a-fost-odata-o-baba-dochie-arhiva",
+    "storyId": "a-fost-odata-o-baba-dochie",
+    "title": "A fost odată o babă Dochie",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/A Fost Odata Baba Dochia.mp3"
+      }
+    ],
+    "duration": 514,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "tugulea-arhiva",
+    "storyId": "tugulea",
+    "title": "Țugulea tatii",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "petre-ispirescu-praslea-cel-voinic-si-merele-de-aur",
+        "file": "Petre Ispirescu/Petre Ispirescu -  Tugulea tatii.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Tugulea Tatii (Petre Ispirescu).mp3"
+      }
+    ],
+    "duration": 1575,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "broasca-testoasa-cea-fermecata-arhiva",
+    "storyId": "broasca-testoasa-cea-fermecata",
+    "title": "Broasca țestoasă cea fermecată",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Broasca testoasa cea fermecata.mp3"
+      }
+    ],
+    "duration": 1001,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "linistitoare"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "hainele-imparatului-arhiva-clasice",
+    "storyId": "hainele-imparatului",
+    "title": "Hainele cele noi ale împăratului (teatru radiofonic)",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Hainele cele noi ale imparatului.mp3"
+      }
+    ],
+    "duration": 902,
+    "kind": "teatru-radiofonic",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "ali-baba-si-cei-40-de-hoti-arhiva",
+    "storyId": "ali-baba-si-cei-40-de-hoti",
+    "title": "Ali Baba și cei 40 de hoți (teatru radiofonic)",
+    "sourceId": "arhiva-teatru-radiofonic-povesti",
+    "links": [
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/1001 De Nopti - Ali Baba Si Cei Patruzeci De Hoti.mp3"
+      }
+    ],
+    "duration": 1734,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "misterioasa",
+      "intensa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-02",
+    "audioVerified": "2026-12-02",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
   }
 ]

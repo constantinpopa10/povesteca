@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.45.0] - 2026-12-02
+
+### Added
+- **Povești noi:** 23 de povești și 89 de înregistrări din arhivele Internet Archive (teatru radiofonic și povești clasice, inclusiv titluri de Mihai Tican Rumano, Victor Ion Popa și Nicolae Coban), împreună cu 33 de surse de rezervă adăugate pe înregistrări existente.
+
 ## [1.44.0] - 2026-12-02
 
 ### Added

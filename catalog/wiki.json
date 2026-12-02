@@ -41,6 +41,10 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Adelin_Petri%C8%99or"
   },
+  "Adina Cristescu": {
+   "wikidata": "Q23905040",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Adina_Cristescu"
+  },
   "Adina Rosetti": {
    "wikidata": "Q115742908",
    "wikipedia": "https://ro.wikipedia.org/wiki/Adina_Rosetti",
@@ -3855,6 +3859,17 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Mihai_Stan_(actor)"
   },
+  "Mihai Tican Rumano": {
+   "wikidata": "Q18548559",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/1928-12-14%2C_La_Libertad%2C_Mihai_Tican_%28cropped%29.jpg/330px-1928-12-14%2C_La_Libertad%2C_Mihai_Tican_%28cropped%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:1928-12-14,_La_Libertad,_Mihai_Tican_(cropped).jpg",
+    "license": "Public domain",
+    "by": "This file comes from Biblioteca Virtual de Prensa Histórica , Ministry of Culture of Spain (link to the original file)"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Mihai_Tican_Rumano",
+   "goodreads": "https://www.goodreads.com/author/show/7031976"
+  },
   "Mihai Verbițchi": {
    "wikidata": "Q125457079",
    "wikipedia": "https://en.wikipedia.org/wiki/Mihai_Verbi%C8%9Bchi"
@@ -5433,6 +5448,17 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Victor_Gherlac"
   },
+  "Victor Ion Popa": {
+   "wikidata": "Q7926026",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Victor_Ion_Popa_-_Autoportret.png/330px-Victor_Ion_Popa_-_Autoportret.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Victor_Ion_Popa_-_Autoportret.png",
+    "license": "Public domain",
+    "by": "Victor Ion Popa"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Victor_Ion_Popa",
+   "goodreads": "https://www.goodreads.com/author/show/727619"
+  },
   "Victor Kernbach": {
    "wikidata": "Q1414834",
    "photo": {
@@ -6128,6 +6154,10 @@
   "dupa-asemanarea-lor": {
    "goodreads": "https://www.goodreads.com/book/show/20889519-din-lumea-celor-care-nu-cuvanta"
   },
+  "echo-si-narcissus": {
+   "wikidata": "Q3241738",
+   "wikipedia": "https://en.wikipedia.org/wiki/Echo_and_Narcissus"
+  },
   "emil-si-detectivii": {
    "wikidata": "Q19746010",
    "wikipedia": "https://en.wikipedia.org/wiki/Emil_and_the_Detectives",
@@ -6445,6 +6475,10 @@
   },
   "inelul-fermecat-brentano": {
    "goodreads": "https://www.goodreads.com/book/show/209890975"
+  },
+  "inima-rece": {
+   "wikidata": "Q1171377",
+   "wikipedia": "https://en.wikipedia.org/wiki/The_Cold_Heart"
   },
   "insir-te-margarite": {
    "goodreads": "https://www.goodreads.com/book/show/35580113"
