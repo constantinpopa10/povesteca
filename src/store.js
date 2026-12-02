@@ -11,6 +11,7 @@ export const state = {
   ...DEFAULTS, ...saved,
   // not persisted
   ratings: {}, ratingsOk: null,
+  news: false, // the "What's new" dialog is open, from the footer or the About page
   details: false, // the catalog's long texts have arrived (loadDetails in data.js)
   searchReady: false, // the search index is built (prepareSearch in data.js)
   filtersReady: false, // the sorted filter lists have arrived (loadBrowse in data.js)

@@ -170,18 +170,16 @@ function Header({ path }) {
 
 function Footer({ path }) {
   const [t] = useT();
-  const [log, setLog] = useState(false);
   return (
     <footer class="site-foot">
       <div class="wrap">
         <p>{t.footer}</p>
         <p class="foot-links">
-          <button type="button" class="link-btn" title={t.version(version)} onClick={() => setLog(true)}>v{version} · {t.news}</button>
+          <button type="button" class="link-btn" title={t.version(version)} onClick={() => set({ news: true })}>v{version} · {t.news}</button>
           <a href={REPO} target="_blank" rel="noopener">{t.code}<Icon n="ext" size={14} /></a>
           <a class="foot-about" href="/despre" aria-current={path === '/despre' ? 'page' : null}>{t.aboutProject}</a>
         </p>
       </div>
-      {log && <Changelog onClose={() => setLog(false)} />}
     </footer>
   );
 }
@@ -226,6 +224,7 @@ function App() {
       {page}
       <Footer path={path} />
       <Dock />
+      {s.news && <Changelog onClose={() => set({ news: false })} />}
       {s.player.night && <Night />}
       {!s.ageAsked && <AgeGate />}
     </>

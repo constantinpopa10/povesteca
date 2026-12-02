@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.47.4] - 2026-12-02
+
+### Changed
+- On the About page, the number of changes the project has gone through is now a link that opens “What's new”.
+
 ## [1.47.3] - 2026-12-02
 
 ### Removed

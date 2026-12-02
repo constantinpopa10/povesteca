@@ -762,6 +762,7 @@ export function AboutPage() {
   const [t] = useT();
   useEffect(() => title(t.aboutProject), []);
   const changes = typeof __COMMITS__ === 'number' && __COMMITS__ > 0 ? t.nChanges(__COMMITS__) : null;
+  const built = t.aboutBuiltP1(changes);
   return (
     <main id="main" tabindex="-1" class="wrap page about-page">
       <header class="page-head">
@@ -781,7 +782,15 @@ export function AboutPage() {
         </section>
         <section class="about-card" aria-labelledby="about-built">
           <h2 id="about-built">{t.aboutBuiltH}</h2>
-          <p>{t.aboutBuiltP1(changes)}</p>
+          <p>
+            {built.after ? (
+              <>
+                {built.before}
+                <button type="button" class="link-btn about-changes" aria-haspopup="dialog" title={t.news} onClick={() => set({ news: true })}>{changes}</button>
+                {built.after}
+              </>
+            ) : built.before}
+          </p>
           <p>{t.aboutBuiltP2}</p>
           <p>{t.aboutBuiltP3}</p>
         </section>

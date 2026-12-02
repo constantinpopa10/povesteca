@@ -241,8 +241,11 @@ const RO = {
   ],
   aboutBuiltH: 'Cum e făcut și verificat proiectul',
   aboutBuiltP1: (changes) => (changes
-    ? `Aplicația și catalogul sunt construite cu ajutorul AI, sub coordonarea mea. Proiectul a trecut deja prin ${changes}, iar sursele, poveștile și înregistrările noi sunt adăugate tot cu AI, după regulile publice ale proiectului.`
-    : 'Aplicația și catalogul sunt construite cu ajutorul AI, sub coordonarea mea. Sursele, poveștile și înregistrările noi sunt adăugate tot cu AI, după regulile publice ale proiectului.'),
+    ? {
+        before: 'Aplicația și catalogul sunt construite cu ajutorul AI, sub coordonarea mea. Proiectul a trecut deja prin ',
+        after: ', iar sursele, poveștile și înregistrările noi sunt adăugate tot cu AI, după regulile publice ale proiectului.',
+      }
+    : { before: 'Aplicația și catalogul sunt construite cu ajutorul AI, sub coordonarea mea. Sursele, poveștile și înregistrările noi sunt adăugate tot cu AI, după regulile publice ale proiectului.' }),
   aboutBuiltP2: 'Aplicația e făcută cu AI, dar înregistrările sunt 100% umane. Absolut fiecare înregistrare din catalog este verificată audio de un alt AI, care o ascultă ca să confirme că respectă toate regulile și să îi stabilească o vârstă minimă estimată cât mai corectă.',
   aboutBuiltP3: 'Detaliile care nu vin direct de la sursă, cum ar fi vârsta potrivită, atmosfera sau efectele sonore, apar cu semnul „≈”, ca să știi ce e confirmat și ce e estimat.',
   aboutFeaturesH: 'Cum o folosești',
@@ -367,8 +370,11 @@ const EN = {
   ],
   aboutBuiltH: 'How the project is built and checked',
   aboutBuiltP1: (changes) => (changes
-    ? `The app and the catalogue are built with AI under my direction. The project has already gone through ${changes}, and new sources, stories and recordings are added with AI too, following the project's public rules.`
-    : "The app and the catalogue are built with AI under my direction. New sources, stories and recordings are added with AI too, following the project's public rules."),
+    ? {
+        before: 'The app and the catalogue are built with AI under my direction. The project has already gone through ',
+        after: ", and new sources, stories and recordings are added with AI too, following the project's public rules.",
+      }
+    : { before: "The app and the catalogue are built with AI under my direction. New sources, stories and recordings are added with AI too, following the project's public rules." }),
   aboutBuiltP2: 'The app is built with AI, but the recordings are 100% human. Every single recording in the catalogue is audio-checked by another AI that listens to it to make sure it meets all the rules and gets an accurate estimated minimum age.',
   aboutBuiltP3: 'Details that do not come directly from the source, such as suitable age, mood or sound effects, are marked with “≈”, so you can tell confirmed facts from estimates.',
   aboutFeaturesH: 'What you can do',
