@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.47.2] - 2026-12-02
+
+### Changed
+- Lista de personaje din Explorează nu mai arată numele de una sau două litere, care ocupau loc fără să ajute la găsirea unei povești.
+
 ## [1.47.1] - 2026-12-02
 
 ### Changed

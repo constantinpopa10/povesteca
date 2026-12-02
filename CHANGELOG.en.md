@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.47.2] - 2026-12-02
+
+### Changed
+- The character list in Browse no longer shows one- or two-letter names, which took up space without helping find a story.
+
 ## [1.47.1] - 2026-12-02
 
 ### Changed
