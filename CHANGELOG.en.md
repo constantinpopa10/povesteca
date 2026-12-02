@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.47.3] - 2026-12-02
+
+### Removed
+- **Removed stories:** 106 recordings and 78 stories left with no recording. The Teatrul Arlechino Brașov, Teatrul din Podul Meu, Teatrul de Animație „Piticot” Arad and Povești Tony Wolf (Silviu Popaescu) sources were removed completely; Teatrul Ariel lost “Habarnam și Știetot”, “Bunica și Cățelușul Șchiop” and “Poveștile adevărate ale lui Și - Terra”, and Teatrul Colibri lost “Povestea Scufiței Roșii”.
+
 ## [1.47.2] - 2026-12-02
 
 ### Changed

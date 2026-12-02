@@ -4464,16 +4464,6 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Niki_Atanasiu"
   },
-  "Nikolai Nosov": {
-   "wikidata": "Q653320",
-   "photo": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Dunno_and_his_friends_Postal_card_Russia_2008_%28cropped%29.jpg/330px-Dunno_and_his_friends_Postal_card_Russia_2008_%28cropped%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Dunno_and_his_friends_Postal_card_Russia_2008_(cropped).jpg",
-    "license": "Public domain",
-    "by": "Russian Post , Publishing and Trade Centre \"Marka\" ( ИТЦ «Марка» ). The designer of the postal card: Kh. Betridinova. Sc"
-   },
-   "wikipedia": "https://en.wikipedia.org/wiki/Nikolay_Nosov"
-  },
   "Nina Cassian": {
    "wikidata": "Q2735531",
    "photo": {
@@ -5508,11 +5498,6 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Tony_Ross",
    "goodreads": "https://www.goodreads.com/author/show/17365"
   },
-  "Tony Wolf": {
-   "wikidata": "Q3993324",
-   "wikipedia": "https://en.wikipedia.org/wiki/Antonio_Lupatelli",
-   "goodreads": "https://www.goodreads.com/author/show/288388"
-  },
   "Tracey Corderoy": {
    "wikidata": "Q7831207",
    "photo": {
@@ -5952,10 +5937,6 @@
   "Zizi Șerban": {
    "wikidata": "Q12744057",
    "wikipedia": "https://ro.wikipedia.org/wiki/Zizi_%C8%98erban"
-  },
-  "Zoltan Lovas": {
-   "wikidata": "Q12744073",
-   "wikipedia": "https://ro.wikipedia.org/wiki/Zolt%C3%A1n_Lovas"
   }
  },
  "stories": {
@@ -6040,11 +6021,6 @@
    "wikidata": "Q1972808",
    "wikipedia": "https://en.wikipedia.org/wiki/The_Golden_Key%2C_or_The_Adventures_of_Buratino",
    "goodreads": "https://www.goodreads.com/book/show/66063125"
-  },
-  "aventurile-lui-habarnam-si-ale-prietenilor-sai": {
-   "wikidata": "Q490820",
-   "wikipedia": "https://ro.wikipedia.org/wiki/Aventurile_lui_Habarnam_%C8%99i_ale_prietenilor_s%C4%83i",
-   "goodreads": "https://www.goodreads.com/work/editions/83731240"
   },
   "aventurile-lui-telemah": {
    "wikidata": "Q421615",
@@ -7139,10 +7115,6 @@
    "wikidata": "Q1367544",
    "wikipedia": "https://en.wikipedia.org/wiki/The_Blue_Bird_(play)",
    "goodreads": "https://www.goodreads.com/book/show/30819196"
-  },
-  "pasarea-de-aur-grimm": {
-   "wikidata": "Q470012",
-   "wikipedia": "https://en.wikipedia.org/wiki/The_Golden_Bird"
   },
   "pasarea-de-foc-afanasiev": {
    "wikidata": "Q3778008",

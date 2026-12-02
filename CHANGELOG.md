@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.47.3] - 2026-12-02
+
+### Removed
+- **Povești scoase:** 106 înregistrări și 78 de povești rămase fără nicio înregistrare. Au fost scoase complet sursele Teatrul Arlechino Brașov, Teatrul din Podul Meu, Teatrul de Animație „Piticot” Arad și Povești Tony Wolf (Silviu Popaescu); de la Teatrul Ariel au plecat „Habarnam și Știetot”, „Bunica și Cățelușul Șchiop” și „Poveștile adevărate ale lui Și - Terra”, iar de la Teatrul Colibri „Povestea Scufiței Roșii”.
+
 ## [1.47.2] - 2026-12-02
 
 ### Changed

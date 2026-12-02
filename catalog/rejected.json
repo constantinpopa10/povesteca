@@ -111,6 +111,34 @@
       "url": "https://rss.com/podcasts/povesti-romanesti",
       "reason": "Sursă unită cu „Itsy Bitsy & Leon Magdan” (yt-itsy-bitsy): poveștile podcastului au acum o colecție proprie acolo, iar sursa separată nu se mai adaugă.",
       "date": "2026-12-02"
+    },
+    {
+      "id": "yt-teatrul-arlechino",
+      "name": "Teatrul Arlechino Brașov",
+      "url": "https://www.youtube.com/@teatrularlechinobrasov4590",
+      "reason": "Calitate scăzută a producțiilor; sursa scoasă complet la cererea administratorului proiectului.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "yt-teatrul-din-podul-meu",
+      "name": "Teatrul din Podul Meu",
+      "url": "https://www.youtube.com/channel/UCj_zmC_AyRGGlkxLELQ7Lsg",
+      "reason": "Calitate scăzută a producțiilor; sursa scoasă complet la cererea administratorului proiectului.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "yt-teatrul-piticot-arad",
+      "name": "Teatrul de Animație „Piticot” Arad",
+      "url": "https://www.youtube.com/channel/UChdnxy8AyaNVL6N2fHQVJ8Q",
+      "reason": "Calitate scăzută a producțiilor; sursa scoasă complet la cererea administratorului proiectului.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-tony-wolf",
+      "name": "Povești Tony Wolf (Silviu Popaescu)",
+      "url": "https://podcasters.spotify.com/pod/show/silviu-popaescu",
+      "reason": "Calitate scăzută a producțiilor; sursa scoasă complet la cererea administratorului proiectului.",
+      "date": "2026-12-02"
     }
   ],
   "stories": [
@@ -725,6 +753,474 @@
       "title": "Balada unui greier mic",
       "reason": "Poveste orfană scoasă după introducerea pragului minim de 3 minute (singura înregistrare avea 161s).",
       "date": "2026-11-27"
+    },
+    {
+      "id": "pasarea-de-aur-grimm",
+      "title": "Pasărea de aur",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul Arlechino Brașov” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "doua-tie-si-trei-mie",
+      "title": "Două ție și trei mie",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "de-ce-are-iepurasul-urechile-lungi",
+      "title": "De ce are iepurașul urechile lungi",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "hiena-dansatoare",
+      "title": "Hiena dansatoare",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "taietorul-de-lemne",
+      "title": "Tăietorul de lemne",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povestea-celor-7-frati-eschimosi",
+      "title": "Povestea celor 7 frați eschimoși",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "magarul-care-a-cucerit-o-cetate",
+      "title": "Magarul care a cucerit o cetate",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "intrecerea-dintre-un-crap-si-o-vulpe",
+      "title": "Întrecerea dintre un crap și o vulpe",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "tisna-vati",
+      "title": "Tisna Vati",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cum-s-a-domesticit-cocosul",
+      "title": "Cum s-a domesticit cocoșul",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "unde-s-multi-puterea-creste",
+      "title": "Unde-s mulți, puterea crește",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "pescarul-si-imparatul",
+      "title": "Pescarul și împăratul",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cea-mai-mare-bogatie-2",
+      "title": "Cea mai mare bogăție",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "patania-unui-boier-care-a-mancat-fan",
+      "title": "Pățania unui boier care a mâncat fân",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "secretul-din-pachet",
+      "title": "Secretul din pachet",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cantecul-ploii",
+      "title": "Cântecul ploii",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "piatra-cu-barba",
+      "title": "Piatra cu barbă",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cina-leului",
+      "title": "Cina leului",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "somnul-sobolanul-si-gandacul",
+      "title": "Somnul, șobolanul și gândacul",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "din-ordinul-reginei",
+      "title": "Din ordinul reginei",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cele-trei-bratari",
+      "title": "Cele trei brățări",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cel-mai-bun-prieten-al-regelui",
+      "title": "Cel mai bun prieten al regelui",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "anansi-si-bananele",
+      "title": "Anansi și bananele",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "mancarea-imparatului",
+      "title": "Mâncarea împăratului",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "papagalul-cel-cinstit",
+      "title": "Papagalul cel cinstit",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "vantul-soarele-si-gerul",
+      "title": "Vântul, soarele și gerul",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "vulpea-pacalita",
+      "title": "Vulpea păcălită",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "floarea-podisurilor-pustii",
+      "title": "Floarea podișurilor pustii",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "orbul-si-schiopul",
+      "title": "Orbul și șchiopul",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "privighetoarea-mare-cantareata",
+      "title": "Privighetoarea, mare cântăreață",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "broasca-testoasa-si-maimuta",
+      "title": "Broasca țestoasă și maimuța",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cotoiul-cel-istet",
+      "title": "Cotoiul cel isteț",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "ocolul-pamantului-in-80-de-povesti-ep-40-polonia",
+      "title": "Ocolul Pământului în 80 de povești, ep. 40: Polonia",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "marul-de-aur-2",
+      "title": "Mărul de aur",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cainele-credincios-si-lupul-iscusit",
+      "title": "Câinele credincios și lupul iscusit",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "praslea-si-invidiosii",
+      "title": "Prâslea și invidioșii",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "doi-iezi-cucuieti",
+      "title": "Doi iezi cucuieți",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "leul-nerecunoscator",
+      "title": "Leul nerecunoscător",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "aventurile-lui-cuculili",
+      "title": "Aventurile lui Cuculili",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "darnicul-si-zgarcitul",
+      "title": "Darnicul și zgârcitul",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "soarele-luceafarul-si-corbul",
+      "title": "Soarele, Luceafărul și Corbul",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "ariberto-cel-curajos",
+      "title": "Ariberto cel curajos",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "oul-imprumutat",
+      "title": "Oul împrumutat",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "liliacul-infumurat",
+      "title": "Liliacul înfumurat",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "ursul-si-tantarul",
+      "title": "Ursul și țânțarul",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cei-trei-frati",
+      "title": "Cei trei frați",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "ciocanitoarea-si-vulpea",
+      "title": "Ciocănitoarea și vulpea",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "vulpea-si-corbul-2",
+      "title": "Vulpea și corbul",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "ulcica-de-sare",
+      "title": "Ulcica de sare",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "doi-impricinati-si-o-oaie-schioapa",
+      "title": "Doi împricinați și o oaie șchioapă",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cum-a-fost-coli-prins-de-un-crap",
+      "title": "Cum a fost Coli prins de un crap",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cei-patru-surzi",
+      "title": "Cei patru surzi",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "oala-scufundata",
+      "title": "Oala scufundată",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "razbunarea-iepurelui",
+      "title": "Răzbunarea iepurelui",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "magarul-si-tigrul",
+      "title": "Măgarul și tigrul",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "iepurii-si-oile",
+      "title": "Iepurii și oile",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "de-ce-l-a-indragit-cainele-pe-om",
+      "title": "De ce l-a îndrăgit câinele pe om",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "sarpele-si-vulpea",
+      "title": "Șarpele și Vulpea",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "ghicitoarea-neghicita",
+      "title": "Ghicitoarea neghicită",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "pastorul-cel-cinstit",
+      "title": "Păstorul cel cinstit",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "fapta-corbului",
+      "title": "Fapta corbului",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "tigrul-nerecunoscator",
+      "title": "Tigrul nerecunoscător",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "luna-joaca-popice",
+      "title": "Luna joacă popice",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul din Podul Meu” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "habarnam-si-stietot",
+      "title": "Habarnam și Știetot",
+      "reason": "Poveste orfană scoasă odată cu înregistrarea „Habarnam și Știetot (Andreea Ajtai, Teatrul Ariel Târgu Mureș, 2020)” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povestile-adevarate-ale-lui-si-terra",
+      "title": "Poveștile adevărate ale lui Și - Terra",
+      "reason": "Poveste orfană scoasă odată cu înregistrarea „Poveștile adevărate ale lui Și - Terra (Teatrul Ariel Târgu Mureș, 2020)” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "bunica-si-catelusul-schiop",
+      "title": "Bunica și Cățelușul Șchiop",
+      "reason": "Poveste orfană scoasă odată cu înregistrarea „Bunica și Cățelușul Șchiop (Teatrul Ariel Târgu Mureș, 2020)” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "aventurile-lui-habarnam-si-ale-prietenilor-sai",
+      "title": "Aventurile lui Habarnam și ale prietenilor săi",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "printul-de-turta-dulce",
+      "title": "Prințul de turtă dulce",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "doi-prieteni-3",
+      "title": "Doi prieteni",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "coliba-iepurasului",
+      "title": "Coliba Iepurașului",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "poveste-de-craciun-2",
+      "title": "Poveste de Crăciun",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "concertul",
+      "title": "Concertul",
+      "reason": "Poveste orfană scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "petrecerea-primaverii",
+      "title": "Petrecerea primăverii",
+      "reason": "Poveste orfană scoasă odată cu sursa „Povești Tony Wolf (Silviu Popaescu)” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "bagheta-magica",
+      "title": "Bagheta magică",
+      "reason": "Poveste orfană scoasă odată cu sursa „Povești Tony Wolf (Silviu Popaescu)” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "inghetata",
+      "title": "Înghețata",
+      "reason": "Poveste orfană scoasă odată cu sursa „Povești Tony Wolf (Silviu Popaescu)” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "concertul-2",
+      "title": "Concertul",
+      "reason": "Poveste orfană scoasă odată cu sursa „Povești Tony Wolf (Silviu Popaescu)” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cine-face-ca-ea-ca-ea-sa-pateasca",
+      "title": "Cine face ca ea, ca ea să pățească",
+      "reason": "Poveste orfană scoasă odată cu sursa „Povești Tony Wolf (Silviu Popaescu)” (calitate scăzută).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "lupul-care-a-uitat-proverbele",
+      "title": "Lupul care a uitat proverbele",
+      "reason": "Poveste orfană scoasă odată cu sursa „Povești Tony Wolf (Silviu Popaescu)” (calitate scăzută).",
+      "date": "2026-12-02"
     }
   ],
   "recordings": [
@@ -9219,6 +9715,960 @@
         "audio:https://anchor.fm/s/120deed8/podcast/play/11637306/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-2-28%2F59600325-48000-2-376935161ffa1.mp3"
       ],
       "reason": "Poem epic istoric cu scene de luptă și limbaj arhaic („Scrisoarea III”), destinat copiilor mai mari (12+).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povestea-scufitei-rosii-colibri",
+      "title": "Povestea Scufiței Roșii (Teatrul Colibri Craiova)",
+      "links": [
+        "youtube:4MB3R3PB7XQ"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă din sursa „Teatrul pentru Copii și Tineret „Colibri” Craiova”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "mica-sirena-arlechino",
+      "title": "Mica sirenă (O după-amiază de poveste, Teatrul Arlechino)",
+      "links": [
+        "youtube:AZPrupqwaiA"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul Arlechino Brașov”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "pasarea-de-aur-grimm-arlechino",
+      "title": "Pasărea de aur (O după-amiază de poveste, Teatrul Arlechino)",
+      "links": [
+        "youtube:lZZFJuhVfpE"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul Arlechino Brașov”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "hainele-imparatului-arlechino",
+      "title": "Hainele cele noi ale împăratului (O după-amiază de poveste, Teatrul Arlechino)",
+      "links": [
+        "youtube:gIBUe889wVE"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul Arlechino Brașov”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "ratusca-cea-urata-arlechino",
+      "title": "Rățușca cea urâtă (O după-amiază de poveste, Teatrul Arlechino)",
+      "links": [
+        "youtube:gIvyzytXK1A"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul Arlechino Brașov”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "omul-de-zapada-andersen-arlechino",
+      "title": "Omul de zăpadă (O după-amiază de poveste, Teatrul Arlechino)",
+      "links": [
+        "youtube:Dc4cCohBl-M"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul Arlechino Brașov”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "punguta-cu-doi-bani-podul-meu",
+      "title": "Punguța cu doi bani (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:XlW0Mx7QXUU"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "doua-tie-si-trei-mie-podul-meu",
+      "title": "Două ție și trei mie (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:rvLHnrwNsGE"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "de-ce-are-iepurasul-urechile-lungi-podul-meu",
+      "title": "De ce are iepurașul urechile lungi (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:w0VG_U8avGY"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "hiena-dansatoare-podul-meu",
+      "title": "Hiena dansatoare (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:anPogVVOuDo"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "taietorul-de-lemne-podul-meu",
+      "title": "Tăietorul de lemne (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:PEeH874LAVM"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povestea-celor-7-frati-eschimosi-podul-meu",
+      "title": "Povestea celor 7 frați eschimoși (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:woPar9PWhFA"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "magarul-care-a-cucerit-o-cetate-podul-meu",
+      "title": "Magarul care a cucerit o cetate (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:3bbDOMY1Sr0"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "intrecerea-dintre-un-crap-si-o-vulpe-podul-meu",
+      "title": "Întrecerea dintre un crap și o vulpe (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:MSPaftN7-2w"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "ghiveciul-fara-flori-podul-meu",
+      "title": "Băiatul cu ghiveciul fără flori (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:oOC_IG_RPQE"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "tisna-vati-podul-meu",
+      "title": "Tisna Vati (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:uNuilat1Xm0"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cum-s-a-domesticit-cocosul-podul-meu",
+      "title": "Cum s-a domesticit cocoșul (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:hQ9KOdxHNxo"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "unde-s-multi-puterea-creste-podul-meu",
+      "title": "Unde-s mulți, puterea crește (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:wrTXIG6NFRU"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "pescarul-si-imparatul-podul-meu",
+      "title": "Pescarul și împăratul (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:TK-hUFwC6N8"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cea-mai-mare-bogatie-2-podul-meu",
+      "title": "Cea mai mare bogăție (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:PgQt-IKACDc"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "patania-unui-boier-care-a-mancat-fan-podul-meu",
+      "title": "Pățania unui boier care a mâncat fân (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:ZVOsAF516Po"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "secretul-din-pachet-podul-meu",
+      "title": "Secretul din pachet (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:e5y4OGxWZ1I"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cantecul-ploii-podul-meu",
+      "title": "Cântecul ploii (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:eZOadC7y28U"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "piatra-cu-barba-podul-meu",
+      "title": "Piatra cu barbă (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:uJjBH0GpaQE"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cina-leului-podul-meu",
+      "title": "Cina leului (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:JM_-kcNP1VU"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "somnul-sobolanul-si-gandacul-podul-meu",
+      "title": "Somnul, șobolanul și gândacul (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:iLPuayOHgQ4"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "din-ordinul-reginei-podul-meu",
+      "title": "Din ordinul reginei (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:wN8kE5z9cgQ"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cele-trei-bratari-podul-meu",
+      "title": "Cele trei brățări (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:ZiSgw60zJnk"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cel-mai-bun-prieten-al-regelui-podul-meu",
+      "title": "Cel mai bun prieten al regelui (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:8yaOfFRB17c"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "anansi-si-bananele-podul-meu",
+      "title": "Anansi și bananele (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:Za9SKOPFRqY"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "mancarea-imparatului-podul-meu",
+      "title": "Mâncarea împăratului (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:bsnPaK_oG2U"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "papagalul-cel-cinstit-podul-meu",
+      "title": "Papagalul cel cinstit (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:U_AYldBwq8U"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "vantul-soarele-si-gerul-podul-meu",
+      "title": "Vântul, soarele și gerul (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:gc6jj60Yw68"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "vulpea-pacalita-podul-meu",
+      "title": "Vulpea păcălită (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:ZxQDSWkQQT4"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "floarea-podisurilor-pustii-podul-meu",
+      "title": "Floarea podișurilor pustii (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:cRty-66jMOM"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "orbul-si-schiopul-podul-meu",
+      "title": "Orbul și șchiopul (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:Efkl9IdmXcA"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "privighetoarea-mare-cantareata-podul-meu",
+      "title": "Privighetoarea, mare cântăreață (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:CuzMWXl8NHc"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "broasca-testoasa-si-maimuta-podul-meu",
+      "title": "Broasca țestoasă și maimuța (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:8iEPOrZ71XM"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cotoiul-cel-istet-podul-meu",
+      "title": "Cotoiul cel isteț (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:8uddDqdwk8Q"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "ocolul-pamantului-in-80-de-povesti-ep-40-polonia-podul-meu",
+      "title": "Ocolul Pământului în 80 de povești, ep. 40: Polonia (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:1OZOzND4r18"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "marul-de-aur-2-podul-meu",
+      "title": "Mărul de aur (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:NiWSM7738vI"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cainele-credincios-si-lupul-iscusit-podul-meu",
+      "title": "Câinele credincios și lupul iscusit (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:lkD9DmjM8nY"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "praslea-si-invidiosii-podul-meu",
+      "title": "Prâslea și invidioșii (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:Bli1D9hzdHA"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "doi-iezi-cucuieti-podul-meu",
+      "title": "Doi iezi cucuieți (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:32x1oluk65k"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "leul-nerecunoscator-podul-meu",
+      "title": "Leul nerecunoscător (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:NUmyza0MIUw"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "aventurile-lui-cuculili-podul-meu",
+      "title": "Aventurile lui Cuculili (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:ljl5fXTAXpE"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "darnicul-si-zgarcitul-podul-meu",
+      "title": "Darnicul și zgârcitul (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:Sa0H9xhySz8"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "soarele-luceafarul-si-corbul-podul-meu",
+      "title": "Soarele, Luceafărul și Corbul (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:JA3RjozDylY"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "ariberto-cel-curajos-podul-meu",
+      "title": "Ariberto cel curajos (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:EUjeCdaYgDg"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "oul-imprumutat-podul-meu",
+      "title": "Oul împrumutat (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:a4hMSeNgFW8"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "liliacul-infumurat-podul-meu",
+      "title": "Liliacul înfumurat (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:qTmuqJPdaVY"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "ursul-si-tantarul-podul-meu",
+      "title": "Ursul și țânțarul (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:yQZZ_fQwO78"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "dupa-fapta-si-rasplata-podul-meu",
+      "title": "După faptă și răsplată (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:KHGrno1_f5w"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cei-trei-frati-podul-meu",
+      "title": "Cei trei frați (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:jRnOYH75tTQ"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "ciocanitoarea-si-vulpea-podul-meu",
+      "title": "Ciocănitoarea și vulpea (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:vVFd-v3x9Cw"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "vulpea-si-corbul-2-podul-meu",
+      "title": "Vulpea și corbul (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:ojDVRSksyBw"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "bufnita-si-corbul-podul-meu",
+      "title": "Bufnița și corbul (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:6b9ellORPtw"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "patania-iepurelui-alb-podul-meu",
+      "title": "Pățania iepurelui alb (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:A4IWzLc4TQw"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "balaurul-lacului-podul-meu",
+      "title": "Balaurul lacului (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:jYZBXl1O65Q"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "ulcica-de-sare-podul-meu",
+      "title": "Ulcica de sare (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:yM6rzkgtWOo"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "doi-impricinati-si-o-oaie-schioapa-podul-meu",
+      "title": "Doi împricinați și o oaie șchioapă (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:1ewfsygMiCI"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "sfoara-de-fum-podul-meu",
+      "title": "Sfoara de fum (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:GCYM3fX-Dsk"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cum-a-fost-coli-prins-de-un-crap-podul-meu",
+      "title": "Cum a fost Coli prins de un crap (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:hjQFyXrzslk"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cei-patru-surzi-podul-meu",
+      "title": "Cei patru surzi (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:nPw9y4hKy44"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "oala-scufundata-podul-meu",
+      "title": "Oala scufundată (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:Zb_iCNp1DFQ"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "razbunarea-iepurelui-podul-meu",
+      "title": "Răzbunarea iepurelui (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:FbZFx9n58aE"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "magarul-si-tigrul-podul-meu",
+      "title": "Măgarul și tigrul (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:Er22pSXZCoE"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "iepurii-si-oile-podul-meu",
+      "title": "Iepurii și oile (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:MbrW6ra9_gU"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "de-ce-l-a-indragit-cainele-pe-om-podul-meu",
+      "title": "De ce l-a îndrăgit câinele pe om (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:kSYEODetGZA"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "ultimul-rege-maimuta-podul-meu",
+      "title": "Ultimul rege-maimuță (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:yubjjXBKJrs"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "sarpele-si-vulpea-podul-meu",
+      "title": "Șarpele și Vulpea (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:ZjWl2mrMYUo"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "ghicitoarea-neghicita-podul-meu",
+      "title": "Ghicitoarea neghicită (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:LRszYiMpe-4"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "pastorul-cel-cinstit-podul-meu",
+      "title": "Păstorul cel cinstit (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:H-SQsYocu-0"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "fapta-corbului-podul-meu",
+      "title": "Fapta corbului (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:OOKq_qdCY8E"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "vrajitorul-din-oz-podul-meu",
+      "title": "Vrăjitorul din Oz (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:eDYu_ptKJ_Q"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "printul-fericit-podul-meu",
+      "title": "Prințul Fericit (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:OsG0-Sz0cn4"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "prostia-omeneasca-podul-meu",
+      "title": "Prostia omenească (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:GcidgQ8cb1I"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "hansel-si-gretel-podul-meu",
+      "title": "Hansel și Gretel (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:jtfm0qC-mZk"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "tigrul-nerecunoscator-podul-meu",
+      "title": "Tigrul nerecunoscător (Teatrul din Podul Meu, 2021)",
+      "links": [
+        "youtube:jdkh-qP-5Bw"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "luna-joaca-popice-podul-meu",
+      "title": "Luna joacă popice (Teatrul din Podul Meu, 2021)",
+      "links": [
+        "youtube:hGDZeeXST-c"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "motanul-incaltat-podul-meu",
+      "title": "Motanul încălțat (Teatrul din Podul Meu, 2020)",
+      "links": [
+        "youtube:6tXpxt7uxxI"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul din Podul Meu”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "habarnam-si-stietot-ariel",
+      "title": "Habarnam și Știetot (Andreea Ajtai, Teatrul Ariel Târgu Mureș, 2020)",
+      "links": [
+        "youtube:oEf1MyA8ZP0"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă din sursa „Teatrul „Ariel” Târgu Mureș”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povestile-adevarate-ale-lui-si-terra-ariel",
+      "title": "Poveștile adevărate ale lui Și - Terra (Teatrul Ariel Târgu Mureș, 2020)",
+      "links": [
+        "youtube:KLH4b_hD8-k"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă din sursa „Teatrul „Ariel” Târgu Mureș”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "bunica-si-catelusul-schiop-ariel",
+      "title": "Bunica și Cățelușul Șchiop (Teatrul Ariel Târgu Mureș, 2020)",
+      "links": [
+        "youtube:tej7Yhfb8xc"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă din sursa „Teatrul „Ariel” Târgu Mureș”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "aventurile-lui-habarnam-si-ale-prietenilor-sai-piticot-arad",
+      "title": "Aventurile lui Habarnam și ale prietenilor săi (Manuela Lucaci, Teatrul Piticot Arad, 2022)",
+      "links": [
+        "youtube:QSq6lQVRDEE"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "motanul-incaltat-piticot-arad",
+      "title": "Motanul încălțat (Zoltan Lovas, Teatrul Piticot Arad, 2022)",
+      "links": [
+        "youtube:M3iuSEtX9oI"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "printul-de-turta-dulce-piticot-arad",
+      "title": "Prințul de turtă dulce (Raul Lucaci, Teatrul Piticot Arad, 2022)",
+      "links": [
+        "youtube:EFYjamARwZY"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "lampa-lui-aladin-piticot-arad",
+      "title": "Aladdin și lampa fermecată (Teatrul Piticot Arad, 2021)",
+      "links": [
+        "youtube:Kl_hRzin9pk"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "fata-mosului-cea-cuminte-piticot-arad",
+      "title": "Fata babei și fata moșneagului (Teatrul Piticot Arad, 2021)",
+      "links": [
+        "youtube:hXFYM-_j78Y"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "pacala-piticot-arad",
+      "title": "Păcală (Teatrul Piticot Arad, 2021)",
+      "links": [
+        "youtube:YAZexLVqyG4"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "hansel-si-gretel-piticot-arad",
+      "title": "Hänsel și Gretel (Teatrul Piticot Arad, 2021)",
+      "links": [
+        "youtube:F4PZadGqCnU"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "scufita-rosie-piticot-arad",
+      "title": "Scufița Roșie (Teatrul Piticot Arad, 2021)",
+      "links": [
+        "youtube:NPpnvCTIp3M"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "doi-prieteni-3-piticot-arad",
+      "title": "Doi prieteni (Teatrul Piticot Arad, 2021)",
+      "links": [
+        "youtube:BHUXCnzvhAg"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "sarea-in-bucate-piticot-arad",
+      "title": "Sarea în bucate (Teatrul Piticot Arad, 2021)",
+      "links": [
+        "youtube:PLWt8BdOrFs"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "casuta-din-oala-piticot-arad",
+      "title": "Căsuța din oală (Teatrul Piticot Arad, 2021)",
+      "links": [
+        "youtube:qnQtxDVTSx8"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "ursul-pacalit-de-vulpe-piticot-arad",
+      "title": "Ursul păcălit de vulpe (Teatrul Piticot Arad, 2021)",
+      "links": [
+        "youtube:NOyOzYR0V20"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "coliba-iepurasului-piticot-arad",
+      "title": "Coliba Iepurașului (Teatrul Piticot Arad, 2021)",
+      "links": [
+        "youtube:lKhIw95BaV8"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "poveste-de-craciun-2-piticot-arad",
+      "title": "Poveste de Crăciun (Teatrul Piticot Arad, 2020)",
+      "links": [
+        "youtube:nMs_bhhYWWk"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "craiasa-zapezii-piticot-arad",
+      "title": "Crăiasa Zăpezii (Teatrul Piticot Arad, 2020)",
+      "links": [
+        "youtube:AC2_a4UiuVU"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "concertul-piticot-arad",
+      "title": "Concertul (Teatrul Piticot Arad, 2021)",
+      "links": [
+        "youtube:QH3ttGq7J_g"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Teatrul de Animație „Piticot” Arad”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "petrecerea-primaverii-povesti-tony-wolf",
+      "title": "Petrecerea primăverii",
+      "links": [
+        "audio:https://anchor.fm/s/5b7b9480/podcast/play/33693151/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-4-17%2F187298350-44100-1-cf34a734f49b1.m4a"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Povești Tony Wolf (Silviu Popaescu)”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "bagheta-magica-povesti-tony-wolf",
+      "title": "Bagheta magică",
+      "links": [
+        "audio:https://anchor.fm/s/5b7b9480/podcast/play/42318641/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-9-25%2F226676328-44100-1-d40b9c9ef8a99.mp3"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Povești Tony Wolf (Silviu Popaescu)”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "inghetata-povesti-tony-wolf",
+      "title": "Înghețata",
+      "links": [
+        "audio:https://anchor.fm/s/5b7b9480/podcast/play/42318816/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-9-25%2F226676709-44100-1-2bd91af67356c.mp3"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Povești Tony Wolf (Silviu Popaescu)”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "concertul-povesti-tony-wolf",
+      "title": "Concertul",
+      "links": [
+        "audio:https://anchor.fm/s/5b7b9480/podcast/play/42318964/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-9-25%2F226676893-44100-1-83e1f5d48706.mp3"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Povești Tony Wolf (Silviu Popaescu)”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cine-face-ca-ea-ca-ea-sa-pateasca-povesti-tony-wolf",
+      "title": "Cine face ca ea, ca ea să pățească",
+      "links": [
+        "audio:https://anchor.fm/s/5b7b9480/podcast/play/42319042/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-9-25%2F226677061-44100-1-48c645ecd3ac6.mp3"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Povești Tony Wolf (Silviu Popaescu)”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "lupul-care-a-uitat-proverbele-povesti-tony-wolf",
+      "title": "Lupul care a uitat proverbele",
+      "links": [
+        "audio:https://anchor.fm/s/5b7b9480/podcast/play/76062244/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2023-8-18%2F347541382-44100-1-9c6c87a85f7b6.mp3"
+      ],
+      "reason": "Calitate scăzută; înregistrare scoasă odată cu sursa „Povești Tony Wolf (Silviu Popaescu)”.",
       "date": "2026-12-02"
     }
   ]

@@ -260,16 +260,6 @@
     }
   },
   {
-    "id": "yt-teatrul-arlechino",
-    "name": "Teatrul Arlechino Brașov",
-    "type": "youtube",
-    "url": "https://www.youtube.com/@teatrularlechinobrasov4590",
-    "description": {
-      "ro": "Canalul oficial al Teatrului pentru Copii „Arlechino” din Brașov, cu spectacolele-lectură „O după-amiază de poveste”.",
-      "en": "The official channel of Brașov’s “Arlechino” Children’s Theatre, with the “O după-amiază de poveste” staged readings."
-    }
-  },
-  {
     "id": "yt-teatrul-baia-mare",
     "name": "Teatrul Municipal Baia Mare",
     "type": "youtube",
@@ -360,16 +350,6 @@
     }
   },
   {
-    "id": "yt-teatrul-din-podul-meu",
-    "name": "Teatrul din Podul Meu",
-    "type": "youtube",
-    "url": "https://www.youtube.com/channel/UCj_zmC_AyRGGlkxLELQ7Lsg",
-    "description": {
-      "ro": "Canalul oficial al companiei Teatrul din Podul Meu: povești jucate și narate pentru copii, inclusiv seria „Ocolul Pământului în 80 de povești” cu basme din întreaga lume.",
-      "en": "Official channel of Teatrul din Podul Meu: acted and narrated children’s tales, including the “Around the World in 80 Stories” folklore series."
-    }
-  },
-  {
     "id": "yt-teatrul-stela-popescu",
     "name": "Teatrul „Stela Popescu” București",
     "type": "youtube",
@@ -397,16 +377,6 @@
     "description": {
       "ro": "Canalul oficial al Teatrului Mic din București: aventurile lui Pippi Șosețica și povești scurte interpretate de actrițe precum Irina Velcescu, Manuela Hărăbor și Gabriela Iacob.",
       "en": "Official channel of Bucharest’s Teatrul Mic: Pippi Longstocking episodes and short children’s stories read by the theatre’s actors."
-    }
-  },
-  {
-    "id": "yt-teatrul-piticot-arad",
-    "name": "Teatrul de Animație „Piticot” Arad",
-    "type": "youtube",
-    "url": "https://www.youtube.com/channel/UChdnxy8AyaNVL6N2fHQVJ8Q",
-    "description": {
-      "ro": "Spectacole integrale de teatru de păpuși și marionete și lecturi de actor ale Teatrului de Animație „Piticot” din Arad, publicate de Centrul Municipal de Cultură Arad.",
-      "en": "Full puppet and marionette theatre shows and actor story readings by Arad’s Piticot Animation Theatre, published by Centrul Municipal de Cultură Arad."
     }
   },
   {
@@ -467,16 +437,6 @@
     "description": {
       "ro": "Povești cunoscute din filme și cărți pentru copii spuse în limba română de Andreea Tincaba.",
       "en": "Beloved modern animated adventures retold in Romanian by Andreea Tincaba."
-    }
-  },
-  {
-    "id": "povesti-tony-wolf",
-    "name": "Povești Tony Wolf (Silviu Popaescu)",
-    "type": "audio",
-    "url": "https://podcasters.spotify.com/pod/show/silviu-popaescu",
-    "description": {
-      "ro": "Povești cu animale și zâne din universul Tony Wolf citite în limba română de Silviu Popaescu.",
-      "en": "Forest, fairy, and animal tales inspired by Tony Wolf’s storybook world, narrated in Romanian by Silviu Popaescu."
     }
   }
 ]
