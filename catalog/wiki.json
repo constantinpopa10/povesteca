@@ -2188,6 +2188,17 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Gheorghe_Urschi"
   },
+  "Giambattista Basile": {
+   "wikidata": "Q555291",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Giambattista_Basile_by_Nicolaus_Perrey.jpg/330px-Giambattista_Basile_by_Nicolaus_Perrey.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Giambattista_Basile_by_Nicolaus_Perrey.jpg",
+    "license": "Public domain",
+    "by": "Nicolaus Perrey (French, 17th century) (engraving) Pecini, Jacobus (c.1617-1669) (after)(creator)"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Giambattista_Basile",
+   "goodreads": "https://www.goodreads.com/author/show/564689"
+  },
   "Gianni Rodari": {
    "wikidata": "Q193018",
    "photo": {
@@ -2600,6 +2611,16 @@
    "wikipedia": "https://ro.wikipedia.org/wiki/Ion_Dru%C8%9B%C4%83",
    "goodreads": "https://www.goodreads.com/author/show/3247419"
   },
+  "Ion Finteșteanu": {
+   "wikidata": "Q13476351",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Ion_Fintesteanu.jpg/330px-Ion_Fintesteanu.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ion_Fintesteanu.jpg",
+    "license": "Attribution",
+    "by": "The National Museum of Romanian History"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Ion_Finte%C8%99teanu"
+  },
   "Ion Haiduc": {
    "wikidata": "Q28589249",
    "wikipedia": "https://ro.wikipedia.org/wiki/Ion_Haiduc"
@@ -2855,6 +2876,16 @@
    "wikidata": "Q12173919",
    "goodreads": "https://www.goodreads.com/author/show/13547881.Yuri_Yarmish"
   },
+  "Ivan Andreievici Krîlov": {
+   "wikidata": "Q191480",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Eggink-Portrait_of_Ivan_Krylov.jpg/330px-Eggink-Portrait_of_Ivan_Krylov.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Eggink-Portrait_of_Ivan_Krylov.jpg",
+    "license": "Public domain",
+    "by": "Ivan Eggink"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Ivan_Krylov"
+  },
   "J. M. Barrie": {
    "wikidata": "Q81796",
    "photo": {
@@ -2898,6 +2929,17 @@
    },
    "wikipedia": "https://en.wikipedia.org/wiki/James_Oliver_Curwood",
    "goodreads": "https://www.goodreads.com/author/show/66979"
+  },
+  "Jean de La Fontaine": {
+   "wikidata": "Q49496",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Henri_Millot_-_Jean_de_La_Fontaine_-_A_II_792_-_Finnish_National_Gallery.jpg/330px-Henri_Millot_-_Jean_de_La_Fontaine_-_A_II_792_-_Finnish_National_Gallery.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Henri_Millot_-_Jean_de_La_Fontaine_-_A_II_792_-_Finnish_National_Gallery.jpg",
+    "license": "Public domain",
+    "by": "Henri Millot"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Jean_de_La_Fontaine",
+   "goodreads": "https://www.goodreads.com/author/show/82948"
   },
   "Jean Lorin Florescu": {
    "wikidata": "Q12731343",
@@ -3968,6 +4010,16 @@
     "by": "LiteralmenteMisu"
    }
   },
+  "Mite Kremnitz": {
+   "wikidata": "Q68130",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Mite_Kremnitz._Radierung_von_Johann_Lindner_%28cropped%29.jpg/330px-Mite_Kremnitz._Radierung_von_Johann_Lindner_%28cropped%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mite_Kremnitz._Radierung_von_Johann_Lindner_(cropped).jpg",
+    "license": "Public domain",
+    "by": "Johann Lindner (1839–1906)"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Mite_Kremnitz"
+  },
   "Mitică Popescu": {
    "wikidata": "Q1548035",
    "photo": {
@@ -4327,6 +4379,16 @@
   "Ovid Teodorescu": {
    "wikidata": "Q18548527",
    "wikipedia": "https://ro.wikipedia.org/wiki/Ovid_Teodorescu"
+  },
+  "Ovidiu": {
+   "wikidata": "Q7198",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Ovid_by_an_anonymous_sculptor.jpg/330px-Ovid_by_an_anonymous_sculptor.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ovid_by_an_anonymous_sculptor.jpg",
+    "license": "CC BY-SA 4.0",
+    "by": "Lucasaw"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Ovid"
   },
   "Ovidiu Iuliu Moldovan": {
    "wikidata": "Q7114140",

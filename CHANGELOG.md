@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.44.0] - 2026-12-02
+
+### Added
+- **Povești noi:** 37 de povești și 44 de înregistrări din seria Radio România „A fost odată ca niciodată” de pe Culturalia (citite de Ion Caramitru, Mariana Mihuț și Victor Rebengiuc), fabula „Broasca și vaca” în lectura lui Ion Finteșteanu (1966) și 5 povești din seria „Povești românești” de Leon Magdan la Itsy Bitsy FM, alături de colecția „A fost odată ca niciodată” și 6 surse audio directe adăugate pe înregistrări existente.
+
 ## [1.43.0] - 2026-12-01
 
 ### Added

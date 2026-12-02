@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.44.0] - 2026-12-02
+
+### Added
+- **New stories:** 37 stories and 44 recordings from Radio România’s “A fost odată ca niciodată” Culturalia series (read by Ion Caramitru, Mariana Mihuț, and Victor Rebengiuc), Ion Finteșteanu’s 1966 reading of “The Frog and the Ox”, and 5 stories from Leon Magdan’s “Povești românești” series on Itsy Bitsy FM, plus the “A fost odată ca niciodată” collection and 6 direct audio links added to existing recordings.
+
 ## [1.43.0] - 2026-12-01
 
 ### Added

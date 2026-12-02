@@ -2315,6 +2315,12 @@
     "sourceId": "yt-teatru-radiofonic",
     "links": [
       {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-58_01.mp3",
+        "page": "https://culturalia.ro/entities/ebd5ac48-bd37-476c-8f53-0d59fe8eef44/view",
+        "via": "Culturalia"
+      },
+      {
         "type": "youtube",
         "id": "taGWRHPbndo"
       }
@@ -2339,11 +2345,13 @@
     "credits": {
       "narrator": [
         "Ion Caramitru"
-      ]
+      ],
+      "director": "Vasile Manta",
+      "adaptation": "Sanda Socoliuc"
     },
     "cover": "https://i.ytimg.com/vi/taGWRHPbndo/hqdefault.jpg",
     "quality": 3,
-    "audioVerified": "2026-11-26"
+    "audioVerified": "2026-12-01"
   },
   {
     "id": "alba-ca-zapada-disc",
@@ -3040,6 +3048,12 @@
     "sourceId": "yt-teatru-radiofonic",
     "links": [
       {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-58_02.mp3",
+        "page": "https://culturalia.ro/entities/6b4184ea-9718-4e87-9d26-08dfa05d4803/view",
+        "via": "Culturalia"
+      },
+      {
         "type": "youtube",
         "id": "IYcBJ8jI_Ho"
       }
@@ -3065,10 +3079,11 @@
       "adaptation": "Sanda Socoliuc",
       "narrator": [
         "Ion Caramitru"
-      ]
+      ],
+      "director": "Vasile Manta"
     },
     "quality": 3,
-    "audioVerified": "2026-11-26"
+    "audioVerified": "2026-12-01"
   },
   {
     "id": "pinocchio-disc",
@@ -17812,6 +17827,12 @@
         "via": "eTeatru"
       },
       {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Aprilie/Diana/AUR_ZW%20131_0102.mp3",
+        "page": "https://culturalia.ro/entities/dc8dfa30-706a-4536-9885-d7d80b8b3ce2/view",
+        "via": "Culturalia"
+      },
+      {
         "type": "youtube",
         "id": "6NplE6RnmiM",
         "via": "Teatru Subtitrat"
@@ -17983,7 +18004,7 @@
       "age",
       "quality"
     ],
-    "audioVerified": "2026-11-26"
+    "audioVerified": "2026-12-01"
   },
   {
     "id": "david-copperfield-1954",
@@ -64398,6 +64419,12 @@
     "sourceId": "yt-teatru-pe-vinil",
     "links": [
       {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Diana/7_XW%20396_0102.mp3",
+        "page": "https://culturalia.ro/entities/794ff908-0285-4c5f-979d-3ef6e911d35b/view",
+        "via": "Culturalia"
+      },
+      {
         "type": "youtube",
         "id": "7EX5WXtO0vc",
         "via": "Teatru pe Vinil"
@@ -64562,7 +64589,7 @@
       "age",
       "quality"
     ],
-    "audioVerified": "2026-11-26"
+    "audioVerified": "2026-12-01"
   },
   {
     "id": "zana-din-cumpana-apelor-1976",
@@ -67399,6 +67426,12 @@
     "sourceId": "yt-teatru-radiofonic",
     "links": [
       {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/August/Andra/AUR_ZW%20486_03.mp3",
+        "page": "https://culturalia.ro/entities/cb9a8eb4-1fb9-4d90-94ec-d7a732f81067/view",
+        "via": "Culturalia"
+      },
+      {
         "type": "youtube",
         "id": "g3z5uTI44dY",
         "via": "Teatru Radiofonic"
@@ -67478,7 +67511,7 @@
       "director": "Elena Negreanu",
       "music": "Marga Capitanovici"
     },
-    "audioVerified": "2026-11-26"
+    "audioVerified": "2026-12-01"
   },
   {
     "id": "batranul-grivei-si-lupul-2023",
@@ -69776,6 +69809,12 @@
     "sourceId": "yt-teatru-radiofonic",
     "links": [
       {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-58_07.mp3",
+        "page": "https://culturalia.ro/entities/f0297fd4-3576-4663-9d11-17a34b07e4ab/view",
+        "via": "Culturalia"
+      },
+      {
         "type": "youtube",
         "id": "P317676Mhxs",
         "via": "Teatru Radiofonic"
@@ -69807,7 +69846,7 @@
       "adaptation": "Sanda Socoliuc, Vasile Socoliuc",
       "director": "Vasile Manta"
     },
-    "audioVerified": "2026-11-26"
+    "audioVerified": "2026-12-01"
   },
   {
     "id": "viata-si-aventurile-lui-mos-craciun-2005",
@@ -179584,6 +179623,1865 @@
       "quality"
     ],
     "year": 2021,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "tinerete-fara-batranete-rebengiuc-culturalia",
+    "storyId": "tinerete-fara-batranete",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Tinerețe fără bătrânețe și viață fără de moarte (lectura Victor Rebengiuc)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-61_01.mp3",
+        "page": "https://culturalia.ro/entities/0882ae16-c454-479f-ab96-40568763154e/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 498,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 7,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Victor Rebengiuc"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "busuiocul-mihut-culturalia",
+    "storyId": "busuiocul",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Busuiocul (lectura Mariana Mihuț)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-59_04.mp3",
+        "page": "https://culturalia.ro/entities/08c8480f-b2d2-4491-ba91-217d746fbbb3/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 561,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "linistitoare",
+      "magica"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Mariana Mihuț"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "povestea-nalbei-mihut-culturalia",
+    "storyId": "povestea-nalbei",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Povestea nalbei (lectura Mariana Mihuț)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-59_03.mp3",
+        "page": "https://culturalia.ro/entities/1d0ad084-367c-4f91-983d-dc7d45970504/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 559,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "magica",
+      "linistitoare"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Mariana Mihuț"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "de-cine-se-teme-elefantul-mihut-culturalia",
+    "storyId": "de-cine-se-teme-elefantul",
+    "sourceId": "culturalia-pe-unde",
+    "title": "De cine se teme elefantul? (lectura Mariana Mihuț)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-60_03.mp3",
+        "page": "https://culturalia.ro/entities/217752fc-e631-4d93-a58c-b8ba8a27cab8/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 560,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Mariana Mihuț"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "domnul-si-doamna-otet-mihut-culturalia",
+    "storyId": "domnul-si-doamna-otet",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Domnul și Doamna Oțet (lectura Mariana Mihuț)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-60_05.mp3",
+        "page": "https://culturalia.ro/entities/241b8f5b-3b0a-44b7-80cb-d109d6969234/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 561,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Mariana Mihuț"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "roza-cea-mica-mihut-culturalia",
+    "storyId": "roza-cea-mica",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Roza cea mică (lectura Mariana Mihuț)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-59_06.mp3",
+        "page": "https://culturalia.ro/entities/38b69ced-8a9c-4966-8bee-35d62949a95b/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 550,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Mariana Mihuț"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "taleras-rebengiuc-culturalia",
+    "storyId": "taleras",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Taleraș (lectura Victor Rebengiuc)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-61_07.mp3",
+        "page": "https://culturalia.ro/entities/41fb0d95-8e05-43de-9ee9-33a2d6dcc6e2/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 495,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Victor Rebengiuc"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "leul-ranit-rebengiuc-culturalia",
+    "storyId": "leul-ranit",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Leul rănit (lectura Victor Rebengiuc)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-62_03.mp3",
+        "page": "https://culturalia.ro/entities/45786bc9-8c9c-4e0a-b83d-3f1048ee235f/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 489,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "magica",
+      "linistitoare"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Victor Rebengiuc"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "hainele-imparatului-caramitru-culturalia",
+    "storyId": "hainele-imparatului",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Hainele cele noi ale împăratului (lectura Ion Caramitru)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-58_03.mp3",
+        "page": "https://culturalia.ro/entities/46a43a45-c065-42cd-a030-16d30e6a9e93/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 471,
+    "year": 2014,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Ion Caramitru"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "spaima-zmeilor-caramitru-culturalia",
+    "storyId": "spaima-zmeilor",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Spaima Zmeilor (lectura Ion Caramitru)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-54_05.mp3",
+        "page": "https://culturalia.ro/entities/47d25743-f08c-4ad2-a51a-b2e13fe11204/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 506,
+    "year": 2014,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Ion Caramitru"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "oglinda-granadei-mihut-culturalia",
+    "storyId": "oglinda-granadei",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Oglinda (lectura Mariana Mihuț)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-60_02.mp3",
+        "page": "https://culturalia.ro/entities/5073575b-337d-4e1c-aa85-c6852dbf2ebe/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 566,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Mariana Mihuț"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "povestea-cerbului-caramitru-culturalia",
+    "storyId": "povestea-cerbului",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Povestea cerbului (lectura Ion Caramitru)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-54_04.mp3",
+        "page": "https://culturalia.ro/entities/544a2416-cc58-4113-b042-35d5c51fcedf/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 456,
+    "year": 2014,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "linistitoare",
+      "educativa"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Ion Caramitru"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "iepurele-si-marele-duh-al-padurilor-rebengiuc-culturalia",
+    "storyId": "iepurele-si-marele-duh-al-padurilor",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Iepurele și Marele Duh al pădurilor (lectura Victor Rebengiuc)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-62_04.mp3",
+        "page": "https://culturalia.ro/entities/5c93e43d-0271-4add-82eb-bbaa04a2c4c5/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 457,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Victor Rebengiuc"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "soriceii-si-pisica-mihut-culturalia",
+    "storyId": "soriceii-si-pisica",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Șoriceii și pisica (lectura Mariana Mihuț)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-59_07.mp3",
+        "page": "https://culturalia.ro/entities/5e302d34-9a58-4a23-96e3-e56691fc7f14/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 564,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Mariana Mihuț"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "intoarcerea-florilor-caramitru-culturalia",
+    "storyId": "intoarcerea-florilor",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Întoarcerea florilor (lectura Ion Caramitru)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-54_07.mp3",
+        "page": "https://culturalia.ro/entities/6b8d8da7-62e8-40b8-a151-d5458107c20c/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 481,
+    "year": 2014,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "magica",
+      "linistitoare"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Ion Caramitru"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cum-a-aparut-lebada-mihut-culturalia",
+    "storyId": "cum-a-aparut-lebada",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Cum a apărut lebăda (lectura Mariana Mihuț)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-59_02.mp3",
+        "page": "https://culturalia.ro/entities/6e2763d0-d2bd-42e8-8628-8bf4433152ad/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 559,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "linistitoare",
+      "magica"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Mariana Mihuț"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "printul-care-a-vrut-sa-cunoasca-lumea-rebengiuc-culturalia",
+    "storyId": "printul-care-a-vrut-sa-cunoasca-lumea",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Prințul care a vrut să cunoască lumea (lectura Victor Rebengiuc)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-61_06.mp3",
+        "page": "https://culturalia.ro/entities/7acd9b82-991b-4a4c-b2e1-bce7eaa1f573/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 470,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Victor Rebengiuc"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cainele-negru-din-padurea-salbatica-rebengiuc-culturalia",
+    "storyId": "cainele-negru-din-padurea-salbatica",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Câinele Negru din pădurea sălbatică (lectura Victor Rebengiuc)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-62_06.mp3",
+        "page": "https://culturalia.ro/entities/8128a552-41a3-4026-bd2f-e9458a117319/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 476,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "intensa"
+    ],
+    "age": 7,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Victor Rebengiuc"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "fiica-zapezii-si-fiul-focului-caramitru-culturalia",
+    "storyId": "fiica-zapezii-si-fiul-focului",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Fiica zăpezii și fiul focului (lectura Ion Caramitru)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-54_03.mp3",
+        "page": "https://culturalia.ro/entities/8539c6c2-6e14-4478-9b0f-dba5270c610e/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 447,
+    "year": 2014,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "magica",
+      "linistitoare"
+    ],
+    "age": 7,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Ion Caramitru"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "leul-zburator-rebengiuc-culturalia",
+    "storyId": "leul-zburator",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Leul zburător (lectura Victor Rebengiuc)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-62_02.mp3",
+        "page": "https://culturalia.ro/entities/87980232-463e-4b70-8ea0-a95c16541cd2/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 503,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "educativa",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Victor Rebengiuc"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "de-ce-are-tigrul-blana-dungata-rebengiuc-culturalia",
+    "storyId": "de-ce-are-tigrul-blana-dungata",
+    "sourceId": "culturalia-pe-unde",
+    "title": "De ce are tigrul blana dungată (lectura Victor Rebengiuc)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-62_01.mp3",
+        "page": "https://culturalia.ro/entities/9222e7f2-b98c-4509-8cca-34294c0a48f1/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 433,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Victor Rebengiuc"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "baiatul-care-a-inteles-ce-este-frica-rebengiuc-culturalia",
+    "storyId": "baiatul-care-a-inteles-ce-este-frica",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Băiatul care a înțeles ce este frica (lectura Victor Rebengiuc)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-61_03.mp3",
+        "page": "https://culturalia.ro/entities/99a5f450-58af-4a94-bc84-2f2b7232163d/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 466,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 7,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Victor Rebengiuc"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "mica-bo-beep-mihut-culturalia",
+    "storyId": "mica-bo-beep",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Mica Bo-Beep (lectura Mariana Mihuț)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-60_07.mp3",
+        "page": "https://culturalia.ro/entities/aa99aa6b-4dc5-4f44-ad37-785a1a38e10a/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 558,
+    "year": 2014,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 4,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Mariana Mihuț"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "pestele-cap-auriu-rebengiuc-culturalia",
+    "storyId": "pestele-cap-auriu",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Peștele Cap Auriu (lectura Victor Rebengiuc)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-62_05.mp3",
+        "page": "https://culturalia.ro/entities/ab68689b-86c4-4179-85e6-a2b50973b996/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 482,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Victor Rebengiuc"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cagliuso-rebengiuc-culturalia",
+    "storyId": "cagliuso",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Cagliuso (lectura Victor Rebengiuc)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-61_04.mp3",
+        "page": "https://culturalia.ro/entities/ae3e3ef4-89b4-4a79-897a-8a09b3e927b6/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 458,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 7,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Victor Rebengiuc"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cenusareasa-mihut-culturalia",
+    "storyId": "cenusareasa",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Cenușăreasa sau Pantofiorul de sticlă (lectura Mariana Mihuț)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-60_01.mp3",
+        "page": "https://culturalia.ro/entities/b5b0025b-aadf-40c6-a133-2750b540d2cc/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 555,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "magica",
+      "linistitoare"
+    ],
+    "age": 4,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Mariana Mihuț"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "pasarea-care-nu-canta-rebengiuc-culturalia",
+    "storyId": "pasarea-care-nu-canta",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Pasărea care nu cântă (lectura Victor Rebengiuc)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-62_07.mp3",
+        "page": "https://culturalia.ro/entities/b7bdbf8b-53f5-467c-a086-cbcee64930d0/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 515,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "magica",
+      "linistitoare"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Victor Rebengiuc"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "don-giovanni-cel-norocos-rebengiuc-culturalia",
+    "storyId": "don-giovanni-cel-norocos",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Don Giovanni cel Norocos (lectura Victor Rebengiuc)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-61_05.mp3",
+        "page": "https://culturalia.ro/entities/c33c74dd-9f12-4a31-b0dd-890f66f5021c/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 478,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "educativa"
+    ],
+    "age": 7,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Victor Rebengiuc"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "mos-craciun-si-urechila-iepurila-caramitru-culturalia",
+    "storyId": "mos-craciun-si-urechila-iepurila",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Moș Crăciun și Urechilă Iepurilă (lectura Ion Caramitru)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-58_06.mp3",
+        "page": "https://culturalia.ro/entities/c72ec87a-ac59-4ef6-a40a-83318b069fb8/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 470,
+    "year": 2014,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "linistitoare"
+    ],
+    "age": 3,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Ion Caramitru"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "batranul-rege-cole-caramitru-culturalia",
+    "storyId": "batranul-rege-cole",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Bătrânul rege Cole (lectura Ion Caramitru)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-58_04.mp3",
+        "page": "https://culturalia.ro/entities/c9407208-f123-49f4-b095-8ddde0a2ace4/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 484,
+    "year": 2014,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Ion Caramitru"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cum-au-aparut-pasarile-mihut-culturalia",
+    "storyId": "cum-au-aparut-pasarile",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Cum au apărut păsările (lectura Mariana Mihuț)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-60_04.mp3",
+        "page": "https://culturalia.ro/entities/d06526dd-4dcd-4fc6-a0a1-86d6a6d6a07b/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 554,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "magica",
+      "linistitoare"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Mariana Mihuț"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "echo-si-narcissus-caramitru-culturalia",
+    "storyId": "echo-si-narcissus",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Echo și Narcissus (lectura Ion Caramitru)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-54_06.mp3",
+        "page": "https://culturalia.ro/entities/d2463e41-ec91-44c0-8ae0-3194aa785744/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 483,
+    "year": 2014,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "linistitoare",
+      "magica"
+    ],
+    "age": 8,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Ion Caramitru"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "sabotii-vrajiti-rebengiuc-culturalia",
+    "storyId": "sabotii-vrajiti",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Saboții vrăjiți (lectura Victor Rebengiuc)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-61_02.mp3",
+        "page": "https://culturalia.ro/entities/d764da84-b868-42e4-9112-c7fccc9ed988/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 479,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Victor Rebengiuc"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "printesa-si-pescarul-mihut-culturalia",
+    "storyId": "printesa-si-pescarul",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Prințesa și pescarul (lectura Mariana Mihuț)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-59_05.mp3",
+        "page": "https://culturalia.ro/entities/d965911e-812c-4bd1-81a9-d8fa5ceb8b77/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 561,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "linistitoare"
+    ],
+    "age": 7,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Mariana Mihuț"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "comoara-din-castelul-negru-mihut-culturalia",
+    "storyId": "comoara-din-castelul-negru",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Comoara din Castelul Negru (lectura Mariana Mihuț)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-60_06.mp3",
+        "page": "https://culturalia.ro/entities/e804920d-b3d5-41de-bd76-b0fdeda3239a/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 551,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Mariana Mihuț"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "o-poveste-despre-floarea-soarelui-mihut-culturalia",
+    "storyId": "o-poveste-despre-floarea-soarelui",
+    "sourceId": "culturalia-pe-unde",
+    "title": "O poveste despre Floarea-Soarelui (lectura Mariana Mihuț)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-59_01.mp3",
+        "page": "https://culturalia.ro/entities/ea3deaf5-2da8-42fb-9aa2-cd7ae26f21ad/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 564,
+    "year": 2015,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "magica",
+      "linistitoare"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Mariana Mihuț"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "oita-neagra-caramitru-culturalia",
+    "storyId": "oita-neagra",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Oița neagră (lectura Ion Caramitru)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-58_05.mp3",
+        "page": "https://culturalia.ro/entities/f6a188aa-e45e-4c15-b9e9-40a25ca85d27/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 470,
+    "year": 2014,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "linistitoare"
+    ],
+    "age": 4,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Ion Caramitru"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "capra-cu-trei-iezi-caramitru-culturalia",
+    "storyId": "capra-cu-trei-iezi",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Capra cu trei iezi (lectura Ion Caramitru)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-54_01.mp3",
+        "page": "https://culturalia.ro/entities/f8d9334f-a26d-4aba-8088-fa4056abbd75/view",
+        "via": "Culturalia"
+      }
+    ],
+    "duration": 508,
+    "year": 2014,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "intensa",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Ion Caramitru"
+      ],
+      "adaptation": "Sanda Socoliuc",
+      "director": "Vasile Manta"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "broasca-si-vaca-culturalia-1966",
+    "storyId": "broasca-si-vaca",
+    "sourceId": "culturalia-pe-unde",
+    "title": "Broasca și vaca (lectura Ion Finteșteanu, 1966)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2019/Decembrie/DumitruAndra/6_XW%206443_03.mp3",
+        "page": "https://culturalia.ro/entities/00cc66ce-ff91-4382-ac13-74e791217cbe/view",
+        "via": "Culturalia"
+      },
+      {
+        "type": "audio",
+        "url": "https://static.srr.ro/audio/articles/5041/art-audio-2005781-art-audio-2005781-moment_poetic.4_sept.1966.37787.scurtat.mp3",
+        "page": "https://radio-arhive.ro/articol/moment-poetic-microantolgie-a-fabulei-interpreteaza-actorii-ion-finteteanu-radu-beligan-i-ion-lucian-1966/2005781/5041/2",
+        "via": "Arhiva Radio România",
+        "start": 11,
+        "end": 221
+      }
+    ],
+    "duration": 214,
+    "year": 1966,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "credits": {
+      "narrator": [
+        "Ion Finteșteanu"
+      ],
+      "adaptation": "Tudor Arghezi"
+    },
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "n-aduce-anul-ce-aduce-copacul-itsy-bitsy",
+    "storyId": "n-aduce-anul-ce-aduce-copacul",
+    "sourceId": "itsy-bitsy-podcast",
+    "title": "N-aduce anul ce aduce copacul (Itsy Bitsy)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://content.rss.com/episodes/228160/1111917/povesti-romanesti/2023_09_11_10_02_47_7abc43b0-2972-4c57-bb46-d0fbb6400b40.mp3",
+        "page": "https://rss.com/podcasts/povesti-romanesti/1111917",
+        "via": "Itsy Bitsy FM"
+      }
+    ],
+    "duration": 214,
+    "year": 2023,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "cover": false,
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "iarna-la-bunici-itsy-bitsy",
+    "storyId": "iarna-la-bunici",
+    "sourceId": "itsy-bitsy-podcast",
+    "title": "Iarna la bunici (Itsy Bitsy)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://content.rss.com/episodes/228160/1111915/povesti-romanesti/2023_09_11_10_02_04_324c7a66-6a9c-437e-b6d9-4b0f64ad9763.mp3",
+        "page": "https://rss.com/podcasts/povesti-romanesti/1111915",
+        "via": "Itsy Bitsy FM"
+      }
+    ],
+    "duration": 197,
+    "year": 2023,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "linistitoare"
+    ],
+    "age": 5,
+    "quality": 3,
+    "cover": false,
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "bomboane-dulci-cu-gust-amar-itsy-bitsy",
+    "storyId": "bomboane-dulci-cu-gust-amar",
+    "sourceId": "itsy-bitsy-podcast",
+    "title": "Bomboane dulci cu gust amar (Itsy Bitsy)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://content.rss.com/episodes/228160/1111909/povesti-romanesti/2023_09_11_10_00_38_5fc42223-fcd4-4d23-9c31-60e68933f154.mp3",
+        "page": "https://rss.com/podcasts/povesti-romanesti/1111909",
+        "via": "Itsy Bitsy FM"
+      }
+    ],
+    "duration": 250,
+    "year": 2023,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "bicicleta-lui-vlad-itsy-bitsy",
+    "storyId": "bicicleta-lui-vlad",
+    "sourceId": "itsy-bitsy-podcast",
+    "title": "Bicicleta lui Vlad (Itsy Bitsy)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://content.rss.com/episodes/228160/1111907/povesti-romanesti/2023_09_11_10_00_00_156ee782-4f58-403b-9895-7db793be73a9.mp3",
+        "page": "https://rss.com/podcasts/povesti-romanesti/1111907",
+        "via": "Itsy Bitsy FM"
+      }
+    ],
+    "duration": 198,
+    "year": 2023,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "cover": false,
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cea-mai-noua-atractie-itsy-bitsy",
+    "storyId": "cea-mai-noua-atractie",
+    "sourceId": "itsy-bitsy-podcast",
+    "title": "Cea mai nouă atracție (Itsy Bitsy)",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://content.rss.com/episodes/228160/1111903/povesti-romanesti/2023_09_11_09_58_42_0822632a-2902-4665-8fd4-c91867ef9793.mp3",
+        "page": "https://rss.com/podcasts/povesti-romanesti/1111903",
+        "via": "Itsy Bitsy FM"
+      }
+    ],
+    "duration": 197,
+    "year": 2023,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "cover": false,
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
     "addedAt": "2026-12-01",
     "audioVerified": "2026-12-01"
   }

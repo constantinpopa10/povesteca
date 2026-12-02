@@ -7483,6 +7483,246 @@
       ],
       "reason": "Acest videoclip reprezintă un atelier de creație artistică, nu o poveste, basm sau piesă de teatru pentru copii.",
       "date": "2026-12-01"
+    },
+    {
+      "id": "cum-s-a-facut-lumea-culturalia-d2d464",
+      "title": "Cum s-a făcut Lumea",
+      "sourceId": "culturalia-pe-unde",
+      "links": [
+        {
+          "type": "audio",
+          "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-54_02.mp3",
+          "page": "https://culturalia.ro/entities/d2d464af-0dc8-476b-9c1c-55d2b87d5b27/view",
+          "via": "Culturalia"
+        }
+      ],
+      "reason": "Legendă cosmogonică cu tematică religioasă (crearea lumii și mântuirea păcatelor pentru intrarea în împărăția lui Dumnezeu), exclusă conform regulilor catalogului.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "brezaia-culturalia-771c9c",
+      "title": "Brezaia",
+      "sourceId": "culturalia-pe-unde",
+      "links": [
+        {
+          "type": "audio",
+          "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/August/Andra/AUR_ZW%20486_02.mp3",
+          "page": "https://culturalia.ro/entities/771c9ce4-5050-4db4-9f8a-204f2b4d7c1a/view",
+          "via": "Culturalia"
+        }
+      ],
+      "reason": "Piesă de teatru satirică pentru public adult („Brezaia” de G. Călinescu, recomandată 14+), nepotrivită pentru copii până la 10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "moment-poetic-albina-din-fabule-1968",
+      "title": "”Moment poetic”. Albina din fabule (1968) - Arhiva Radio România",
+      "sourceId": "radio-arhive",
+      "links": [
+        {
+          "type": "audio",
+          "url": "https://static.srr.ro/audio/articles/5041/art-audio-2006891-moment_poetic_3_febr.1968.49014.mp3",
+          "page": "https://radio-arhive.ro/articol/moment-poetic-albina-din-fabule-1968/2006891/5041/2",
+          "via": "Arhiva Radio România"
+        }
+      ],
+      "reason": "Antologie de fabule în care fiecare fabulă individuală durează sub pragul minim de 180 de secunde (3 minute).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "moment-poetic-antologia-fabulei-romaneti-1968",
+      "title": "”Moment poetic”. Antologia fabulei românești (1968) - Arhiva Radio România",
+      "sourceId": "radio-arhive",
+      "links": [
+        {
+          "type": "audio",
+          "url": "https://static.srr.ro/audio/articles/5041/art-audio-2006921-moment_poetic._14_iunie_1968._51946.mp3",
+          "page": "https://radio-arhive.ro/articol/moment-poetic-antologia-fabulei-romaneti-1968/2006921/5041/2",
+          "via": "Arhiva Radio România"
+        }
+      ],
+      "reason": "Antologie de fabule în care fiecare fabulă individuală durează sub pragul minim de 180 de secunde (3 minute).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "moment-poetic-ediie-prefaata-de-adrian-maniu-1965",
+      "title": "”Moment poetic”. Ediție prefațată de Adrian Maniu (1965) - Arhiva Radio România",
+      "sourceId": "radio-arhive",
+      "links": [
+        {
+          "type": "audio",
+          "url": "https://static.srr.ro/files/AUDIO/2020/2020-06/2020-06-23/art-audio-2005761-moment_poetic.8nov.1965._maniuadrian_1_.mp3",
+          "page": "https://radio-arhive.ro/articol/moment-poetic-ediie-prefaata-de-adrian-maniu-1965/2005761/5041/2",
+          "via": "Arhiva Radio România"
+        }
+      ],
+      "reason": "Emisiune de prezentare literară și recitare de poezii scurte (Adrian Maniu), nu poveste pentru copii.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "moment-poetic-fabule-i-epigrame-de-tudor-mainescu-1966",
+      "title": "”Moment poetic”. Fabule și epigrame de Tudor Măinescu (1966) - Arhiva Radio România",
+      "sourceId": "radio-arhive",
+      "links": [
+        {
+          "type": "audio",
+          "url": "https://static.srr.ro/audio/articles/5041/art-audio-2005791-moment_poetic._1_oct._1966._38322.mp3",
+          "page": "https://radio-arhive.ro/articol/moment-poetic-fabule-i-epigrame-de-tudor-mainescu-1966/2005791/5041/2",
+          "via": "Arhiva Radio România"
+        }
+      ],
+      "reason": "Antologie de fabule în care fiecare fabulă individuală durează sub pragul minim de 180 de secunde (3 minute).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "moment-poetic-fabule-in-lectura-lui-radu-beligan-1967",
+      "title": "”Moment poetic”. Fabule în lectura lui Radu Beligan (1967) - Arhiva Radio România",
+      "sourceId": "radio-arhive",
+      "links": [
+        {
+          "type": "audio",
+          "url": "https://static.srr.ro/audio/articles/5041/art-audio-2005901-moment_poetic._1_aprilie_1967._42034.mp3",
+          "page": "https://radio-arhive.ro/articol/moment-poetic-fabule-in-lectura-lui-radu-beligan-1967/2005901/5041/2",
+          "via": "Arhiva Radio România"
+        }
+      ],
+      "reason": "Antologie de fabule în care fiecare fabulă individuală durează sub pragul minim de 180 de secunde (3 minute).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "moment-poetic-iepurele-in-fabule-1968",
+      "title": "”Moment poetic”. Iepurele în fabule (1968) - Arhiva Radio România",
+      "sourceId": "radio-arhive",
+      "links": [
+        {
+          "type": "audio",
+          "url": "https://static.srr.ro/audio/articles/5041/art-audio-2006901-moment_poetic._9_mar_1968.49703.mp3",
+          "page": "https://radio-arhive.ro/articol/moment-poetic-iepurele-in-fabule-1968/2006901/5041/2",
+          "via": "Arhiva Radio România"
+        }
+      ],
+      "reason": "Antologie de fabule în care fiecare fabulă individuală durează sub pragul minim de 180 de secunde (3 minute).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "moment-poetic-leul-din-fabule-1968",
+      "title": "”Moment poetic”. Leul din fabule (1968) - Arhiva Radio România",
+      "sourceId": "radio-arhive",
+      "links": [
+        {
+          "type": "audio",
+          "url": "https://static.srr.ro/audio/articles/5041/art-audio-2006881-moment_poetic_18_ian_1968_48233.mp3",
+          "page": "https://radio-arhive.ro/articol/moment-poetic-leul-din-fabule-1968/2006881/5041/2",
+          "via": "Arhiva Radio România"
+        }
+      ],
+      "reason": "Antologie de fabule în care fiecare fabulă individuală durează sub pragul minim de 180 de secunde (3 minute).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "moment-poetic-lupul-din-fabule-1967",
+      "title": "”Moment poetic”. Lupul din fabule (1967) - Arhiva Radio România",
+      "sourceId": "radio-arhive",
+      "links": [
+        {
+          "type": "audio",
+          "url": "https://static.srr.ro/audio/articles/5041/art-audio-2005911-moment_poetic._14_oct._1967_46454.mp3",
+          "page": "https://radio-arhive.ro/articol/moment-poetic-lupul-din-fabule-1967/2005911/5041/2",
+          "via": "Arhiva Radio România"
+        }
+      ],
+      "reason": "Antologie de fabule în care fiecare fabulă individuală durează sub pragul minim de 180 de secunde (3 minute).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "moment-poetic-tudor-arghezi-tableta-radiofonica-1965",
+      "title": "”Moment poetic”. Tudor Arghezi - tabletă radiofonică (1965) - Arhiva Radio România",
+      "sourceId": "radio-arhive",
+      "links": [
+        {
+          "type": "audio",
+          "url": "https://static.srr.ro/audio/articles/5041/art-audio-1977381-prefata_moment_poetic_aur_zw_30.02.mp3",
+          "page": "https://radio-arhive.ro/articol/moment-poetic-tudor-arghezi-tableta-radiofonica-1965/1977381/5041/2",
+          "via": "Arhiva Radio România"
+        }
+      ],
+      "reason": "Tabletă radiofonică cu amintiri literare de Tudor Arghezi, nu poveste pentru copii.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "itsy-bitsy-veste-poveste",
+      "title": "Veste poveste",
+      "sourceId": "itsy-bitsy-podcast",
+      "links": [
+        {
+          "type": "audio",
+          "url": "https://content.rss.com/episodes/228160/1111918/povesti-romanesti/2023_09_11_10_03_11_7414b9d3-0277-4909-87b8-ea386a89e343.mp3",
+          "page": "https://rss.com/podcasts/povesti-romanesti/1111918",
+          "via": "Itsy Bitsy FM"
+        }
+      ],
+      "reason": "Durată sub pragul minim de 3 minute (157 secunde).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "itsy-bitsy-cu-mic-cu-mare-la-plimbare",
+      "title": "Cu mic, cu mare la plimbare",
+      "sourceId": "itsy-bitsy-podcast",
+      "links": [
+        {
+          "type": "audio",
+          "url": "https://content.rss.com/episodes/228160/1111913/povesti-romanesti/2023_09_11_10_01_35_e4bb5cd1-1d46-4279-9ac2-b76841907c32.mp3",
+          "page": "https://rss.com/podcasts/povesti-romanesti/1111913",
+          "via": "Itsy Bitsy FM"
+        }
+      ],
+      "reason": "Durată sub pragul minim de 3 minute (150 secunde).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "itsy-bitsy-caldura-mare",
+      "title": "Căldură mare",
+      "sourceId": "itsy-bitsy-podcast",
+      "links": [
+        {
+          "type": "audio",
+          "url": "https://content.rss.com/episodes/228160/1111910/povesti-romanesti/2023_09_11_10_01_04_c45d495e-5ad9-4ca7-ae36-fa932d3dc258.mp3",
+          "page": "https://rss.com/podcasts/povesti-romanesti/1111910",
+          "via": "Itsy Bitsy FM"
+        }
+      ],
+      "reason": "Durată sub pragul minim de 3 minute (139 secunde).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "itsy-bitsy-alex-si-prietenii-lui",
+      "title": "Alex și prietenii lui",
+      "sourceId": "itsy-bitsy-podcast",
+      "links": [
+        {
+          "type": "audio",
+          "url": "https://content.rss.com/episodes/228160/1111906/povesti-romanesti/2023_09_11_09_59_18_78604d37-7024-49e3-99a1-b145ad0dd1ec.mp3",
+          "page": "https://rss.com/podcasts/povesti-romanesti/1111906",
+          "via": "Itsy Bitsy FM"
+        }
+      ],
+      "reason": "Durată sub pragul minim de 3 minute (121 secunde).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "itsy-bitsy-concursul",
+      "title": "Concursul",
+      "sourceId": "itsy-bitsy-podcast",
+      "links": [
+        {
+          "type": "audio",
+          "url": "https://content.rss.com/episodes/228160/1111901/povesti-romanesti/2023_09_11_09_57_07_cc0d5a9b-46e3-4803-9592-5d3891a3e7c6.mp3",
+          "page": "https://rss.com/podcasts/povesti-romanesti/1111901",
+          "via": "Itsy Bitsy FM"
+        }
+      ],
+      "reason": "Durată sub pragul minim de 3 minute (126 secunde).",
+      "date": "2026-12-01"
     }
   ]
 }

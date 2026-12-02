@@ -73766,7 +73766,10 @@
   {
     "id": "broasca-si-vaca",
     "title": "Broasca și vaca",
-    "author": "Tudor Arghezi",
+    "author": [
+      "Jean de La Fontaine",
+      "Tudor Arghezi"
+    ],
     "genre": "poveste",
     "themes": [
       "animale",
@@ -73803,5 +73806,856 @@
       "ro": "Un măgăruș talentat pornește într-o călătorie spre Ateneu pentru a deveni muzicant, întâlnind pe drum prieteni neașteptați, precum un cățel comunitar și o pisică. Împreună, aceștia depășesc peripeții și obstacole pentru a-și îndeplini visul de a cânta pe scenă.",
       "en": "A talented donkey sets off on a journey to the Athenaeum to become a musician, meeting unexpected friends along the way, such as a stray dog and a cat. Together, they overcome adventures and obstacles to fulfill their dream of performing on stage."
     }
+  },
+  {
+    "id": "busuiocul",
+    "title": "Busuiocul",
+    "author": "folclor românesc",
+    "genre": "legenda",
+    "origin": "romanian",
+    "themes": [
+      "bunatate",
+      "harnicie",
+      "natura"
+    ],
+    "characters": [
+      "Fata moșului",
+      "Fata babei",
+      "Dumnezeu",
+      "Sfântul Petru"
+    ],
+    "summary": {
+      "ro": "Trimisă în puterea nopții de mama vitregă să caute foc, o fată harnică îi întâlnește pe Dumnezeu și pe Sfântul Petru și îi slujește cu blândețe. Binecuvântată pentru inima ei bună, din urmele pașilor ei răsare busuiocul.",
+      "en": "Sent out into the night by her stepmother to fetch fire, a kindhearted girl meets God and Saint Peter and helps them gladly. Blessed for her goodness, sweet basil springs up wherever she steps."
+    },
+    "age": 5,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "povestea-nalbei",
+    "title": "Povestea nalbei",
+    "author": "folclor românesc",
+    "genre": "legenda",
+    "origin": "romanian",
+    "themes": [
+      "transformare",
+      "natura",
+      "ascultare"
+    ],
+    "characters": [
+      "Nalba",
+      "Vremea",
+      "Vântul de primăvară"
+    ],
+    "summary": {
+      "ro": "Fata numită Nalba pleacă de acasă împotriva sfatului părinților pentru a-și găsi alesul, Vântul de primăvară. Ajunsă la casa Vremii, bătrâna îi împlinește dorința prefăcând-o în floare, să stea mereu în bătaia vântului.",
+      "en": "A girl named Nalba leaves home against her parents’ wishes to seek out the Spring Wind. When she reaches the house of Time, the old woman grants her wish by turning her into a mallow flower so she stays close to the wind forever."
+    },
+    "age": 5,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "de-cine-se-teme-elefantul",
+    "title": "De cine se teme elefantul?",
+    "author": "poveste populară africană",
+    "genre": "poveste",
+    "origin": "african",
+    "themes": [
+      "animale",
+      "mandrie",
+      "intelepciune"
+    ],
+    "characters": [
+      "Elefantul",
+      "Șoarecele",
+      "Niame"
+    ],
+    "summary": {
+      "ro": "Convins că nimeni nu îi poate sta în cale, un elefant trufaș rupe arbori și sperie toate vietățile pădurii. Spiritul Niame trimite atunci un șoricel minuscul să îi arate că până și cel mai mare animal poate fi înspăimântat de o făptură mică.",
+      "en": "Convinced that nobody can stand in his way, a boastful elephant tramples the forest and frightens every creature. The spirit Niame sends a tiny mouse to show him that even the largest beast can fear the smallest creature."
+    },
+    "age": 5,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "domnul-si-doamna-otet",
+    "title": "Domnul și Doamna Oțet",
+    "author": "poveste populară engleză",
+    "genre": "poveste",
+    "origin": "english",
+    "themes": [
+      "umor",
+      "targ",
+      "familie"
+    ],
+    "characters": [
+      "Domnul Oțet",
+      "Doamna Oțet"
+    ],
+    "summary": {
+      "ro": "După ce ușa casei lor se sparge, Domnul Oțet găsește o pungă cu galbeni îngropată în pădure și pleacă la târg să cumpere o vacă. Pe drumul spre casă face o serie de schimburi tot mai păguboase, până rămâne doar cu un ciomag și se întoarce cu mâna goală.",
+      "en": "After their cottage door breaks, Mr. Vinegar finds a pot of gold in the woods and sets off to buy a cow at the fair. On the way home he swaps each purchase for something worse, ending up with nothing more than a stick."
+    },
+    "age": 5,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "roza-cea-mica",
+    "title": "Roza cea mică",
+    "author": "Mite Kremnitz",
+    "genre": "basm",
+    "origin": "romanian",
+    "themes": [
+      "magie",
+      "padure",
+      "dragoste"
+    ],
+    "characters": [
+      "Roza cea mică",
+      "Grifonii",
+      "Prințul"
+    ],
+    "summary": {
+      "ro": "Născută dintr-un măr fermecat, fetița Roza este crescută în pădure de doi grifoni grijulii. Când un prinț o descoperă și o ia la palat, o bătrână vicleană încearcă să o despartă de el, dar adevărul iese la iveală.",
+      "en": "Born from a magic apple, little Roza is raised in the forest by two watchful griffins. When a prince finds her and brings her to his palace, a cunning old woman tries to part them, yet the truth comes out."
+    },
+    "age": 6,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "taleras",
+    "title": "Taleraș",
+    "author": "folclor românesc",
+    "genre": "basm",
+    "origin": "romanian",
+    "themes": [
+      "animale",
+      "harnicie",
+      "curaj"
+    ],
+    "characters": [
+      "Băiatul",
+      "Taleraș",
+      "Moșul",
+      "Baba",
+      "Balaurul"
+    ],
+    "summary": {
+      "ro": "Un băiat harnic primește în dar un taur fermecat, numit Taleraș, care îi poartă noroc și belșug. Cu ajutorul taurului, flăcăul ține piept unui balaur și se întoarce cu bine la ai săi.",
+      "en": "A hardworking boy receives a magic bull named Taleraș who brings him food and good fortune. Together they face a fierce dragon, and the boy returns safely to his family."
+    },
+    "age": 6,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "leul-ranit",
+    "title": "Leul rănit",
+    "author": "poveste populară spaniolă",
+    "genre": "basm",
+    "origin": "spanish",
+    "themes": [
+      "animale",
+      "bunatate",
+      "magie"
+    ],
+    "characters": [
+      "Maria",
+      "Leul",
+      "Prințul",
+      "Uriașul"
+    ],
+    "summary": {
+      "ro": "Maria îngrijește fără teamă un leu rănit pe care îl găsește suferind. Recunoscător pentru grija ei, leul scapă de blestemul unui uriaș și își recapătă chipul de prinț.",
+      "en": "Maria gently tends to a wounded lion she finds in pain. Thanks to her kindness, the lion breaks a giant’s curse and turns back into a prince."
+    },
+    "age": 6,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "oglinda-granadei",
+    "title": "Oglinda (poveste spaniolă)",
+    "author": "poveste populară spaniolă",
+    "genre": "poveste",
+    "origin": "spanish",
+    "themes": [
+      "adevar",
+      "intelepciune"
+    ],
+    "characters": [
+      "Regele Granadei",
+      "Bărbierul",
+      "Ciobănița"
+    ],
+    "summary": {
+      "ro": "Regele Granadei își caută soție cu ajutorul bărbierului de la curte, care răspândește zvonul că oglinda lui magică arată toate greșelile privitorului. Nobilele curții se feresc de oglindă, iar o ciobăniță cu cuget curat trece încercarea fără teamă.",
+      "en": "The King of Granada looks for a bride with the help of his barber, who claims his mirror reveals every flaw of whoever looks into it. Fine ladies avoid the glass in fear, while an honest shepherdess steps up calmly and wins the king."
+    },
+    "age": 6,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "iepurele-si-marele-duh-al-padurilor",
+    "title": "Iepurele și Marele Duh al pădurilor",
+    "author": "poveste populară africană",
+    "genre": "basm",
+    "origin": "african",
+    "themes": [
+      "animale",
+      "istetime",
+      "inselaciune"
+    ],
+    "characters": [
+      "Iepurele",
+      "Marele Duh al pădurilor",
+      "Șarpele",
+      "Căprioara"
+    ],
+    "summary": {
+      "ro": "Vornic de minte ascuțită, iepurele îi cere Marelui Duh al pădurilor darul înțelepciunii, iar acesta îl pune să adune mai multe animale temute. Folosindu-se de vorbe meșteșugite și pariuri istețe, iepurele duce toate probele la bun sfârșit.",
+      "en": "Seeking greater wisdom from the Great Spirit of the Woods, the clever hare is given impossible tasks to capture wild creatures. Through sharp wit and playful wagers, he outsmarts every animal and brings each prize back."
+    },
+    "age": 5,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "soriceii-si-pisica",
+    "title": "Șoriceii și pisica",
+    "author": "poveste populară tibetană",
+    "genre": "basm",
+    "origin": "oriental",
+    "themes": [
+      "animale",
+      "cooperare",
+      "istetime"
+    ],
+    "characters": [
+      "Pisica",
+      "Rambe",
+      "Ambe",
+      "Șoriceii"
+    ],
+    "summary": {
+      "ro": "O pisică șireată se preface că a renunțat la vânătoare și îi poftește pe șoricei la o procesiune pașnică, sperând să îi prindă pe rând. Șoriceii îi observă vicleșugul la timp și se pun la adăpost împreună.",
+      "en": "A sly cat pretends she has given up hunting and invites the mice to a peaceful procession so she can snatch them one by one. The mice spot the trap in time and band together to escape."
+    },
+    "age": 5,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "intoarcerea-florilor",
+    "title": "Întoarcerea florilor",
+    "author": "poveste populară australiană",
+    "genre": "legenda",
+    "origin": "australian",
+    "themes": [
+      "natura",
+      "curaj",
+      "bunatate"
+    ],
+    "characters": [
+      "Vrăjitorul",
+      "Tânărul"
+    ],
+    "summary": {
+      "ro": "Supărat pe egoismul oamenilor, un vrăjitor strânge toate florile de pe pământ și lasă lumea pustie. Un tânăr urcă singur pe munte și îl înduplecă să înapoieze florile pe câmpii și în poieni.",
+      "en": "Angered by human selfishness, a sorcerer gathers every flower from the earth and leaves the land barren. A brave young man climbs the mountain to plead with him until the blossoms return."
+    },
+    "age": 5,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "cum-a-aparut-lebada",
+    "title": "Cum a apărut lebăda",
+    "author": "folclor românesc",
+    "genre": "legenda",
+    "origin": "romanian",
+    "themes": [
+      "transformare",
+      "natura",
+      "bunatate"
+    ],
+    "characters": [
+      "Lebăda",
+      "Zâna Zorilor"
+    ],
+    "summary": {
+      "ro": "O fată orfană este ocrotită și primită la palat de Zâna Zorilor, dar ajunge să se poarte cu asprime față de cei din jur. Pentru nepăsarea ei, zâna o preface într-o lebădă albă care plutește tăcută pe ape.",
+      "en": "An orphan girl is sheltered in a bright palace by the Fairy of Dawn, yet grows harsh toward everyone around her. As a consequence, the fairy transforms her into a silent white swan gliding over the waters."
+    },
+    "age": 5,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "printul-care-a-vrut-sa-cunoasca-lumea",
+    "title": "Prințul care a vrut să cunoască lumea",
+    "author": "poveste populară portugheză",
+    "genre": "basm",
+    "origin": "portuguese",
+    "themes": [
+      "aventura",
+      "calatorie",
+      "magie"
+    ],
+    "characters": [
+      "Prințul",
+      "Regele vrăjitor"
+    ],
+    "summary": {
+      "ro": "Pornit în lume să vadă țări îndepărtate, un prinț intră în slujba unui rege vrăjitor care îi dă încercări peste puterile omenești. Cu ajutor neașteptat și sânge rece, tânărul trece toate probele și scapă teafăr.",
+      "en": "Setting out to see distant lands, a prince enters the service of a sorcerer king who sets him impossible tasks. With unexpected magical help and steady nerve, he passes every trial and wins his freedom."
+    },
+    "age": 6,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "cainele-negru-din-padurea-salbatica",
+    "title": "Câinele Negru din pădurea sălbatică",
+    "author": "poveste populară irlandeză",
+    "genre": "basm",
+    "origin": "irish",
+    "themes": [
+      "curaj",
+      "magie",
+      "aventura"
+    ],
+    "characters": [
+      "Jack",
+      "Câinele Negru",
+      "Vrăjitoarea"
+    ],
+    "summary": {
+      "ro": "Jack, fiul unui rege irlandez, pornește la drum înainte să împlinească optsprezece ani pentru a scăpa de Câinele Negru cel fermecat. Sprijinit de ființe magice și de curajul său, băiatul rupe vraja și își găsește norocul.",
+      "en": "Jack, son of an Irish king, rides off before his eighteenth birthday to face the enchanted Black Dog from the wild woods. Aided by witches, magical helpers, and steady courage, he breaks the spell at last."
+    },
+    "age": 7,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "fiica-zapezii-si-fiul-focului",
+    "title": "Fiica zăpezii și fiul focului",
+    "author": "folclor românesc",
+    "genre": "legenda",
+    "origin": "romanian",
+    "themes": [
+      "natura",
+      "frati",
+      "iarna"
+    ],
+    "characters": [
+      "Fiica Zăpezii",
+      "Fiul Focului"
+    ],
+    "summary": {
+      "ro": "O legendă din Bucovina despre doi frați născuți din elemente potrivnice — unul din zăpadă și celălalt din foc — care își poartă de grijă unul altuia și încearcă să rămână împreună în ciuda firii lor opuse.",
+      "en": "A Bukovina folk legend about two siblings born of opposite elements—one of snow and the other of fire—who care for each other and try to stay side by side despite their contrasting natures."
+    },
+    "age": 7,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "leul-zburator",
+    "title": "Leul zburător",
+    "author": "poveste populară sud-africană",
+    "genre": "basm",
+    "origin": "african",
+    "themes": [
+      "animale",
+      "mandrie",
+      "intelepciune"
+    ],
+    "characters": [
+      "Leul zburător",
+      "Corbii albi",
+      "Broasca"
+    ],
+    "summary": {
+      "ro": "Pe vremuri leul avea aripi și zbura semeț peste savană, dar îngâmfarea îl face să își uite promisiunile față de vietățile care îl ajutau. Fără sprijinul lor, leul își pierde puterea de a zbura și rămâne să umble pe pământ.",
+      "en": "Long ago the lion had wings and soared proudly over the savanna, yet arrogance made him break his word to the creatures who helped him. Left without their aid, he lost the gift of flight and had to walk the earth."
+    },
+    "age": 6,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "de-ce-are-tigrul-blana-dungata",
+    "title": "De ce are tigrul blana dungată",
+    "author": "poveste populară sud-americană",
+    "genre": "basm",
+    "origin": "argentinian",
+    "themes": [
+      "animale",
+      "istetime",
+      "natura"
+    ],
+    "characters": [
+      "Tigrul",
+      "Iepurele"
+    ],
+    "summary": {
+      "ro": "Leneș și lacom, tigrul încearcă să pună mâna pe roadele muncii altora, dar dă peste un iepure mai ager la minte decât el. Păcălit printr-o capcană ingenioasă, tigrul rămâne cu dungi pe blană pentru totdeauna.",
+      "en": "Lazy and greedy, the tiger tries to steal the fruits of everyone else’s labor until he runs into a quick-witted rabbit. Caught in a clever trap, the tiger gets the dark stripes on his coat forever."
+    },
+    "age": 5,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "baiatul-care-a-inteles-ce-este-frica",
+    "title": "Băiatul care a înțeles ce este frica",
+    "author": "poveste populară turcească",
+    "genre": "basm",
+    "origin": "turkish",
+    "themes": [
+      "curaj",
+      "calatorie",
+      "aventura"
+    ],
+    "characters": [
+      "Băiatul",
+      "Mama"
+    ],
+    "summary": {
+      "ro": "Curios să afle ce înseamnă frica, un băiat neînfricat își lasă mama și pleacă în lumea largă. După întâlniri cu hoți și probe pline de primejdii în care rămâne neclintit, află abia spre sfârșit ce îi dă fiori inimii.",
+      "en": "Curious to discover what fear really feels like, a fearless boy leaves his mother to roam the world. Unfazed by bandits and strange perils along the road, he finally encounters something that makes his heart tremble."
+    },
+    "age": 7,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "mica-bo-beep",
+    "title": "Mica Bo-Beep",
+    "author": "L. Frank Baum",
+    "genre": "poveste",
+    "origin": "american",
+    "themes": [
+      "animale",
+      "responsabilitate"
+    ],
+    "characters": [
+      "Bo-Beep",
+      "Bătrâna"
+    ],
+    "summary": {
+      "ro": "Mica păstoriță Bo-Beep își pierde oile și nu știe unde să le caute, temându-se să recunoască faptul că a greșit. O bătrână blândă o liniștește și o ajută să își găsească turma.",
+      "en": "Young shepherdess Little Bo-Beep loses her sheep and feels ashamed to admit she made a mistake. A gentle old woman reassures her and guides her back to her flock."
+    },
+    "age": 4,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "pestele-cap-auriu",
+    "title": "Peștele Cap Auriu",
+    "author": "poveste populară egipteană",
+    "genre": "basm",
+    "origin": "egyptian",
+    "themes": [
+      "aventura",
+      "mare",
+      "bunatate"
+    ],
+    "characters": [
+      "Prințul",
+      "Peștele Cap Auriu",
+      "Monstru marin"
+    ],
+    "summary": {
+      "ro": "Un prinț pleacă pe mare în căutarea unui leac pentru tatăl său bolnav și cruță viața unui pește fermecat cu cap de aur. Drept răsplată, peștele îl ajută să înfrunte un monstru marin și să treacă toate încercările.",
+      "en": "A prince sets sail seeking a cure for his ailing father and spares the life of a magic golden-headed fish. In return, the fish helps him defeat a sea monster and overcome every danger on his voyage."
+    },
+    "age": 6,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "cagliuso",
+    "title": "Cagliuso",
+    "author": "Giambattista Basile",
+    "genre": "basm",
+    "origin": "italian",
+    "themes": [
+      "animale",
+      "istetime",
+      "bunatate"
+    ],
+    "characters": [
+      "Cagliuso",
+      "Pisica",
+      "Regele"
+    ],
+    "summary": {
+      "ro": "Moștenind doar o pisică isteață de la tatăl său, tânărul Cagliuso ajunge bogat și ginere de rege datorită planurilor dibace ale pisicii. Când pisica se preface moartă ca să îl pună la încercare, el se arată nerecunoscător și își pierde ocrotitoarea.",
+      "en": "Inheriting nothing from his father but a clever cat, young Cagliuso becomes wealthy and marries a princess through her schemes. When the cat feigns death to test his gratitude, Cagliuso fails the test and watches her walk away."
+    },
+    "age": 7,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "pasarea-care-nu-canta",
+    "title": "Pasărea care nu cântă",
+    "author": "Luigi Capuana",
+    "genre": "basm",
+    "origin": "italian",
+    "themes": [
+      "magie",
+      "dragoste",
+      "curaj"
+    ],
+    "characters": [
+      "Fata",
+      "Prințul",
+      "Cizmarul"
+    ],
+    "summary": {
+      "ro": "O fată tăcută, poreclită „pasărea care nu cântă”, este adusă la palat pentru a-l înveseli pe prințul bolnav. Răbdarea și blândețea ei rup vraja tăcerii și îi redau prințului bucuria de a trăi.",
+      "en": "A quiet girl nicknamed “the bird that does not sing” is brought to the royal court to comfort an ailing prince. Her patience and gentle heart break the enchantment and restore the prince’s health."
+    },
+    "age": 6,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "don-giovanni-cel-norocos",
+    "title": "Don Giovanni cel Norocos",
+    "author": "poveste populară italiană",
+    "genre": "basm",
+    "origin": "italian",
+    "themes": [
+      "magie",
+      "munca",
+      "intelepciune"
+    ],
+    "characters": [
+      "Don Giovanni",
+      "Regele"
+    ],
+    "summary": {
+      "ro": "După ce își risipește averea părintească, tânărul Don Giovanni primește de la un străin o pungă fermecată plină mereu cu bani. Bogăția ușoară îi aduce mai multă grijă decât tihnă, până când se întoarce la munca cinstită.",
+      "en": "After squandering his inheritance, young Don Giovanni receives an enchanted purse that never runs empty from a mysterious stranger. Easy wealth brings him trouble rather than peace until he returns to honest work."
+    },
+    "age": 7,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "mos-craciun-si-urechila-iepurila",
+    "title": "Moș Crăciun și Urechilă Iepurilă",
+    "author": "L. Frank Baum",
+    "genre": "poveste",
+    "origin": "american",
+    "themes": [
+      "craciun",
+      "prietenie",
+      "generozitate",
+      "animale"
+    ],
+    "characters": [
+      "Moș Crăciun",
+      "Urechilă Iepurilă"
+    ],
+    "summary": {
+      "ro": "În ajun de iarnă, iepurașul Urechilă Iepurilă se împrietenește cu Moș Crăciun și îi dă o mână de ajutor la împărțit daruri pentru cei mici.",
+      "en": "On winter’s eve, little rabbit Urechilă befriends Santa Claus and lends a hand delivering toys and joy to children."
+    },
+    "age": 3,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "batranul-rege-cole",
+    "title": "Bătrânul rege Cole",
+    "author": "L. Frank Baum",
+    "genre": "basm",
+    "origin": "american",
+    "themes": [
+      "muzica",
+      "bunatate",
+      "intelepciune"
+    ],
+    "characters": [
+      "Cole",
+      "Prim-ministrul",
+      "Măgărușul"
+    ],
+    "summary": {
+      "ro": "Un bătrân lăutar vesel, pe nume Cole, ajunge pe neașteptate rege într-un ținut îndepărtat. Cu cântecul viorii și judecata lui dreaptă, împacă oamenii și readuce buna înțelegere la curte.",
+      "en": "Cole, a cheerful old fiddler, unexpectedly finds himself crowned king in a faraway realm. With his violin and common sense, he settles quarrels and restores harmony to the kingdom."
+    },
+    "age": 6,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "cum-au-aparut-pasarile",
+    "title": "Cum au apărut păsările",
+    "author": "poveste populară amerindiană",
+    "genre": "legenda",
+    "origin": "american",
+    "themes": [
+      "natura",
+      "magie",
+      "animale"
+    ],
+    "characters": [
+      "Gluskep",
+      "Vântul Lup",
+      "Gerul"
+    ],
+    "summary": {
+      "ro": "Spiritul ocrotitor Gluskep apără pădurile de asprimea Gerului și a Vântului Lup și preface frunzele căzute ale toamnei în păsări cântătoare, să le țină copiilor de urât la venirea primăverii.",
+      "en": "Guardian spirit Gluskep shields the forests from Frost and Wolf Wind, turning fallen autumn leaves into colorful songbirds to cheer children when spring arrives."
+    },
+    "age": 6,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "echo-si-narcissus",
+    "title": "Echo și Narcissus",
+    "author": "Ovidiu",
+    "genre": "legenda",
+    "origin": "greek",
+    "themes": [
+      "mitologie",
+      "natura",
+      "vanitate"
+    ],
+    "characters": [
+      "Echo",
+      "Narcissus",
+      "Junona"
+    ],
+    "summary": {
+      "ro": "Nimfa Echo, osândită de zeița Junona să repete doar sfârșitul cuvintelor altora, îl îndrăgește pe tânărul Narcissus, care o respinge pe oricine se apropie de el. Fermecat de propriul chip oglindit într-un izvor, Narcissus se stinge pe malul apei, unde răsare floarea de narcisă.",
+      "en": "Nymph Echo, condemned by Juno to repeat only the final words spoken to her, loves handsome Narcissus, who turns away everyone around him. Captivated by his own reflection in a clear spring, Narcissus fades at the water’s edge, where the narcissus flower blooms."
+    },
+    "age": 8,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "sabotii-vrajiti",
+    "title": "Saboții vrăjiți",
+    "author": "Luigi Capuana",
+    "genre": "basm",
+    "origin": "italian",
+    "themes": [
+      "magie",
+      "mister",
+      "calatorie"
+    ],
+    "characters": [
+      "Prințul",
+      "Meșterul",
+      "Fata înțeleaptă"
+    ],
+    "summary": {
+      "ro": "Un meșter misterios vinde saboți fermecați care se lipesc de picioarele oricui îi încalță. Prințul pornește prin regat să dezlege vraja, până când o fată isteață găsește leacul și îl scapă de blestem.",
+      "en": "A mysterious craftsman sells enchanted clogs that stick fast to anyone who puts them on. The prince searches the kingdom for a cure until a clever girl uncovers the secret and frees him."
+    },
+    "age": 6,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "printesa-si-pescarul",
+    "title": "Prințesa și pescarul",
+    "author": "Mite Kremnitz",
+    "genre": "basm",
+    "origin": "romanian",
+    "themes": [
+      "mandrie",
+      "perseverenta",
+      "dragoste"
+    ],
+    "characters": [
+      "Prințesa",
+      "Pescarul"
+    ],
+    "summary": {
+      "ro": "Un pescar tânăr și chipeș câștigă mâna unei prințese semețe, dar mândria ei le pune la încercare căsnicia. După zile grele de muncă și despărțire, cei doi se regăsesc și trăiesc în bună înțelegere.",
+      "en": "A handsome young fisherman wins the hand of a proud princess, whose haughtiness strains their marriage. After hardship and separation, the pair reunite and live in harmony."
+    },
+    "age": 7,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "comoara-din-castelul-negru",
+    "title": "Comoara din Castelul Negru",
+    "author": "poveste populară engleză",
+    "genre": "basm",
+    "origin": "english",
+    "themes": [
+      "pitici",
+      "egoism",
+      "aventura"
+    ],
+    "characters": [
+      "Vânătorul",
+      "Piticul",
+      "Regele"
+    ],
+    "summary": {
+      "ro": "Un vânător care scapă un pitic de la ananghie primește comoara din Castelul Negru, cu rugămintea să nu urce niciodată în turn. Aflând vestea, regele lacom și curtenii săi năvălesc în turn și sunt alungați de pitici cu o pedeapsă pe măsură.",
+      "en": "After rescuing a dwarf, a hunter receives the treasure of the Black Castle on one condition: never climb its tower. When the greedy king and his courtiers hear of the gold, they rush up the tower and meet a fitting punishment from the dwarves."
+    },
+    "age": 6,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "o-poveste-despre-floarea-soarelui",
+    "title": "O poveste despre Floarea-Soarelui",
+    "author": "folclor românesc",
+    "genre": "legenda",
+    "origin": "romanian",
+    "themes": [
+      "natura",
+      "transformare",
+      "calatorie"
+    ],
+    "characters": [
+      "Prințesa",
+      "Soarele",
+      "Mama Soarelui",
+      "Vântul Turbat"
+    ],
+    "summary": {
+      "ro": "O prințesă pleacă din palatul ei spre tărâmul Soarelui, trecând cu istețime pe lângă Vântul Turbat și ajungând până în cer. Supărată că o muritoare i-a călcat pragul, Mama Soarelui o trimite înapoi pe pământ prefăcută în floarea-soarelui.",
+      "en": "A princess journeys from her palace toward the realm of the Sun, outwitting the fierce Storm Wind to reach the sky. Angered that a mortal has entered her home, the Mother of the Sun casts her back to earth as a sunflower gazing skyward."
+    },
+    "age": 5,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "oita-neagra",
+    "title": "Oița neagră",
+    "author": "L. Frank Baum",
+    "genre": "poveste",
+    "origin": "american",
+    "themes": [
+      "animale",
+      "generozitate",
+      "prietenie"
+    ],
+    "characters": [
+      "Oița neagră",
+      "Băiețelul"
+    ],
+    "summary": {
+      "ro": "Când ceilalți berbeci din turmă nu vor să dea niciun fir de lână pentru un băiețel zgribulit, oița neagră îi oferă cu dragă inimă lâna ei călduroasă și devine prietena nedespărțită a copilului.",
+      "en": "When the boastful rams refuse to share any wool for a shivering little boy, the gentle black sheep gladly gives her warm fleece and becomes the child’s dearest friend."
+    },
+    "age": 4,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "n-aduce-anul-ce-aduce-copacul",
+    "title": "N-aduce anul ce aduce copacul",
+    "author": "Leon Magdan",
+    "genre": "poveste",
+    "origin": "romanian",
+    "year": 2023,
+    "themes": [
+      "familie",
+      "iarna",
+      "responsabilitate",
+      "craciun"
+    ],
+    "characters": [
+      "Maria",
+      "Matei"
+    ],
+    "summary": {
+      "ro": "Maria și Matei strâng bani la colindat și se ciorovăiesc ce jucării să își cumpere, până când un crivăț puternic doboară salcâmul din curte peste acoperiș. Banii puși deoparte de cei doi copii îi ajută pe părinți să dreagă casa la timp.",
+      "en": "Maria and Matei save their Christmas caroling money and argue over which toys to buy, until a winter gale knocks the yard’s acacia tree onto the roof. Their saved coins help their parents repair the roof right away."
+    },
+    "age": 5,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "iarna-la-bunici",
+    "title": "Iarna la bunici",
+    "author": "Leon Magdan",
+    "genre": "poveste",
+    "origin": "romanian",
+    "year": 2023,
+    "themes": [
+      "iarna",
+      "familie",
+      "joc",
+      "harnicie"
+    ],
+    "characters": [
+      "Bunicul",
+      "Bunica",
+      "Copiii"
+    ],
+    "summary": {
+      "ro": "Doi copii merg cu trenul la bunici, unde o echipă de sculptori ridică statui de gheață în sat. Amânând plecarea ca să se mai joace, copiii găsesc sculpturile topite și pornesc cu bunicul să facă propria lor expoziție din zăpadă în grădină.",
+      "en": "Two children take the train to visit their grandparents, where artists have carved ice sculptures in the village. After delaying their outing to keep playing, they arrive after a thaw and build their own snow sculptures in the garden."
+    },
+    "age": 5,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "bomboane-dulci-cu-gust-amar",
+    "title": "Bomboane dulci cu gust amar",
+    "author": "Leon Magdan",
+    "genre": "poveste",
+    "origin": "romanian",
+    "year": 2023,
+    "themes": [
+      "adevar",
+      "familie",
+      "responsabilitate"
+    ],
+    "characters": [
+      "Alin",
+      "Mama"
+    ],
+    "summary": {
+      "ro": "Trimis de mama lui după pâine și un borcan cu mazăre, Alin ia pe furiș o bomboană și apoi o jucărie din magazin. Prins de vânzătoare și încurajat de tatăl său, băiatul își cere iertare și înapoiază lucrul luat fără voie.",
+      "en": "Sent by his mother to buy bread and peas, young Alin slips a candy and later a toy into his pocket without paying. Caught at the shop and guided by his father, he apologizes and returns what he took."
+    },
+    "age": 6,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "bicicleta-lui-vlad",
+    "title": "Bicicleta lui Vlad",
+    "author": "Leon Magdan",
+    "genre": "poveste",
+    "origin": "romanian",
+    "year": 2023,
+    "themes": [
+      "responsabilitate",
+      "craciun",
+      "jucarii",
+      "familie"
+    ],
+    "characters": [
+      "Vlad",
+      "Mama"
+    ],
+    "summary": {
+      "ro": "Vlad vede o bicicletă nouă în vitrină și vrea să o cumpere pe loc cu banii din pușculiță, însă mama îl sfătuiește să aibă răbdare până la primăvară și să aibă grijă de bicicleta lui veche. Când bicicleta nouă se vinde, Vlad prețuiește ce are și o regăsește pe cea visată chiar sub brad.",
+      "en": "Vlad spots a shiny new bicycle in a shop window and wants to break his piggy bank right away, yet his mother advises him to wait until spring and care for his old bike. When the shop bike is sold, Vlad values what he owns—and finds the new bike under the Christmas tree."
+    },
+    "age": 5,
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "cea-mai-noua-atractie",
+    "title": "Cea mai nouă atracție",
+    "author": "Leon Magdan",
+    "genre": "poveste",
+    "origin": "romanian",
+    "year": 2023,
+    "themes": [
+      "familie",
+      "joc",
+      "curiozitate",
+      "intelepciune"
+    ],
+    "characters": [
+      "Ioana",
+      "Călin",
+      "Mama"
+    ],
+    "summary": {
+      "ro": "Ioana și Călin dau într-o revistă peste reclama unui parc grozav la marginea orașului și își conving mama să îi ducă acolo. Când descoperă că lucrurile frumoase din reclamă erau doar vorbe goale, cei doi se întorc bucuroși în părculețul de pe strada lor.",
+      "en": "Ioana and Călin spot a glowing ad for a brand-new amusement park at the edge of town and talk their mother into taking them there. Seeing that the grand attractions were nothing like the brochure, they happily go back to play in their neighborhood park."
+    },
+    "age": 6,
+    "addedAt": "2026-12-01"
   }
 ]

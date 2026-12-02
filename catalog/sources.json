@@ -55,8 +55,8 @@
     "type": "audio",
     "url": "https://mariuscomper.uk/pe-unde/",
     "description": {
-      "ro": "Arhiva deschisă Radio România publicată sub licență liberă pe Culturalia și indexată prin proiectul „Pe unde”, cu sute de ediții „Noapte bună, copii!” din anii ’50–2000.",
-      "en": "Radio România’s open-license archive published on Culturalia and indexed by “Pe unde”, featuring historic “Noapte bună, copii!” bedtime broadcasts from the 1950s–2000s."
+      "ro": "Arhiva deschisă Radio România publicată sub licență liberă pe Culturalia și indexată prin proiectul „Pe unde”, cu sute de ediții „Noapte bună, copii!” din anii ’50–2000 și seria „A fost odată ca niciodată”.",
+      "en": "Radio România’s open-license archive published on Culturalia and indexed by “Pe unde”, featuring hundreds of “Noapte bună, copii!” bedtime broadcasts (1950s–2000s) and the “A fost odată ca niciodată” fairy-tale series."
     }
   },
   {
@@ -407,6 +407,16 @@
     "description": {
       "ro": "Spectacole integrale de teatru de păpuși și marionete și lecturi de actor ale Teatrului de Animație „Piticot” din Arad, publicate de Centrul Municipal de Cultură Arad.",
       "en": "Full puppet and marionette theatre shows and actor story readings by Arad’s Piticot Animation Theatre, published by Centrul Municipal de Cultură Arad."
+    }
+  },
+  {
+    "id": "itsy-bitsy-podcast",
+    "name": "Itsy Bitsy FM – Povești românești",
+    "type": "audio",
+    "url": "https://rss.com/podcasts/povesti-romanesti",
+    "description": {
+      "ro": "Povești scurte pentru copii scrise de Leon Magdan și inspirate din proverbe românești, difuzate la Itsy Bitsy FM.",
+      "en": "Short children’s stories written by Leon Magdan and inspired by Romanian proverbs, broadcast by Itsy Bitsy FM."
     }
   }
 ]
