@@ -102,6 +102,19 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Aim%C3%A9e_Iacobescu"
   },
+  "Alain Serres": {
+   "wikidata": "Q2830279",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Alain_Serres_-_2015_%28cropped%29.jpg/330px-Alain_Serres_-_2015_%28cropped%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Alain_Serres_-_2015_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "by": "ActuaLitté"
+   }
+  },
+  "Alan C. Fox": {
+   "wikidata": "Q18686178",
+   "wikipedia": "https://en.wikipedia.org/wiki/Alan_C._Fox"
+  },
   "Alecu Popovici": {
    "wikidata": "Q27350358",
    "photo": {
@@ -389,6 +402,16 @@
   "Andreea Mihaela Stan": {
    "goodreads": "https://www.goodreads.com/author/show/20461889"
   },
+  "Andreea Răsuceanu": {
+   "wikidata": "Q29647085",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Andreea_Rasuceanu.jpg/330px-Andreea_Rasuceanu.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Andreea_Rasuceanu.jpg",
+    "license": "CC BY-SA 4.0",
+    "by": "Andreea Rasuceanu"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Andreea_R%C4%83suceanu"
+  },
   "Andrei Ciurunga": {
    "wikidata": "Q20006995",
    "wikipedia": "https://ro.wikipedia.org/wiki/Andrei_Ciurunga"
@@ -406,6 +429,16 @@
     "by": "Webphoto.ro"
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Andrei_Duban"
+  },
+  "Andrew Lang": {
+   "wikidata": "Q505827",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Andrew_Lang.jpg/330px-Andrew_Lang.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Andrew_Lang.jpg",
+    "license": "Public domain",
+    "by": "Mayall & Co."
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Andrew_Lang"
   },
   "Angela Chiuaru": {
    "wikidata": "Q16593234",
@@ -455,6 +488,16 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Anton_Chekhov",
    "goodreads": "https://www.goodreads.com/author/show/5031025"
   },
+  "Antoon Krings": {
+   "wikidata": "Q2857562",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Antoon_Krings.jpg/330px-Antoon_Krings.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Antoon_Krings.jpg",
+    "license": "CC BY-SA 4.0",
+    "by": "Boungawa"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Antoon_Krings"
+  },
   "Arkadi Gaidar": {
    "wikidata": "Q202537",
    "photo": {
@@ -491,6 +534,10 @@
    },
    "wikipedia": "https://en.wikipedia.org/wiki/Astrid_Lindgren",
    "goodreads": "https://www.goodreads.com/author/show/410653"
+  },
+  "Audrey Penn": {
+   "wikidata": "Q4820168",
+   "wikipedia": "https://en.wikipedia.org/wiki/Audrey_Penn"
   },
   "Aurel Athanasescu": {
    "wikidata": "Q131781863",
@@ -614,6 +661,15 @@
    "wikidata": "Q14827920",
    "goodreads": "https://www.goodreads.com/author/show/64055"
   },
+  "Britta Sabbag": {
+   "wikidata": "Q18289248",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Frankfurter_Buchmesse_2015_-_Britta_Sabbag.JPG/330px-Frankfurter_Buchmesse_2015_-_Britta_Sabbag.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Frankfurter_Buchmesse_2015_-_Britta_Sabbag.JPG",
+    "license": "CC BY 3.0",
+    "by": "JCS"
+   }
+  },
   "C. S. Lewis": {
    "wikidata": "Q9204",
    "photo": {
@@ -700,6 +756,10 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Carmen_St%C4%83nescu"
   },
+  "Catherine Metzmeyer": {
+   "wikidata": "Q59610716",
+   "goodreads": "https://www.goodreads.com/author/show/739426"
+  },
   "Călin Gruia": {
    "wikidata": "Q3010769",
    "wikipedia": "https://ro.wikipedia.org/wiki/C%C4%83lin_Gruia",
@@ -759,6 +819,15 @@
    },
    "wikipedia": "https://en.wikipedia.org/wiki/Charles_Perrault",
    "goodreads": "https://www.goodreads.com/author/show/35760"
+  },
+  "Charlotte Habersack": {
+   "wikidata": "Q64152283",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/CharlotteHabersackP1080868.jpg/330px-CharlotteHabersackP1080868.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:CharlotteHabersackP1080868.jpg",
+    "license": "CC BY-SA 4.0",
+    "by": "Don Manfredo"
+   }
   },
   "Chiril Știrbu": {
    "wikidata": "Q4526884",
@@ -959,6 +1028,16 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Constantin_Munteanu"
   },
+  "Constantin Negruzzi": {
+   "wikidata": "Q868839",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Constantin_Negruzzi_%281%29.jpg/330px-Constantin_Negruzzi_%281%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Constantin_Negruzzi_(1).jpg",
+    "license": "Public domain",
+    "by": "Atelier fotografic Visit Portrait."
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Constantin_Negruzzi"
+  },
   "Constantin Rautchi": {
    "wikidata": "Q12725586",
    "photo": {
@@ -1141,6 +1220,16 @@
    "wikidata": "Q5213175",
    "wikipedia": "https://ro.wikipedia.org/wiki/Dan_Bordeianu_(actor)"
   },
+  "Dan Coman": {
+   "wikidata": "Q12726300",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/RK1907_MG_0038_Dan_Coman.jpg/330px-RK1907_MG_0038_Dan_Coman.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:RK1907_MG_0038_Dan_Coman.jpg",
+    "license": "CC BY-SA 4.0",
+    "by": "Rafał Komorowski"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Dan_Coman"
+  },
   "Dan Condurache": {
    "wikidata": "Q12726301",
    "photo": {
@@ -1237,6 +1326,10 @@
    "wikipedia": "https://en.wikipedia.org/wiki/David_McKee",
    "goodreads": "https://www.goodreads.com/author/show/58401"
   },
+  "Debi Gliori": {
+   "wikidata": "Q513603",
+   "wikipedia": "https://en.wikipedia.org/wiki/Debi_Gliori"
+  },
   "Dem Rădulescu": {
    "wikidata": "Q5254991",
    "photo": {
@@ -1256,6 +1349,10 @@
     "by": "Sport 4, februarie 1967"
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Dem_Savu"
+  },
+  "Diana Amft": {
+   "wikidata": "Q66027",
+   "wikipedia": "https://en.wikipedia.org/wiki/Diana_Amft"
   },
   "Diana Lupescu": {
    "wikidata": "Q12726648",
@@ -2019,6 +2116,17 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/George_Constantin"
   },
+  "George Coșbuc": {
+   "wikidata": "Q473257",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/George_Cosbuc.jpg/330px-George_Cosbuc.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:George_Cosbuc.jpg",
+    "license": "Public domain",
+    "by": "Publisher: Biblioteca Județeană \"Octavian Goga\" Cluj | \"Octavian Goga\" Cluj County Library"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/George_Co%C8%99buc",
+   "goodreads": "https://www.goodreads.com/author/show/5553609"
+  },
   "George Demetru": {
    "wikidata": "Q18539647",
    "photo": {
@@ -2110,6 +2218,10 @@
     "by": "The National Museum of Romanian History"
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/George_Vraca"
+  },
+  "George Zarafu": {
+   "wikidata": "Q12729018",
+   "wikipedia": "https://ro.wikipedia.org/wiki/George_Zarafu"
   },
   "Georgiana Viorica Rogoz": {
    "wikidata": "Q66370354",
@@ -2225,6 +2337,11 @@
    "wikipedia": "https://ro.wikipedia.org/wiki/Gica_Iute%C8%99",
    "goodreads": "https://www.goodreads.com/author/show/8123730"
   },
+  "Giles Andreae": {
+   "wikidata": "Q5561603",
+   "wikipedia": "https://en.wikipedia.org/wiki/Giles_Andreae",
+   "goodreads": "https://www.goodreads.com/author/show/6785"
+  },
   "Gilles Bizouerne": {
    "wikidata": "Q133590267",
    "goodreads": "https://www.goodreads.com/author/show/3004337"
@@ -2326,9 +2443,17 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Guido_Gozzano",
    "goodreads": "https://www.goodreads.com/author/show/586894"
   },
+  "Guido van Genechten": {
+   "wikidata": "Q2762956",
+   "goodreads": "https://www.goodreads.com/author/show/313726"
+  },
   "Gundi Herget": {
    "wikidata": "Q133394723",
    "goodreads": "https://www.goodreads.com/author/show/14968433"
+  },
+  "Guy Parker-Rees": {
+   "wikidata": "Q64743855",
+   "wikipedia": "https://en.wikipedia.org/wiki/Guy_Parker-Rees"
   },
   "Hamdi Cerchez": {
    "wikidata": "Q12729839",
@@ -2442,6 +2567,10 @@
     "by": null
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Ileana_Stana-Ionescu"
+  },
+  "Ilene Cooper": {
+   "wikidata": "Q23302872",
+   "wikipedia": "https://en.wikipedia.org/wiki/Ilene_Cooper"
   },
   "Ilinca Manolache": {
    "wikidata": "Q107480211",
@@ -2827,6 +2956,16 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Isaac_Bashevis_Singer",
    "goodreads": "https://www.goodreads.com/author/show/14444"
   },
+  "Isabel Abedi": {
+   "wikidata": "Q97228",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Abedi_Isabel_kinderbuchautorin_floersheim_main_290607.jpg/330px-Abedi_Isabel_kinderbuchautorin_floersheim_main_290607.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Abedi_Isabel_kinderbuchautorin_floersheim_main_290607.jpg",
+    "license": "CC BY-SA 3.0",
+    "by": "Hans Peter Schaefer, http://www.reserv-a-rt.de"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Isabel_Abedi"
+  },
   "Itsy Bitsy FM": {
    "wikidata": "Q12731169",
    "wikipedia": "https://ro.wikipedia.org/wiki/Itsy_Bitsy"
@@ -2959,6 +3098,11 @@
    "wikidata": "Q28726093",
    "wikipedia": "https://ro.wikipedia.org/wiki/Jean_Reder"
   },
+  "Jeanne Willis": {
+   "wikidata": "Q6172211",
+   "wikipedia": "https://en.wikipedia.org/wiki/Jeanne_Willis",
+   "goodreads": "https://www.goodreads.com/author/show/26852"
+  },
   "Jeanne-Marie Leprince de Beaumont": {
    "wikidata": "Q466788",
    "photo": {
@@ -2984,6 +3128,11 @@
   "Jess Black": {
    "wikidata": "Q120597089",
    "goodreads": "https://www.goodreads.com/author/show/4669436"
+  },
+  "Jill Barklem": {
+   "wikidata": "Q6192740",
+   "wikipedia": "https://en.wikipedia.org/wiki/Jill_Barklem",
+   "goodreads": "https://www.goodreads.com/author/show/72033"
   },
   "Johanna Spyri": {
    "wikidata": "Q123053",
@@ -3061,6 +3210,17 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Joseph_Jacobs",
    "goodreads": "https://www.goodreads.com/author/show/184741"
   },
+  "Judith Kerr": {
+   "wikidata": "Q215820",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Judith_Kerr_on_September_15%2C_2016_at_the_International_Literature_Festival_Berlin.jpg/330px-Judith_Kerr_on_September_15%2C_2016_at_the_International_Literature_Festival_Berlin.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Judith_Kerr_on_September_15,_2016_at_the_International_Literature_Festival_Berlin.jpg",
+    "license": "CC BY-SA 4.0",
+    "by": "Christoph Rieger"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Judith_Kerr",
+   "goodreads": "https://www.goodreads.com/author/show/30703"
+  },
   "Jules Cazaban": {
    "wikidata": "Q6305781",
    "photo": {
@@ -3132,6 +3292,16 @@
     "by": "Quejaytee"
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Katia_Pascariu"
+  },
+  "Kęstutis Kasparavičius": {
+   "wikidata": "Q5668367",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Kestutis.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kestutis.jpg",
+    "license": "CC BY-SA 3.0",
+    "by": "Petrakaspar at English Wikipedia"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/K%C4%99stutis_Kasparavi%C4%8Dius"
   },
   "Kimberly Andrews": {
    "goodreads": "https://www.goodreads.com/author/show/13683771"
@@ -3261,6 +3431,10 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Lewis_Carroll",
    "goodreads": "https://www.goodreads.com/author/show/8164"
   },
+  "Liane Schneider": {
+   "wikidata": "Q1822711",
+   "goodreads": "https://www.goodreads.com/author/show/752320"
+  },
   "Liliana Mocanu": {
    "wikidata": "Q141538069",
    "wikipedia": "https://ro.wikipedia.org/wiki/Liliana_Mocanu"
@@ -3367,6 +3541,20 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Maia_Morgenstern"
   },
+  "Maite Kelly": {
+   "wikidata": "Q1885940",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Zimmer_frei_-_der_Abschied-2099.jpg/330px-Zimmer_frei_-_der_Abschied-2099.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Zimmer_frei_-_der_Abschied-2099.jpg",
+    "license": "CC BY-SA 4.0",
+    "by": "Raimond Spekking"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Maite_Kelly"
+  },
+  "Malachy Doyle": {
+   "wikidata": "Q27916973",
+   "goodreads": "https://www.goodreads.com/author/show/17129"
+  },
   "Manuela Hărăbor": {
    "wikidata": "Q12734802",
    "photo": {
@@ -3444,6 +3632,10 @@
   "Maria Dinulescu": {
    "wikidata": "Q6761146",
    "wikipedia": "https://ro.wikipedia.org/wiki/Maria_Dinulescu"
+  },
+  "Maria Papayanni": {
+   "wikidata": "Q1506015",
+   "wikipedia": "https://en.wikipedia.org/wiki/Maria_Papayanni"
   },
   "Maria Rotaru": {
    "wikidata": "Q28589644",
@@ -3655,6 +3847,20 @@
    },
    "wikipedia": "https://en.wikipedia.org/wiki/Maurice_Maeterlinck",
    "goodreads": "https://www.goodreads.com/author/show/142051"
+  },
+  "Max Kruse": {
+   "wikidata": "Q108427",
+   "wikipedia": "https://en.wikipedia.org/wiki/Max_Kruse_(author)"
+  },
+  "Max von Thun": {
+   "wikidata": "Q115010",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Maxvonthun.jpg/330px-Maxvonthun.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Maxvonthun.jpg",
+    "license": "CC BY-SA 4.0",
+    "by": "Sternenmann-fan"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Max_von_Thun"
   },
   "Mădălina Ghițescu": {
    "wikidata": "Q12736151",
@@ -4683,6 +4889,10 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Robert_Louis_Stevenson",
    "goodreads": "https://www.goodreads.com/author/show/854076"
   },
+  "Robert Șerban": {
+   "wikidata": "Q12739457",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Robert_%C8%98erban"
+  },
   "Rodica Mandache": {
    "wikidata": "Q12739475",
    "photo": {
@@ -4771,6 +4981,16 @@
    "wikidata": "Q25465348",
    "wikipedia": "https://ro.wikipedia.org/wiki/Sabin_Pautza"
   },
+  "Sabine Bohlmann": {
+   "wikidata": "Q108360",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Sabine_Bohlmann.JPG/330px-Sabine_Bohlmann.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Sabine_Bohlmann.JPG",
+    "license": "CC BY-SA 4.0",
+    "by": "Mario-WL"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Sabine_Bohlmann"
+  },
   "Sanda Socoliuc": {
    "goodreads": "https://www.goodreads.com/author/show/20254960"
   },
@@ -4803,6 +5023,20 @@
     "by": null
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Sandu_Sticlaru"
+  },
+  "Sarina Cassvan": {
+   "wikidata": "Q21078197",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Sarina_Cassvan.01.jpg/330px-Sarina_Cassvan.01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sarina_Cassvan.01.jpg",
+    "license": "Public domain",
+    "by": "Universul Literar from July 24, 1927, (No. 30, year XLV), available at Digiteca Arcanum . This is a cropped version of t"
+   },
+   "wikipedia": "https://ro.wikipedia.org/wiki/Sarina_Cassvan"
+  },
+  "Satoshi Kitamura": {
+   "wikidata": "Q5911425",
+   "wikipedia": "https://en.wikipedia.org/wiki/Satoshi_Kitamura"
   },
   "Sebastian Papaiani": {
    "wikidata": "Q729144",
@@ -4851,6 +5085,10 @@
    },
    "wikipedia": "https://en.wikipedia.org/wiki/Sergei_Prokofiev",
    "goodreads": "https://www.goodreads.com/author/show/19315"
+  },
+  "Sergio Bambaren": {
+   "wikidata": "Q732128",
+   "goodreads": "https://www.goodreads.com/author/show/707599"
   },
   "Sergiu Finiti": {
    "wikidata": "Q12740680",
@@ -4961,6 +5199,24 @@
   "Stef Wade": {
    "goodreads": "https://www.goodreads.com/author/show/17697287"
   },
+  "Stefan Gemmel": {
+   "wikidata": "Q2336363",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Stefan_Gemmel.jpg/330px-Stefan_Gemmel.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Stefan_Gemmel.jpg",
+    "license": "CC BY-SA 3.0",
+    "by": "Stefan Gemmel"
+   }
+  },
+  "Stefanie Dahle": {
+   "wikidata": "Q2338155",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/S._Dahle.jpg/330px-S._Dahle.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:S._Dahle.jpg",
+    "license": "Public domain",
+    "by": "Puschellblume"
+   }
+  },
   "Stela Popescu": {
    "wikidata": "Q14500720",
    "photo": {
@@ -4977,6 +5233,16 @@
   },
   "Suzanne Bogeat": {
    "goodreads": "https://www.goodreads.com/author/show/16103997"
+  },
+  "Sven Nordqvist": {
+   "wikidata": "Q962322",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Sven_Nordqvist_03.JPG/330px-Sven_Nordqvist_03.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Sven_Nordqvist_03.JPG",
+    "license": "CC BY 3.0",
+    "by": "Boberger"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Sven_Nordqvist"
   },
   "Șerban Cantacuzino": {
    "wikidata": "Q2888603",
@@ -5231,6 +5497,32 @@
    "wikidata": "Q18539403",
    "wikipedia": "https://ro.wikipedia.org/wiki/Tomi_Cristin"
   },
+  "Tony Ross": {
+   "wikidata": "Q48805711",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Tony_Ross_20171207_04.jpg/330px-Tony_Ross_20171207_04.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tony_Ross_20171207_04.jpg",
+    "license": "CC BY-SA 4.0",
+    "by": "Edwardx"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Tony_Ross",
+   "goodreads": "https://www.goodreads.com/author/show/17365"
+  },
+  "Tony Wolf": {
+   "wikidata": "Q3993324",
+   "wikipedia": "https://en.wikipedia.org/wiki/Antonio_Lupatelli",
+   "goodreads": "https://www.goodreads.com/author/show/288388"
+  },
+  "Tracey Corderoy": {
+   "wikidata": "Q7831207",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Tracey_Corderoy.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tracey_Corderoy.jpg",
+    "license": "CC BY-SA 3.0",
+    "by": "Mcorderoy"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Tracey_Corderoy"
+  },
   "Traian Chelariu": {
    "wikidata": "Q18538922",
    "wikipedia": "https://ro.wikipedia.org/wiki/Traian_Chelariu",
@@ -5272,9 +5564,28 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Tudorel_Popa"
   },
+  "Tuula Pere": {
+   "wikidata": "Q63274289",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Tuula_Pere_2012.jpg/330px-Tuula_Pere_2012.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tuula_Pere_2012.jpg",
+    "license": "CC BY-SA 4.0",
+    "by": "Kivip"
+   }
+  },
   "Ulrike Motschiunig": {
    "wikidata": "Q28063966",
    "goodreads": "https://www.goodreads.com/author/show/12970110"
+  },
+  "Ursel Scheffler": {
+   "wikidata": "Q108326",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Ursel_Scheffler%2C_2023_Ausschnitt.jpg/330px-Ursel_Scheffler%2C_2023_Ausschnitt.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ursel_Scheffler,_2023_Ausschnitt.jpg",
+    "license": "CC BY-SA 3.0",
+    "by": "Elena Ternovaja"
+   },
+   "goodreads": "https://www.goodreads.com/author/show/282244"
   },
   "Valentin Plătăreanu": {
    "wikidata": "Q88881",
@@ -5493,6 +5804,10 @@
    "wikidata": "Q50922078",
    "wikipedia": "https://ro.wikipedia.org/wiki/Victoria_Mierlescu"
   },
+  "Victoria Pătrașcu": {
+   "wikidata": "Q118950496",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Victoria_P%C4%83tra%C8%99cu"
+  },
   "Violeta Andrei": {
    "wikidata": "Q536127",
    "photo": {
@@ -5574,6 +5889,11 @@
    "wikidata": "Q2742746",
    "wikipedia": "https://ro.wikipedia.org/wiki/Vladimir_Colin",
    "goodreads": "https://www.goodreads.com/author/show/873203"
+  },
+  "Vladimir Suteev": {
+   "wikidata": "Q361707",
+   "wikipedia": "https://en.wikipedia.org/wiki/Vladimir_Suteev",
+   "goodreads": "https://www.goodreads.com/author/show/8575685"
   },
   "Walt Disney": {
    "wikidata": "Q8704",
@@ -6158,6 +6478,10 @@
    "wikidata": "Q3241738",
    "wikipedia": "https://en.wikipedia.org/wiki/Echo_and_Narcissus"
   },
+  "elefantul-elmer": {
+   "wikidata": "Q3401295",
+   "wikipedia": "https://en.wikipedia.org/wiki/Elmer_the_Patchwork_Elephant"
+  },
   "emil-si-detectivii": {
    "wikidata": "Q19746010",
    "wikipedia": "https://en.wikipedia.org/wiki/Emil_and_the_Detectives",
@@ -6621,6 +6945,10 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Mary_Poppins_(book_series)",
    "goodreads": "https://www.goodreads.com/book/show/136071119"
   },
+  "masa-pune-te": {
+   "wikidata": "Q467913",
+   "wikipedia": "https://en.wikipedia.org/wiki/The_Wishing-Table,_the_Gold-Ass,_and_the_Cudgel_in_the_Sack"
+  },
   "mateias-gascarul": {
    "wikidata": "Q1160649",
    "wikipedia": "https://en.wikipedia.org/wiki/Mattie_the_Goose-boy_(1977_film)",
@@ -7060,6 +7388,10 @@
    "wikipedia": "https://ro.wikipedia.org/wiki/Amintiri_din_copil%C4%83rie",
    "goodreads": "https://www.goodreads.com/book/show/26789963"
   },
+  "pupicul-din-palma": {
+   "wikidata": "Q17098645",
+   "wikipedia": "https://en.wikipedia.org/wiki/The_Kissing_Hand"
+  },
   "quentin-durward": {
    "wikidata": "Q2469230",
    "wikipedia": "https://en.wikipedia.org/wiki/Quentin_Durward",
@@ -7110,6 +7442,10 @@
    "wikidata": "Q483034",
    "wikipedia": "https://en.wikipedia.org/wiki/Robinson_Crusoe",
    "goodreads": "https://www.goodreads.com/work/editions/604666"
+  },
+  "rumpelstiltskin": {
+   "wikidata": "Q322188",
+   "wikipedia": "https://en.wikipedia.org/wiki/Rumpelstiltskin"
   },
   "sageata-neagra": {
    "wikidata": "Q1196792",

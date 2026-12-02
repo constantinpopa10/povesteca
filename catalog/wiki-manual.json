@@ -7,7 +7,8 @@
     "Alexandru Minculescu": "Q20970222",
     "Gheorghe Șfaițer": "Q18540429",
     "Alex Dima": "Q77290985",
-    "Nicolae Rădulescu": "Q28730607"
+    "Nicolae Rădulescu": "Q28730607",
+    "Susan Quinn": "Q7648305"
   },
   "people": {
     "Adelin Petrișor": {
@@ -1846,6 +1847,10 @@
       "wikidata": "Q3241738",
       "wikipedia": "https://en.wikipedia.org/wiki/Echo_and_Narcissus"
     },
+    "elefantul-elmer": {
+      "wikidata": "Q3401295",
+      "wikipedia": "https://en.wikipedia.org/wiki/Elmer_the_Patchwork_Elephant"
+    },
     "emil-si-detectivii": {
       "goodreads": "https://www.goodreads.com/book/show/16353614"
     },
@@ -2264,6 +2269,10 @@
       "wikipedia": "https://en.wikipedia.org/wiki/Mary_Poppins_(book_series)",
       "goodreads": "https://www.goodreads.com/book/show/136071119"
     },
+    "masa-pune-te": {
+      "wikidata": "Q467913",
+      "wikipedia": "https://en.wikipedia.org/wiki/The_Wishing-Table,_the_Gold-Ass,_and_the_Cudgel_in_the_Sack"
+    },
     "mateias-gascarul": {
       "goodreads": "https://www.goodreads.com/book/show/2658467"
     },
@@ -2639,6 +2648,10 @@
       "wikipedia": "https://ro.wikipedia.org/wiki/Pungu%C8%9Ba_cu_doi_bani",
       "goodreads": "https://www.goodreads.com/book/show/19571596"
     },
+    "pupicul-din-palma": {
+      "wikidata": "Q17098645",
+      "wikipedia": "https://en.wikipedia.org/wiki/The_Kissing_Hand"
+    },
     "pupaza-din-tei": {
       "wikidata": "Q3817660",
       "wikipedia": "https://ro.wikipedia.org/wiki/Amintiri_din_copil%C4%83rie",
@@ -2694,6 +2707,10 @@
       "wikidata": "Q483034",
       "wikipedia": "https://en.wikipedia.org/wiki/Robinson_Crusoe",
       "goodreads": "https://www.goodreads.com/work/editions/604666"
+    },
+    "rumpelstiltskin": {
+      "wikidata": "Q322188",
+      "wikipedia": "https://en.wikipedia.org/wiki/Rumpelstiltskin"
     },
     "sanziana-si-pepelea": {
       "goodreads": "https://www.goodreads.com/book/show/33278450"

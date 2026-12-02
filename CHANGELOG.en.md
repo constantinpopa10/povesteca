@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.46.0] - 2026-12-02
+
+### Added
+- **New stories:** 352 stories and 451 recordings from five Romanian children’s podcasts — *Cufărul cu povești* (Alina Iga), *Povești din căsuța bunicilor* (Mariana Lucinschi), *Povești Pentru Suflet* (Adrian Nache), *Biblioteca Magică* (Andreea Tincaba), and *Povești Tony Wolf* (Silviu Popaescu).
+
 ## [1.45.0] - 2026-12-02
 
 ### Added

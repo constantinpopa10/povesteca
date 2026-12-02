@@ -438,5 +438,55 @@
       "ro": "Înregistrări vechi de povești citite și dramatizări radiofonice după autori clasici români și internaționali, păstrate pe Internet Archive.",
       "en": "Vintage Romanian story readings and radio dramatizations of classic Romanian and world authors hosted on the Internet Archive."
     }
+  },
+  {
+    "id": "cufarul-cu-povesti",
+    "name": "Cufărul cu povești (Alina Iga)",
+    "type": "audio",
+    "url": "https://podcasters.spotify.com/pod/show/cufarulcupovesti",
+    "description": {
+      "ro": "Podcast românesc cu sute de povești și cărți ilustrate citite de Alina Iga pentru copii de grădiniță și școală primară.",
+      "en": "Romanian children’s storytelling podcast hosted by Alina Iga, featuring picture-book readings and classic tales for young listeners."
+    }
+  },
+  {
+    "id": "povesti-pentru-suflet",
+    "name": "Povești Pentru Suflet (Adrian Nache)",
+    "type": "audio",
+    "url": "https://podcasters.spotify.com/pod/show/povesti-pentru-suflet",
+    "description": {
+      "ro": "Basme clasice românești și universale citite de Adrian Nache într-un podcast audio gratuit.",
+      "en": "Classic Romanian and world fairy tales narrated by Adrian Nache in an independent Romanian audio podcast."
+    }
+  },
+  {
+    "id": "povesti-din-casuta-bunicilor",
+    "name": "Povești din căsuța bunicilor (Mariana Lucinschi)",
+    "type": "audio",
+    "url": "https://podcasters.spotify.com/pod/show/mariana-lucinschi",
+    "description": {
+      "ro": "Povești scurte populare, ecologice și din lumea copilăriei citite cu blândețe de Mariana Lucinschi.",
+      "en": "Short folk tales, eco-fables, and childhood stories gently narrated in Romanian by Mariana Lucinschi."
+    }
+  },
+  {
+    "id": "biblioteca-magica",
+    "name": "Biblioteca Magică (Andreea Tincaba)",
+    "type": "audio",
+    "url": "https://podcasters.spotify.com/pod/show/andreeatincaba",
+    "description": {
+      "ro": "Povești cunoscute din filme și cărți pentru copii spuse în limba română de Andreea Tincaba.",
+      "en": "Beloved modern animated adventures retold in Romanian by Andreea Tincaba."
+    }
+  },
+  {
+    "id": "povesti-tony-wolf",
+    "name": "Povești Tony Wolf (Silviu Popaescu)",
+    "type": "audio",
+    "url": "https://podcasters.spotify.com/pod/show/silviu-popaescu",
+    "description": {
+      "ro": "Povești cu animale și zâne din universul Tony Wolf citite în limba română de Silviu Popaescu.",
+      "en": "Forest, fairy, and animal tales inspired by Tony Wolf’s storybook world, narrated in Romanian by Silviu Popaescu."
+    }
   }
 ]

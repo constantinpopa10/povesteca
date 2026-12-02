@@ -90,6 +90,20 @@
       "url": "https://www.youtube.com/playlist?list=PLx8iFxdBhDw2m8j-OesAqX1fYmh9Wr3cb",
       "reason": "După excluderea poveștilor cu teme adulte/morbide („Floarea de aur”, „Dragostea soarelui cu luna”), a legendei religioase „Povestea lui Ignat” și a compilațiilor fără marcaje de timp fiabile între verificări, sursa coboară sub pragul minim de 5 înregistrări eligibile.",
       "date": "2026-12-01"
+    },
+    {
+      "id": "casuta-cu-povesti-a-lui-qusi",
+      "name": "Căsuța cu povești a lui Qusi",
+      "url": "https://soundcloud.com/casutacupovestialuiqusi",
+      "reason": "Canal SoundCloud de proveniență neclară; 10 din 19 episoade au folosit voce sintetică/AI la auditul audio Gemini.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "la-povesti-cu-gabriella",
+      "name": "La Povești... cu Gabriella",
+      "url": "https://podcasters.spotify.com/pod/show/gabriella-tesileanu",
+      "reason": "Multiple episoade cu voce sintetică AI, interviuri și teasere sub 3 minute, flux audio neclar și erori de redare.",
+      "date": "2026-12-02"
     }
   ],
   "stories": [
@@ -8208,6 +8222,996 @@
         "archive:1001-de-nopti-ali-baba-si-cei-40-de-hoti/1001 De Nopti - Ali Baba Si Cei 40 De Hoti.mp3"
       ],
       "reason": "Înregistrare tăiată brusc la jumătatea propoziției, înainte de deznodământ.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-412-noptile-magice-de-jenny-nimmo-ilustrata-de-gwen-millward",
+      "title": "Noptile magice, de Jenny Nimmo,ilustrata de Gwen Millward",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/11230146/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-2-18%2F57322214-44100-2-761e874ac4dcd.m4a"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-409-poezii-alese-de-otilia-cazimir",
+      "title": "Poezii alese, de Otilia Cazimir",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/11343231/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-2-21%2F57951447-44100-2-ccbd5e2303d2e.m4a"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-407-povestile-norilor-partea-a-ii-a-norul-de-singuratate-si-norul-bucurie-de-andreea-mihaela-stan",
+      "title": "Poveștile Norilor - partea a II -a:Norul de Singuratate si Norul Bucurie,de Andreea Mihaela Stan",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/11424501/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-2-23%2F58409280-44100-2-b8fba6bfdc68a.m4a"
+      ],
+      "reason": "Episod dublu cu două povești din seria „Poveștile Norilor” neseparate cu marcaje de timp.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-405-poezii-alese-de-elena-farago",
+      "title": "Poezii alese, de Elena Farago",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/11523493/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-2-25%2F58951151-44100-2-447201dda1634.m4a"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-404-povestile-norilor-partea-a-iii-a-norul-frica-si-norul-iubire-de-andreea-mihaela-stan",
+      "title": "Povestile Norilor, partea a III-a - Norul Frica si Norul Iubire, de Andreea Mihaela Stan",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/11577114/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-2-26%2F59242040-44100-2-232839c13d958.m4a"
+      ],
+      "reason": "Episod dublu cu două povești din seria „Poveștile Norilor” neseparate cu marcaje de timp.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-401-povestile-norilor-partea-a-iv-a-norul-multumire-si-norul-iertare-de-andreea-mihaela-stan",
+      "title": "Povestile Norilor, partea a IV -a: Norul Multumire si Norul Iertare, de Andreea Mihaela Stan",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/11711736/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-2-29%2F59987700-44100-2-5a3c8ae886504.m4a"
+      ],
+      "reason": "Episod dublu cu două povești din seria „Poveștile Norilor” neseparate cu marcaje de timp.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-387-poezii-alese-de-otilia-cazimir",
+      "title": "Poezii alese, de Otilia Cazimir",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/12373441/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-3-13%2F64194289-44100-2-60ed12eb0d1de.m4a"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-377-poezii-alese-de-george-toparceanu",
+      "title": "Poezii alese, de George Topârceanu",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/13125264/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-3-30%2F69039392-44100-2-b519d797432bc.m4a"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-376-intamplarile-detectivului-curios-de-claudia-groza-ilustratii-de-sorina-stefanescu-partea-i",
+      "title": "Întâmplările detectivului Curios, de Claudia Groza, ilustrații de Sorina Ștefănescu, partea I",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/13206087/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-4-2%2F69591137-44100-2-f09f4333d2df2.m4a"
+      ],
+      "reason": "Secvențe educaționale fragmentate despre curiozități („Detectivul Curios”), marcate incomplet și multi-segment.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-375-intamplarile-detectivului-curios-de-claudia-groza-ilustratii-de-sorina-stefanescu-partea-a-ii-a",
+      "title": "Întâmplările detectivului Curios, de Claudia Groza, ilustrații de Sorina Ștefănescu, partea a II -a",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/13240415/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-4-3%2F69830946-44100-2-d513112f7fa38.m4a"
+      ],
+      "reason": "Secvențe educaționale fragmentate despre curiozități („Detectivul Curios”), marcate incomplet și multi-segment.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-370-poezii-alese-de-elena-farago",
+      "title": "Poezii alese, de Elena Farago",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/13479683/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-4-8%2F71375923-44100-2-64b8e4d09b14b.m4a"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-346-regele-leu",
+      "title": "Regele Leu",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/15327225/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-5-17%2F83091400-44100-2-c5c19b97baded.m4a"
+      ],
+      "reason": "Auditul audio Gemini a detectat voce generată sau clonată AI.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-318-litere-pictate-povesti-fermecate-de-claudia-badiu-partea-i",
+      "title": "Litere pictate&povești fermecate, de Claudia Badiu- partea I",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/19865817/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-8-19%2F109293482-44100-2-1b085511b21bf.m4a"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-317-litere-pictate-povesti-fermecate-de-claudia-badiu-partea-a-ii-a",
+      "title": "Litere pictate&povești fermecate, de Claudia Badiu- partea a II-a",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/20166374/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-8-25%2F111879060-44100-2-b32c3948d394.m4a"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-314-litere-pictate-povesti-fermecate-partea-a-iii-a-de-claudia-badiu",
+      "title": "Litere pictate&povești fermecate, partea a III-a, de Claudia Badiu",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/21203373/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-9-16%2F119037661-44100-2-9cc2911c1e5c7.m4a"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-308-litere-pictate-povesti-fermecate-partea-a-iv-a-de-claudia-badiu",
+      "title": "Litere pictate&povești fermecate - partea a IV-a,de Claudia Badiu",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/22289372/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-02-20%2F097b5b02ce6ebc3443a48bf39c3ec287.m4a"
+      ],
+      "reason": "Parte izolată din compilația „Litere pictate & povești fermecate” (celelalte părți sunt compilații neseparate).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-293-povestea-sfantului-nicolae-de-quentin-greban",
+      "title": "Povestea Sfântului Nicolae, de Quentin Gréban",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/23597411/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-11-6%2F135384288-44100-2-7eff8ef286b3c.m4a"
+      ],
+      "reason": "Poveste cu subiect religios / vieți de sfinți / Nașterea Domnului (neeligibilă conform regulilor catalogului).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-291-pe-urmele-stelei-de-craciun-de-mia-reinke",
+      "title": "Pe urmele stelei de Crăciun, de Mia Reinke",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/23699112/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-11-8%2F136091180-44100-2-a72971d75ba2.m4a"
+      ],
+      "reason": "Poveste cu subiect religios / vieți de sfinți / Nașterea Domnului (neeligibilă conform regulilor catalogului).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-277-magarusul-si-ingerasul-de-otfried-preubler",
+      "title": "Măgărușul și îngerașul, de Otfried Preubler",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/24384580/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-11-24%2F140637893-44100-2-bcea85ac4fb04.m4a"
+      ],
+      "reason": "Poveste cu subiect religios / vieți de sfinți / Nașterea Domnului (neeligibilă conform regulilor catalogului).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-276-poezii-alese-de-mihai-eminescu",
+      "title": "Poezii alese, de Mihai Eminescu",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/25238789/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-0-15%2F145783130-44100-2-58b54533d5afa.m4a"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-257-umbrela-de-petru-carare",
+      "title": "Umbrela, de Petru Cărare",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/28059171/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-03-05%2F53ba5ad3573282137bb98879a4c503b5.m4a"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-251-poezii-distractive-cu-fructe-de-luiza-chiazna",
+      "title": "Poezii distractive cu fructe, de Luiza Chiazna",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/29425575/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-2-19%2F166871714-44100-2-6df271e0c8c63.m4a"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-250-muguri-de-poezie-de-veronica-cozma",
+      "title": "Muguri de poezie, de Veronica Cozma",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/29588764/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-2-21%2F167466007-44100-2-c2d9fbfbde513.m4a"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-242-poezii-ghicitori-cu-si-despre-flori-de-luiza-chiazna",
+      "title": "Poezii-ghicitori cu și despre flori, de Luiza Chiazna",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/31507369/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-04-18%2F0db907af914c8bfd4d6f7ce48f408712.m4a"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-234-wangari-maathai-femeia-care-a-plantat-milioane-de-copaci-de-franck-prevot",
+      "title": "Wangari Maathai- femeia care a plantat milioane de copaci, de Franck Prévot",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/34906115/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-5-5%2F193837325-44100-2-8f720c1831365.m4a"
+      ],
+      "reason": "Biografie documentară („Wangari Maathai – femeia care a plantat milioane de copaci”).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-208-ingerul-zapezii-de-christine-leeson",
+      "title": "Îngerul zăpezii, de Christine Leeson",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/44252411/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-11-2%2F234973992-44100-2-1f291e839551b.m4a"
+      ],
+      "reason": "Poveste cu subiect religios / vieți de sfinți / Nașterea Domnului (neeligibilă conform regulilor catalogului).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-206-poezii-de-iarna",
+      "title": "Poezii de iarnă",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/44361200/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-11-4%2F235407235-44100-2-2aa5866447834.m4a"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-204-asteptand-craciunul-de-sabine-cuno",
+      "title": "Așteptând Crăciunul, de Sabine Cuno",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/44446659/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-11-6%2F235792892-44100-2-db087ef922806.m4a"
+      ],
+      "reason": "Durată sub minimul de 3 minute (160 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-194-10-ingerasi-de-craciun-de-hans-christian-schmidt",
+      "title": "10 îngerași de Crăciun, de Hans-Christian Schmidt",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/44960733/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-11-16%2F238103169-44100-2-af03006c4d627.m4a"
+      ],
+      "reason": "Poveste cu subiect religios / vieți de sfinți / Nașterea Domnului (neeligibilă conform regulilor catalogului).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-192-cei-trei-magi-de-loek-koopmans",
+      "title": "Cei trei magi, de Loek Koopmans",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/45172153/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-11-21%2F238930674-44100-2-1f4f974f07c34.m4a"
+      ],
+      "reason": "Poveste cu subiect religios / vieți de sfinți / Nașterea Domnului (neeligibilă conform regulilor catalogului).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-179-emotii-versuri-adunate-rime-minunate-de-izabela-constantin",
+      "title": "Emoții- versuri adunate, rime minunate, de Izabela Constantin",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/47866740/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-18%2F249190631-44100-2-67e72ee12e2ee.m4a"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-164-balada-capsunilor-fara-culoare-de-zully-mustafa-cap-1-capsunile-fara-culoare-pleaca-in-lumea-mare",
+      "title": "Balada căpșunilor fără culoare, de Zully Mustafa - cap.1 Căpșunile fără culoare pleacă în lumea mare",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/51962655/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-4-13%2F265374289-44100-2-0a077c5ca56cb.m4a"
+      ],
+      "reason": "Lectură parțială și incompletă pe capitole din „Balada căpșunilor fără culoare”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-163-balada-capsunilor-fara-culoare-de-zully-mustafa-cap-ii-si-cap-iii",
+      "title": "Balada căpșunilor fără culoare, de Zully Mustafa (cap. II și cap. III)",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/52000734/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-4-14%2F265538039-44100-2-8efc83ec797ea.m4a"
+      ],
+      "reason": "Lectură parțială și incompletă pe capitole din „Balada căpșunilor fără culoare”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-136-magazinul-cu-jucarii-magice-de-craciun-de-david-litchfield",
+      "title": "Magazinul cu jucării magice de Crăciun, de David Litchfield",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/61642864/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-11-4%2F300992795-44100-2-01524012a0732.m4a"
+      ],
+      "reason": "Auditul audio Gemini a detectat voce generată sau clonată AI.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-135-cele-mai-frumoase-povesti-de-craciun-ale-lui-gianni-rodari",
+      "title": "Cele mai frumoase povești de Crăciun ale lui Gianni Rodari",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/61697611/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-11-5%2F301196578-44100-2-95a9b4e710af1.m4a"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-132-ingerii-craciunului-de-claire-freedman",
+      "title": "Îngerii Crăciunului, de Claire Freedman",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/61887930/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-11-8%2F301865311-44100-2-f7723cd7151ce.m4a"
+      ],
+      "reason": "Poveste cu subiect religios / vieți de sfinți / Nașterea Domnului (neeligibilă conform regulilor catalogului).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-123-poezii-de-craciun",
+      "title": "Poezii de Crăciun",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/62349630/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-11-17%2F303648167-22050-1-b6d24f65a4545.m4a"
+      ],
+      "reason": "Poveste cu subiect religios / vieți de sfinți / Nașterea Domnului (neeligibilă conform regulilor catalogului).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-120-spargatorul-de-nuci-de-an-leysen-partea-i",
+      "title": "Spărgătorul de nuci, de An Leysen -partea I",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/62473675/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-11-20%2F304103261-44100-2-146287e61a278.m4a"
+      ],
+      "reason": "Parte izolată (partea I sau a II-a rămasă fără pereche completă în flux).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-119-spargatorul-de-nuci-de-an-leysen-partea-a-ii-a",
+      "title": "Spărgătorul de nuci, de An Leysen -partea a II-a",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/62520579/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-11-21%2F304271049-44100-2-2ebfb2c5bfef.m4a"
+      ],
+      "reason": "Auditul audio Gemini a detectat voce generată sau clonată AI.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-116-povestea-craciunului-de-lackfi-janos",
+      "title": "Povestea Crăciunului, de Lackfi Janos",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/62643086/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-11-24%2F304659507-44100-2-56c38341c6484.m4a"
+      ],
+      "reason": "Poveste cu subiect religios / vieți de sfinți / Nașterea Domnului (neeligibilă conform regulilor catalogului).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-108-supa-de-pietre-poveste-populara-maghiara-interpretata-in-limba-maghiara-de-anna-maria-gal",
+      "title": "Supa de pietre -poveste populară maghiară - interpretată în limba maghiară de Anna-Maria Gal",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/65255709/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2Fexports%2F1379053c%2F65255709%2F95713b3b28e56e8edd1c9f08bcdee2b7.m4a"
+      ],
+      "reason": "Înregistrare interpretată în limba maghiară (Anna-Maria Gal), nu în română.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-107-the-golden-fish-by-fratii-grimm-interpretata-in-limba-engleza-de-mona-vlai",
+      "title": "The Golden Fish, by Frații Grimm- interpretată în limba engleză de Mona Vlai",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/65296954/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2Fexports%2F1379053c%2F65296954%2F0df68e84370cb08aedcb991bbbe3e0a8.m4a"
+      ],
+      "reason": "Înregistrare interpretată în limba engleză („The Golden Fish”), nu în română.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-106-balada-capsunilor-fara-culoare-de-zully-mustafa-cap-iv-si-cap-v",
+      "title": "Balada căpșunilor fără culoare, de Zully Mustafa- cap.IV și cap. V",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/65936852/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-2-3%2F315965323-44100-2-4e79a378536ec.m4a"
+      ],
+      "reason": "Lectură parțială și incompletă pe capitole din „Balada căpșunilor fără culoare”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-103-aventurile-sosetei-desperecheate-de-raluca-popa-partea-i",
+      "title": "Aventurile șosetei desperecheate, de Raluca Popa-partea I",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/67033714/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-2-21%2F319437831-44100-2-692f3b0b321aa.m4a"
+      ],
+      "reason": "Parte izolată (partea I sau a II-a rămasă fără pereche completă în flux).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-100-viata-secreta-a-pasarilor-de-moira-butterfield-partea-i",
+      "title": "Viața secretă a păsărilor, de Moira Butterfield -partea I",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/67738383/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-3-1%2F321605599-44100-2-e5931103cceb9.m4a"
+      ],
+      "reason": "Parte izolată (partea I sau a II-a rămasă fără pereche completă în flux).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-98-o-bicicleta-rosie-de-jude-isabella-partea-i",
+      "title": "O bicicletă roșie, de Jude Isabella -partea I",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/71542017/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-5-3%2F333206514-44100-2-243a1de323d23.m4a"
+      ],
+      "reason": "Auditul audio Gemini a detectat voce generată sau clonată AI.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-97-o-bicicleta-rosie-de-jude-isabella-partea-a-ii-a",
+      "title": "O bicicletă roșie, de Jude Isabella -partea a II-a",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/71593434/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2023-5-4%2F333342407-22050-1-436d20505d4aa.m4a"
+      ],
+      "reason": "Parte izolată (partea I sau a II-a rămasă fără pereche completă în flux).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-95-balada-capsunilor-fara-culoare-de-zully-mustafa-cap-vi",
+      "title": "Balada căpșunilor fără culoare, de Zully Mustafa- cap. VI",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/72834739/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-5-30%2F337513797-44100-2-38998a3335b1b.m4a"
+      ],
+      "reason": "Lectură parțială și incompletă pe capitole din „Balada căpșunilor fără culoare”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-94-balada-capsunilor-fara-culoare-de-zully-mustafa-cap-vii-partea-i",
+      "title": "Balada căpșunilor fără culoare, de Zully Mustafa, cap. VII-partea I",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/73443669/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-6-15%2F339403388-44100-2-66deea4a60e51.m4a"
+      ],
+      "reason": "Lectură parțială și incompletă pe capitole din „Balada căpșunilor fără culoare”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-93-balada-capsunilor-fara-culoare-de-zully-mustafa-ultima-parte",
+      "title": "Balada căpșunilor fără culoare, de Zully Mustafa-ultima parte",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/73720977/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-6-22%2F340266786-44100-2-b4d861eeaf807.m4a"
+      ],
+      "reason": "Lectură parțială și incompletă pe capitole din „Balada căpșunilor fără culoare”.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-83-buna-seara-draga-luna-de-lorna-gutierrez",
+      "title": "Bună seara, dragă Lună!, de Lorna Gutierrez",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/81683105/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-0-23%2F364639407-44100-2-5f0f9b6c7da06.m4a"
+      ],
+      "reason": "Material promoțional/interviu/necomplet în cadrul seriei.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-82-armstrong-calatoria-fantastica-a-unui-soricel-pe-luna-de-torben-kulhmann-partea-i",
+      "title": "Armstrong-Călătoria fantastică a unui șoricel pe Lună, de Torben Kulhmann- partea I",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/81731082/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-0-24%2F364787359-44100-2-647a69e2c93a8.m4a"
+      ],
+      "reason": "Material promoțional/interviu/necomplet în cadrul seriei.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-81-armstrong-calatoria-fantastica-a-unui-soricel-pe-luna-de-torben-kulhmann-partea-a-ii-a",
+      "title": "Armstrong- Călătoria fantastică a unui șoricel pe Lună, de Torben Kulhmann -partea a II-a",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/81788368/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2Fexports%2F1379053c%2F81788368%2F7cdf64130c9ff2ae89e99462e7e3ab0d.m4a"
+      ],
+      "reason": "Material promoțional/interviu/necomplet în cadrul seriei.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-77-padurea-intr-o-parte-de-cristina-beatrice-preda-partea-i",
+      "title": "Pădurea într-o parte, de Cristina Beatrice Preda-partea I",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/83171480/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2024-1-25%2F368724542-22050-1-35f2bd5e79a3a.m4a"
+      ],
+      "reason": "Parte izolată (partea I sau a II-a rămasă fără pereche completă în flux).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-76-r-mami-de-mihaela-cosescu",
+      "title": "R-mami, de Mihaela Coșescu",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/83763967/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2024-2-8%2F370223118-22050-1-063bc5b2b97c3.m4a"
+      ],
+      "reason": "Auditul audio Gemini a detectat voce generată sau clonată AI.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-73-sunt-un-copil-perfect-la-fel-ca-tine-de-ioana-sas-adascalitii-partea-i",
+      "title": "Sunt un copil PERFECT,la fel ca tine, de Ioana Sas-Adăscăliții, partea I",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/84752092/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2024-2-30%2F372700312-22050-1-ead08bb41fcb5.m4a"
+      ],
+      "reason": "Parte izolată (partea I sau a II-a rămasă fără pereche completă în flux).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-64-bunicul-de-ciocolata-de-narine-abgarian-cap-1-prima-parte",
+      "title": "Bunicul de ciocolată, de Narine Abgarian- cap.1 -prima parte",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/96598135/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-0-4%2F2e85e5f6-7b48-ee53-657c-42ef4c74c876.mp3"
+      ],
+      "reason": "Lectură parțială pe capitole din „Bunicul de ciocolată”, rămasă neterminată.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-63-bunicul-de-ciocolata-de-narine-abgarian-cap-1-partea-a-ii-a",
+      "title": "Bunicul de ciocolată, de Narine Abgarian- cap.1 -partea a II-a",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/96631772/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-0-5%2F4b65c722-383d-01c7-66d3-c35685865eb4.mp3"
+      ],
+      "reason": "Lectură parțială pe capitole din „Bunicul de ciocolată”, rămasă neterminată.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-52-intoarcerea-lui-arpagic-de-ana-blandiana",
+      "title": "Întoarcerea lui Arpagic, de Ana Blandiana",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/108543517/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-8-19%2Ff6fafe75-2ca0-bb04-4190-58c6c2db55ca.mp3"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-43-povestea-sfantului-nicolae-de-simona-suhani",
+      "title": "Povestea Sfântului Nicolae, de Simona Șuhani",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/112200635/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-11-5%2Ffd86d004-874c-1eeb-628e-c7148b4f98ac.mp3"
+      ],
+      "reason": "Poveste cu subiect religios / vieți de sfinți / Nașterea Domnului (neeligibilă conform regulilor catalogului).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-33-poezii-de-iarna",
+      "title": "Poezii de iarnă",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/112733154/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-11-16%2F89e2a72b-5743-5d30-34cd-7861adbb432d.mp3"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-31-poezii-de-iarna",
+      "title": "Poezii de iarnă",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/112840695/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-11-18%2Fb907696c-f335-ad56-ee1a-b13b55621f14.mp3"
+      ],
+      "reason": "Compilație de poezii sau colecție neseparată de povestiri scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-30-bunicul-de-ciocolata-cap-2-partea-i-de-narine-abgarian",
+      "title": "Bunicul de ciocolată, cap.2- partea I, de Narine Abgarian",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/112875088/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-11-19%2Fc3a7f330-2a0f-f80c-fe16-da4c262edf16.mp3"
+      ],
+      "reason": "Lectură parțială pe capitole din „Bunicul de ciocolată”, rămasă neterminată.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-29-bunicul-de-ciocolata-cap-2-partea-a-ii-a-de-narine-abgarian",
+      "title": "Bunicul de ciocolată, cap.2-partea a II-a, de Narine Abgarian",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/112915852/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-11-20%2F8eee2367-177a-ac63-ecea-0837195dac5f.mp3"
+      ],
+      "reason": "Lectură parțială pe capitole din „Bunicul de ciocolată”, rămasă neterminată.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-28-bunicul-de-ciocolata-cap-2-partea-a-iii-a-de-narine-abgarian",
+      "title": "Bunicul de ciocolată, cap.2- partea a III-a, de Narine Abgarian",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/112949132/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-11-21%2F7231bb66-a541-7cac-9ad2-10f3b2036bb7.mp3"
+      ],
+      "reason": "Lectură parțială pe capitole din „Bunicul de ciocolată”, rămasă neterminată.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-25-sceneta-nasterii-domnului-de-bartos-erika",
+      "title": "Sceneta nașterii Domnului, de Bartos Erika",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/113086288/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-11-24%2Fa842d63c-07db-140a-19a8-3de292e4e033.mp3"
+      ],
+      "reason": "Poveste cu subiect religios / vieți de sfinți / Nașterea Domnului (neeligibilă conform regulilor catalogului).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-4-marele-carnaval-al-prietenilor-naturii",
+      "title": "Marele carnaval al prietenilor naturii",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/126302014/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-8-25%2F3e3cb79e-f85b-6efe-d123-55be2ccc7c01.mp3"
+      ],
+      "reason": "Auditul audio Gemini a detectat voce generată sau clonată AI.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-3-tu-si-universul-de-stephen-hawking",
+      "title": "Tu și Universul, de Stephen Hawking",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/127296992/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-9-11%2F562860b8-cee0-9a29-7d7d-7d25b42239c6.mp3"
+      ],
+      "reason": "Auditul audio Gemini a detectat voce generată sau clonată AI.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cufarul-cu-povesti-2-dexter-si-dragonul",
+      "title": "Dexter și dragonul",
+      "links": [
+        "audio:https://anchor.fm/s/1379053c/podcast/play/128011071/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-9-24%2Ff1440ff3-8bde-4b60-bdd0-bba057c23d14.mp3"
+      ],
+      "reason": "Auditul audio Gemini a detectat voce generată sau clonată AI.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-88-2-ghicitori",
+      "title": "2.Ghicitori",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/23828882/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-11-11%2F137010725-44100-1-8e227c656f523.m4a"
+      ],
+      "reason": "Compilație de ghicitori, fără fir narativ de poveste.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-87-3-ghicitori",
+      "title": "3.Ghicitori",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/27837794/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-11-11%2F136996117-44100-1-686092b8ff3ec.mp3"
+      ],
+      "reason": "Compilație de ghicitori, fără fir narativ de poveste.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-85-1-ghicitori-despre-animale-si-pasari",
+      "title": "1.Ghicitori despre animale și păsări",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/27838699/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-2-10%2F163453665-44100-2-3a7ee30bd9ee2.m4a"
+      ],
+      "reason": "Compilație de ghicitori, fără fir narativ de poveste.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-83-bancuri-2-porcul-lui-tindala",
+      "title": "Bancuri 2.Porcul lui Tîndală",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/27839680/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-2-4%2F161304778-44100-1-0f60e40c5a866.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (59 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-82-bancuri-3-tindala-la-tirg",
+      "title": "Bancuri 3.Tîndală la tîrg",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/27839833/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-2-4%2F161305662-44100-1-c06dca5696dd7.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (122 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-81-bancuri-4-tindala-si-orbul",
+      "title": "Bancuri 4.Tindală și orbul",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/27841998/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-2-4%2F161306279-44100-1-12d65883215d.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (47 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-80-bancuri-5-tindala-la-carturar",
+      "title": "Bancuri 5.Tîndală la cărturar",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/27842156/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-2-4%2F161306970-44100-1-5a0b10f831a89.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (77 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-79-bancuri-6-tindala-si-cirnatul",
+      "title": "Bancuri 6.Tîndală și cîrnațul",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/27842332/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-2-4%2F161306965-44100-1-9c2b1d6df1332.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (48 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-78-mama",
+      "title": "MAMA",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/28553558/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-2-10%2F163437700-44100-2-933d82f17fed8.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (137 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-77-bancuri-7-pacala-cersitor",
+      "title": "Bancuri 7.Pacala cersitor",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/29118290/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-2-16%2F165645630-44100-1-1ebe3e7316ffe.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (50 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-76-bancuri-8-hotii-in-casa-lui-pacala",
+      "title": "Bancuri 8.Hotii in casa lui Pacala",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/29118548/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-2-16%2F165646885-44100-1-df6a6a527f2e7.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (54 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-75-bancuri-9-pacala-palmuit-de-boier",
+      "title": "Bancuri 9.Pacala palmuit de boier",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/29118756/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-2-16%2F165648295-44100-1-f1d295e4629d8.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (68 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-74-bancuri-10-tindala-la-judecata",
+      "title": "Bancuri 10.Tindala la judecata",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/29119914/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-2-16%2F165650032-44100-1-79a208075103b.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (86 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-73-poveste-4-plugarul-si-fiii-sai",
+      "title": "Poveste 4.Plugarul si fiii sai",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/29120896/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-2-16%2F165652629-44100-1-3df6c96cf0759.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (119 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-63-bancuri-11-pacala-la-furat-lemne",
+      "title": "Bancuri 11.Pacala la furat lemne",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/29749407/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-2-23%2F168172995-44100-1-2fea08c58b96f.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (24 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-62-bancuri-12-tindala-domn-sub-masa",
+      "title": "Bancuri 12.Tindala - domn sub masa",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/29749821/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-2-23%2F168174797-44100-1-e45fc58297aa7.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (48 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-60-bancuri-14-pacala-si-palaria",
+      "title": "Bancuri 14.Pacala si palaria",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/29758221/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-2-23%2F168200828-44100-1-eaae4a91b49e6.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (115 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-58-glume-1-glume-pentru-copii",
+      "title": "Glume 1.Glume pentru copii",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/29831927/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-2-24%2F168558229-44100-2-37ee364868099.mp3"
+      ],
+      "reason": "Compilație neseparată de glume scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-56-povestea-13-ursuletii-lacomi",
+      "title": "Povestea 13.Ursuletii lacomi",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/30271433/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-2-29%2F170406252-44100-2-8bdceeb55d7ba.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (135 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-54-povestioara-1-suferinta-mamei",
+      "title": "Povestioara 1. Suferinta mamei",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/30781219/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-3-5%2F172520524-44100-1-cb3a0dc8e327b.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (103 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-52-glume-2-glume-pentru-copii",
+      "title": "Glume 2.Glume pentru copii",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/30836058/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-3-6%2F172789346-44100-2-bf0286abcaf28.mp3"
+      ],
+      "reason": "Compilație neseparată de glume scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-51-glume-3-glume-pentru-copii",
+      "title": "Glume 3.Glume pentru copii",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/30895653/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-3-7%2F173073178-44100-2-26d14bafa0334.mp3"
+      ],
+      "reason": "Compilație neseparată de glume scurte.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-48-bancuri-15-bancuri-cu-pacala-si-tindala",
+      "title": "Bancuri 15.Bancuri cu Pacala si Tindala",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/31355010/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-3-13%2F175226776-44100-2-6fdd1ac71f4da.mp3"
+      ],
+      "reason": "Compilație neseparată de bancuri și snoave scurte cu Păcală și Tândală.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-47-povestioara-3-dragostea-de-mama",
+      "title": "Povestioara 3.Dragostea de mama",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/31474549/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-3-15%2F175825400-44100-1-9c168b6ffc3a7.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (91 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-38-bancuri-15-bancuri-cu-pacala-si-tindala",
+      "title": "Bancuri 15.Bancuri cu Pacala si Tindala",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/34855997/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-5-4%2F193572292-44100-2-ea89f7a66bd78.mp3"
+      ],
+      "reason": "Compilație neseparată de bancuri și snoave scurte cu Păcală și Tândală.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-37-povestioara-4-fratii",
+      "title": "Povestioara 4.Frații",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/36406674/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-5-29%2F201529640-44100-2-ffbf49b876048.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (123 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-36-povestioara-5-gaurile",
+      "title": "Povestioara 5.Gaurile",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/36406885/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-5-29%2F201531153-44100-2-bc5f7bc44eed7.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (77 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-35-povestioara-6-doi-tapi",
+      "title": "Povestioara 6.Doi țapi",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/36406982/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-5-29%2F201531152-44100-2-b3eb1add9c3c4.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (85 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-34-povestioara-7-pasarea-pacii",
+      "title": "Povestioara 7. Pasărea păcii",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/38337303/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-7-5%2F210407170-44100-2-26e85a2dc092.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (76 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-26-poveste-ecologica-7-calatoria-unei-sticle-de-plastic",
+      "title": "Poveste ecologică 7.Călătoria unei sticle de plastic",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/41358123/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-9-6%2F74a62c02-c40f-b97d-bc77-8dd2925f82e2.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (161 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-17-povestioara-8-prietenii",
+      "title": "Povestioara 8. PRIETENII",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/58248339/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-8-28%2F288096868-44100-2-6b168a1ece3ed.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (153 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-16-povestioara-9-fata-cea-harnica",
+      "title": "Povestioara 9 Fata cea Harnică",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/87133409/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2024-4-23%2F378562320-48000-1-8dbecbb6363ca.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (100 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-15-povestioara-10-morarul",
+      "title": "Povestioara 10 Morarul",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/87180532/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2024-4-24%2F378683048-48000-1-aae7d3e4bf8f4.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (104 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-11-urare-de-noapte-buna",
+      "title": "Urare de Noapte Buna",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/93918849/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-10-3%2F389189599-44100-2-64c3b8dfcb35d.m4a"
+      ],
+      "reason": "Durată sub minimul de 3 minute (28 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-10-flori-ceasornic-de-grigore-vieru",
+      "title": "Flori ceasornic de Grigore Vieru",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/93919174/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-10-3%2F389189984-44100-2-7a86845b9bec.m4a"
+      ],
+      "reason": "Durată sub minimul de 3 minute (76 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-3-cel-istet",
+      "title": "Cel istet",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/124404987/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-7-18%2F430090464-44100-2-e102faf68f3ed.m4a"
+      ],
+      "reason": "Durată sub minimul de 3 minute (57 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-2-surcica",
+      "title": "Surcica",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/124505854/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-7-20%2F430228336-44100-2-946567ffd1d24.m4a"
+      ],
+      "reason": "Durată sub minimul de 3 minute (55 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-1-ziua-buna",
+      "title": "Ziua buna",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/124506131/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-7-20%2F430228774-44100-2-cff4a484f8454.m4a"
+      ],
+      "reason": "Durată sub minimul de 3 minute (67 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-din-casuta-bunicilor-0-cum-ti-i-buna-dimineata",
+      "title": "Cum ti-i buna dimineata",
+      "links": [
+        "audio:https://anchor.fm/s/414c45a0/podcast/play/124506197/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-7-20%2F430228855-44100-2-162f927a6f75b.m4a"
+      ],
+      "reason": "Durată sub minimul de 3 minute (46 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-pentru-suflet-18-somnoroase-pasarele",
+      "title": "Somnoroase păsărele",
+      "links": [
+        "audio:https://anchor.fm/s/120deed8/podcast/play/11079603/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-2-13%2F56456857-48000-2-4e1ba45a4538d.mp3"
+      ],
+      "reason": "Durată sub minimul de 3 minute (74 secunde).",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "povesti-pentru-suflet-14-scrisoarea-iii",
+      "title": "Scrisoarea III",
+      "links": [
+        "audio:https://anchor.fm/s/120deed8/podcast/play/11637306/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-2-28%2F59600325-48000-2-376935161ffa1.mp3"
+      ],
+      "reason": "Poem epic istoric cu scene de luptă și limbaj arhaic („Scrisoarea III”), destinat copiilor mai mari (12+).",
       "date": "2026-12-02"
     }
   ]

@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.46.0] - 2026-12-02
+
+### Added
+- **Povești noi:** 352 de povești și 451 de înregistrări din cinci podcasturi românești pentru copii — *Cufărul cu povești* (Alina Iga), *Povești din căsuța bunicilor* (Mariana Lucinschi), *Povești Pentru Suflet* (Adrian Nache), *Biblioteca Magică* (Andreea Tincaba) și *Povești Tony Wolf* (Silviu Popaescu).
+
 ## [1.45.0] - 2026-12-02
 
 ### Added
