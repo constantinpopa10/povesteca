@@ -436,12 +436,12 @@ export function Explore({ query }) {
           {chips('genre')}{chips('kind')}{chips('voices')}{chips('sfx')}{chips('music')}{chips('mood', 'moods')}
           <fieldset class="fgroup"><legend>{t.f.dur}</legend><div class="chips">{Object.keys(DURATIONS).map((d) => opt('dur', d, t.durOpt[d]))}</div></fieldset>
           {/* how many there are of each, in the whole catalogue: stories for story fields, recordings for the rest */}
-          {combo('origin', L.origins.map((o) => [o, label('origin', o, lang), t.nStories(L.storiesFrom.get(o))]))}
-          {combo('author', L.authors.map((a) => [a, a, t.nStories(storiesByAuthor.get(a).length)]))}
-          {combo('char', L.characters.map((c) => [c, c, t.nStories(L.storiesWithChar.get(c))]))}
-          {combo('person', L.crew.map((n) => [n, n, t.nRec(L.recsWith.get(n))]))}
-          {combo('source', sources.filter((x) => versionsBySource.has(x.id)).map((x) => [x.id, x.name, t.nRec(versionsBySource.get(x.id).length)]))}
-          {combo('col', collections.map((c) => [c, colItems(c).length]).filter(([, n]) => n).map(([c, n]) => [c.id, c.code ? `${c.code} · ${c.title}` : c.title, t.nRec(n)]))}
+          {combo('origin', L.origins.map((o) => [o, label('origin', o, lang), L.storiesFrom.get(o)]))}
+          {combo('author', L.authors.map((a) => [a, a, storiesByAuthor.get(a).length]))}
+          {combo('char', L.characters.map((c) => [c, c, L.storiesWithChar.get(c)]))}
+          {combo('person', L.crew.map((n) => [n, n, L.recsWith.get(n)]))}
+          {combo('source', sources.filter((x) => versionsBySource.has(x.id)).map((x) => [x.id, x.name, versionsBySource.get(x.id).length]))}
+          {combo('col', collections.map((c) => [c, colItems(c).length]).filter(([, n]) => n).map(([c, n]) => [c.id, c.code ? `${c.code} · ${c.title}` : c.title, n]))}
         </aside>
         <section class="results">
           <div class="results-head">

@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.47.1] - 2026-12-02
+
+### Changed
+- In Browse’s filters, each name now ends with just the number of stories or recordings, without “stories” or “recordings”, so the lists take less space.
+
 ## [1.47.0] - 2026-12-02
 
 ### Changed
