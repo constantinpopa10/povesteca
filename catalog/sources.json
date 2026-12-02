@@ -105,8 +105,8 @@
     "type": "youtube",
     "url": "https://www.youtube.com/@RadioItsyBitsy",
     "description": {
-      "ro": "Povești radiofonice moderne pe roluri, cu efecte sonore și muzică: serialul „Misiunile lui Itsy și ale lui Bitsy” și povești de seară scrise și spuse de Leon Magdan.",
-      "en": "Modern acted radio adventures and bedtime stories with music and rich sound design: “Misiunile lui Itsy și ale lui Bitsy” and Leon Magdan’s evening tales."
+      "ro": "Povești radiofonice moderne pe roluri, cu efecte sonore și muzică: serialul „Misiunile lui Itsy și ale lui Bitsy”, poveștile de seară scrise și spuse de Leon Magdan și podcastul „Povești românești” al postului Itsy Bitsy FM.",
+      "en": "Modern acted radio adventures and bedtime stories with music and rich sound design: “Misiunile lui Itsy și ale lui Bitsy”, Leon Magdan’s evening tales and the Itsy Bitsy FM “Povești românești” podcast."
     }
   },
   {
@@ -407,16 +407,6 @@
     "description": {
       "ro": "Spectacole integrale de teatru de păpuși și marionete și lecturi de actor ale Teatrului de Animație „Piticot” din Arad, publicate de Centrul Municipal de Cultură Arad.",
       "en": "Full puppet and marionette theatre shows and actor story readings by Arad’s Piticot Animation Theatre, published by Centrul Municipal de Cultură Arad."
-    }
-  },
-  {
-    "id": "itsy-bitsy-podcast",
-    "name": "Itsy Bitsy FM – Povești românești",
-    "type": "audio",
-    "url": "https://rss.com/podcasts/povesti-romanesti",
-    "description": {
-      "ro": "Povești scurte pentru copii scrise de Leon Magdan și inspirate din proverbe românești, difuzate la Itsy Bitsy FM.",
-      "en": "Short children’s stories written by Leon Magdan and inspired by Romanian proverbs, broadcast by Itsy Bitsy FM."
     }
   },
   {

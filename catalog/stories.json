@@ -544,7 +544,7 @@
     "id": "cocoselul-neascultator",
     "title": "Cocoșelul neascultător",
     "author": "Ion Lucian",
-    "genre": "poveste-muzicala",
+    "genre": "poveste",
     "themes": [
       "animale",
       "ascultare",
@@ -1115,7 +1115,7 @@
     "id": "petrica-si-lupul",
     "title": "Petrică și lupul",
     "author": "Serghei Prokofiev",
-    "genre": "poveste-muzicala",
+    "genre": "poveste",
     "themes": [
       "muzica",
       "animale",
@@ -16309,7 +16309,7 @@
     "title": "Iepurașul Poștaș și Vulpoiul șiret",
     "author": "Dorel Sibii",
     "origin": "romanian",
-    "genre": "poveste-muzicala",
+    "genre": "poveste",
     "themes": [
       "animale",
       "padure",
@@ -19685,7 +19685,7 @@
     "id": "poveste-bubu-la-mare",
     "title": "Poveste Bubu la mare",
     "author": "Opera Comică pentru Copii",
-    "genre": "poveste-muzicala",
+    "genre": "poveste",
     "themes": [
       "mare",
       "muzica",
@@ -19706,7 +19706,7 @@
     "id": "poveste-bubu-la-zoo",
     "title": "Poveste Bubu la zoo",
     "author": "Opera Comică pentru Copii",
-    "genre": "poveste-muzicala",
+    "genre": "poveste",
     "themes": [
       "animale",
       "muzica",
@@ -19726,7 +19726,7 @@
     "id": "poveste-bubu-la-zoo-partea-2",
     "title": "Poveste Bubu la zoo – partea a II-a",
     "author": "Opera Comică pentru Copii",
-    "genre": "poveste-muzicala",
+    "genre": "poveste",
     "themes": [
       "animale",
       "muzica",
@@ -19747,7 +19747,7 @@
     "id": "poveste-bubu-si-fulgii-de-nea",
     "title": "Poveste Bubu și fulgii de nea",
     "author": "Opera Comică pentru Copii",
-    "genre": "poveste-muzicala",
+    "genre": "poveste",
     "themes": [
       "iarna",
       "muzica",
@@ -19769,7 +19769,7 @@
     "id": "poveste-bubu-si-anotimpurile",
     "title": "Poveste Bubu și anotimpurile",
     "author": "Opera Comică pentru Copii",
-    "genre": "poveste-muzicala",
+    "genre": "poveste",
     "themes": [
       "natura",
       "muzica",
@@ -19789,7 +19789,7 @@
     "id": "poveste-bubu-simfonie-in-farfurie",
     "title": "Poveste Bubu – Simfonie în farfurie",
     "author": "Opera Comică pentru Copii",
-    "genre": "poveste-muzicala",
+    "genre": "poveste",
     "themes": [
       "muzica",
       "curiozitate",
@@ -25185,7 +25185,7 @@
     "author": "Vasile Mănuceanu",
     "origin": "romanian",
     "year": 1980,
-    "genre": "poveste-muzicala",
+    "genre": "poveste",
     "themes": [
       "iarna",
       "calatorie",
@@ -29227,7 +29227,7 @@
     "id": "micul-eschimos",
     "title": "Micul eschimos",
     "author": "Cristian Mitescu",
-    "genre": "poveste-muzicala",
+    "genre": "poveste",
     "themes": [
       "familie",
       "iarna",
@@ -29273,7 +29273,7 @@
     "id": "zoo-top-un-spectacol-formidabil",
     "title": "Zoo-top, un spectacol formidabil",
     "author": "Gheorghe Popovici Poenaru",
-    "genre": "poveste-muzicala",
+    "genre": "poveste",
     "themes": [
       "animale",
       "muzica",
@@ -73790,7 +73790,7 @@
     "id": "concertul",
     "title": "Concertul",
     "author": "Teatrul de Animație „Piticot” Arad",
-    "genre": "poveste-muzicala",
+    "genre": "poveste",
     "themes": [
       "animale",
       "muzica",
@@ -77367,7 +77367,7 @@
     "id": "primul-craciun-al-micutei-mimi",
     "title": "Primul Crăciun al micuței Mimi",
     "author": "Lilo Neumayer",
-    "genre": "poveste-muzicala",
+    "genre": "poveste",
     "origin": "romanian",
     "themes": [
       "craciun",
@@ -80692,7 +80692,7 @@
     "id": "ursul-pianul-cainele-si-vioara",
     "title": "Ursul, pianul, câinele și vioara",
     "author": "David Litchfield",
-    "genre": "poveste-muzicala",
+    "genre": "poveste",
     "origin": "universal",
     "themes": [
       "prietenie",

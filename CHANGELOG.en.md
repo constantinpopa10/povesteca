@@ -2,6 +2,16 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.47.0] - 2026-12-02
+
+### Changed
+- Itsy Bitsy FM’s “Povești românești” podcast stories now have their own collection in the Itsy Bitsy source, and the channel and podcast share one source page.
+- In Browse, the random sort shuffles stories and recordings separately, and the filter for records and series is now called “Collection”.
+- Musical tales now use the “Story” genre and the production types that fit them, so “Musical story” no longer appears in the filters.
+
+### Fixed
+- The name lists in Browse’s filters no longer make the page longer, open upwards when there is no room below, and keep the list open when its scrollbar is used.
+
 ## [1.46.0] - 2026-12-02
 
 ### Added

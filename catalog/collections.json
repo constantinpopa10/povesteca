@@ -3148,6 +3148,24 @@
     }
   },
   {
+    "id": "seria-itsy-bitsy-povesti-romanesti",
+    "title": "Itsy Bitsy FM – Povești românești",
+    "type": "series",
+    "sourceId": "yt-itsy-bitsy",
+    "url": "https://rss.com/podcasts/povesti-romanesti",
+    "items": [
+      "n-aduce-anul-ce-aduce-copacul-itsy-bitsy",
+      "iarna-la-bunici-itsy-bitsy",
+      "bomboane-dulci-cu-gust-amar-itsy-bitsy",
+      "bicicleta-lui-vlad-itsy-bitsy",
+      "cea-mai-noua-atractie-itsy-bitsy"
+    ],
+    "description": {
+      "ro": "Povești scurte scrise de Leon Magdan și inspirate din proverbele românești, difuzate la Itsy Bitsy FM și publicate în podcastul „Povești românești”.",
+      "en": "Short children’s stories written by Leon Magdan and inspired by Romanian proverbs, broadcast by Itsy Bitsy FM and published in the “Povești românești” podcast."
+    }
+  },
+  {
     "id": "seria-elena-pop-nbc-1962-1965",
     "title": "Elena Pop – Eu eram zâna și alte povești de seară (1962–1965)",
     "type": "series",

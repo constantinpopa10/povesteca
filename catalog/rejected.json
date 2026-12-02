@@ -104,6 +104,13 @@
       "url": "https://podcasters.spotify.com/pod/show/gabriella-tesileanu",
       "reason": "Multiple episoade cu voce sintetică AI, interviuri și teasere sub 3 minute, flux audio neclar și erori de redare.",
       "date": "2026-12-02"
+    },
+    {
+      "id": "itsy-bitsy-podcast",
+      "name": "Itsy Bitsy FM – Povești românești",
+      "url": "https://rss.com/podcasts/povesti-romanesti",
+      "reason": "Sursă unită cu „Itsy Bitsy & Leon Magdan” (yt-itsy-bitsy): poveștile podcastului au acum o colecție proprie acolo, iar sursa separată nu se mai adaugă.",
+      "date": "2026-12-02"
     }
   ],
   "stories": [
@@ -7666,7 +7673,7 @@
     {
       "id": "itsy-bitsy-veste-poveste",
       "title": "Veste poveste",
-      "sourceId": "itsy-bitsy-podcast",
+      "sourceId": "yt-itsy-bitsy",
       "links": [
         {
           "type": "audio",
@@ -7681,7 +7688,7 @@
     {
       "id": "itsy-bitsy-cu-mic-cu-mare-la-plimbare",
       "title": "Cu mic, cu mare la plimbare",
-      "sourceId": "itsy-bitsy-podcast",
+      "sourceId": "yt-itsy-bitsy",
       "links": [
         {
           "type": "audio",
@@ -7696,7 +7703,7 @@
     {
       "id": "itsy-bitsy-caldura-mare",
       "title": "Căldură mare",
-      "sourceId": "itsy-bitsy-podcast",
+      "sourceId": "yt-itsy-bitsy",
       "links": [
         {
           "type": "audio",
@@ -7711,7 +7718,7 @@
     {
       "id": "itsy-bitsy-alex-si-prietenii-lui",
       "title": "Alex și prietenii lui",
-      "sourceId": "itsy-bitsy-podcast",
+      "sourceId": "yt-itsy-bitsy",
       "links": [
         {
           "type": "audio",
@@ -7726,7 +7733,7 @@
     {
       "id": "itsy-bitsy-concursul",
       "title": "Concursul",
-      "sourceId": "itsy-bitsy-podcast",
+      "sourceId": "yt-itsy-bitsy",
       "links": [
         {
           "type": "audio",

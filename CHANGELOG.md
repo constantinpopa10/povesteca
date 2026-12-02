@@ -2,6 +2,16 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.47.0] - 2026-12-02
+
+### Changed
+- Poveștile podcastului „Povești românești” de la Itsy Bitsy FM au acum o colecție proprie în sursa Itsy Bitsy, iar canalul și podcastul apar sub o singură sursă.
+- În Explorează, sortarea „La întâmplare” amestecă separat poveștile și înregistrările, iar filtrul pentru discuri și serii se numește acum „Colecție”.
+- Poveștile muzicale au trecut la genul „Poveste” și la tipurile de producție care li se potrivesc, așa că opțiunile „Poveste muzicală” au dispărut din filtre.
+
+### Fixed
+- Listele de nume din filtrele Explorează nu mai lungesc pagina și se deschid în sus când nu e loc dedesubt; bara lor de derulare nu mai închide lista imediat.
+
 ## [1.46.0] - 2026-12-02
 
 ### Added

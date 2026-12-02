@@ -2,7 +2,7 @@ import { useMemo, useState, useEffect, useRef } from 'preact/hooks';
 import {
   stories, versions, sources, collections, storyById, versionById, sourceById, collectionById, versionsByStory, versionsBySource,
   allStories, allVersions, allVersionsByStory, allVersionsBySource, fits, storyFits, hiddenCount, limited,
-  storiesByAuthor, authorsOf, collectionOf, peopleByVersion, catalogFilters, loadBrowse, norm, compareRo, cover, storyCover, portrait, linkUrl, linkLabel, duplicateMap, search, applyFilters, sortVersions, shuffle, bestVersion, FILTER_KEYS, DURATIONS, splitNames, REPO, personInfo, storyLinks, personUrl, rolesIn,
+  storiesByAuthor, authorsOf, collectionOf, peopleByVersion, catalogFilters, loadBrowse, norm, compareRo, cover, storyCover, portrait, linkUrl, linkLabel, duplicateMap, search, applyFilters, sortVersions, shuffle, randomStoryRank, bestVersion, FILTER_KEYS, DURATIONS, splitNames, REPO, personInfo, storyLinks, personUrl, rolesIn,
 } from './data.js';
 import { label, ENUMS, fmtDur, fmtTime } from './i18n.js';
 import { useStore, useT, set, state, navigate, toggleIn, voteBlock, vote } from './store.js';
@@ -190,12 +190,58 @@ function Combo({ id, legend, value, items, onPick }) {
   const [t] = useT();
   const [q, setQ] = useState(null); // null: closed
   const [act, setAct] = useState(0);
+  const box = useRef();
+  const field = useRef();
   const ul = useRef();
+  const open = q != null;
   const cur = items.find(([v]) => v === value)?.[1] || '';
   // matches at the start of a word, without diacritics: "ion" finds Ion and Ionel, not Vissarion
   const words = (x) => ' ' + norm(x).replace(/[^a-z0-9]+/g, ' ').trim();
   const list = q == null ? [] : [['', t.any], ...items.filter(([, txt]) => words(txt).includes(words(q)))];
-  useEffect(() => { ul.current?.querySelector('.act')?.scrollIntoView({ block: 'nearest' }); }, [act, q]);
+  // close only on a click outside the field and its list. A click on the list's own scrollbar
+  // stays inside, so dragging the bar no longer makes the list disappear.
+  useEffect(() => {
+    if (!open) return;
+    const out = (e) => !box.current?.contains(e.target) && setQ(null);
+    const esc = (e) => e.key === 'Escape' && setQ(null);
+    document.addEventListener('pointerdown', out);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', out); document.removeEventListener('keydown', esc); };
+  }, [open]);
+  // the list is fixed over the page, so scrolling the filter panel or the page would leave it behind
+  useEffect(() => {
+    if (!open) return;
+    const away = (e) => ul.current?.contains(e.target) || setQ(null);
+    addEventListener('scroll', away, true);
+    return () => removeEventListener('scroll', away, true);
+  }, [open]);
+  // keep the highlighted line in view without scrolling the page or the filter panel
+  useEffect(() => {
+    const el = ul.current;
+    const item = el?.querySelector('.act');
+    if (!el || !item) return;
+    el.scrollTop = Math.max(0, item.offsetTop - (el.clientHeight - item.offsetHeight) / 2);
+  }, [act, q]);
+  // under the field when it fits, above it otherwise, always inside the viewport. Fixed positioning
+  // lets the list float over the page instead of stretching the scrolling filter panel.
+  const placement = (() => {
+    const rect = open ? field.current?.getBoundingClientRect() : null;
+    if (!rect) return null;
+    const margin = 12, gap = 6;
+    const below = innerHeight - rect.bottom - gap - margin;
+    const above = rect.top - gap - margin;
+    const up = below < 300 && above > below;
+    const width = Math.min(rect.width, innerWidth - margin * 2);
+    const left = Math.min(Math.max(margin, rect.left), innerWidth - margin - width);
+    return {
+      up,
+      style: {
+        left: `${left}px`, width: `${width}px`,
+        maxHeight: `${Math.max(132, Math.min(264, innerHeight * 0.6, up ? above : below))}px`,
+        ...(up ? { top: 'auto', bottom: `${innerHeight - rect.top + gap}px` } : { top: `${rect.bottom + gap}px`, bottom: 'auto' }),
+      },
+    };
+  })();
   const pick = (v) => { setQ(null); onPick(v); };
   const onKey = (e) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -204,29 +250,31 @@ function Combo({ id, legend, value, items, onPick }) {
       setAct(Math.max(0, Math.min(Math.min(list.length, 300) - 1, act + (e.key === 'ArrowDown' ? 1 : -1))));
     } else if (e.key === 'Enter' && q != null) { e.preventDefault(); if (list[act]) pick(list[act][0]); }
     else if (e.key === 'Escape' && q != null) { e.stopPropagation(); setQ(null); }
+    else if (e.key === 'Tab') setQ(null);
   };
   return (
-    <div class="fgroup combo">
+    <div class="fgroup combo" ref={box}>
       <label class="legend" for={id}>{legend}</label>
-      <span class="combo-field">
-        <input id={id} type="text" role="combobox" autocomplete="off" spellcheck={false} aria-autocomplete="list" aria-expanded={q != null}
-          aria-controls={id + '-list'} aria-activedescendant={q != null && list[act] ? `${id}-${act}` : undefined}
+      <div class="combo-field" ref={field}>
+        <input id={id} type="text" role="combobox" autocomplete="off" spellcheck={false} aria-autocomplete="list" aria-expanded={open}
+          aria-controls={id + '-list'} aria-activedescendant={open && list[act] ? `${id}-${act}` : undefined}
           placeholder={cur || t.any} value={q ?? (cur || t.any)}
-          onFocus={() => { setQ(''); setAct(0); }} onClick={() => q == null && setQ('')} onBlur={() => setQ(null)}
+          onFocus={() => { setQ(''); setAct(0); }} onClick={() => q == null && setQ('')}
           onInput={(e) => { setQ(e.currentTarget.value); setAct(0); }} onKeyDown={onKey} />
-        <Icon n="right" size={16} style={{ transform: q == null ? 'rotate(90deg)' : 'rotate(-90deg)' }} />
-      </span>
-      {q != null && (
-        <ul id={id + '-list'} role="listbox" class="combo-list" ref={ul} aria-label={legend}>
-          {/* ponytail: the first 300 only, so a slow phone opens 1300 names fast; typing finds the rest */}
-          {list.slice(0, 300).map(([v, txt, n], i) => (
-            <li id={`${id}-${i}`} role="option" aria-selected={v === (value || '')} class={i === act ? 'act' : null}
-              onMouseDown={(e) => e.preventDefault()} onClick={() => pick(v)}>{txt}{n && <span class="combo-n">{n}</span>}</li>
-          ))}
-          {list.length === 1 && <li class="combo-none" role="presentation">{t.noMatch}</li>}
-          {list.length > 300 && <li class="combo-none" role="presentation">{t.typeMore(list.length - 300)}</li>}
-        </ul>
-      )}
+        <Icon n="right" size={16} style={{ transform: open ? 'rotate(-90deg)' : 'rotate(90deg)' }} />
+        {open && (
+          <ul id={id + '-list'} role="listbox" class={'combo-list' + (placement?.up ? ' up' : '')} ref={ul} aria-label={legend}
+            style={placement?.style}>
+            {/* ponytail: the first 300 only, so a slow phone opens 1300 names fast; typing finds the rest */}
+            {list.slice(0, 300).map(([v, txt, n], i) => (
+              <li id={`${id}-${i}`} role="option" aria-selected={v === (value || '')} class={i === act ? 'act' : null}
+                onMouseDown={(e) => e.preventDefault()} onClick={() => pick(v)}>{txt}{n && <span class="combo-n">{n}</span>}</li>
+            ))}
+            {list.length === 1 && <li class="combo-none" role="presentation">{t.noMatch}</li>}
+            {list.length > 300 && <li class="combo-none" role="presentation">{t.typeMore(list.length - 300)}</li>}
+          </ul>
+        )}
+      </div>
     </div>
   );
 }
@@ -328,8 +376,13 @@ export function Explore({ query }) {
     () => (waiting || !limited() ? 0 : applyFilters(rel ? allVersions.filter((v) => rel.has(v.id)) : allVersions, f).length - list.length),
     [list],
   );
-  // a story is in the results when one of its recordings is, in the order of its first recording
-  const storyList = [...new Set(list.map((v) => v.storyId))].map((id) => storyById.get(id));
+  // a story is in the results when one of its recordings is, in the order of its first recording;
+  // with the random sort it gets its own random order instead of following the recordings
+  const storyList = useMemo(() => {
+    const ids = [...new Set(list.map((v) => v.storyId))];
+    if (sort === 'aleator') ids.sort((a, b) => randomStoryRank.get(a) - randomStoryRank.get(b));
+    return ids.map((id) => storyById.get(id));
+  }, [list, sort]);
   const shown = list.slice(0, limit);
   const active = Object.entries(f);
   const onlyStories = '/explorare?' + new URLSearchParams({ ...Object.fromEntries(p), show: 'povesti' });

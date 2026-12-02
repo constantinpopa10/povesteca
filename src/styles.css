@@ -277,6 +277,8 @@ img { display: block; max-width: 100%; }
 .dock .pick-list { top: auto; bottom: calc(100% + 6px); left: auto; right: 0; }
 .night .pick-list { left: 50%; translate: -50%; }
 .combo-field { position: relative; display: block; }
+/* the open list floats over the page, so the scrolling filter panel neither clips it nor grows */
+.combo-field .combo-list { position: fixed; z-index: 30; }
 .combo-field input { width: 100%; min-height: 44px; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); padding: 0 38px 0 12px; font-weight: 700; text-overflow: ellipsis; }
 .combo-field input:hover, .combo-field input[aria-expanded='true'] { border-color: var(--ink); }
 .combo-field input::placeholder { color: var(--muted); }

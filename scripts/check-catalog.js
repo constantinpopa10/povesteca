@@ -13,12 +13,12 @@ const errors = [], warnings = [];
 const err = (m) => errors.push(m), warn = (m) => warnings.push(m);
 
 const ENUM = {
-  kind: ['teatru-radiofonic', 'dramatizare', 'narata', 'muzicala', 'educativa'],
+  kind: ['teatru-radiofonic', 'dramatizare', 'narata', 'educativa'],
   voices: ['narator', 'mai-multe', 'distributie'],
   sfx: ['fara', 'discrete', 'bogate'],
   music: ['fara', 'ambientala', 'importanta'],
   moods: ['linistitoare', 'amuzanta', 'aventuroasa', 'magica', 'misterioasa', 'educativa', 'somn', 'intensa'],
-  genre: ['basm', 'poveste', 'roman', 'poveste-muzicala', 'legenda', 'biografie'],
+  genre: ['basm', 'poveste', 'roman', 'legenda', 'biografie'],
   estimated: ['kind', 'voices', 'sfx', 'music', 'moods', 'age', 'quality'],
 };
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;

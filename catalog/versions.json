@@ -4863,7 +4863,7 @@
       }
     ],
     "duration": 1671,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "narator",
     "sfx": "fara",
     "music": "importanta",
@@ -4890,7 +4890,8 @@
       "sfx",
       "moods",
       "age",
-      "quality"
+      "quality",
+      "kind"
     ],
     "cover": "https://i.discogs.com/zg6DHV6TjOKlwi6DibDSPybTDmKxuyEHVTcVJrWQGAE/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MDA3/NzczLTE1ODU0Mjcy/MjItNjczOS5qcGVn.jpeg",
     "audioVerified": "2026-11-22"
@@ -11929,7 +11930,7 @@
       }
     ],
     "duration": 522,
-    "kind": "muzicala",
+    "kind": "teatru-radiofonic",
     "voices": "distributie",
     "sfx": "discrete",
     "music": "importanta",
@@ -11980,7 +11981,8 @@
       "sfx",
       "moods",
       "age",
-      "quality"
+      "quality",
+      "kind"
     ],
     "year": 2007,
     "audioVerified": "2026-11-22"
@@ -54667,7 +54669,7 @@
     ],
     "duration": 4782,
     "year": 1956,
-    "kind": "muzicala",
+    "kind": "teatru-radiofonic",
     "voices": "distributie",
     "sfx": "bogate",
     "music": "importanta",
@@ -54801,7 +54803,8 @@
       "sfx",
       "moods",
       "age",
-      "quality"
+      "quality",
+      "kind"
     ],
     "addedAt": "2026-11-23",
     "audioVerified": "2026-11-23"
@@ -61715,7 +61718,7 @@
     ],
     "duration": 514,
     "year": 2024,
-    "kind": "muzicala",
+    "kind": "dramatizare",
     "voices": "mai-multe",
     "sfx": "discrete",
     "music": "importanta",
@@ -61754,7 +61757,7 @@
     ],
     "duration": 305,
     "year": 2024,
-    "kind": "muzicala",
+    "kind": "dramatizare",
     "voices": "mai-multe",
     "sfx": "discrete",
     "music": "importanta",
@@ -61793,7 +61796,7 @@
     ],
     "duration": 396,
     "year": 2024,
-    "kind": "muzicala",
+    "kind": "dramatizare",
     "voices": "mai-multe",
     "sfx": "discrete",
     "music": "importanta",
@@ -61832,7 +61835,7 @@
     ],
     "duration": 394,
     "year": 2024,
-    "kind": "muzicala",
+    "kind": "dramatizare",
     "voices": "mai-multe",
     "sfx": "discrete",
     "music": "importanta",
@@ -61871,7 +61874,7 @@
     ],
     "duration": 491,
     "year": 2024,
-    "kind": "muzicala",
+    "kind": "dramatizare",
     "voices": "mai-multe",
     "sfx": "discrete",
     "music": "importanta",
@@ -61910,7 +61913,7 @@
     ],
     "duration": 863,
     "year": 2024,
-    "kind": "muzicala",
+    "kind": "dramatizare",
     "voices": "mai-multe",
     "sfx": "discrete",
     "music": "importanta",
@@ -80596,7 +80599,7 @@
     ],
     "duration": 3261,
     "year": 1980,
-    "kind": "muzicala",
+    "kind": "teatru-radiofonic",
     "voices": "distributie",
     "music": "importanta",
     "moods": [
@@ -80654,7 +80657,8 @@
       "moods",
       "age",
       "sfx",
-      "quality"
+      "quality",
+      "kind"
     ],
     "sfx": "discrete",
     "quality": 4,
@@ -92357,7 +92361,7 @@
       }
     ],
     "duration": 2769,
-    "kind": "muzicala",
+    "kind": "teatru-radiofonic",
     "voices": "distributie",
     "sfx": "bogate",
     "music": "importanta",
@@ -92423,7 +92427,7 @@
       }
     ],
     "duration": 2894,
-    "kind": "muzicala",
+    "kind": "teatru-radiofonic",
     "voices": "distributie",
     "sfx": "discrete",
     "music": "importanta",
@@ -93322,7 +93326,7 @@
       }
     ],
     "duration": 2634,
-    "kind": "muzicala",
+    "kind": "teatru-radiofonic",
     "voices": "distributie",
     "sfx": "bogate",
     "music": "importanta",
@@ -181474,7 +181478,7 @@
   {
     "id": "n-aduce-anul-ce-aduce-copacul-itsy-bitsy",
     "storyId": "n-aduce-anul-ce-aduce-copacul",
-    "sourceId": "itsy-bitsy-podcast",
+    "sourceId": "yt-itsy-bitsy",
     "title": "N-aduce anul ce aduce copacul (Itsy Bitsy)",
     "links": [
       {
@@ -181510,7 +181514,7 @@
   {
     "id": "iarna-la-bunici-itsy-bitsy",
     "storyId": "iarna-la-bunici",
-    "sourceId": "itsy-bitsy-podcast",
+    "sourceId": "yt-itsy-bitsy",
     "title": "Iarna la bunici (Itsy Bitsy)",
     "links": [
       {
@@ -181546,7 +181550,7 @@
   {
     "id": "bomboane-dulci-cu-gust-amar-itsy-bitsy",
     "storyId": "bomboane-dulci-cu-gust-amar",
-    "sourceId": "itsy-bitsy-podcast",
+    "sourceId": "yt-itsy-bitsy",
     "title": "Bomboane dulci cu gust amar (Itsy Bitsy)",
     "links": [
       {
@@ -181581,7 +181585,7 @@
   {
     "id": "bicicleta-lui-vlad-itsy-bitsy",
     "storyId": "bicicleta-lui-vlad",
-    "sourceId": "itsy-bitsy-podcast",
+    "sourceId": "yt-itsy-bitsy",
     "title": "Bicicleta lui Vlad (Itsy Bitsy)",
     "links": [
       {
@@ -181617,7 +181621,7 @@
   {
     "id": "cea-mai-noua-atractie-itsy-bitsy",
     "storyId": "cea-mai-noua-atractie",
-    "sourceId": "itsy-bitsy-podcast",
+    "sourceId": "yt-itsy-bitsy",
     "title": "Cea mai nouă atracție (Itsy Bitsy)",
     "links": [
       {
@@ -182558,7 +182562,7 @@
       }
     ],
     "duration": 1011,
-    "kind": "muzicala",
+    "kind": "teatru-radiofonic",
     "voices": "distributie",
     "sfx": "bogate",
     "music": "importanta",
@@ -183226,7 +183230,7 @@
       }
     ],
     "duration": 879,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "narator",
     "sfx": "discrete",
     "music": "importanta",
@@ -184793,7 +184797,7 @@
       }
     ],
     "duration": 1097,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "narator",
     "sfx": "discrete",
     "music": "importanta",
@@ -185471,7 +185475,7 @@
       }
     ],
     "duration": 383,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "mai-multe",
     "sfx": "discrete",
     "music": "importanta",
@@ -186057,7 +186061,7 @@
       }
     ],
     "duration": 500,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "mai-multe",
     "sfx": "discrete",
     "music": "importanta",
@@ -186140,7 +186144,7 @@
       }
     ],
     "duration": 483,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "narator",
     "sfx": "discrete",
     "music": "importanta",
@@ -186600,7 +186604,7 @@
       }
     ],
     "duration": 1076,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "narator",
     "sfx": "bogate",
     "music": "importanta",
@@ -186642,7 +186646,7 @@
       }
     ],
     "duration": 383,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "narator",
     "sfx": "discrete",
     "music": "importanta",
@@ -186974,7 +186978,7 @@
       }
     ],
     "duration": 598,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "mai-multe",
     "sfx": "discrete",
     "music": "importanta",
@@ -187473,7 +187477,7 @@
       }
     ],
     "duration": 548,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "mai-multe",
     "sfx": "discrete",
     "music": "importanta",
@@ -189186,7 +189190,7 @@
       }
     ],
     "duration": 584,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "mai-multe",
     "sfx": "bogate",
     "music": "importanta",
@@ -189809,7 +189813,7 @@
       }
     ],
     "duration": 604,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "narator",
     "sfx": "discrete",
     "music": "importanta",
@@ -190184,7 +190188,7 @@
       }
     ],
     "duration": 720,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "narator",
     "sfx": "discrete",
     "music": "importanta",
@@ -191018,7 +191022,7 @@
       }
     ],
     "duration": 688,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "mai-multe",
     "sfx": "bogate",
     "music": "importanta",
@@ -191102,7 +191106,7 @@
       }
     ],
     "duration": 565,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "mai-multe",
     "sfx": "discrete",
     "music": "importanta",
@@ -191226,7 +191230,7 @@
       }
     ],
     "duration": 560,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "mai-multe",
     "sfx": "bogate",
     "music": "importanta",
@@ -191475,7 +191479,7 @@
       }
     ],
     "duration": 742,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "mai-multe",
     "sfx": "bogate",
     "music": "importanta",
@@ -192812,7 +192816,7 @@
       }
     ],
     "duration": 574,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "mai-multe",
     "sfx": "bogate",
     "music": "importanta",
@@ -197705,7 +197709,7 @@
       }
     ],
     "duration": 681,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "narator",
     "sfx": "bogate",
     "music": "importanta",
@@ -198500,7 +198504,7 @@
       }
     ],
     "duration": 724,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "mai-multe",
     "sfx": "bogate",
     "music": "importanta",
@@ -199587,7 +199591,7 @@
       }
     ],
     "duration": 494,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "narator",
     "sfx": "discrete",
     "music": "importanta",
@@ -199754,7 +199758,7 @@
       }
     ],
     "duration": 860,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "mai-multe",
     "sfx": "discrete",
     "music": "importanta",
@@ -200130,7 +200134,7 @@
       }
     ],
     "duration": 235,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "narator",
     "sfx": "discrete",
     "music": "importanta",
@@ -200584,7 +200588,7 @@
       }
     ],
     "duration": 438,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "mai-multe",
     "sfx": "bogate",
     "music": "importanta",
@@ -203718,7 +203722,7 @@
       }
     ],
     "duration": 343,
-    "kind": "muzicala",
+    "kind": "narata",
     "voices": "narator",
     "sfx": "discrete",
     "music": "importanta",

@@ -415,6 +415,8 @@ export const shuffle = (list) => {
 };
 // a new random order on every visit, kept while browsing so "show more" and Back don't reshuffle
 const randomRank = new Map(shuffle(allVersions).map((v, i) => [v.id, i]));
+// stories get their own random order, so Explore's story cards and recording cards don't repeat each other
+export const randomStoryRank = new Map(shuffle(allStories).map((s, i) => [s.id, i]));
 
 const ORIGINAL_MODERN = new Set([
   'afostodata', 'oameni-mici-si-mari',
