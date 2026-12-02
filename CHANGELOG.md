@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.43.0] - 2026-12-01
+
+### Added
+- **Povești noi:** 118 povești și 162 de înregistrări de pe canalele oficiale a cinci teatre din România (Teatrul din Podul Meu, Teatrul „Stela Popescu” București, Teatrul „Ariel” Târgu Mureș, Teatrul Mic București și Teatrul de Animație „Piticot” Arad), alături de patru colecții noi („Ocolul Pământului în 80 de povești”, „Pippi Șosețica”, „Din lumea celor care nu cuvântă” și „Recreația mare”), rezumate în română și engleză și pagini Wikipedia și Goodreads pentru autori și actori.
+
 ## [1.42.0] - 2026-12-01
 
 ### Added

@@ -55,6 +55,41 @@
       "url": "https://open.spotify.com/show/0BAbk9aYZNAHWPTR2ku9lV",
       "reason": "Cele zece episoade integrale sunt pe Spotify. Linkurile audio directe verificate sunt fragmente de un minut. Paginile Teatrului Gong au descrieri și credite, iar căutările pe YouTube, Apple Podcasts și Internet Archive nu au găsit înregistrările integrale într-un format redabil în Povesteca.",
       "date": "2026-11-26"
+    },
+    {
+      "id": "povesti-audio-libertatea-hachette",
+      "name": "Colecția „Povești Audio” Libertatea / Hachette",
+      "url": "https://archive.org/details/PovestiAudioLibertateaHachette",
+      "reason": "Colecție exclusă explicit la cererea administratorului proiectului.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "casuta-cu-povesti-a-ilenei",
+      "name": "Căsuța cu Povești a Ilenei",
+      "url": "https://www.youtube.com/channel/UCPFMCgbmnIXigT1qDAA9nQg",
+      "reason": "Canal YouTube independent de lectură (narator amator, nu producție teatrală sau realizată de actori conform AGENTS.md).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "citeste-si-creste",
+      "name": "Citește și Crește",
+      "url": "https://www.youtube.com/@citestesicreste",
+      "reason": "Canal YouTube independent de lectură (narator amator, nu producție teatrală sau realizată de actori conform AGENTS.md).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ccf-moldova",
+      "name": "CCF Moldova („Povești de-acasă” / „Pușculița cu povești”)",
+      "url": "https://www.youtube.com/@ccfmoldova2004",
+      "reason": "Canal de strângere de fonduri al unui ONG caritabil (gale, rapoarte și campanii SMS de donații); lecturile sunt susținute preponderent de persoane publice, politicieni, ambasadori și sportivi (nu actori) și includ apeluri lungi caritabile ori fragmente de cărți sub 180 de secunde.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-tn-cluj",
+      "name": "Teatrul Național Cluj-Napoca („Basme vechi”)",
+      "url": "https://www.youtube.com/playlist?list=PLx8iFxdBhDw2m8j-OesAqX1fYmh9Wr3cb",
+      "reason": "După excluderea poveștilor cu teme adulte/morbide („Floarea de aur”, „Dragostea soarelui cu luna”), a legendei religioase „Povestea lui Ignat” și a compilațiilor fără marcaje de timp fiabile între verificări, sursa coboară sub pragul minim de 5 înregistrări eligibile.",
+      "date": "2026-12-01"
     }
   ],
   "stories": [
@@ -287,12 +322,6 @@
       "date": "2026-11-27"
     },
     {
-      "id": "marinimie",
-      "title": "Marinimie",
-      "reason": "Poveste orfană scoasă după introducerea pragului minim de 3 minute (singura înregistrare avea 140s).",
-      "date": "2026-11-27"
-    },
-    {
       "id": "o-poveste-c-un-dulau",
       "title": "O poveste c-un dulău",
       "reason": "Poveste orfană scoasă după introducerea pragului minim de 3 minute (singura înregistrare avea 92s).",
@@ -422,12 +451,6 @@
       "id": "cainele-si-catelul",
       "title": "Câinele și cățelul",
       "reason": "Poveste orfană scoasă după introducerea pragului minim de 3 minute (singura înregistrare avea 111s).",
-      "date": "2026-11-27"
-    },
-    {
-      "id": "de-ce-l-a-indragit-cainele-pe-om",
-      "title": "De ce l-a îndrăgit câinele pe om",
-      "reason": "Poveste orfană scoasă după introducerea pragului minim de 3 minute (singura înregistrare avea 179s).",
       "date": "2026-11-27"
     },
     {
@@ -3814,6 +3837,3651 @@
         "audio:https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/August/Diana/4_89878_02.mp3"
       ],
       "reason": "Propagandă comunistă explicită (elogiază construirea Canalului Dunăre-Marea Neagră «la îndemnul președintelui republicii noastre, tovarășul Nicolae Ceaușescu»), nepotrivită pentru catalogul actual de povești de noapte bună pentru copii.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-g3fdv-u0bxc",
+      "title": "Baronul Munhausen dupa Gottfried August Bürger (fragment)",
+      "links": [
+        "youtube:g3FDv_u0bXc"
+      ],
+      "reason": "Fragment incomplet (marcat fragment în titlu)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-e5e8xfntb7m",
+      "title": "Calul troian fragment din Iliada dupa Homer",
+      "links": [
+        "youtube:e5e8xfNtB7M"
+      ],
+      "reason": "Fragment incomplet (marcat fragment în titlu)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ela1cutzca4",
+      "title": "Cartea miracolelor de K.J. Mecklenfeld (fragment)",
+      "links": [
+        "youtube:eLa1cuTZCA4"
+      ],
+      "reason": "Fragment incomplet (marcat fragment în titlu)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-zqeduu2wldk",
+      "title": "MANUELA HARABOR - Dăruind vei dobândi",
+      "links": [
+        "youtube:ZQedUU2WLDk"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-efsqexhkfuq",
+      "title": "CATALIN FRASINESCU Trei noi, trei voi, miluiește ne pe noi",
+      "links": [
+        "youtube:EFSQeXHKfuQ"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-mlwwbr-fqsm",
+      "title": "Ultima ispită a lui Hristos, de Nikos Kazantzakis, în lectura actorului Cristi Neacșu",
+      "links": [
+        "youtube:mlWwBr-fQsM"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-qfjpyph4t9w",
+      "title": "Pr. Gheorghe Calciu, despre Paștile anului 1981, în închisoarea Aiud",
+      "links": [
+        "youtube:QfJPyPh4t9w"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-dyg7nlgqe9a",
+      "title": "Cartea cuvintelor bune de mâncat, de Rubem A. Alves",
+      "links": [
+        "youtube:dYG7NlgQE9A"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-siylp1dtqyq",
+      "title": "De la postmodernism la ortodoxie, Dumitru Crudu în dialog cu părintele Savatie Baștovoi",
+      "links": [
+        "youtube:SIYlp1dtQyQ"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-twihvc-lu68",
+      "title": "Sfânta Lumină - Minunea din Sâmbăta Mare de la mormântul lui Hristos",
+      "links": [
+        "youtube:tWiHVC-lu68"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-wk1mb-r9jjs",
+      "title": "Minunea din Sâmbăta Mare de la mormântul lui Hristos, de Haralambie Skarlakidis",
+      "links": [
+        "youtube:WK1mB_r9jjs"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-us1xyna-1s4",
+      "title": "Sfânta Lumină - Minunea din Sâmbăta Mare de la mormântul lui Hristos",
+      "links": [
+        "youtube:US1XyNA-1S4"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-kuuct3-ac4e",
+      "title": "Frații Karamazov, de F.M. Dostoievski, în lectura actorului Cătălin Frăsinescu",
+      "links": [
+        "youtube:kuuCT3-ac4E"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-buzeb-ct7wu",
+      "title": "Povești de seară pentru fete rebele, de Elena Favilli și Francesca Cavallo",
+      "links": [
+        "youtube:bUzeb_Ct7wU"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-b-i8g8rdo9q",
+      "title": "Puterea prezentului, de Eckhart Tolle, în lectura actorului Cristi Neacșu",
+      "links": [
+        "youtube:B_I8G8RDO9Q"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-5aauaiynlqi",
+      "title": "Sfânta Lumină - Minunea din Sâmbăta Mare de la mormântul lui Hristos",
+      "links": [
+        "youtube:5aAuAiYnLQI"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-1pvoimf2mxc",
+      "title": "Dăruind vei dobândi, de Nicolae Steinhardt, în lectura actorului Sorin Aurel Sandu",
+      "links": [
+        "youtube:1pvOiMf2Mxc"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-n4kmwn5xexi",
+      "title": "Cartea Pentru Bărbați, de Savatie Baștovoi, în lectura actriței Ana Maria Ivan",
+      "links": [
+        "youtube:N4KmWN5XExI"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-lta7w70a9-c",
+      "title": "Cugetări memorabile, de Petre Țuțea, în lectura actriței Manuela Hărăbor",
+      "links": [
+        "youtube:LtA7w70A9_c"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-btlgp8y8lga",
+      "title": "Ciuma, de Albert Camus, în lectura actorului Cătălin Frăsinescu.",
+      "links": [
+        "youtube:bTLgP8y8LGA"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-x145oid8pc8",
+      "title": "Gânduri pentru fiecare zi, de Omraam Mikhael Aivanhov, în lectura actriței Crina Matei",
+      "links": [
+        "youtube:x145OiD8PC8"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-zwbmj4ngmwa",
+      "title": "Metoda Ikigai, de Hector Garcia și Francesc Miralles, în lectura actorului Cristi Neacșu",
+      "links": [
+        "youtube:zwBmJ4NGmWA"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-gpdefh61izg",
+      "title": "Viața părintelui Gheorghe Calciu, în lectura actriței Manuela Hărăbor",
+      "links": [
+        "youtube:gPDeFh61IZg"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-en56ddh3qsa",
+      "title": "Micul Suflet și Soarele, de Neale Donald Walsch, în lectura actorului Sorin Aurel Sandu",
+      "links": [
+        "youtube:EN56ddH3QsA"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-xiesvmcjolo",
+      "title": "Cartea despre femei, de Savatie Baștovoi, în lectura actriței Ana Maria Ivan",
+      "links": [
+        "youtube:xIEsVmcJOLo"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ghun8qy2h8q",
+      "title": "Psalm, de Lucian Blaga, în lectura actorului Cătălin Frăsinescu",
+      "links": [
+        "youtube:ghUN8Qy2H8Q"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-og0e0wjyg1m",
+      "title": "Poet și critic, de George Coșbuc, în lectura actorului Cristi Neacșu",
+      "links": [
+        "youtube:OG0E0WjyG1M"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-4cqruybspm",
+      "title": "Poezii, de Lucian Blaga, în lectura actriței Ana Maria Ivan",
+      "links": [
+        "youtube:-4CqRUybspM"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-u7p-khmxepe",
+      "title": "Giacomo Casanova - Memorii",
+      "links": [
+        "youtube:u7P-khmXEpE"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-alofjwuiq3m",
+      "title": "Carte despre Toma Caragiu, de Valentin Silvestru",
+      "links": [
+        "youtube:AlOfJwuiq3M"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-pgberrc-tf0",
+      "title": "Mihail Sebastian - Memorii",
+      "links": [
+        "youtube:PGBERRc_TF0"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-vq4od9cs1x8",
+      "title": "Păcăleala de 1 aprilie 1984",
+      "links": [
+        "youtube:VQ4oD9Cs1X8"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-mj6ng8wmjei",
+      "title": "Amintiri, amintiri... de Lucia Sturdza Bulandra",
+      "links": [
+        "youtube:mj6Ng8WmjEI"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-yrhplxc86kg",
+      "title": "Valeriu Anania, \"Memorii\"",
+      "links": [
+        "youtube:YRhPlxC86kg"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-yix82iwiymk",
+      "title": "Carlo Gozzi - Memorii inutile",
+      "links": [
+        "youtube:YIX82IwiyMk"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-dm9bhn6l0ig",
+      "title": "Caietul de la Văratec, de Maica Benedicta (Zoe Dumitrescu Bușulenga)",
+      "links": [
+        "youtube:dm9bHn6L0Ig"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-wu1utl2fbry",
+      "title": "Vara în care mama a avut ochii verzi, de Tatiana Țîbuleac",
+      "links": [
+        "youtube:wu1UTL2FbrY"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-a2xakfbvxvs",
+      "title": "Crina Matei - Vis vegetal de Magda Isanos",
+      "links": [
+        "youtube:a2XaKfBVxvs"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-uszam2vbrec",
+      "title": "O lungă petală de mare, de Isabel Allende",
+      "links": [
+        "youtube:UszAM2vbrec"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-o69cymdi3n8",
+      "title": "Emma, de Jane Austen",
+      "links": [
+        "youtube:O69cYmDI3n8"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-y-9bcpp0nuw",
+      "title": "Cele patruzeci de legi ale iubirii , de Elif Shafak",
+      "links": [
+        "youtube:y_9BcPP0NUw"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-wkjmzqtfngg",
+      "title": "Ana Maria Ivan - Pânza de păianjen, de Cella Serghi",
+      "links": [
+        "youtube:WkjMZqtfNGg"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-s7x-dggtw",
+      "title": "Pământul americanului, de Adrian Pintea - Fals interviu",
+      "links": [
+        "youtube:S7X-__DGGtw"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-2mmz-9of4-g",
+      "title": "Veta, din \"O noapte furtunoasă, de I.L.Caragiale",
+      "links": [
+        "youtube:2mmZ_9oF4-g"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-p77drdar6hi",
+      "title": "Władysław Szpilman, Pianistul",
+      "links": [
+        "youtube:p77DrdaR6hI"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-am8cmeopeg8",
+      "title": "Povestiri cu Pat Hobby - F. Scott Fitzgerald",
+      "links": [
+        "youtube:am8CMeopEg8"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ssrqvglswmi",
+      "title": "\"Aripile frante\", de Kahlil Djubran",
+      "links": [
+        "youtube:sSrqvgLswmI"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-timlsfwoo7k",
+      "title": "Adrian Pintea - Pământul americanului",
+      "links": [
+        "youtube:tImLsfWoO7k"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-kfcanq4mih8",
+      "title": "Eternul soț de F.M. Dostoievski",
+      "links": [
+        "youtube:kFCaNQ4Mih8"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-oxht2nypdiu",
+      "title": "De ce bărbații au nevoie de sex, iar femeile de dragoste, de Allan & Barbara Pease",
+      "links": [
+        "youtube:OxHt2nYpdIU"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-vyhlzmfhbdu",
+      "title": "Kafka pe malul mării, de Haruki Murakami",
+      "links": [
+        "youtube:VYhlZmfHBDU"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-cxbqfigyohe",
+      "title": "Pascal Bruckner - Luni de fiere",
+      "links": [
+        "youtube:CxbQfIGyoHE"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-bqg3jk3lliu",
+      "title": "\"Pământul americanului\", de Adrian Pintea",
+      "links": [
+        "youtube:BQg3jk3LlIU"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-jnb8kavtl6k",
+      "title": "Douăsprezece povestiri călătoare, de GABRIEL GARCIA MARQUEZ",
+      "links": [
+        "youtube:JNB8kAVtL6k"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-kpuwpk2q7k8",
+      "title": "Groapa, de Eugen Barbu",
+      "links": [
+        "youtube:KPUWpK2q7k8"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ojsyvzczkxg",
+      "title": "Jane Eyre, de Charlotte Bronte",
+      "links": [
+        "youtube:oJSYvzczkxg"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-xpnzybrm-o",
+      "title": "Jurnalul lui Adam și Al Evei, de Mark Twain.",
+      "links": [
+        "youtube:xPNzYBrm_-o"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-k8zeukwm1bq",
+      "title": "Povestiri, de Gabriel Garcia Marquez",
+      "links": [
+        "youtube:K8ZEuKwm1BQ"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-8uy19iuajby",
+      "title": "\"Pământul americanului\", de Adrian Pintea",
+      "links": [
+        "youtube:8uY19IuAjBY"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-lrxvu-toslu",
+      "title": "Petru Cercel - Imn-rugăciune către Hristos Dumnezeu",
+      "links": [
+        "youtube:LrxvU_tOSLU"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-5la2hdsw3py",
+      "title": "Fănus Neagu - Povestiri din drumul Brăilei",
+      "links": [
+        "youtube:5La2HdSW3PY"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-4k2fhepogri",
+      "title": "Ce ai cu mine, Vântule? de Tudor Arghezi",
+      "links": [
+        "youtube:4K2FhEPoGRI"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-yd3f1cgaitq",
+      "title": "Dumnezeu povestit pe înțelesul unei femei, de Savatie Bastovoi",
+      "links": [
+        "youtube:yd3f1cgAITQ"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-sbtb02qpslm",
+      "title": "Adrian Pintea - Pământul americanului",
+      "links": [
+        "youtube:sBTb02QpSLM"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-fmkpevhb95g",
+      "title": "Ion Pribeagu - Mic Și Al Dracului",
+      "links": [
+        "youtube:fmkpevHb95g"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-t102zdoblmg",
+      "title": "Nouăsprezece trandafiri, de Mircea Eliade",
+      "links": [
+        "youtube:T102zdOblmg"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-kdvl5iq4vpe",
+      "title": "\"Coridoare de oglinzi\", de Ana Blandiana.",
+      "links": [
+        "youtube:KdVL5Iq4vPE"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-4w7uzae2amu",
+      "title": "Autoportret într-o oglindă sparta, de Octavian Paler",
+      "links": [
+        "youtube:4w7uZaE2amU"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-p1g8srzf0eq",
+      "title": "Eugen Ionesco - Ucigaș Fară Simbrie",
+      "links": [
+        "youtube:p1g8srzf0eQ"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-1wuulh3kx4u",
+      "title": "Șatra de Zaharia Stancu",
+      "links": [
+        "youtube:1wuULh3kx4U"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-3nlut-uluko",
+      "title": "Budulea Taichii, de Ioan Slavici",
+      "links": [
+        "youtube:3nlut-ULuKo"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-u9ou7k0oras",
+      "title": "Cioran și muzica, de Emil Cioran",
+      "links": [
+        "youtube:u9ou7k0oRas"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-flmeklaas3g",
+      "title": "Pământul americanului, de Adrian Pintea.",
+      "links": [
+        "youtube:FlmEkLaAs3g"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-itomyof1hqa",
+      "title": "Alwarda, de Ruxandra Novac",
+      "links": [
+        "youtube:ItOMyOF1hqA"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-xmpzjr8rsuw",
+      "title": "Caravana cinematografică, de IOAN GROȘAN",
+      "links": [
+        "youtube:xMpZJR8RSuw"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-jscqrkrkvrc",
+      "title": "Cântăreața cheală, de Eugen Ionescu",
+      "links": [
+        "youtube:JSCQRKrKVRc"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-30o7brbmfso",
+      "title": "Tănase Scatiu, de Duiliu Zamfirescu",
+      "links": [
+        "youtube:30o7BrBMFSo"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-wg2kxnaxpao",
+      "title": "Adela, de Garabet Ibraileanu",
+      "links": [
+        "youtube:wg2KxnAXpao"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-uohn4ibutqw",
+      "title": "Savatie Baștovoi - Fata cu elefant",
+      "links": [
+        "youtube:UOhN4IbuTqw"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-joqsbduqfwa",
+      "title": "Pământul americanului, de Adrian Pintea",
+      "links": [
+        "youtube:jOqSbDuQFwA"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-skk2-pzxscs",
+      "title": "Romanul adolescentului miop, de Mircea Eliade",
+      "links": [
+        "youtube:sKK2_PzXsCs"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-anhik7qwodk",
+      "title": "Fluturi, de Irina Binder",
+      "links": [
+        "youtube:ANHiK7qwodk"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-x2pvs0cw894",
+      "title": "Cel mai iubit dintre pământeni, de Marin Preda",
+      "links": [
+        "youtube:X2pVS0Cw894"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-oz1ik4oxh5u",
+      "title": "Pe drumuri de munte, Calistrat Hogaș",
+      "links": [
+        "youtube:oz1iK4OXH5U"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-uqcduxcqpua",
+      "title": "\"Cometa despre care este vorba\" de Adrian Pintea",
+      "links": [
+        "youtube:UQCduXcQpUA"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-czichu4is2s",
+      "title": "Codul bunelor maniere astăzi, de Aurelia Marinescu",
+      "links": [
+        "youtube:CzICHu4is2s"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-o1mfylko4eo",
+      "title": "Maestrul din oglindă, de Alexandru Macedonski",
+      "links": [
+        "youtube:o1mfylKO4Eo"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-qgrqaqj19o",
+      "title": "\"Săptămâna autorilor români\" -- \"Sărmanul Dionis\"",
+      "links": [
+        "youtube:-QGrQaqj19o"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-yvccghwyek4",
+      "title": "\"Pământul americanului\" de Adrian Pintea",
+      "links": [
+        "youtube:YvCCgHwyeK4"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-3xkbrazid-i",
+      "title": "LECTURI „Pământul americanului”, de Adrian Pintea",
+      "links": [
+        "youtube:3XkBraZId_I"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-4wpp1lych-0",
+      "title": "\"Lecturi\" - „Pământul americanului”, de Adrian Pintea.",
+      "links": [
+        "youtube:4wPP1lYcH_0"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-j4cez-wbzdy",
+      "title": "\"Lecturi\" - \"Ce-ar fi dacă spectacolul nici n-ar începe? Ar fi un fel de frig...\"",
+      "links": [
+        "youtube:J4cez_WbZdY"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-bjujs93rm4",
+      "title": "\"Pământul americanului\" de Adrian Pintea",
+      "links": [
+        "youtube:-BjUJS93rm4"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-mr4-b-bvfee",
+      "title": "\"Pământul americanului\", scris de Adrian Pintea",
+      "links": [
+        "youtube:Mr4-B-BvfeE"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-uhihk2s4dq8",
+      "title": "\"Pământul americanului\", scris de Adrian Pintea.",
+      "links": [
+        "youtube:UhIHk2s4dQ8"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-xuan7pjdpr4",
+      "title": "Manuela Hărăbor vă invită în fiecare duminică la ora 15.00 la \"Lecturi\" .",
+      "links": [
+        "youtube:xuAN7pjDPr4"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-vsbvjgx-63i",
+      "title": "\"Bunul Conducător\" de Ernest Bernea",
+      "links": [
+        "youtube:vsbvJgX_63I"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-wnns2bvnhly",
+      "title": "\"SUFLET DE ROB (sau taina libertății)\", de NICOLAE STEINHARDT",
+      "links": [
+        "youtube:wNNs2bVNHlY"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-a3h1yankax0",
+      "title": "Irina Carămizaru - \"Gargantua & Pantagruel\", de FRANÇOIS RABELAIS",
+      "links": [
+        "youtube:A3h1YANKAx0"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-iowri-agw14",
+      "title": "\"Beau geste\" de Percival Christopher Wren",
+      "links": [
+        "youtube:IowRi-AGW14"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-yympumylbm0",
+      "title": "Irina Cărămizaru - Gargantua & Pantagruel, de FRANÇOIS RABELAIS",
+      "links": [
+        "youtube:yYMpuMYlBM0"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-kt8asxlg-ao",
+      "title": "Lecturi: \"Povești de seară pentru fete rebele\" - Elena Favelli și Francesca Cavallo",
+      "links": [
+        "youtube:kT8AsXlG-ao"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-s-yr6ozexny",
+      "title": "Lecturi: \"Nu ți-am promis niciodată o grădină de trandafiri\" - Hannah Green",
+      "links": [
+        "youtube:s-Yr6oZEXnY"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-vr-ix-5fjki",
+      "title": "Lecturi: \"Victor Rebengiuc, omul și actorul\" - Simona Chițan și Mihaela Mihailov",
+      "links": [
+        "youtube:VR_ix_5FjKI"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-o3ylpyviqj8",
+      "title": "Lecturi: \"Poveste despre dragoste și întuneric\" - Amos Oz",
+      "links": [
+        "youtube:o3YLPYVIQJ8"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-xkx5i-osm9o",
+      "title": "Lecturi: \"Maidanul cu dragoste\" - G.M.Zamfirescu",
+      "links": [
+        "youtube:xkx5i-OSM9o"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-20eh8ff-ozi",
+      "title": "Beau geste de Percival Christopher Wren",
+      "links": [
+        "youtube:20eh8Ff-oZI"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-qrvlefsdxtw",
+      "title": "Lecturi: \"Floarea din asfalt\" - Alexandra Svet",
+      "links": [
+        "youtube:qRvLeFsDxTw"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-rp-cm9gsazi",
+      "title": "Lecturi: \"Stela Popescu\" - Dan Silviu Boerescu",
+      "links": [
+        "youtube:RP_CM9GsaZI"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-p8rmybillcm",
+      "title": "Lecturi: \"Titi Smeureac - ciobanul freelancer\" - Doru Antonesi",
+      "links": [
+        "youtube:P8rmyBiLLcM"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-q07yxhdfd5o",
+      "title": "Lecturi: \"Opiniile unui clovn\" - Heinrich Böll",
+      "links": [
+        "youtube:q07Yxhdfd5o"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-nma1iu5qhqs",
+      "title": "Lecturi: \"Apologia\" - Lucius Apuleius",
+      "links": [
+        "youtube:NMa1iu5qHqs"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-o8cco57cc-0",
+      "title": "Barbă albastră (din Tezaurul cu povești)",
+      "links": [
+        "youtube:O8CcO57cC_0"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-hcthbybscke",
+      "title": "Lecturi: \"Copilul\" din volumul \"Preludii\" - Ernest Bernea",
+      "links": [
+        "youtube:hCtHByBSCKE"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-1cufxmflfpk",
+      "title": "Lecturi: \"La răscruce de vânturi\" - Emily Brontë",
+      "links": [
+        "youtube:1CUFxMFlfPk"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-gxbkk2x9cmc",
+      "title": "Lecturi: \" Pelerinul Kamanita\" - Karl Gjellerup",
+      "links": [
+        "youtube:gXbkk2x9cMc"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-tbxvcry-ho",
+      "title": "Lecturi: \"Teatrul – singurătate, meșteșug, revoltă\" - Eugenio Barba",
+      "links": [
+        "youtube:_tBxVcry-Ho"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-4iniuoogcsi",
+      "title": "Lecturi: \"Floarea din asfalt\" - Alexandra Svet",
+      "links": [
+        "youtube:4InIUoogCSI"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ezqnvja82tg",
+      "title": "Viața ca un teatru\" - Flick (Domnul Rimă)",
+      "links": [
+        "youtube:ezQnVJA82tg"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-tot2gxancuc",
+      "title": "Bunica mi-a zis să-ți spun că-i pare rău, de Fredrick Backman",
+      "links": [
+        "youtube:tOt2gxaNCuc"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-vb5a8gl3uqs",
+      "title": "Lecturi: \"Paganini\" - Ion Ianegic",
+      "links": [
+        "youtube:vB5a8GL3Uqs"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-fwnesfktbhw",
+      "title": "Lecturi: \" Jurnal intim\" - Miguel de Unamuno",
+      "links": [
+        "youtube:FWNeSFkTBHw"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-gmdilnamncy",
+      "title": "Lecturi: \" Teatrul – singurătate, meșteșug, revoltă\" - Eugenio Barba",
+      "links": [
+        "youtube:GmDilnaMNcY"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-epcwxbvfajw",
+      "title": "Lecturi din carantină: \"Pământul americanului\" - Adrian Pintea",
+      "links": [
+        "youtube:EpCWXbvfAJw"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-mmai-joliyy",
+      "title": "Lecturi din carantină: \"Rică, fante de Obor\" din \"Cântince țigănești\" de Miron Radu Paraschivescu",
+      "links": [
+        "youtube:MmaI_JOLiYY"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-zod55cqlnd4",
+      "title": "Lecturi din carantină: \"Milioanele arlechinului\" - Bohumil Hrabal",
+      "links": [
+        "youtube:zod55cqlNd4"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-519mhid-2yo",
+      "title": "Lecturi din carantină: \"Toamna patriarhului\" - Gabriel Garcia Marquez",
+      "links": [
+        "youtube:519MhiD_2yo"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-duqliew-208",
+      "title": "Lecturi din carantină: \"1984\" - George Orwell",
+      "links": [
+        "youtube:DUqLIEW-208"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-sfjixhjdxy",
+      "title": "Nuvele și povestiri, de Ion Luca Caragiale",
+      "links": [
+        "youtube:-SfjixHjdxY"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-r1ezsxevdnm",
+      "title": "Pământul americanului, de Adrian Pintea",
+      "links": [
+        "youtube:r1eZSxEvdNM"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-8oujdtv7or0",
+      "title": "Lecturi din carantină: \"Oceanografie\" - Mircea Eliade",
+      "links": [
+        "youtube:8OuJDtV7or0"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-s9wtwem-b-q",
+      "title": "POSIBILITATEA UNEI INSULE, de Michel Houellbecq",
+      "links": [
+        "youtube:s9wTWEM_B-Q"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-cdje-pc3ssa",
+      "title": "Lecturi din carantină: \"Her Again. Becoming Meryl Streep\" - Michael Schulman",
+      "links": [
+        "youtube:cdJE-Pc3ssA"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-lmz-pswci1q",
+      "title": "Lecturi din carantină: \"Jurnal\" - de Mihail Sebastian",
+      "links": [
+        "youtube:Lmz_pSWci1Q"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-0x4kus5z1j8",
+      "title": "Lecturi din carantină: \"Pământul americanului\" - Adrian Pintea",
+      "links": [
+        "youtube:0x4KUs5Z1J8"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ve6hkdzgbig",
+      "title": "Săptămâna Mușatescu: \"Domnule director\" (din \"Scrieri satirice\")",
+      "links": [
+        "youtube:Ve6HKDZgBig"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-4fqgw7dswx0",
+      "title": "Săptămâna Mușatescu: \"Declarațiune\" (din \"Fantezii și realități\")",
+      "links": [
+        "youtube:4fqgw7dsWX0"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-jxkkjlnaxfw",
+      "title": "Săptămâna Mușatescu: \"Scumpa mea Tanti\" (din \"Ale vieții valuri\", 1929)",
+      "links": [
+        "youtube:jXkkjLNAXFw"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-4a3umcjr1cg",
+      "title": "Săptămâna Mușatescu: \"Proces verbal\" (din \"Ale vieții valuri\", 1929)",
+      "links": [
+        "youtube:4A3UmCjr1Cg"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-kj2bwzepdaw",
+      "title": "Săptămâna Mușatescu: \"Declarațiune\" (din \"Ale vieții valuri\", 1929)",
+      "links": [
+        "youtube:KJ2bWZePDaw"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-rj01-n6ie9s",
+      "title": "Săptămâna Mușatescu: \"Lilly mic\" (din \"Ale vieții valuri\", 1929)",
+      "links": [
+        "youtube:Rj01_n6Ie9s"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-p7tdq-fwctg",
+      "title": "Săptămâna Mușatescu - \"Domnule avocat\" (din \"Ale vieții valuri\")",
+      "links": [
+        "youtube:P7Tdq_FWctg"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-waz55dnlkxa",
+      "title": "Lecturi din carantină: \"Păpușa\" - Johnny Welch",
+      "links": [
+        "youtube:waz55dNlKxA"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-xfc5vj6-zty",
+      "title": "Lecturi din carantină: \"Amintiri, amintiri\" - Lucia Sturdza-Bulandra",
+      "links": [
+        "youtube:xfc5VJ6_zTY"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-hclrj9bl-xs",
+      "title": "\"5 minute de mișcare și relaxare\"",
+      "links": [
+        "youtube:hClRj9Bl_Xs"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-kjict-hlpzs",
+      "title": "\"Mă numesc Roșu\" - Orhan Pamuk",
+      "links": [
+        "youtube:kJict_HlpZs"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-aa-en3bp9lm",
+      "title": "\"5 minute de mișcare și relaxare\".",
+      "links": [
+        "youtube:Aa_EN3Bp9LM"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-kdfog2-qeom",
+      "title": "Lecturi din carantină: \"Apărarea lui Galilei\" - Octavian Paler",
+      "links": [
+        "youtube:KdFoG2-QEOM"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-aqerwj343kq",
+      "title": "\"5 minute de mișcare si relaxare\"",
+      "links": [
+        "youtube:aqERWJ343KQ"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-i98o0gmuovi",
+      "title": "Lecturi din carantină: \"Oceanografie\" - Mircea Eliade",
+      "links": [
+        "youtube:i98o0GMuOvI"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ckjh58osg1w",
+      "title": "Lecturi din carantină: Ioan Ianolide - \"Întoarcerea la Hristos\"",
+      "links": [
+        "youtube:CkJh58osg1w"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-l8o0yjddr7w",
+      "title": "Lecturi din carantină: Regina Maria a României - \"Țara pe care o iubesc\"",
+      "links": [
+        "youtube:l8o0yJdDr7w"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-iontujaxxko",
+      "title": "Lecturi din carantină: Evgheni Vodolazkin - \"Laur\"",
+      "links": [
+        "youtube:IOnTUjAXXko"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-cw-bqu1n7jq",
+      "title": "Lecturi din carantină: Rabindranath Tagore - \"Gora\"",
+      "links": [
+        "youtube:Cw-BQU1n7JQ"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-mpsrvceywgq",
+      "title": "\"Gura lumii\", de Vasile Militaru",
+      "links": [
+        "youtube:mPSRVcEyWgQ"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-siwynbtfm5y",
+      "title": "Lecturi din carantină: Khalil Gibran - Profetul (2)",
+      "links": [
+        "youtube:SiwYNBtfm5Y"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-vj7cgfg29gk",
+      "title": "Lecturi din carantină: Ioan Ianolide - \"Întoarcerea la Hristos\"",
+      "links": [
+        "youtube:vj7cgFg29gk"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-8khdqktnz-a",
+      "title": "Lecturi din carantină: Valentin Silvestru - Carte despre Toma Caragiu",
+      "links": [
+        "youtube:8KHdQktnz_A"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-itgfninoecm",
+      "title": "Lecturi din carantină: Decameronul - Giovanni Boccaccio",
+      "links": [
+        "youtube:ItGfNiNoECM"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-eg0qrdnvyhq",
+      "title": "Lecturi din carantină: Ahdaf Soueif - \"Harta iubirii\"",
+      "links": [
+        "youtube:eG0qrDnvYHQ"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-kckib1btdsa",
+      "title": "Lecturi din carantină: Nikos Kazantzakis - \"Alexis Zorba\"",
+      "links": [
+        "youtube:KcKiB1BTdSA"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-qa-7rsd3nxg",
+      "title": "Lecturi din carantină: Khalil Gibran - \"Profetul\"",
+      "links": [
+        "youtube:QA-7rSD3nxg"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-pncbok6ssl4",
+      "title": "Lecturi din carantină: Adrian Pintea - \"De amiciție\"",
+      "links": [
+        "youtube:pNcbok6SSl4"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-6ochhkxls3y",
+      "title": "\"Jurnalul fericirii\" de Nicolae Steinhardt.",
+      "links": [
+        "youtube:6OcHHkxls3Y"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-xxbdi6b2ga8",
+      "title": "\"ISADORA DUNCAN & SERGHEI ESENIN\", de Carola Stern",
+      "links": [
+        "youtube:XxbDI6B2ga8"
+      ],
+      "reason": "Lectură literară generală / adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-usi-vxyuf5w",
+      "title": "DECAMERONUL, de Giovanni Boccaccio.",
+      "links": [
+        "youtube:uSI_vxYUf5w"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-0jbhl8pfuv4",
+      "title": "\"Raport către El Greco\", de Nikos Kazantzakis.",
+      "links": [
+        "youtube:0JbHl8pfuv4"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-nus4hqciilk",
+      "title": "\"Ganduri pentru fiecare zi\", de Omraaam Mikhael Aivanhov.",
+      "links": [
+        "youtube:NuS4HqCiILk"
+      ],
+      "reason": "Text religios / adulți / biografie / fitness / excludere explicită",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-mnnccgtp7va",
+      "title": "să facem păpuși acasă",
+      "links": [
+        "youtube:mNNCcGtP7vA"
+      ],
+      "reason": "Atelier / trailer / moment aniversar / spectacol adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ufplmrkgyny",
+      "title": "Taxi vinil",
+      "links": [
+        "youtube:UfplmrKgYNY"
+      ],
+      "reason": "Atelier / trailer / moment aniversar / spectacol adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ayh6w91wnmi",
+      "title": "Nemaipomenitul moment aniversar de ziua internațională a copiilor (2020)",
+      "links": [
+        "youtube:AyH6W91wnMI"
+      ],
+      "reason": "Atelier / trailer / moment aniversar / spectacol adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-fbh3keupnd8",
+      "title": "Crăiasa zăpezii (TRAILER)",
+      "links": [
+        "youtube:FBh3kEUpnD8"
+      ],
+      "reason": "Atelier / trailer / moment aniversar / spectacol adulți",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ixbpjyartiu",
+      "title": "Totul va fi diferit - episodul 12",
+      "links": [
+        "youtube:IXBPjyArTiU"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-mrgg4hw5jxe",
+      "title": "Totul va fi diferit - episodul 11",
+      "links": [
+        "youtube:mRGG4HW5jxE"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ywbng5ppofm",
+      "title": "Irina Velcescu",
+      "links": [
+        "youtube:YWBNg5pPoFM"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-68esyid6yjg",
+      "title": "Manuela Hărăbor",
+      "links": [
+        "youtube:68eSYid6yjg"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-vtb1oxxkieg",
+      "title": "Alex Bogdan - Cabluri",
+      "links": [
+        "youtube:vtB1oXxkiEg"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-3ffne8xk3x0",
+      "title": "Atunci",
+      "links": [
+        "youtube:3fFNe8Xk3X0"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-zkfchdqiyhu",
+      "title": "Mite Kremnitz - Amintiri fugare despre Eminescu",
+      "links": [
+        "youtube:ZKFchdQiYhU"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-xvmui67oxii",
+      "title": "Ioan Slavici - Eminescu, omul",
+      "links": [
+        "youtube:xvmui67OxiI"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-pluhplht830",
+      "title": "Elena Văcărescu - Eminescu la palat",
+      "links": [
+        "youtube:pLuhpLht830"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-vzasuxn7nzi",
+      "title": "Trei surori - episodul 8",
+      "links": [
+        "youtube:VzASUXn7NZI"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-qccioshqtfq",
+      "title": "Ioan Slavici - Din slăbiciunile lui Eminescu",
+      "links": [
+        "youtube:QCCioShqtfQ"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-bzrsbx4jbyw",
+      "title": "Dimitrie Teleor - Hamal in port",
+      "links": [
+        "youtube:BZrSbX4jBYw"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-s3vx-vjxluy",
+      "title": "Ștefan Cacoveanu - Eminescu la Blaj",
+      "links": [
+        "youtube:S3vX_vJxlUY"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-wyy8szuyomw",
+      "title": "Totul va fi diferit - episodul 10",
+      "links": [
+        "youtube:wyY8sZUyOmw"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-awwyfb6jfm0",
+      "title": "Teodor V. Stefanelli - Eminescu în școală la liceu",
+      "links": [
+        "youtube:aWwyFb6Jfm0"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-auy85pdknqu",
+      "title": "Matei Eminescu - memoriu asupra familiei Eminescu",
+      "links": [
+        "youtube:aUY85pDknQU"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-r4o-rfb3mly",
+      "title": "Corneliu Botez - Icoane, cugetări și fapte din viața lui Mihai Eminescu",
+      "links": [
+        "youtube:r4O-rFB3mlY"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-37frpbmz8w8",
+      "title": "Scrisoarea a III-a - fragment",
+      "links": [
+        "youtube:37FrpbmZ8w8"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-wcnmsu8vcmo",
+      "title": "Glossă",
+      "links": [
+        "youtube:wCnmSU8VCmo"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-67hne-thfk8",
+      "title": "Trei surori - episodul 8",
+      "links": [
+        "youtube:67hnE_thFK8"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-hvpuhqv2d7i",
+      "title": "Înger și demon",
+      "links": [
+        "youtube:HVPuhQv2D7I"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-v0iibsmkxlw",
+      "title": "Scrisoarea I - fragment",
+      "links": [
+        "youtube:V0IiBSMkXlw"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-z1li-wrdei",
+      "title": "Floare albastră",
+      "links": [
+        "youtube:-Z1li_WrdEI"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-rj5c6ihzaw0",
+      "title": "Atât de fragedă",
+      "links": [
+        "youtube:rj5c6IHZaw0"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-y4qj8szqbhm",
+      "title": "Omul din scrisori, povestea unei iubiri - partea III",
+      "links": [
+        "youtube:y4Qj8szQbHM"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-vezenqzzjkc",
+      "title": "Omul din scrisori, povestea unei iubiri - partea II",
+      "links": [
+        "youtube:veZEnqzzJKc"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-i4ozwatmu2y",
+      "title": "Totul va fi diferit - episodul 9",
+      "links": [
+        "youtube:i4OzwAtMU2Y"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-q6yvg45mo6s",
+      "title": "Omul din scrisori, povestea unei iubiri - partea I",
+      "links": [
+        "youtube:Q6Yvg45mO6s"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-zfvsonkxkbm",
+      "title": "Trei surori - episodul 6",
+      "links": [
+        "youtube:ZFvsonkxkbM"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-wcitvcw6oqu",
+      "title": "Poem în lanț",
+      "links": [
+        "youtube:wcITvcw6OqU"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-c65kozf4n4g",
+      "title": "Totul va fi diferit - episodul 8",
+      "links": [
+        "youtube:C65KozF4n4g"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-vtisvxvpqyo",
+      "title": "Cum vă place",
+      "links": [
+        "youtube:VtIsvxVpqYo"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-d2i2svfbrl4",
+      "title": "av Krogstad din Nora sau O casă de păpuși",
+      "links": [
+        "youtube:D2i2SVFBRl4"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-pb2buuhl7f0",
+      "title": "Iluzii",
+      "links": [
+        "youtube:pb2BuuHL7f0"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-dybkftcejx0",
+      "title": "Trei surori",
+      "links": [
+        "youtube:dYBKFTceJX0"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-d-5nguizc7i",
+      "title": "Bacilul lui Koch",
+      "links": [
+        "youtube:D-5nguiZC7I"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ouayain1wo8",
+      "title": "Totul va fi diferit - episodul 7",
+      "links": [
+        "youtube:ouayaIN1Wo8"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-89kykvsxwds",
+      "title": "Julieta - partea I",
+      "links": [
+        "youtube:89KykVsXWDs"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-zeph3-pqqbu",
+      "title": "Unde au dispărut femeile din cărți",
+      "links": [
+        "youtube:zePH3-pQQbU"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-1nwkw-egso0",
+      "title": "Zoe Trahanache în izolare",
+      "links": [
+        "youtube:1nWkw_Egso0"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-d205hiiynog",
+      "title": "Poezii de Ana Blandiana",
+      "links": [
+        "youtube:D205HIiyNOg"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-fhpunev6iqu",
+      "title": "Bufet Mimoza",
+      "links": [
+        "youtube:fhpuNEv6iqU"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-fazkrknpzlq",
+      "title": "Totul va fi diferit, de Mark Schultz - episodul 6",
+      "links": [
+        "youtube:fAZKrkNPZlQ"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-vyhaskinskm",
+      "title": "Cercurile izolării",
+      "links": [
+        "youtube:vyHasKInsKM"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-zxuf-qrgkl0",
+      "title": "Trei surori - episodul 4",
+      "links": [
+        "youtube:zXUF-QRGKL0"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-q0vxts-czmo",
+      "title": "Totul va fi diferit - de Mark Schultz - episodul 5",
+      "links": [
+        "youtube:q0vxtS_Czmo"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-wdixv7gzhnw",
+      "title": "Claudius din Hamlet",
+      "links": [
+        "youtube:wDIxV7GzhNw"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-uy3bhoyrvcc",
+      "title": "Sonete",
+      "links": [
+        "youtube:Uy3bHOYrvcc"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-jfcxsxilmrm",
+      "title": "Jacques Melancolicul din Cum vă place",
+      "links": [
+        "youtube:jfcxsxILmrM"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-rnta9f4clnk",
+      "title": "Parenting/Hamleting",
+      "links": [
+        "youtube:Rnta9F4CLnk"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-abrluxmbwls",
+      "title": "Mărul din grădina Capulet",
+      "links": [
+        "youtube:abrluXMBwls"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-jre2yghetv4",
+      "title": "Sonet 5",
+      "links": [
+        "youtube:jRE2YGHETv4"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-e-qry8ma8t8",
+      "title": "Groparul - adaptare din Hamlet",
+      "links": [
+        "youtube:e-QRY8MA8T8"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-gtv2gdfovx8",
+      "title": "Mercutio din Romeo și Julieta",
+      "links": [
+        "youtube:gTv2GDFoVx8"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-yamnyjgcyba",
+      "title": "Hamlet din Hamlet",
+      "links": [
+        "youtube:YAMNyjGCybA"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-jvmazplrz3s",
+      "title": "Texte din Macbeth și Hamlet",
+      "links": [
+        "youtube:jvMazPLRz3s"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-dnefepnzcmw",
+      "title": "Sonet 75",
+      "links": [
+        "youtube:dNeFEPnzCmw"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-4wbwnlt-wea",
+      "title": "Iago din Othello",
+      "links": [
+        "youtube:4wbWnlt_wEA"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-elw67apg6o0",
+      "title": "Totul va fi diferit - episodul 4",
+      "links": [
+        "youtube:Elw67aPg6o0"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-jh0-u-c2sxi",
+      "title": "Poezii de Paște pentru copii",
+      "links": [
+        "youtube:JH0-u_c2SxI"
+      ],
+      "reason": "Poezii religioase de Paște",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-wmfp3lubwyq",
+      "title": "Totul va fi diferit - episodul 3",
+      "links": [
+        "youtube:Wmfp3LUbWYQ"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-k-wkbthaifk",
+      "title": "Trei surori",
+      "links": [
+        "youtube:k-WkbTHAiFk"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-yb4g4p7wb3i",
+      "title": "Tratament împotriva darului beției",
+      "links": [
+        "youtube:Yb4g4P7WB3I"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ihwub2pacvs",
+      "title": "Totul va fi diferit - episodul 2",
+      "links": [
+        "youtube:ihwuB2pAcvs"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-u4fibdawtlc",
+      "title": "Trei Surori (episodul 2) - adaptare mai mult sau mai puțin liberă dupa Anton Pavlovici Cehov",
+      "links": [
+        "youtube:u4fIbDAWtlc"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ij7phjyw8z4",
+      "title": "Vecinătate",
+      "links": [
+        "youtube:ij7PHjYw8z4"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-n5uvjyvq84k",
+      "title": "Identic natural",
+      "links": [
+        "youtube:n5UvjYVQ84k"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-zcgk8rzng1c",
+      "title": "Mimi Ionescu - Domnule Director",
+      "links": [
+        "youtube:ZCgK8rZNg1c"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-9gaa5vpsmc",
+      "title": "Fragmente din romane polițiste",
+      "links": [
+        "youtube:-9gaA5vPSmc"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-e8ylme9olhg",
+      "title": "Nefericitul logodnic al Aureliei",
+      "links": [
+        "youtube:E8yLmE9Olhg"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-retevscdlw8",
+      "title": "Nopțile sunt peste tot la fel",
+      "links": [
+        "youtube:RETeVSCDlW8"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-yrnxkzfhora",
+      "title": "Eu nu",
+      "links": [
+        "youtube:yRNxKZFhorA"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-mwyhern02jg",
+      "title": "Bătrânul cu câini din \"Familia fără zahăr\"",
+      "links": [
+        "youtube:MWYhern02jg"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-cy72p6-gopk",
+      "title": "Fragmente din romane polițiste",
+      "links": [
+        "youtube:cy72P6_gopk"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-a94huevqx-o",
+      "title": "Trei Surori - adaptare mai mult sau mai puțin liberă dupa Anton Pavlovici Cehov",
+      "links": [
+        "youtube:A94hueVQX_o"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-rofvjqhvkfk",
+      "title": "Mihaela Rădescu (voce) și Lola - Confesiunile unui caine de Peter Mayle.",
+      "links": [
+        "youtube:rofVjqhvKFk"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-v5sugts1q98",
+      "title": "Totul va fi diferit de Mark Schultz",
+      "links": [
+        "youtube:V5SuGTs1Q98"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-leolushozac",
+      "title": "Nervi",
+      "links": [
+        "youtube:lEolUsHOzAc"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-vfkvdegcf-y",
+      "title": "Cenușa de piatră",
+      "links": [
+        "youtube:VFkvDEGcF_Y"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-dglqti5eacm",
+      "title": "Menajera rupe tăcerea",
+      "links": [
+        "youtube:dgLQtI5eAcM"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-2zbduevqhtg",
+      "title": "11 sectembrie",
+      "links": [
+        "youtube:2zbDuevqHTg"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-6xgm-pq9qgc",
+      "title": "Actorul",
+      "links": [
+        "youtube:6xgM_PQ9QGc"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-whr2liozfyu",
+      "title": "O vizită, seara...",
+      "links": [
+        "youtube:whR2LIOZfyU"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-zihyjr7ygto",
+      "title": "Jos cortina",
+      "links": [
+        "youtube:ZIhYJr7YgTo"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-msuj1jp-68",
+      "title": "Ovidiu Niculescu",
+      "links": [
+        "youtube:-mSUJ1jp_68"
+      ],
+      "reason": "Piesă pentru adulți / roman / biografie / pandemie (Teatrul Mic)",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-zfrerobgrq4",
+      "title": "Acad. prof.univ. dr. Ioan Bolovan la Arad",
+      "links": [
+        "youtube:zFreRoBgRQ4"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-yvax4pczwqa",
+      "title": "Ziua Europei la Arad, 9 mai 2024",
+      "links": [
+        "youtube:Yvax4pCZWQA"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-nzrub0gcuss",
+      "title": "Ziua Culturii Naționale 2023",
+      "links": [
+        "youtube:nzrUB0GCuss"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-idwermpviue",
+      "title": "Mărțișor în dar - atelier de creație online",
+      "links": [
+        "youtube:IDWErMpViUE"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-fyvhxq-7ehi",
+      "title": "Dar de Dragobete",
+      "links": [
+        "youtube:fyVHXQ_7EhI"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-apfun655is8",
+      "title": "Special Pop Clasic concert cameral",
+      "links": [
+        "youtube:aPFun655Is8"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-40bngih9jts",
+      "title": "Arad, 15 ianuarie 2022 Ziua Culturii Nationale",
+      "links": [
+        "youtube:40BNgiH9jts"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ib2fz2z4c6w",
+      "title": "Atelier de creație „Farmecul iernii“, partea a doua",
+      "links": [
+        "youtube:ib2fZ2z4c6w"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-jsqfgtb6u8g",
+      "title": "Farmecul iernii - atelier de creație",
+      "links": [
+        "youtube:JSQfGTb6U8g"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ogcg611mz-e",
+      "title": "Românașii - atelier de creație păpuși pe linguri de lemn",
+      "links": [
+        "youtube:oGCG611mz-E"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-zxzppjvno4q",
+      "title": "Mândru că sunt român - atelier de creație",
+      "links": [
+        "youtube:zxZPPjvnO4Q"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-gla6dfxm5ys",
+      "title": "Toamna în pădure - atelier de creație",
+      "links": [
+        "youtube:GLa6dfXm5ys"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-kjnqbagabs4",
+      "title": "Atelier de creație Povestile copilariei",
+      "links": [
+        "youtube:kjnQBAgaBS4"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-gkdfstlplnq",
+      "title": "Papusile toamnei - atelier de creație online",
+      "links": [
+        "youtube:gKDfStlPLnQ"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-enykr-oxcu0",
+      "title": "9 mai 2021 - Ziua Europei",
+      "links": [
+        "youtube:ENykr_oxCU0"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-q-tmuus89o8",
+      "title": "Ziua Culturii Naționale 2021",
+      "links": [
+        "youtube:Q-TmuUs89O8"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-8anvbmbs-t0",
+      "title": "Reverie de Anul Nou",
+      "links": [
+        "youtube:8anVBMBS-t0"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-sgikiei6zga",
+      "title": "Clasic România 2020",
+      "links": [
+        "youtube:SgikIei6zgA"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-2raxck-ldae",
+      "title": "Ziua Națională a României - lecție de istorie",
+      "links": [
+        "youtube:2RAXCK-LDaE"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-hbpufdqvbn4",
+      "title": "20200711 Adagio Rock Cinema Gradiste",
+      "links": [
+        "youtube:hbPUFdQVBN4"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-0le5fobgea",
+      "title": "Muzică și poezie la Muzeul Preparandiei din Arad, 26 iunie 2020",
+      "links": [
+        "youtube:_0lE5FOBGeA"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-r7vfeltfnvy",
+      "title": "Centenarul Trianonului - Arad, 4 iunie 2020",
+      "links": [
+        "youtube:R7VfeltfNVY"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-92tx9vjk6de",
+      "title": "atelier de creatie online casuta verde",
+      "links": [
+        "youtube:92tx9vjK6dE"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-qtdau10wqgc",
+      "title": "Atelier online 1 iunie colier si tablou",
+      "links": [
+        "youtube:qTdAU10wQgc"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-nafkb1hwyd0",
+      "title": "fanfara Skukar din Zece Prăjini la Festivalul Minorităților Naționale de la Arad, ediția 2019",
+      "links": [
+        "youtube:naFKB1hWYD0"
+      ],
+      "reason": "Atelier de creație / concert / eveniment cultural Arad",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-k7qyq1regdc",
+      "title": "Ocolul Pamantului in 80 de povesti, ep.73, Statele Unite",
+      "links": [
+        "youtube:K7QYq1RegDc"
+      ],
+      "reason": "Subiectul este nepotrivit pentru copii (jocuri de noroc, ruletă, pierderea averii și arme).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-d3cs-krmjk8",
+      "title": "Ocolul Pamantului in 80 de povesti, ep.68, Madacascar",
+      "links": [
+        "youtube:d3CS_KRmjK8"
+      ],
+      "reason": "Poveste tradițională din Madagascar („Dinți de crocodil”) cu final tragic și violent în care crocodilul târăște personajele în apă.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-rt3wglxbefm",
+      "title": "Ocolul Pamantului in 80 de povesti, ep.65, Uzbekistan",
+      "links": [
+        "youtube:Rt3WglXBEfM"
+      ],
+      "reason": "Poveste uzbecă („Iskander are coarne”) în care regele își execută succesiv toți frizerii.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-jzcyxq-dwou",
+      "title": "Ocolul Pamantului in 80 de povesti, ep.62, Afganistan",
+      "links": [
+        "youtube:JZcYxQ-dWOU"
+      ],
+      "reason": "Povestea conține teme neadecvate pentru copii sub 10 ani, precum intenții de ucidere și violență (tentativa de a ucide un hoț, lupta fizică, menționarea omorului).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-cipu1qp8k10",
+      "title": "Ocolul Pamantului in 80 de povesti, ep.59, Togo",
+      "links": [
+        "youtube:Cipu1Qp8K10"
+      ],
+      "reason": "Compilație din Togo cu două povești scurte fără limite consistente între verificări; prima („Degetul cel mare”) are sub 180 de secunde și implică tăiere de carne.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-pktx3greet0",
+      "title": "Ocolul Pamantului in 80 de povesti, ep.54, Turcia",
+      "links": [
+        "youtube:pKtx3grEEt0"
+      ],
+      "reason": "Introducere lungă non-narativă (117 s), povestea propriu-zisă („Mâneca din supă”) durând doar 150 de secunde (sub pragul de 180 s).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-7zzjkpxdh-m",
+      "title": "Ocolul Pamantului in 80 de povesti, ep.34, Suedia",
+      "links": [
+        "youtube:7zZjkPxDH_M"
+      ],
+      "reason": "Poveste suedeză („Șoarecele și pisica”) în care pisica își mănâncă prietenul șoricel la final.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-hdph00plvqy",
+      "title": "Ocolul Pamantului in 80 de povesti, ep.30, Egipt",
+      "links": [
+        "youtube:hDph00pLvqY"
+      ],
+      "reason": "Poveste egipteană („Ochii Adevărului”) cu teme de orbire cu cuțitul și pedeapsă de 500 de lovituri de bici, nepotrivită pentru 0–10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-sotjusyplcm",
+      "title": "Ocolul Pamantului in 80 de povesti, ep.20, Mexic",
+      "links": [
+        "youtube:sOtJuSyPLcM"
+      ],
+      "reason": "Poveste mexicană („Cei doi puișori”) în care vulpea reușește la final să prindă și să mănânce puișorul.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-2qplhwtqhmc",
+      "title": "Ocolul Pamantului in 80 de povesti, ep.7 Sri Lanka",
+      "links": [
+        "youtube:2qplhwtQhmc"
+      ],
+      "reason": "Poveștile cu prostovani (oameni proști) care sunt batjocoriți, „muriți” sau supuși unor farse violente, alături de limbajul ușor neadecvat, nu sunt potrivite pentru segmentul de vârstă 0-10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-hjivlyoomfm",
+      "title": "Ocolul Pamantului in 80 de povesti. Episodul 1. O poveste populara din Armenia.",
+      "links": [
+        "youtube:HJiVLyOoMfM"
+      ],
+      "reason": "Variantă a poveștii „Soacra cu trei nurori” centrată pe certuri între soacră, nurori și împărțirea averii, nepotrivită pentru copii.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-9bgzgjio6cu",
+      "title": "Ocolul Pamantului in 80 depovesti, ep.80, Lituania",
+      "links": [
+        "youtube:9bGzGJIo6cU"
+      ],
+      "reason": "Legendă lituaniană („Căsătoria sirenei”) cu deznodământ tragic în care pescarul este ucis de fulgerul zeului.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-2iqlbg0-kgs",
+      "title": "Crina Matei Folclor din satele de pe Burdea",
+      "links": [
+        "youtube:2iQlbG0-kgs"
+      ],
+      "reason": "Poezia/Balada religioasă prezentată în videoclip este de natură strict religioasă (conține referințe teologice despre Sfântul Petru și raiul creștin), ceea ce încalcă regulile de eligibilitate referitoare la subiecte profund religioase.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-x2c1mk6mpx0",
+      "title": "Ion Luca Caragiale - MOMENTE ȘI SCHIȚE",
+      "links": [
+        "youtube:x2c1MK6mpx0"
+      ],
+      "reason": "Conținutul audio este o lectură a unei schițe satirice pentru adulți de I.L. Caragiale, care conține teme de corupție, mită și intrigă politică, nefiind potrivită pentru publicul sub 10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ecqtdbc-fo4",
+      "title": "Ana Maria Ivan – Povestea norocoasei Ruth de Ruth Behar",
+      "links": [
+        "youtube:EcQtDbC-fO4"
+      ],
+      "reason": "Fragment serializat incomplet din romanul „Povestea norocoasei Ruth”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-4-wnwlnesek",
+      "title": "Actrita Crina Matei va citi astăzi din cartea \"Tezaurul cu povești\" - Cenusareasa - Partea aII-a.",
+      "links": [
+        "youtube:4-wNWlnesEk"
+      ],
+      "reason": "Doar partea a II-a din „Cenușăreasa” (începe la mijlocul basmului, fără prima parte).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-akpcyzxzpgq",
+      "title": "Irina Cărămizaru – Lămâi, cărți și prieteni de Jo Cotterill",
+      "links": [
+        "youtube:aKPCyZxzPGQ"
+      ],
+      "reason": "Conținutul este un fragment dintr-un roman pentru tineret, cu tematici complexe și interogări introspective care nu sunt potrivite pentru categoria de vârstă 0-10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-uw7g2x4p72s",
+      "title": "Sorin Aurel Sandu – Ethan, cel care am fost de Ali Standish",
+      "links": [
+        "youtube:uW7g2X4P72s"
+      ],
+      "reason": "Literatura pentru adolescenți (young adult) cu tematică psihologică complexă (dificultăți școlare, neliniști, dinamici de relații disfuncționale, suspiciuni), nepotrivită pentru categoria de vârstă 0-10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-jvvpa-edktu",
+      "title": "Cătălin Frăsinescu – Câinele care a salvat lumea de Ross Welford",
+      "links": [
+        "youtube:jVVPA_eDkTU"
+      ],
+      "reason": "Fragment serializat incomplet din romanul „Câinele care a salvat lumea”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-3pzgi9fv2ea",
+      "title": "Ana Maria Ivan – Povestea norocoasei Ruth de Ruth Behar",
+      "links": [
+        "youtube:3PZGI9Fv2eA"
+      ],
+      "reason": "Fragment serializat incomplet din romanul „Povestea norocoasei Ruth”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-mqcbnxdcljy",
+      "title": "Irina Cărămizaru – Lămâi, cărți și prieteni de Jo Cotterill",
+      "links": [
+        "youtube:MqCbNxDclJY"
+      ],
+      "reason": "Fragment serializat incomplet din romanul „Lămâi, cărți și prieteni”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-q2tclg-xbj4",
+      "title": "Sorin Aurel Sandu – Ethan, cel care am fost de Ali Standish",
+      "links": [
+        "youtube:q2TcLg-xBj4"
+      ],
+      "reason": "Conținutul audio descrie un fragment dintr-un roman pentru tineret (YA) care abordează teme precum răpirea unui minor și amenințări cu moartea, elemente care nu sunt adecvate pentru segmentul de vârstă 0-10 ani solicitat.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-cxmtpjampii",
+      "title": "Cătălin Frăsinescu – Câinele care a salvat lumea de Ross Welford",
+      "links": [
+        "youtube:cxMtPjAMPiI"
+      ],
+      "reason": "Conținutul video reprezintă lectura unui fragment dintr-un roman (Câinele care a salvat lumea) care include teme precum sacrificarea în masă a câinilor, eutanasierea și un plan cu caracter neliniștitor pentru un copil sub 10 ani. De asemenea, fragmentul este incomplet și se termină printr-o invitație către ascultător de a citi singur cartea, ceea ce încalcă regula fragmentelor incomplete.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-blntiutr56a",
+      "title": "Crina Matei – Călătorie în timp în compania unui hamster de Ross Welford",
+      "links": [
+        "youtube:BLNtIUTr56A"
+      ],
+      "reason": "Fragment serializat incomplet din romanul „Călătorie în timp în compania unui hamster”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-qkmz-gzib9g",
+      "title": "Sorin Aurel Sandu – Ethan, cel care am fost de Ali Standish",
+      "links": [
+        "youtube:QkmZ_Gzib9g"
+      ],
+      "reason": "Subiectul nu este adecvat pentru copii sub 10 ani, incluzând teme de suferință emoțională, gelozie și despărțire dintr-un roman pentru tineret.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-yqxmbd6brhs",
+      "title": "Cătălin Frăsinescu – Câinele care a salvat lumea de Ross Welford",
+      "links": [
+        "youtube:yqxMbd6Brhs"
+      ],
+      "reason": "Fragment serializat incomplet din romanul „Câinele care a salvat lumea”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-gmknwjvwdja",
+      "title": "Crina Matei – Călătorie în timp în compania unui hamster de Ross Welford",
+      "links": [
+        "youtube:GmknWJvwdJA"
+      ],
+      "reason": "Fragment serializat incomplet din romanul „Călătorie în timp în compania unui hamster”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ppjdo6icfac",
+      "title": "Irina Cărămizaru – Lămâi, cărți și prieteni de Jo Cotterill",
+      "links": [
+        "youtube:PPJDO6iCfAc"
+      ],
+      "reason": "Conținutul audio conține teme neadecvate pentru categoria de vârstă 0-10 ani, precum depresia severă a mamei și menționarea unui suicid/accident, care nu sunt potrivite pentru micii cititori.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-omc0bapdhyw",
+      "title": "Sorin Aurel Sandu – Ethan, cel care am fost de Ali Standish",
+      "links": [
+        "youtube:omC0Bapdhyw"
+      ],
+      "reason": "Fragmentul prezentat este un extras dintr-un roman pentru tineret (YA) care conține teme neadecvate pentru categoria de vârstă 0-10 ani (de exemplu, referințe la certuri între adolescenți, bătăi, probleme școlare și dinamică sentimentală). De asemenea, este un fragment narativ incomplet dintr-o carte (serialized), nefiind o poveste de sine stătătoare.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-px0hjqxt7ca",
+      "title": "Cristi Neacșu: \"Șapte lucruri importante\", de Shelly Pearsal",
+      "links": [
+        "youtube:px0hjqXT7cA"
+      ],
+      "reason": "Video-ul este un fragment dintr-un roman, nu o poveste de sine stătătoare, și prezintă o prezentare/interviu cu actorul, nu o lectură completă de basm sau poveste pentru copii sub 10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-2n3uxdjkguy",
+      "title": "Cătălin Frăsinescu – Câinele care a salvat lumea de Ross Welford",
+      "links": [
+        "youtube:2N3UxdJkgUY"
+      ],
+      "reason": "Conținutul este o fragmentare dintr-un roman, nu o poveste de sine stătătoare, și include teme despre pandemie, viruși și decizii guvernamentale, care nu sunt potrivite pentru segmentul de vârstă 0-10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-hkmvoxlgkda",
+      "title": "Ana Maria Ivan – Povestea norocoasei Ruth de Ruth Behar",
+      "links": [
+        "youtube:HKmvoxlgKDA"
+      ],
+      "reason": "Fragment serializat incomplet din romanul „Povestea norocoasei Ruth”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-9z81v8jytvo",
+      "title": "Crina Matei – Călătorie în timp în compania unui hamster de Ross Welford",
+      "links": [
+        "youtube:9z81V8jYtvo"
+      ],
+      "reason": "Fragment serializat incomplet din romanul „Călătorie în timp în compania unui hamster”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-zo-hqqxcyka",
+      "title": "Irina Cărămizaru – Lămâi, cărți și prieteni de Jo Cotterill",
+      "links": [
+        "youtube:zo_hQQxCYKA"
+      ],
+      "reason": "Acest material reprezintă lectura unui fragment dintr-un roman contemporan adresat adolescenților, care abordează teme precum doliul, relațiile familiale dificile și depresia, nefiind o poveste potrivită pentru categoria de vârstă 0-10 ani conform criteriilor de selecție.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-2rpn5ltaym0",
+      "title": "Sorin Aurel Sandu – Ethan, cel care am fost de Ali Standish",
+      "links": [
+        "youtube:2rPn5Ltaym0"
+      ],
+      "reason": "Conținutul audio este o lectură fragmentară dintr-un roman pentru tineri, presărată cu comentarii personale ale interpretului, care nu constituie o poveste completă și adecvată pentru copii sub 10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ydsv2x3ldis",
+      "title": "Cristian Neacșu – Șapte lucruri importante de Shelly Pearsal",
+      "links": [
+        "youtube:ydsv2x3Ldis"
+      ],
+      "reason": "Acest videoclip reprezintă o prezentare și o recomandare a unei cărți (recenzie literară/discuție), nu o lectură integrală a unei povești pentru copii. Conține teme neadecvate pentru categoria de vârstă 0-10 ani, precum sinuciderea și traumele emoționale asociate morții unui părinte.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-jlxbvkdbbys",
+      "title": "Cătălin Frăsinescu – Câinele care a salvat lumea de Ross Welford",
+      "links": [
+        "youtube:JlxBVKDBbys"
+      ],
+      "reason": "Fragment promoțional incomplet din „Câinele care a salvat lumea”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-v9hmplbsk0k",
+      "title": "Crina Matei – Călătorie în timp în compania unui hamster de Ross Welford",
+      "links": [
+        "youtube:v9hMPlbSk0k"
+      ],
+      "reason": "Fragment serializat incomplet din romanul „Călătorie în timp în compania unui hamster”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-2xzba3snni",
+      "title": "Irina Cărămizaru – Lămâi, cărți și prieteni de Jo Cotterill",
+      "links": [
+        "youtube:_2xzbA3sNnI"
+      ],
+      "reason": "Fragment serializat incomplet din romanul „Lămâi, cărți și prieteni”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-fcfq7o0pg40",
+      "title": "Ethan, cel care am fost de Ali Standish - capitolul \"Mister\"",
+      "links": [
+        "youtube:fcfq7O0PG40"
+      ],
+      "reason": "Conținutul audio conține teme neadecvate pentru categoria de vârstă 0-10 ani (suicid, traumă, vinovăție post-traumatică), fiind un fragment dintr-un roman pentru adolescenți.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-eqipsnz7ggi",
+      "title": "Cristian Neacșu – Șapte lucruri importante de Shelly Pearsal",
+      "links": [
+        "youtube:EQipsNz7ggI"
+      ],
+      "reason": "Subiectul cărții (Arthur trimis la școala de corecție pentru delincvență juvenilă) se încadrează la literatură/teme care nu sunt potrivite pentru categoria de vârstă 0-10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-rwxdhoqzo",
+      "title": "\"Câinele care a salvat lumea\" de Ross Welford.",
+      "links": [
+        "youtube:-_RWXDHOqzo"
+      ],
+      "reason": "Fragment serializat incomplet din romanul „Câinele care a salvat lumea”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-dgnplom314e",
+      "title": "Sorin Aurel Sandu – Piciul de Alphonse Daudet",
+      "links": [
+        "youtube:dGnPLOM314E"
+      ],
+      "reason": "Fragment serializat incomplet din romanul „Piciul”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ezku0fjmgtq",
+      "title": "Sorin Aurel Sandu – Piciul de Alphonse Daudet",
+      "links": [
+        "youtube:eZkU0fjMGTQ"
+      ],
+      "reason": "Fragment serializat incomplet din romanul „Piciul”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-itczbnyvpai",
+      "title": "Bogata ruda saraca de Venerus Popa",
+      "links": [
+        "youtube:itCzbnYVPAI"
+      ],
+      "reason": "Acest material este o lectură/interpretare a unui text cu tematică socială și politică, inadecvată pentru copiii sub 10 ani din cauza subiectelor complexe, a limbajului ironic/satiric și a referințelor la dictatură, boală și probleme sociale care nu constituie o poveste pentru copii.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-na7nlumsrem",
+      "title": "Mituri și legende din Olimp de Anna Milbourne și Louie Stowell",
+      "links": [
+        "youtube:Na7NlUMSreM"
+      ],
+      "reason": "Fragment neterminat din „Mituri și legende din Olimp” („Cum au apărut anotimpurile”).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-9mctcsp9p2g",
+      "title": "Piciul de Alphonse Daudet",
+      "links": [
+        "youtube:9mCtCsP9P2g"
+      ],
+      "reason": "Fragmentul conține pasaje despre suferința profundă, ruina familiei și o abordare melancolică, specifică literaturii pentru adulți sau adolescenți, care nu este adecvată copiilor mici (sub 10 ani).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-1xyghmlsefa",
+      "title": "Momente și schițe (Bubico), de Ion Luca Caragiale",
+      "links": [
+        "youtube:1xYgHmLSEfA"
+      ],
+      "reason": "Lectură promoțională incompletă („Bubico”): actorul se oprește înainte de final și invită copiii să citească singuri restul nuvelei.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-wntralw8648",
+      "title": "Mituri și legende din Olimp, de Anna Milbourne și Louie Stowell",
+      "links": [
+        "youtube:WNTRAlw8648"
+      ],
+      "reason": "Fragment neterminat din „Mituri și legende din Olimp” care se oprește înainte de deschiderea cutiei Pandorei.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-pcsyb7fsm8a",
+      "title": "Amintiri din copilărie, de Ion Creangă",
+      "links": [
+        "youtube:pcsyb7FSM8A"
+      ],
+      "reason": "Lectură incompletă din „Amintiri din copilărie” („La cireșe”): actorul se oprește înainte de final („Restul scrie în carte și vă rog să continuați voi”).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-gt7pzvjyhmc",
+      "title": "Țânțarul și albina, de Ion Lucian",
+      "links": [
+        "youtube:GT7pzVJyhMc"
+      ],
+      "reason": "Fabulă scurtă („Țânțarul și albina”): textul recitat durează doar 159 de secunde (sub 180 s).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-kaf5ysxfbfk",
+      "title": "Vântul prin sălcii, de Kenneth Grahame",
+      "links": [
+        "youtube:KAF5YsXFBfk"
+      ],
+      "reason": "Fragment neterminat din romanul „Vântul prin sălcii”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-2vuiz3o3uq0",
+      "title": "Momente și schițe, de Ion Luca Caragiale",
+      "links": [
+        "youtube:2Vuiz3o3Uq0"
+      ],
+      "reason": "Acest fragment face parte din opera lui I.L. Caragiale, care tratează teme satirice și sociale, nefiind potrivită pentru copii sub 10 ani (conține intrigi despre înșelăciuni, scrisori fictive și adulter).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-82i5jji7z00",
+      "title": "Leul și omul, de I.A. Krîlov",
+      "links": [
+        "youtube:82i5jji7z00"
+      ],
+      "reason": "Fabulă scurtă („Leul și omul”): textul recitat durează doar 176 de secunde (sub 180 s) și se încheie cu uciderea leului în plasă.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-gxolbd1zl8a",
+      "title": "Ce zic oamenii de mine, după Anton Pann",
+      "links": [
+        "youtube:gxOlBd1zL8A"
+      ],
+      "reason": "Acest material nu este o poveste pentru copii sub 10 ani; este o fabulă filozofică pentru adulți despre critică socială și defăimare, prezentată în cadrul unui clip de tip interviu/promo.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-6cgvtpavzdm",
+      "title": "Mituri și legende din Olimp, de Anna Milbourne și Louie Stowell",
+      "links": [
+        "youtube:6cGVTPaVZDM"
+      ],
+      "reason": "Fragment neterminat din volumul „Mituri și legende din Olimp” (se întrerupe pentru continuare data viitoare).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-5pa9pj8ualu",
+      "title": "Amintiri din copilărie, de Ion Creangă",
+      "links": [
+        "youtube:5pA9PJ8UAlU"
+      ],
+      "reason": "Fragment neterminat din „Amintiri din copilărie”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-j5j1gyhbdlw",
+      "title": "Vântul prin sălcii, de Kenneth Grahame",
+      "links": [
+        "youtube:J5j1GYHbdlw"
+      ],
+      "reason": "Fragment neterminat din romanul „Vântul prin sălcii”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-fzo1nq0x-ae",
+      "title": "Momente și schițe, de Ion Luca Caragiale",
+      "links": [
+        "youtube:FzO1NQ0X_aE"
+      ],
+      "reason": "Lectură promoțională incompletă („D-l Goe”): se întrerupe înainte de deznodământ cu îndemnul de a citi cartea.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-2jfhunvqid0",
+      "title": "\"Vestita invazie a urșilor în Sicilia\" - Dino Buzzati",
+      "links": [
+        "youtube:2jfHUnVQID0"
+      ],
+      "reason": "Fragment promoțional incomplet din „Vestita invazie a urșilor în Sicilia”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-knpmdz6carg",
+      "title": "Călătorul și stejarul, după Anton Pann",
+      "links": [
+        "youtube:KnPmDz6CaRg"
+      ],
+      "reason": "Fabulă scurtă („Călătorul și stejarul”): textul recitat propriu-zis durează doar 155 de secunde (sub 180 s).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-zqotndb9fve",
+      "title": "Mituri și legende din Olimp, de Anna Milbourne și Louie Stowell",
+      "links": [
+        "youtube:ZqotNDB9fVE"
+      ],
+      "reason": "Fragment neterminat din „Mituri și legende din Olimp” (Uranus, Cronos și Zeus).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-nxpv0y-hj2u",
+      "title": "Frumoasa și bestia (din Tezaurul cu povești)",
+      "links": [
+        "youtube:nXpv0y-hJ2U"
+      ],
+      "reason": "Lectură parțială din „Frumoasa și Bestia” care se oprește după prima seară la castel, fără deznodământ.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-54ohvq7ngz4",
+      "title": "Amintiri din copilărie, de Ion Creangă",
+      "links": [
+        "youtube:54oHvQ7ngz4"
+      ],
+      "reason": "Fragment neterminat din „Amintiri din copilărie”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-wlxm-ps49ta",
+      "title": "Vântul prin sălcii, de Kenneth Grahame",
+      "links": [
+        "youtube:wLXm-PS49TA"
+      ],
+      "reason": "Fragment neterminat din romanul „Vântul prin sălcii”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-tuu5q-7lf24",
+      "title": "Momente și schițe, de Ion Luca Caragiale",
+      "links": [
+        "youtube:tUu5q_7Lf24"
+      ],
+      "reason": "Acest material nu este o poveste pentru copii, ci o lectură a unei schițe umoristice de Caragiale, cu tematică socială/politică a vremii, nepotrivită pentru grupa de vârstă 0-10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-0gdormlo1fq",
+      "title": "Mituri și legende din Olimp, de Anna Milbourne și Louie Stowel",
+      "links": [
+        "youtube:0gdoRMLO1FQ"
+      ],
+      "reason": "Fragment neterminat și promoțional din „Mituri și legende din Olimp”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-veg3wxhnhpi",
+      "title": "Amintiri din copilărie, de Ion Creangă",
+      "links": [
+        "youtube:VEG3WxHnHPI"
+      ],
+      "reason": "Fragment parțial din episodul „La scăldat” („Amintiri din copilărie”).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-xucin7luixs",
+      "title": "Vântul prin sălcii, de Kenneth Grahame",
+      "links": [
+        "youtube:xucIn7LuIxs"
+      ],
+      "reason": "Fragment neterminat din romanul „Vântul prin sălcii”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-avghptjbbxs",
+      "title": "\"Puncte de vedere\" de Ion Lucian",
+      "links": [
+        "youtube:AvGHpTJBbxs"
+      ],
+      "reason": "Fabulă scurtă („Puncte de vedere”): recitarea durează doar 156 de secunde după salutul introductiv (sub 180 s).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-dxbxztdjz2y",
+      "title": "Lecturi din carantină: \"În jurul unui divorț\" - George Topîrceanu",
+      "links": [
+        "youtube:DxbXzTdJz2Y"
+      ],
+      "reason": "Tema adultă (divorț, adulter, viața conjugală nefericită) este inadecvată pentru copii sub 10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-r4yjbnre5je",
+      "title": "\"Prieteșugul câinesc\", de Ivan Andreievici Kralov",
+      "links": [
+        "youtube:r4YJBNRE5jE"
+      ],
+      "reason": "Subiectul fabulei include teme legate de trădare, infidelitate, sărăcie extremă și suferință, fiind un ton și un conținut nepotrivit pentru copiii sub 10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-loymnlh8snk",
+      "title": "\"Cin’ s-a fript cu ciorbă\" de George Topârceanu",
+      "links": [
+        "youtube:LOyMnLh8Snk"
+      ],
+      "reason": "Fabulă scurtă („Cin’ s-a fript cu ciorbă”): textul recitat durează doar cca 111 secunde (sub pragul de 180 s) și are subiect de gelozie conjugală adultă.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-q8jue-rr-78",
+      "title": "Maimuțoiul și Motanul de La Fontaine",
+      "links": [
+        "youtube:q8juE-rR_78"
+      ],
+      "reason": "Fabulă scurtă („Maimuțoiul și Motanul”): textul durează doar 158 de secunde fără comentariul de final (sub 180 s).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-7vtfwseukyq",
+      "title": "Vulpea și Veverița de La Fontaine",
+      "links": [
+        "youtube:7vtFWSeUkyQ"
+      ],
+      "reason": "Fabulă scurtă („Vulpea și Veverița”): textul recitat durează doar 168 de secunde (sub 180 s).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-nrj5zdptbx0",
+      "title": "Omul cel rău + Broasca țestoasă și melcul",
+      "links": [
+        "youtube:nrj5zDpTBX0"
+      ],
+      "reason": "Două povești în același videoclip de 430 s fără limite de timp consistente între verificările audio.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ejf8cpygwcc",
+      "title": "Pilipca feciorașul - basm popular bielorus",
+      "links": [
+        "youtube:EJF8cPygwcc"
+      ],
+      "reason": "Basmul („Pilipca feciorașul”) conține scene de violență explicită (încercarea de coacere în cuptor și uciderea vrăjitoarei cu toporul), nepotrivite pentru vârsta 0–10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-acw1r6zkmbe",
+      "title": "Cartea junglei (partea a III-a)",
+      "links": [
+        "youtube:AcW1r6ZkMbE"
+      ],
+      "reason": "Episod serializat incomplet („Cartea junglei, partea a III-a”) care se încheie cu „Va urma”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-hkqtzbrpjyw",
+      "title": "Fabule de La Fontaine",
+      "links": [
+        "youtube:HkQTzbRPjyw"
+      ],
+      "reason": "Trei fabule scurte în 553 s („Greierele și furnica”, „Corbul și vulpea”, „Lupul și mielul”) cu durate individuale sub 180 de secunde și limite neconfirmate consistent.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-eulofppbmp0",
+      "title": "Poezii de ici de colo cu Andi Brânduș",
+      "links": [
+        "youtube:eULofPPBMp0"
+      ],
+      "reason": "Conținutul este de natură poetică și filosofică, cu teme abstracte (precum viața, timpul, moartea, trecerea anilor) care nu reprezintă o poveste, un basm sau o fabulă potrivită pentru categoria de vârstă 0-10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-suiyaqbah2s",
+      "title": "Cartea Junglei partea II",
+      "links": [
+        "youtube:suiYaqBaH2s"
+      ],
+      "reason": "Episod serializat incomplet („Cartea junglei, partea II”) care se încheie cu „Va urma”.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-xlrjedj6qjo",
+      "title": "Cartea junglei (partea I)",
+      "links": [
+        "youtube:xlrJEdJ6QJo"
+      ],
+      "reason": "Episod serializat incomplet („Cartea junglei, partea I”) care se încheie cu „Va urma”, fără deznodământ în catalog.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-xlwvy1hyw0c",
+      "title": "Bunicuța cu nepoțica",
+      "links": [
+        "youtube:XLWVY1HYw0c"
+      ],
+      "reason": "Recital de două texte scurte („Greierele și luna” și „Tatăl meu și libelula lui”) urmate de atelier creativ; fiecare segment are sub 180 de secunde.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-u0yyqf4s0xy",
+      "title": "Basme-licurici de Adrian Munteanu",
+      "links": [
+        "youtube:u0YYQF4S0XY"
+      ],
+      "reason": "Două miniaturi scurte („Culoarea” și „Semințele”) în același videoclip de 353 de secunde fără marcaje de capitol consistente între verificări (sub 180 s pe segment).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-n-0acnycoxs",
+      "title": "Un duel de George Topârceanu",
+      "links": [
+        "youtube:n_0acnYcOXs"
+      ],
+      "reason": "Textul conține un duel, o confruntare violentă (chiar dacă este satirică și despre cocoși), ceea ce nu este recomandat pentru segmentul de vârstă 0-10 ani conform regulilor Povesteca.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-4apmogelo9c",
+      "title": "Prințul roșcat sau băiatul fără nume",
+      "links": [
+        "youtube:4apmogeLo9c"
+      ],
+      "reason": "Scurt moment teatral neterminat („Prințul roșcat sau băiatul fără nume”) care se oprește brusc fără deznodământ clar.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-zrm4kukq0zc",
+      "title": "Asterix Galul - episodul 1",
+      "links": [
+        "youtube:ZrM4KUKQ0Zc"
+      ],
+      "reason": "Primul episod neterminat dintr-o bandă desenată serializată („Asterix Galul”) cu teme de război și spionaj.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ckrid9qohus",
+      "title": "Max si Moritz - Pozna 1",
+      "links": [
+        "youtube:CkRid9qOHUs"
+      ],
+      "reason": "Episod din ciclul „Max și Moritz” (Pozna 1: prinderea și spânzurarea găinilor în pom), nepotrivit pentru catalogul 0–10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-g0fqp9vo68k",
+      "title": "Max si Moritz - Pozna 2",
+      "links": [
+        "youtube:G0fQp9VO68k"
+      ],
+      "reason": "Episod serializat din „Max și Moritz” (Pozna 2, furtul puilor prăjiți și bătaia câinelui) fără autonomie narativă pentru 0–10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-sqdspmb4kpy",
+      "title": "Max si Moritz - Pozna 3",
+      "links": [
+        "youtube:SqdspmB4KPY"
+      ],
+      "reason": "Episod serializat din „Max și Moritz” cu titlu schimbat la încărcare (conține Pozna 4: praf de pușcă în pipa profesorului, urmată de un deznodământ tragic al ciclului).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-53dlehds2na",
+      "title": "Max si Moritz - Pozna 4",
+      "links": [
+        "youtube:53DLEhDs2nA"
+      ],
+      "reason": "Episod serializat din „Max și Moritz” cu titlu schimbat la încărcare (Pozna 3: tăierea podului croitorului) și continuare deschisă.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-v-7jvyv4d1o",
+      "title": "Max și Moritz – “Plici și Plum” de Wilhelm Busch - episodul 5",
+      "links": [
+        "youtube:V_7Jvyv4d1o"
+      ],
+      "reason": "Episod serializat („Pozna 5” din ciclul „Max și Moritz”) parte dintr-o serie de farse cu deznodământ mortal.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ksl3hkqn29u",
+      "title": "Poeme pentru cei mici",
+      "links": [
+        "youtube:KsL3HkQN29U"
+      ],
+      "reason": "Compilație de trei poezii scurte („Cățelușul șchiop”, „Balada unui greier mic”, „Zdreanță”), fiecare având sub 180 de secunde.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-eouz0l-iccy",
+      "title": "Poeme pentru cei mici",
+      "links": [
+        "youtube:eOUz0l_IccY"
+      ],
+      "reason": "Două poezii scurte în același videoclip de 220 s, iar lectura celei de-a doua se întrerupe brusc înainte de final.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-uxmdxnliv-u",
+      "title": "Oana Albu - Despre copilarie - colaj de poezie",
+      "links": [
+        "youtube:UxmDXnlIv_U"
+      ],
+      "reason": "Conținutul este de natură poetică și introspectivă, tratând teme complexe despre viață și amintiri, nefiind o poveste pentru copii sub 10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-4csiv-djvja",
+      "title": "Poezii pentru copii de Mihai Eminescu",
+      "links": [
+        "youtube:4cSIV-DJvJA"
+      ],
+      "reason": "Compilație de cinci poezii scurte de Mihai Eminescu, fiecare sub 100 de secunde.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-na43haxp31q",
+      "title": "Poezii de Elena Farago",
+      "links": [
+        "youtube:NA43HAXP31Q"
+      ],
+      "reason": "Compilație de șapte poezii scurte de Elena Farago, fiecare având între 40 și 116 secunde (sub pragul de 180 de secunde).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-67l-3oweggk",
+      "title": "Dă-dămult…Mai dă dămult",
+      "links": [
+        "youtube:67l_3Oweggk"
+      ],
+      "reason": "Poveștile lui Ion Luca Caragiale, precum acest text, conțin adesea limbaj licențios, referiri la adulter și situații de viață care nu sunt potrivite pentru copii sub 10 ani. Deși prezentat ca o interpretare dramatică, limbajul utilizat este destinat publicului adult.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-eglg1g33yfe",
+      "title": "Romeo și Julieta povestit copiilor",
+      "links": [
+        "youtube:eGLg1g33yfE"
+      ],
+      "reason": "Subiectul este o tragedie despre sinucidere, omor și moarte, nepotrivită pentru copii de până la 10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-9kqvseohdy8",
+      "title": "Asterix Galul - episodul 2",
+      "links": [
+        "youtube:9KqvSEOhdY8"
+      ],
+      "reason": "Episod neterminat („Asterix Galul - episodul 2”) care se întrerupe brusc în timpul confruntării romane, cu teme de spionaj și tortură.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-srrdveawnma",
+      "title": "Cinci pisici, Inimă de câine, Iscoada, Menire, Paza bună, Steaua-n iarbă",
+      "links": [
+        "youtube:SRrdVeAWNMA"
+      ],
+      "reason": "Conținutul include teme adulte și un ton nepotrivit pentru copii (referințe la viciile umane, trădarea animalelor, contextul social dur).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-qln2-o-hfuw",
+      "title": "Max si Moritz - Pozna 7 de Wilhelm Busch",
+      "links": [
+        "youtube:Qln2-o-hFuw"
+      ],
+      "reason": "Episodul final din „Max și Moritz” (Pozna 7), în care copiii sunt măcinați la moară și mâncați de rațe, inadecvat pentru copii.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-dino48p6f0u",
+      "title": "Shakespeare povestit copiilor",
+      "links": [
+        "youtube:DInO48P6f0U"
+      ],
+      "reason": "Video-ul este o biografie educativă despre viața și opera lui William Shakespeare, nu o poveste sau basm pentru copii sub 10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-tqfoih-uvjy",
+      "title": "Bătălia Miturilor - episodul 1",
+      "links": [
+        "youtube:tQFoiH-uvjY"
+      ],
+      "reason": "Video-ul este o emisiune tip talk-show/interviu cu teme pentru adulți (discuții despre crime, conspirații politice și accize), nefiind potrivită pentru copii sub 10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-sf-3hyp9dxs",
+      "title": "Ziua Națională a Literaturii - Citim povești pentru voi, Arad 2022, partea a II-a",
+      "links": [
+        "youtube:SF_3hyP9dxs"
+      ],
+      "reason": "Lectură realizată de primarul municipiului Arad (nu de un actor), cu durata propriu-zisă a poveștii de cca 169 de secunde (sub pragul de 180 s).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-6bfjnhb9mjm",
+      "title": "Crăiasa zăpezii - teatru de păpuși",
+      "links": [
+        "youtube:6BFJnhB9mjM"
+      ],
+      "reason": "Încărcare duplicat pe același canal a spectacolului „Crăiasa Zăpezii” (păstrată versiunea AC2_a4UiuVU).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-mc3rttdlh2a",
+      "title": "Coliba Iepurasului - teatru de păpuși",
+      "links": [
+        "youtube:MC3RtTDlh2A"
+      ],
+      "reason": "Încărcare duplicat pe același canal a spectacolului „Coliba Iepurașului” (păstrată versiunea cu autorul creditat lKhIw95BaV8).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-t-z0yoegmcc",
+      "title": "Teatru de păpuși Ursul păcălit de vulpre",
+      "links": [
+        "youtube:T_z0yOEGMCc"
+      ],
+      "reason": "Încărcare duplicat pe același canal a spectacolului „Ursul păcălit de vulpe” (păstrată versiunea mai complet descrisă NOyOzYR0V20).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-gau4jkbirme",
+      "title": "Colindăm, iar colindăm - Partea a II-a",
+      "links": [
+        "youtube:GAu4JkbiRmE"
+      ],
+      "reason": "Conținutul este de natură religioasă, constând exclusiv din colinde (cântece religioase creștine despre Nașterea Domnului), ceea ce contravine criteriului 2 privind subiectele religioase.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-bm1a1ic3wva",
+      "title": "Vis de iarnă",
+      "links": [
+        "youtube:bm1A1Ic3WVA"
+      ],
+      "reason": "Video-ul este un concert de muzică (folk și colinde), nu o poveste sau o narațiune.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-nbiw7m0uzd8",
+      "title": "Povești în prag de iarnă",
+      "links": [
+        "youtube:NbiW7m0UZD8"
+      ],
+      "reason": "Video-ul este un spectacol muzical (concert) de colinde și cântece de iarnă, nu o poveste sau dramatizare potrivită pentru copii conform regulilor.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-zn45uuco3qq",
+      "title": "Colindăm, iar colindăm",
+      "links": [
+        "youtube:Zn45uUco3qQ"
+      ],
+      "reason": "Video-ul este un concert religios de colinde, nu o poveste sau un basm pentru copii, încălcând criteriul referitor la subiecte religioase.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-nrwft1muqbc",
+      "title": "Vis de iarnă",
+      "links": [
+        "youtube:nrWFT1MUqBc"
+      ],
+      "reason": "Acest video reprezintă un spectacol muzical live cu o trupă (Nova Band), conținând discuții introductive, prezentări de piese muzicale și interpretări vocale cu acompaniament instrumental. Nu este un basm, o poveste, o fabulă sau un teatru radiofonic narat pentru copii, ci un eveniment artistic/concert.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-eubqs-ttvdm",
+      "title": "WhatsApp Video 2021 04 03 at 15 33 04",
+      "links": [
+        "youtube:EubQS-TtvdM"
+      ],
+      "reason": "Conținutul este de natură teologică/religioasă profundă (memoriile lui Ioan Ianolide despre închisorile comuniste și credința creștină), fiind neadecvat pentru publicul țintă de până la 10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-03fio6qk7su",
+      "title": "Săptămâna scriitorilor români",
+      "links": [
+        "youtube:03fIo6qk7sU"
+      ],
+      "reason": "Subiectul este profund religios și de natură teologică/eseistică (fragmente din Jurnalul Fericirii de N. Steinhardt), nepotrivit pentru copii sub 10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-ou-kifafbag",
+      "title": "\"Săptămâna autorilor români\"",
+      "links": [
+        "youtube:Ou-KifAFBAg"
+      ],
+      "reason": "Fragmentul citit din romanul de memorii al lui Constantin Virgil Gheorghiu abordează teme filosofice și existențiale complexe (identitatea umană în contextul istoriei și al provocărilor), fiind destinat unui public adult, nu copiilor.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-mxlxyo8y-ti",
+      "title": "Lecturi cu Manuela Hărăbor",
+      "links": [
+        "youtube:mxlxyo8Y_tI"
+      ],
+      "reason": "Fragmentul literar pentru adulți conține teme neadecvate pentru copii (referiri la datorii, plăți, procese, ipoteci, aventuri/iubiri și context adult melancolic/filozofic).",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-yif-tsr1jfy",
+      "title": "Lecturi cu actrița Manuela Hărăbor",
+      "links": [
+        "youtube:YIF_tSr1jFY"
+      ],
+      "reason": "Textul literar este un eseu poetic pentru adulți despre trăiri, amintiri și melancolie, nefiind adecvat sau conceput pentru copii.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-dhh3dpzdyf4",
+      "title": "Lecturi: \"Vorbea cu patrupedele, cu păsările, cu peștii\" - Konrad Lorenz",
+      "links": [
+        "youtube:dhh3DpZdyF4"
+      ],
+      "reason": "Fragment promoțional din „Vorbea cu patrupedele, cu păsările, cu peștii” de Konrad Lorenz, încheiat cu invitația de a descoperi singuri cartea.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-dwe5mjdfunc",
+      "title": "Teatrul Mic-Spectacol lectură",
+      "links": [
+        "youtube:DwE5MjDFUNc"
+      ],
+      "reason": "Acest material conține o piesă de teatru lectură bazată pe teme mature, război și suferință umană, nefiind adecvată pentru copii cu vârsta de până la 10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-e1ujhfwql-u",
+      "title": "Mitologicale",
+      "links": [
+        "youtube:E1UJhfWQl-U"
+      ],
+      "reason": "Recital de lirică eminesciană („Mitologicale”) cu imagini poetice adulte și referințe la băutură, nu o poveste pentru copii până la 10 ani.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-d52g4o8qh2w",
+      "title": "Farmecul iernii 3",
+      "links": [
+        "youtube:D52g4o8qH2w"
+      ],
+      "reason": "Acest videoclip reprezintă un atelier de creație (craft workshop), nu o poveste sau o piesă de teatru pentru copii.",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "yt-abqjwu8i2eg",
+      "title": "Bucuriile toamnei - eveniment online pentru copii",
+      "links": [
+        "youtube:aBqJwU8I2Eg"
+      ],
+      "reason": "Acest videoclip reprezintă un atelier de creație artistică, nu o poveste, basm sau piesă de teatru pentru copii.",
       "date": "2026-12-01"
     }
   ]

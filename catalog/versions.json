@@ -173393,5 +173393,6198 @@
       }
     ],
     "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "punguta-cu-doi-bani-podul-meu",
+    "storyId": "punguta-cu-doi-bani",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Punguța cu doi bani (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "XlW0Mx7QXUU",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 975,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "aventuroasa",
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "doua-tie-si-trei-mie-podul-meu",
+    "storyId": "doua-tie-si-trei-mie",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Două ție și trei mie (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "rvLHnrwNsGE",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 533,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "de-ce-are-iepurasul-urechile-lungi-podul-meu",
+    "storyId": "de-ce-are-iepurasul-urechile-lungi",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "De ce are iepurașul urechile lungi (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "w0VG_U8avGY",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 770,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "hiena-dansatoare-podul-meu",
+    "storyId": "hiena-dansatoare",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Hiena dansatoare (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "anPogVVOuDo",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 390,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "taietorul-de-lemne-podul-meu",
+    "storyId": "taietorul-de-lemne",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Tăietorul de lemne (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "PEeH874LAVM",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 466,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "povestea-celor-7-frati-eschimosi-podul-meu",
+    "storyId": "povestea-celor-7-frati-eschimosi",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Povestea celor 7 frați eschimoși (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "woPar9PWhFA",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 993,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "aventuroasa"
+    ],
+    "age": 8,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "magarul-care-a-cucerit-o-cetate-podul-meu",
+    "storyId": "magarul-care-a-cucerit-o-cetate",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Magarul care a cucerit o cetate (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "3bbDOMY1Sr0",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 412,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "intrecerea-dintre-un-crap-si-o-vulpe-podul-meu",
+    "storyId": "intrecerea-dintre-un-crap-si-o-vulpe",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Întrecerea dintre un crap și o vulpe (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "MSPaftN7-2w",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 304,
+    "kind": "dramatizare",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 8,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "ghiveciul-fara-flori-podul-meu",
+    "storyId": "ghiveciul-fara-flori",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Băiatul cu ghiveciul fără flori (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "oOC_IG_RPQE",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 512,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "linistitoare",
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "tisna-vati-podul-meu",
+    "storyId": "tisna-vati",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Tisna Vati (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "uNuilat1Xm0",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 660,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "amuzanta",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cum-s-a-domesticit-cocosul-podul-meu",
+    "storyId": "cum-s-a-domesticit-cocosul",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Cum s-a domesticit cocoșul (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "hQ9KOdxHNxo",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 338,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "linistitoare",
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "unde-s-multi-puterea-creste-podul-meu",
+    "storyId": "unde-s-multi-puterea-creste",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Unde-s mulți, puterea crește (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "wrTXIG6NFRU",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 290,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "pescarul-si-imparatul-podul-meu",
+    "storyId": "pescarul-si-imparatul",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Pescarul și împăratul (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "TK-hUFwC6N8",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 552,
+    "kind": "dramatizare",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cea-mai-mare-bogatie-2-podul-meu",
+    "storyId": "cea-mai-mare-bogatie-2",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Cea mai mare bogăție (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "PgQt-IKACDc",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 286,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "educativa"
+    ],
+    "age": 8,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "patania-unui-boier-care-a-mancat-fan-podul-meu",
+    "storyId": "patania-unui-boier-care-a-mancat-fan",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Pățania unui boier care a mâncat fân (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "ZVOsAF516Po",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 924,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "secretul-din-pachet-podul-meu",
+    "storyId": "secretul-din-pachet",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Secretul din pachet (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "e5y4OGxWZ1I",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 502,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cantecul-ploii-podul-meu",
+    "storyId": "cantecul-ploii",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Cântecul ploii (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "eZOadC7y28U",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 524,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "piatra-cu-barba-podul-meu",
+    "storyId": "piatra-cu-barba",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Piatra cu barbă (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "uJjBH0GpaQE",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 349,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cina-leului-podul-meu",
+    "storyId": "cina-leului",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Cina leului (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "JM_-kcNP1VU",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 248,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "somnul-sobolanul-si-gandacul-podul-meu",
+    "storyId": "somnul-sobolanul-si-gandacul",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Somnul, șobolanul și gândacul (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "iLPuayOHgQ4",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 943,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "din-ordinul-reginei-podul-meu",
+    "storyId": "din-ordinul-reginei",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Din ordinul reginei (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "wN8kE5z9cgQ",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 410,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cele-trei-bratari-podul-meu",
+    "storyId": "cele-trei-bratari",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Cele trei brățări (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "ZiSgw60zJnk",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 587,
+    "kind": "dramatizare",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "linistitoare",
+      "amuzanta",
+      "magica"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cel-mai-bun-prieten-al-regelui-podul-meu",
+    "storyId": "cel-mai-bun-prieten-al-regelui",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Cel mai bun prieten al regelui (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "8yaOfFRB17c",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 509,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "anansi-si-bananele-podul-meu",
+    "storyId": "anansi-si-bananele",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Anansi și bananele (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "Za9SKOPFRqY",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 418,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "mancarea-imparatului-podul-meu",
+    "storyId": "mancarea-imparatului",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Mâncarea împăratului (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "bsnPaK_oG2U",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 497,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "papagalul-cel-cinstit-podul-meu",
+    "storyId": "papagalul-cel-cinstit",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Papagalul cel cinstit (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "U_AYldBwq8U",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 474,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "vantul-soarele-si-gerul-podul-meu",
+    "storyId": "vantul-soarele-si-gerul",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Vântul, soarele și gerul (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "gc6jj60Yw68",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 279,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "vulpea-pacalita-podul-meu",
+    "storyId": "vulpea-pacalita",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Vulpea păcălită (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "ZxQDSWkQQT4",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 371,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "floarea-podisurilor-pustii-podul-meu",
+    "storyId": "floarea-podisurilor-pustii",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Floarea podișurilor pustii (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "cRty-66jMOM",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 836,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "orbul-si-schiopul-podul-meu",
+    "storyId": "orbul-si-schiopul",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Orbul și șchiopul (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "Efkl9IdmXcA",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 319,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "privighetoarea-mare-cantareata-podul-meu",
+    "storyId": "privighetoarea-mare-cantareata",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Privighetoarea, mare cântăreață (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "CuzMWXl8NHc",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 518,
+    "kind": "dramatizare",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "broasca-testoasa-si-maimuta-podul-meu",
+    "storyId": "broasca-testoasa-si-maimuta",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Broasca țestoasă și maimuța (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "8iEPOrZ71XM",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 383,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cotoiul-cel-istet-podul-meu",
+    "storyId": "cotoiul-cel-istet",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Cotoiul cel isteț (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "8uddDqdwk8Q",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 360,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "ocolul-pamantului-in-80-de-povesti-ep-40-polonia-podul-meu",
+    "storyId": "ocolul-pamantului-in-80-de-povesti-ep-40-polonia",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Ocolul Pământului în 80 de povești, ep. 40: Polonia (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "1OZOzND4r18",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 355,
+    "kind": "teatru-radiofonic",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "marul-de-aur-2-podul-meu",
+    "storyId": "marul-de-aur-2",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Mărul de aur (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "NiWSM7738vI",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 471,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "amuzanta"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cainele-credincios-si-lupul-iscusit-podul-meu",
+    "storyId": "cainele-credincios-si-lupul-iscusit",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Câinele credincios și lupul iscusit (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "lkD9DmjM8nY",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 350,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "praslea-si-invidiosii-podul-meu",
+    "storyId": "praslea-si-invidiosii",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Prâslea și invidioșii (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "Bli1D9hzdHA",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 408,
+    "kind": "dramatizare",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "doi-iezi-cucuieti-podul-meu",
+    "storyId": "doi-iezi-cucuieti",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Doi iezi cucuieți (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "32x1oluk65k",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 280,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "leul-nerecunoscator-podul-meu",
+    "storyId": "leul-nerecunoscator",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Leul nerecunoscător (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "NUmyza0MIUw",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 513,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "aventuroasa",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "aventurile-lui-cuculili-podul-meu",
+    "storyId": "aventurile-lui-cuculili",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Aventurile lui Cuculili (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "ljl5fXTAXpE",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 587,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "darnicul-si-zgarcitul-podul-meu",
+    "storyId": "darnicul-si-zgarcitul",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Darnicul și zgârcitul (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "Sa0H9xhySz8",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 361,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "soarele-luceafarul-si-corbul-podul-meu",
+    "storyId": "soarele-luceafarul-si-corbul",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Soarele, Luceafărul și Corbul (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "JA3RjozDylY",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 570,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "ariberto-cel-curajos-podul-meu",
+    "storyId": "ariberto-cel-curajos",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Ariberto cel curajos (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "EUjeCdaYgDg",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 622,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "amuzanta",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "oul-imprumutat-podul-meu",
+    "storyId": "oul-imprumutat",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Oul împrumutat (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "a4hMSeNgFW8",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 426,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "liliacul-infumurat-podul-meu",
+    "storyId": "liliacul-infumurat",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Liliacul înfumurat (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "qTmuqJPdaVY",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 342,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "ursul-si-tantarul-podul-meu",
+    "storyId": "ursul-si-tantarul",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Ursul și țânțarul (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "yQZZ_fQwO78",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 305,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "dupa-fapta-si-rasplata-podul-meu",
+    "storyId": "dupa-fapta-si-rasplata",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "După faptă și răsplată (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "KHGrno1_f5w",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 564,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "fara",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cei-trei-frati-podul-meu",
+    "storyId": "cei-trei-frati",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Cei trei frați (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "jRnOYH75tTQ",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 761,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "amuzanta"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "ciocanitoarea-si-vulpea-podul-meu",
+    "storyId": "ciocanitoarea-si-vulpea",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Ciocănitoarea și vulpea (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "vVFd-v3x9Cw",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 447,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "vulpea-si-corbul-2-podul-meu",
+    "storyId": "vulpea-si-corbul-2",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Vulpea și corbul (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "ojDVRSksyBw",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 478,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 8,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "bufnita-si-corbul-podul-meu",
+    "storyId": "bufnita-si-corbul",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Bufnița și corbul (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "6b9ellORPtw",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 294,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "patania-iepurelui-alb-podul-meu",
+    "storyId": "patania-iepurelui-alb",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Pățania iepurelui alb (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "A4IWzLc4TQw",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 620,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "balaurul-lacului-podul-meu",
+    "storyId": "balaurul-lacului",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Balaurul lacului (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "jYZBXl1O65Q",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 677,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "ulcica-de-sare-podul-meu",
+    "storyId": "ulcica-de-sare",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Ulcica de sare (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "yM6rzkgtWOo",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 663,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 8,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "doi-impricinati-si-o-oaie-schioapa-podul-meu",
+    "storyId": "doi-impricinati-si-o-oaie-schioapa",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Doi împricinați și o oaie șchioapă (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "1ewfsygMiCI",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 434,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "sfoara-de-fum-podul-meu",
+    "storyId": "sfoara-de-fum",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Sfoara de fum (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "GCYM3fX-Dsk",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 498,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cum-a-fost-coli-prins-de-un-crap-podul-meu",
+    "storyId": "cum-a-fost-coli-prins-de-un-crap",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Cum a fost Coli prins de un crap (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "hjQFyXrzslk",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 479,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "aventuroasa",
+      "amuzanta"
+    ],
+    "age": 8,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cei-patru-surzi-podul-meu",
+    "storyId": "cei-patru-surzi",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Cei patru surzi (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "nPw9y4hKy44",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 288,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "oala-scufundata-podul-meu",
+    "storyId": "oala-scufundata",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Oala scufundată (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "Zb_iCNp1DFQ",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 334,
+    "kind": "dramatizare",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "razbunarea-iepurelui-podul-meu",
+    "storyId": "razbunarea-iepurelui",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Răzbunarea iepurelui (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "FbZFx9n58aE",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 407,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "magarul-si-tigrul-podul-meu",
+    "storyId": "magarul-si-tigrul",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Măgarul și tigrul (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "Er22pSXZCoE",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 924,
+    "kind": "teatru-radiofonic",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "iepurii-si-oile-podul-meu",
+    "storyId": "iepurii-si-oile",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Iepurii și oile (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "MbrW6ra9_gU",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 367,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "educativa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "de-ce-l-a-indragit-cainele-pe-om-podul-meu",
+    "storyId": "de-ce-l-a-indragit-cainele-pe-om",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "De ce l-a îndrăgit câinele pe om (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "kSYEODetGZA",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 426,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "ultimul-rege-maimuta-podul-meu",
+    "storyId": "ultimul-rege-maimuta",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Ultimul rege-maimuță (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "yubjjXBKJrs",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 662,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "aventuroasa",
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "sarpele-si-vulpea-podul-meu",
+    "storyId": "sarpele-si-vulpea",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Șarpele și Vulpea (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "ZjWl2mrMYUo",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 470,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 8,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "ghicitoarea-neghicita-podul-meu",
+    "storyId": "ghicitoarea-neghicita",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Ghicitoarea neghicită (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "LRszYiMpe-4",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 471,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "pastorul-cel-cinstit-podul-meu",
+    "storyId": "pastorul-cel-cinstit",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Păstorul cel cinstit (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "H-SQsYocu-0",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 534,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "fapta-corbului-podul-meu",
+    "storyId": "fapta-corbului",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Fapta corbului (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "OOKq_qdCY8E",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 431,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "vrajitorul-din-oz-podul-meu",
+    "storyId": "vrajitorul-din-oz",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Vrăjitorul din Oz (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "eDYu_ptKJ_Q",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 1890,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "printul-fericit-podul-meu",
+    "storyId": "printul-fericit",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Prințul Fericit (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "OsG0-Sz0cn4",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 1579,
+    "kind": "teatru-radiofonic",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "linistitoare",
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "prostia-omeneasca-podul-meu",
+    "storyId": "prostia-omeneasca",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Prostia omenească (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "GcidgQ8cb1I",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 626,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "hansel-si-gretel-podul-meu",
+    "storyId": "hansel-si-gretel",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Hansel și Gretel (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "jtfm0qC-mZk",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 1709,
+    "kind": "teatru-radiofonic",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "tigrul-nerecunoscator-podul-meu",
+    "storyId": "tigrul-nerecunoscator",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Tigrul nerecunoscător (Teatrul din Podul Meu, 2021)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "jdkh-qP-5Bw",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 336,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "educativa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2021,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "luna-joaca-popice-podul-meu",
+    "storyId": "luna-joaca-popice",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Luna joacă popice (Teatrul din Podul Meu, 2021)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "hGDZeeXST-c",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 430,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2021,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "motanul-incaltat-podul-meu",
+    "storyId": "motanul-incaltat",
+    "sourceId": "yt-teatrul-din-podul-meu",
+    "title": "Motanul încălțat (Teatrul din Podul Meu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "6tXpxt7uxxI",
+        "via": "Teatrul din Podul Meu"
+      }
+    ],
+    "duration": 887,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "ultimul-vis-al-stejarului-stela-popescu",
+    "storyId": "ultimul-vis-al-stejarului",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Ultimul vis al stejarului (Manuela Hărăbor, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "w-JNevVc7AM",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 462,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "linistitoare",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Manuela Hărăbor"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "hainele-imparatului-stela-popescu",
+    "storyId": "hainele-imparatului",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Hainele noi ale Împăratului (Manuela Hărăbor, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "aIoJXi5LPP8",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 531,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Manuela Hărăbor"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "mica-sirena-stela-popescu",
+    "storyId": "mica-sirena",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Mica sirenă (Manuela Hărăbor, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "YJ2aivOtHFc",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 469,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "linistitoare",
+      "magica"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Manuela Hărăbor"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "lebedele-stela-popescu",
+    "storyId": "lebedele",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Lebedele sălbatice (Manuela Hărăbor, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "Sfihm-eqUes",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 418,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "linistitoare"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Manuela Hărăbor"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "hainele-imparatului-stela-popescu-2",
+    "storyId": "hainele-imparatului",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Hainele cele noi ale împăratului (Crina Matei, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "0888LuGmGdM",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 930,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Crina Matei"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "ratusca-cea-urata-stela-popescu",
+    "storyId": "ratusca-cea-urata",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Rățușca cea urâtă (Manuela Hărăbor, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "u7w2fpjY_m0",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 436,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "aventuroasa",
+      "educativa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Manuela Hărăbor"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "degetica-stela-popescu",
+    "storyId": "degetica",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Degețica (Manuela Hărăbor, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "0wrTO_j03fA",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 443,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "linistitoare",
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Manuela Hărăbor"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "domnita-si-bobul-de-mazare-stela-popescu",
+    "storyId": "domnita-si-bobul-de-mazare",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Prințesa și bobul de mazăre (Manuela Hărăbor, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "v-SH3KTUl7M",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 224,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "linistitoare",
+      "magica"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Manuela Hărăbor"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "recreatia-mare-sper-sfarsitul-ultimului-semestru-stela-popescu",
+    "storyId": "recreatia-mare-sper-sfarsitul-ultimului-semestru",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Recreația mare - Sper sfârșitul ultimului semestru (Ana-Maria Ivan, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "0PjTR0MjU6k",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 246,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 8,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Ana-Maria Ivan"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "o-raza-stela-popescu",
+    "storyId": "o-raza",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "O rază (Manuela Hărăbor, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "GxDeFdlWjks",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 319,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "linistitoare",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Manuela Hărăbor"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "alba-ca-zapada-stela-popescu",
+    "storyId": "alba-ca-zapada",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Alba ca Zăpada și cei șapte pitici (Crina Matei, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "ZTCe0PrMbaY",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 956,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Crina Matei"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cocosul-stela-popescu",
+    "storyId": "cocosul",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Cocoșul (Manuela Hărăbor, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "HvXrmSseWoc",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 367,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "linistitoare"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Manuela Hărăbor"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "frumoasa-din-padurea-adormita-stela-popescu",
+    "storyId": "frumoasa-din-padurea-adormita",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Frumoasa din pădurea adormită (Crina Matei, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "2EcWxWi6TFc",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 647,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Crina Matei"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "unde-se-varsa-nilul-stela-popescu",
+    "storyId": "unde-se-varsa-nilul",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Unde se varsă Nilul (Ana-Maria Ivan, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "UCN5hqwvj-o",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 202,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 8,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Ana-Maria Ivan"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "fricosul-stela-popescu",
+    "storyId": "fricosul",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Fricosul (Manuela Hărăbor, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "IycVSlQrZhs",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 206,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "linistitoare",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Manuela Hărăbor"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "printul-broscoi-stela-popescu",
+    "storyId": "printul-broscoi",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Prințul broscoi (Crina Matei, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "4TwDftR9LjI",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 842,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Crina Matei"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "jocul-culorilor-stela-popescu",
+    "storyId": "jocul-culorilor",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Jocul culorilor (Ana-Maria Ivan, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "ZWY98ReOrn0",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 255,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 8,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Ana-Maria Ivan"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cioc-cioc-cioc-stela-popescu",
+    "storyId": "cioc-cioc-cioc",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Cioc, cioc, cioc (Manuela Hărăbor, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "MPc9xT9y264",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 477,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Manuela Hărăbor"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cocosul-de-munte-si-vulpea-stela-popescu",
+    "storyId": "cocosul-de-munte-si-vulpea",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Cocoșul de munte și vulpea (Crina Matei, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "YJX8Je40bv0",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 281,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Crina Matei"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cutia-pandorei-stela-popescu",
+    "storyId": "cutia-pandorei",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Cutia Pandorei (Irina Cărămizaru, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "KUXZBgpNGGk",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 292,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "magica",
+      "misterioasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Irina Cărămizaru"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "mica-sirena-stela-popescu-2",
+    "storyId": "mica-sirena",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Mica sirenă (Crina Matei, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "BehYXmZF4o4",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 711,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "ambientala",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Crina Matei"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "bursucul-si-vulpea-stela-popescu",
+    "storyId": "bursucul-si-vulpea",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Bursucul și vulpea (Sorin Aurel Sandu, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "vDytBiGkEXY",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 198,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "educativa"
+    ],
+    "age": 8,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Sorin Aurel Sandu"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "pasareasca-stela-popescu",
+    "storyId": "pasareasca",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Păsăreasca (Ana-Maria Ivan, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "OcfkMbqYY-E",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 362,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 9,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Ana-Maria Ivan"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "marinimie-stela-popescu",
+    "storyId": "marinimie",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Mărinimie (Manuela Hărăbor, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "qB7Wd80y5iY",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 205,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "linistitoare"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Manuela Hărăbor"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "magarul-rasfatat-stela-popescu",
+    "storyId": "magarul-rasfatat",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Măgarul răsfățat (Crina Matei, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "pb956JXzxOA",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 240,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Crina Matei",
+        "Crină Matei"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "dupa-asemanarea-lor-stela-popescu",
+    "storyId": "dupa-asemanarea-lor",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "După asemănarea lor (Manuela Hărăbor, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "20Onsdw3qaY",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 348,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "linistitoare",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Manuela Hărăbor"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "congresul-cantaretilor-stela-popescu",
+    "storyId": "congresul-cantaretilor",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Congresul cântăreților (Ana-Maria Ivan, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "FvtsgcbVchM",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 272,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 8,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Ana-Maria Ivan"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cei-trei-ursi-stela-popescu",
+    "storyId": "cei-trei-ursi",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Bucle de aur și cei trei urși (Crina Matei, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "wMRzzg1zFrc",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 569,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Crina Matei"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "gandacelul-garleanu-stela-popescu",
+    "storyId": "gandacelul-garleanu",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Gândăcelul (Manuela Hărăbor, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "dczWJYnD3m4",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 416,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "aventuroasa",
+      "linistitoare"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Manuela Hărăbor"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "crangul-si-focul-stela-popescu",
+    "storyId": "crangul-si-focul",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Crângul și focul (Cătălin Frăsinescu, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "effsWgPnQ6M",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 241,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "educativa"
+    ],
+    "age": 8,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Cătălin Frăsinescu"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "calul-si-maimuta-stela-popescu",
+    "storyId": "calul-si-maimuta",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Calul și maimuța (Sorin Aurel Sandu, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "LQbUNTsCjJ8",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 216,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Sorin Aurel Sandu"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cand-stapanul-nu-i-acasa-stela-popescu",
+    "storyId": "cand-stapanul-nu-i-acasa",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Când stăpânul nu-i acasă (Manuela Hărăbor, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "cXskoKDkWqU",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 442,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "aventuroasa",
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Manuela Hărăbor"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cine-stie-carte-are-patru-ochi-stela-popescu",
+    "storyId": "cine-stie-carte-are-patru-ochi",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Cine știe carte, are patru ochi (Crina Matei, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "k74q7RWNfMo",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 271,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Crina Matei"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "maimuta-si-imaginea-ei-stela-popescu",
+    "storyId": "maimuta-si-imaginea-ei",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Maimuța și imaginea ei (Sorin Aurel Sandu, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "3t0pthOHYoA",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 230,
+    "kind": "dramatizare",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Sorin Aurel Sandu"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cantaretul-si-baba-stela-popescu",
+    "storyId": "cantaretul-si-baba",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Cântărețul și baba (Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "tX8VTokf74U",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 291,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "gradina-zoologica-stela-popescu",
+    "storyId": "gradina-zoologica",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Grădina Zoologică (Cristian Neacșu, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "xS1-RJhEnUQ",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 233,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Cristian Neacșu"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "zero-si-unu-stela-popescu",
+    "storyId": "zero-si-unu",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Zero și unu (Crina Matei, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "JglHfaLHXhw",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 229,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 8,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Crina Matei"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "sa-imbatranim-de-o-proba-stela-popescu",
+    "storyId": "sa-imbatranim-de-o-proba",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Să îmbătrânim de-o probă (Irina Cărămizaru, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "GArGiydyMFw",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 224,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "linistitoare"
+    ],
+    "age": 8,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Irina Cărămizaru"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "boul-si-vitelul-stela-popescu",
+    "storyId": "boul-si-vitelul",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Boul și vițelul (Crina Matei, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "TBEI1TRZPnA",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 222,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Crina Matei"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "marea-o-apa-folositoare-stela-popescu",
+    "storyId": "marea-o-apa-folositoare",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Marea, o apă folositoare (Ana-Maria Ivan, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "l8k-dqKKODQ",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 294,
+    "kind": "dramatizare",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "linistitoare",
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Ana-Maria Ivan"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "lupul-moralist-stela-popescu",
+    "storyId": "lupul-moralist",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Lupul moralist (Sorin Aurel Sandu, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "ZcMxBS8cFXk",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 276,
+    "kind": "dramatizare",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "educativa"
+    ],
+    "age": 8,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Sorin Aurel Sandu"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "sarlatanul-si-bolnavul-stela-popescu",
+    "storyId": "sarlatanul-si-bolnavul",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Șarlatanul și bolnavul (Sorin Aurel Sandu, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "z9HqsMcNg1c",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 276,
+    "kind": "dramatizare",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "educativa"
+    ],
+    "age": 8,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Sorin Aurel Sandu"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "pisica-salbatica-si-tigrul-stela-popescu",
+    "storyId": "pisica-salbatica-si-tigrul",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Pisica sălbatică și tigrul (Sorin Aurel Sandu, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "8nVe0jzKyMA",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 248,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "educativa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Sorin Aurel Sandu"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "a-doua-carte-cu-apolodor-ariel",
+    "storyId": "a-doua-carte-cu-apolodor",
+    "sourceId": "yt-teatrul-ariel",
+    "title": "A doua carte cu Apolodor (Monica Ristea, Teatrul Ariel Târgu Mureș, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "I7gvtkfOMJM",
+        "via": "Teatrul Ariel Târgu Mureș"
+      }
+    ],
+    "duration": 1503,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Monica Ristea"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "poveste-cu-un-pescar-si-un-pestisor-ariel",
+    "storyId": "poveste-cu-un-pescar-si-un-pestisor",
+    "sourceId": "yt-teatrul-ariel",
+    "title": "Poveste cu un pescar și un peștișor (Alice Bratu, Teatrul Ariel Târgu Mureș, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "ySYqN594OBs",
+        "via": "Teatrul Ariel Târgu Mureș"
+      }
+    ],
+    "duration": 781,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Alice Bratu"
+      ],
+      "music": "Zeno Apostolache K, ss"
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "tom-degetel-ariel",
+    "storyId": "tom-degetel",
+    "sourceId": "yt-teatrul-ariel",
+    "title": "Prichindel (Georgeta Lozincă, Teatrul Ariel Târgu Mureș, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "rzCeZRwYJMA",
+        "via": "Teatrul Ariel Târgu Mureș"
+      }
+    ],
+    "duration": 1329,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Georgeta Lozincă"
+      ],
+      "music": "Zeno Apostolache K, ss"
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "palaria-fermecata-ariel",
+    "storyId": "palaria-fermecata",
+    "sourceId": "yt-teatrul-ariel",
+    "title": "Pălăria fermecată (Zeno Apostolache Kiss, Teatrul Ariel Târgu Mureș, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "V35jzzHPmW8",
+        "via": "Teatrul Ariel Târgu Mureș"
+      }
+    ],
+    "duration": 507,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Zeno Apostolache Kiss"
+      ],
+      "music": "Zeno Apostolache K, ss"
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "hansel-si-gretel-ariel",
+    "storyId": "hansel-si-gretel",
+    "sourceId": "yt-teatrul-ariel",
+    "title": "Hensel și Gretel (Mioara Topor, Teatrul Ariel Târgu Mureș, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "xQ6E0k1xNWk",
+        "via": "Teatrul Ariel Târgu Mureș"
+      }
+    ],
+    "duration": 670,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Mioara Topor"
+      ],
+      "music": "Zeno Apostolache K, ss"
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "habarnam-si-stietot-ariel",
+    "storyId": "habarnam-si-stietot",
+    "sourceId": "yt-teatrul-ariel",
+    "title": "Habarnam și Știetot (Andreea Ajtai, Teatrul Ariel Târgu Mureș, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "oEf1MyA8ZP0",
+        "via": "Teatrul Ariel Târgu Mureș"
+      }
+    ],
+    "duration": 855,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "educativa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Andreea Ajtai",
+        "Cristina Ungureanu"
+      ],
+      "music": "Zeno Apostolache K, ss"
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "apolodor-pinguinul-calator-ariel",
+    "storyId": "apolodor-pinguinul-calator",
+    "sourceId": "yt-teatrul-ariel",
+    "title": "Apolodor, un pinguin călător (Iuliu Pop-Andrieș, Teatrul Ariel Târgu Mureș, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "Jkdjzi25ETA",
+        "via": "Teatrul Ariel Târgu Mureș"
+      }
+    ],
+    "duration": 1378,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Iuliu Pop-Andrieș"
+      ],
+      "music": "Zeno Apostolache K, ss"
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cro-si-luna-ariel",
+    "storyId": "cro-si-luna",
+    "sourceId": "yt-teatrul-ariel",
+    "title": "Cro și luna (Andreea Ajtai, Teatrul Ariel Târgu Mureș, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "Z45TYJJiMiw",
+        "via": "Teatrul Ariel Târgu Mureș"
+      }
+    ],
+    "duration": 415,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Andreea Ajtai"
+      ],
+      "music": "Zeno Apostolache K, ss"
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "pofta-buna-yogi-ariel",
+    "storyId": "pofta-buna-yogi",
+    "sourceId": "yt-teatrul-ariel",
+    "title": "Poftă bună, Yogi! (Emilia Banciu, Teatrul Ariel Târgu Mureș, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "LvBp3-uRBfY",
+        "via": "Teatrul Ariel Târgu Mureș"
+      }
+    ],
+    "duration": 384,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Emilia Banciu"
+      ],
+      "music": "Zeno Apostolache K, ss"
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "pomul-cu-papusi-ariel",
+    "storyId": "pomul-cu-papusi",
+    "sourceId": "yt-teatrul-ariel",
+    "title": "Pomul cu păpuși (Teatrul Ariel Târgu Mureș, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "BZ47EZnRIYA",
+        "via": "Teatrul Ariel Târgu Mureș"
+      }
+    ],
+    "duration": 387,
+    "kind": "teatru-radiofonic",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "bernard-si-bianca-ariel",
+    "storyId": "bernard-si-bianca",
+    "sourceId": "yt-teatrul-ariel",
+    "title": "Bernard și Bianca (Teatrul Ariel Târgu Mureș, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "SBx3lChR--U",
+        "via": "Teatrul Ariel Târgu Mureș"
+      }
+    ],
+    "duration": 408,
+    "kind": "dramatizare",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "adaptation": "Walt Disney"
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "scooby-doo-si-hotul-de-diamante-ariel",
+    "storyId": "scooby-doo-si-hotul-de-diamante",
+    "sourceId": "yt-teatrul-ariel",
+    "title": "Scooby-Doo și hoțul de diamante (Teatrul Ariel Târgu Mureș, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "nRqhnkEvnyY",
+        "via": "Teatrul Ariel Târgu Mureș"
+      }
+    ],
+    "duration": 414,
+    "kind": "teatru-radiofonic",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "misterioasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "pasarea-floare-ariel",
+    "storyId": "pasarea-floare",
+    "sourceId": "yt-teatrul-ariel",
+    "title": "Pasărea - floare (Teatrul Ariel Târgu Mureș, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "nRXcXmiWZrI",
+        "via": "Teatrul Ariel Târgu Mureș"
+      }
+    ],
+    "duration": 398,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "linistitoare",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "povestile-adevarate-ale-lui-si-terra-ariel",
+    "storyId": "povestile-adevarate-ale-lui-si-terra",
+    "sourceId": "yt-teatrul-ariel",
+    "title": "Poveștile adevărate ale lui Și - Terra (Teatrul Ariel Târgu Mureș, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "KLH4b_hD8-k",
+        "via": "Teatrul Ariel Târgu Mureș"
+      }
+    ],
+    "duration": 540,
+    "kind": "teatru-radiofonic",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "educativa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "bunica-si-catelusul-schiop-ariel",
+    "storyId": "bunica-si-catelusul-schiop",
+    "sourceId": "yt-teatrul-ariel",
+    "title": "Bunica și Cățelușul Șchiop (Teatrul Ariel Târgu Mureș, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "tej7Yhfb8xc",
+        "via": "Teatrul Ariel Târgu Mureș"
+      }
+    ],
+    "duration": 463,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "pippi-sosetica-pippi-e-vizitata-de-hoti-teatrul-mic",
+    "storyId": "pippi-sosetica-pippi-e-vizitata-de-hoti",
+    "sourceId": "yt-teatrul-mic",
+    "title": "Pippi Șosețica - Pippi e vizitată de hoți (Irina Velcescu, Teatrul Mic București, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "19KOUlXtP3U",
+        "via": "Teatrul Mic București"
+      }
+    ],
+    "duration": 370,
+    "kind": "teatru-radiofonic",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Irina Velcescu"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "pippi-incepe-scoala-teatrul-mic",
+    "storyId": "pippi-incepe-scoala",
+    "sourceId": "yt-teatrul-mic",
+    "title": "Pippi începe școala (Irina Velcescu, Teatrul Mic București, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "DZ2jXMUTjtU",
+        "via": "Teatrul Mic București"
+      }
+    ],
+    "duration": 364,
+    "kind": "narata",
+    "voices": "mai-multe",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Irina Velcescu"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "pippi-sosetica-merge-la-cafea-teatrul-mic",
+    "storyId": "pippi-sosetica-merge-la-cafea",
+    "sourceId": "yt-teatrul-mic",
+    "title": "Pippi Șosețica merge la cafea (Irina Velcescu, Teatrul Mic București, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "ID7_vTKvy10",
+        "via": "Teatrul Mic București"
+      }
+    ],
+    "duration": 445,
+    "kind": "dramatizare",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 8,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Irina Velcescu"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "poveste-cu-talc-teatrul-mic",
+    "storyId": "poveste-cu-talc",
+    "sourceId": "yt-teatrul-mic",
+    "title": "Poveste cu tâlc (Gabriela Iacob, Teatrul Mic București, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "MyPByk_-Xvg",
+        "via": "Teatrul Mic București"
+      }
+    ],
+    "duration": 277,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "linistitoare",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Gabriela Iacob",
+        "Cristian Iacob"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "pippi-sosetica-isi-serbeaza-ziua-teatrul-mic",
+    "storyId": "pippi-sosetica-isi-serbeaza-ziua",
+    "sourceId": "yt-teatrul-mic",
+    "title": "Pippi Șosețica își serbează ziua (Irina Velcescu, Teatrul Mic București, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "2hPvEgSHUG0",
+        "via": "Teatrul Mic București"
+      }
+    ],
+    "duration": 377,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Irina Velcescu"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "pippi-sosetica-salveaza-vieti-teatrul-mic",
+    "storyId": "pippi-sosetica-salveaza-vieti",
+    "sourceId": "yt-teatrul-mic",
+    "title": "Pippi Șosețica salvează vieți (Irina Velcescu, Teatrul Mic București, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "8xvAW9UtwsE",
+        "via": "Teatrul Mic București"
+      }
+    ],
+    "duration": 368,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "amuzanta"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Irina Velcescu"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "cateii-nu-mananca-furnicute-teatrul-mic",
+    "storyId": "cateii-nu-mananca-furnicute",
+    "sourceId": "yt-teatrul-mic",
+    "title": "Cățeii nu mănâncă furnicuțe (Manuela Hărăbor, Teatrul Mic București, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "dxskyGdO-8A",
+        "via": "Teatrul Mic București"
+      }
+    ],
+    "duration": 401,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "ambientala",
+    "moods": [
+      "linistitoare",
+      "amuzanta"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Manuela Hărăbor"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "pippi-sosetica-isi-face-prieteni-teatrul-mic",
+    "storyId": "pippi-sosetica-isi-face-prieteni",
+    "sourceId": "yt-teatrul-mic",
+    "title": "Pippi Șosețica își face prieteni (Irina Velcescu, Teatrul Mic București, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "FijSQyMLUqg",
+        "via": "Teatrul Mic București"
+      }
+    ],
+    "duration": 401,
+    "kind": "dramatizare",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Irina Velcescu"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "pippi-sosetica-joaca-leapsa-cu-politistii-teatrul-mic",
+    "storyId": "pippi-sosetica-joaca-leapsa-cu-politistii",
+    "sourceId": "yt-teatrul-mic",
+    "title": "Pippi Șosețica joacă leapșa cu polițiștii (Irina Velcescu, Teatrul Mic București, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "Teb1mUj5bFM",
+        "via": "Teatrul Mic București"
+      }
+    ],
+    "duration": 314,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "discrete",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Irina Velcescu"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "aritmetica-si-biscuitii-teatrul-mic",
+    "storyId": "aritmetica-si-biscuitii",
+    "sourceId": "yt-teatrul-mic",
+    "title": "Aritmetica și biscuiții (Manuela Hărăbor, Teatrul Mic București, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "0jRBvcQWq7Y",
+        "via": "Teatrul Mic București"
+      }
+    ],
+    "duration": 295,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Manuela Hărăbor"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "pippi-sosetica-merge-la-circ-teatrul-mic",
+    "storyId": "pippi-sosetica-merge-la-circ",
+    "sourceId": "yt-teatrul-mic",
+    "title": "Pippi Șosețica merge la circ (Irina Velcescu, Teatrul Mic București, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "U4lPQw7jrbo",
+        "via": "Teatrul Mic București"
+      }
+    ],
+    "duration": 404,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Irina Velcescu"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "aventurile-lui-habarnam-si-ale-prietenilor-sai-piticot-arad",
+    "storyId": "aventurile-lui-habarnam-si-ale-prietenilor-sai",
+    "sourceId": "yt-teatrul-piticot-arad",
+    "title": "Aventurile lui Habarnam și ale prietenilor săi (Manuela Lucaci, Teatrul Piticot Arad, 2022)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "QSq6lQVRDEE",
+        "via": "Teatrul Piticot Arad"
+      }
+    ],
+    "duration": 613,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "educativa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2022,
+    "credits": {
+      "narrator": [
+        "Manuela Lucaci"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "motanul-incaltat-piticot-arad",
+    "storyId": "motanul-incaltat",
+    "sourceId": "yt-teatrul-piticot-arad",
+    "title": "Motanul încălțat (Zoltan Lovas, Teatrul Piticot Arad, 2022)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "M3iuSEtX9oI",
+        "via": "Teatrul Piticot Arad"
+      }
+    ],
+    "duration": 202,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "amuzanta",
+      "magica"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2022,
+    "credits": {
+      "narrator": [
+        "Zoltan Lovas"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "printul-de-turta-dulce-piticot-arad",
+    "storyId": "printul-de-turta-dulce",
+    "sourceId": "yt-teatrul-piticot-arad",
+    "title": "Prințul de turtă dulce (Raul Lucaci, Teatrul Piticot Arad, 2022)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "EFYjamARwZY",
+        "via": "Teatrul Piticot Arad"
+      }
+    ],
+    "duration": 1091,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "ambientala",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2022,
+    "credits": {
+      "narrator": [
+        "Raul Lucaci"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "lampa-lui-aladin-piticot-arad",
+    "storyId": "lampa-lui-aladin",
+    "sourceId": "yt-teatrul-piticot-arad",
+    "title": "Aladdin și lampa fermecată (Teatrul Piticot Arad, 2021)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "Kl_hRzin9pk",
+        "via": "Teatrul Piticot Arad"
+      }
+    ],
+    "duration": 1732,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "amuzanta"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2021,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "fata-mosului-cea-cuminte-piticot-arad",
+    "storyId": "fata-mosului-cea-cuminte",
+    "sourceId": "yt-teatrul-piticot-arad",
+    "title": "Fata babei și fata moșneagului (Teatrul Piticot Arad, 2021)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "hXFYM-_j78Y",
+        "via": "Teatrul Piticot Arad"
+      }
+    ],
+    "duration": 1946,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "educativa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2021,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "pacala-piticot-arad",
+    "storyId": "pacala",
+    "sourceId": "yt-teatrul-piticot-arad",
+    "title": "Păcală (Teatrul Piticot Arad, 2021)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "YAZexLVqyG4",
+        "via": "Teatrul Piticot Arad"
+      }
+    ],
+    "duration": 1674,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2021,
+    "credits": {
+      "adaptation": "Alin Antemir"
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "hansel-si-gretel-piticot-arad",
+    "storyId": "hansel-si-gretel",
+    "sourceId": "yt-teatrul-piticot-arad",
+    "title": "Hänsel și Gretel (Teatrul Piticot Arad, 2021)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "F4PZadGqCnU",
+        "via": "Teatrul Piticot Arad"
+      }
+    ],
+    "duration": 1796,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2021,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "scufita-rosie-piticot-arad",
+    "storyId": "scufita-rosie",
+    "sourceId": "yt-teatrul-piticot-arad",
+    "title": "Scufița Roșie (Teatrul Piticot Arad, 2021)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "NPpnvCTIp3M",
+        "via": "Teatrul Piticot Arad"
+      }
+    ],
+    "duration": 1171,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "amuzanta"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2021,
+    "credits": {
+      "adaptation": "Alin Antemir"
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "doi-prieteni-3-piticot-arad",
+    "storyId": "doi-prieteni-3",
+    "sourceId": "yt-teatrul-piticot-arad",
+    "title": "Doi prieteni (Teatrul Piticot Arad, 2021)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "BHUXCnzvhAg",
+        "via": "Teatrul Piticot Arad"
+      }
+    ],
+    "duration": 1168,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "educativa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2021,
+    "credits": {
+      "adaptation": "Alin Antemir"
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "sarea-in-bucate-piticot-arad",
+    "storyId": "sarea-in-bucate",
+    "sourceId": "yt-teatrul-piticot-arad",
+    "title": "Sarea în bucate (Teatrul Piticot Arad, 2021)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "PLWt8BdOrFs",
+        "via": "Teatrul Piticot Arad"
+      }
+    ],
+    "duration": 1817,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2021,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "casuta-din-oala-piticot-arad",
+    "storyId": "casuta-din-oala",
+    "sourceId": "yt-teatrul-piticot-arad",
+    "title": "Căsuța din oală (Teatrul Piticot Arad, 2021)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "qnQtxDVTSx8",
+        "via": "Teatrul Piticot Arad"
+      }
+    ],
+    "duration": 1502,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2021,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "ursul-pacalit-de-vulpe-piticot-arad",
+    "storyId": "ursul-pacalit-de-vulpe",
+    "sourceId": "yt-teatrul-piticot-arad",
+    "title": "Ursul păcălit de vulpe (Teatrul Piticot Arad, 2021)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "NOyOzYR0V20",
+        "via": "Teatrul Piticot Arad"
+      }
+    ],
+    "duration": 1597,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2021,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "coliba-iepurasului-piticot-arad",
+    "storyId": "coliba-iepurasului",
+    "sourceId": "yt-teatrul-piticot-arad",
+    "title": "Coliba Iepurașului (Teatrul Piticot Arad, 2021)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "lKhIw95BaV8",
+        "via": "Teatrul Piticot Arad"
+      }
+    ],
+    "duration": 1841,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2021,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "poveste-de-craciun-2-piticot-arad",
+    "storyId": "poveste-de-craciun-2",
+    "sourceId": "yt-teatrul-piticot-arad",
+    "title": "Poveste de Crăciun (Teatrul Piticot Arad, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "nMs_bhhYWWk",
+        "via": "Teatrul Piticot Arad"
+      }
+    ],
+    "duration": 1835,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "amuzanta"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "craiasa-zapezii-piticot-arad",
+    "storyId": "craiasa-zapezii",
+    "sourceId": "yt-teatrul-piticot-arad",
+    "title": "Crăiasa Zăpezii (Teatrul Piticot Arad, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "AC2_a4UiuVU",
+        "via": "Teatrul Piticot Arad"
+      }
+    ],
+    "duration": 1817,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa",
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "povestea-unui-om-lenes-stela-popescu",
+    "storyId": "povestea-unui-om-lenes",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Povestea unui om leneș (Irina Cărămizaru, Teatrul Stela Popescu, 2021)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "uLtTJXfeGw0",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 264,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2021,
+    "credits": {
+      "narrator": [
+        "Irina Cărămizaru"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "broasca-si-vaca-stela-popescu",
+    "storyId": "broasca-si-vaca",
+    "sourceId": "yt-teatrul-stela-popescu",
+    "title": "Broasca și vaca (Irina Cărămizaru, Teatrul Stela Popescu, 2020)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "_BA0v4U3Gi4",
+        "via": "Teatrul Stela Popescu"
+      }
+    ],
+    "duration": 224,
+    "kind": "dramatizare",
+    "voices": "mai-multe",
+    "sfx": "fara",
+    "music": "fara",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2020,
+    "credits": {
+      "narrator": [
+        "Irina Cărămizaru"
+      ]
+    },
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
+  },
+  {
+    "id": "concertul-piticot-arad",
+    "storyId": "concertul",
+    "sourceId": "yt-teatrul-piticot-arad",
+    "title": "Concertul (Teatrul Piticot Arad, 2021)",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "QH3ttGq7J_g",
+        "via": "Teatrul Piticot Arad"
+      }
+    ],
+    "duration": 1111,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 3,
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2021,
+    "addedAt": "2026-12-01",
+    "audioVerified": "2026-12-01"
   }
 ]

@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.43.0] - 2026-12-01
+
+### Added
+- **New stories:** 118 stories and 162 recordings from five official Romanian theatre channels (Teatrul din Podul Meu, Teatrul „Stela Popescu” București, Teatrul „Ariel” Târgu Mureș, Teatrul Mic București, and Teatrul de Animație „Piticot” Arad), together with four new series collections (“Around the World in 80 Stories”, “Pippi Longstocking”, “Din lumea celor care nu cuvântă”, and “Recreația mare”), Romanian and English summaries, and Wikipedia and Goodreads links for authors and actors.
+
 ## [1.42.0] - 2026-12-01
 
 ### Added

@@ -30,6 +30,9 @@
         "by": "Joost Pauwels"
       }
     },
+    "Adriana Ștefan": {
+      "goodreads": "https://www.goodreads.com/author/show/22354727"
+    },
     "Adriana Trandafir": {
       "photo": {
         "src": "https://iiif.culturalia.ro/iiif/2/2000%2F01%2F01%2F_B-ANF%2F2019%2FNoiembrie%2FFoto%2FRuxandra%20Fulger_noiembrie%2FFoto%20Ruxandra%20Fulger%2F1A197800501.jpg/full/320,/0/default.jpg",
@@ -38,9 +41,6 @@
         "by": "Arhiva Națională de Filme",
         "source": "Culturalia"
       }
-    },
-    "Adriana Ștefan": {
-      "goodreads": "https://www.goodreads.com/author/show/22354727"
     },
     "Alex Donovici": {
       "goodreads": "https://www.goodreads.com/author/show/18192375.Alex_Donovici"
@@ -115,11 +115,11 @@
     "Aurel Giroveanu": {
       "wikidata": "Q18540500"
     },
-    "Aureliu Busuioc": {
-      "goodreads": "https://www.goodreads.com/author/show/4032981"
-    },
     "Aurélie Chien Chow Chine": {
       "goodreads": "https://www.goodreads.com/author/show/17999029"
+    },
+    "Aureliu Busuioc": {
+      "goodreads": "https://www.goodreads.com/author/show/4032981"
     },
     "Barbu Ștefănescu Delavrancea": {
       "goodreads": "https://www.goodreads.com/author/show/2063168"
@@ -165,16 +165,19 @@
       "wikidata": "Q263270",
       "goodreads": "https://www.goodreads.com/author/show/148811"
     },
+    "Călin Gruia": {
+      "goodreads": "https://www.goodreads.com/author/show/5239761"
+    },
     "Cezar Petrescu": {
       "goodreads": "https://www.goodreads.com/author/show/404899"
-    },
-    "Charles Dickens": {
-      "wikidata": "Q5686",
-      "goodreads": "https://www.goodreads.com/author/show/239579"
     },
     "Charles de Coster": {
       "wikidata": "Q315176",
       "goodreads": "https://www.goodreads.com/author/show/177861"
+    },
+    "Charles Dickens": {
+      "wikidata": "Q5686",
+      "goodreads": "https://www.goodreads.com/author/show/239579"
     },
     "Clara Cernat": {
       "wikidata": "Q16540147",
@@ -256,9 +259,6 @@
     "Cristina Donovici": {
       "goodreads": "https://www.goodreads.com/author/show/18632398.Cristina_Donovici"
     },
-    "Călin Gruia": {
-      "goodreads": "https://www.goodreads.com/author/show/5239761"
-    },
     "Daniel Badale": {
       "wikidata": "Q25466893"
     },
@@ -311,6 +311,9 @@
         "by": "Unknown author",
         "source": "Wikimedia Commons"
       }
+    },
+    "Édouard de Laboulaye": {
+      "goodreads": "https://www.goodreads.com/author/show/41487"
     },
     "Eduard Jurist": {
       "goodreads": "https://www.goodreads.com/author/show/3331298"
@@ -413,10 +416,6 @@
     "Francisca Stoenescu": {
       "goodreads": "https://www.goodreads.com/author/show/9873139"
     },
-    "Franz Caspar": {
-      "wikidata": "Q20925106",
-      "goodreads": "https://www.goodreads.com/author/show/621750"
-    },
     "François Fénelon": {
       "goodreads": "https://www.goodreads.com/author/show/638856"
     },
@@ -430,6 +429,10 @@
         "license": "Public domain",
         "by": "Jacques Marie Noël Frémy / After Louis-Alexandre Romagnesi"
       }
+    },
+    "Franz Caspar": {
+      "wikidata": "Q20925106",
+      "goodreads": "https://www.goodreads.com/author/show/621750"
     },
     "Frații Grimm": {
       "goodreads": "https://www.goodreads.com/author/show/2938140"
@@ -456,11 +459,11 @@
         "source": "Culturalia"
       }
     },
-    "George Coșbuc": {
-      "goodreads": "https://www.goodreads.com/author/show/5553609"
-    },
     "George Călinescu": {
       "goodreads": "https://www.goodreads.com/author/show/4142332"
+    },
+    "George Coșbuc": {
+      "goodreads": "https://www.goodreads.com/author/show/5553609"
     },
     "George Marcu": {
       "wikidata": "Q28113864"
@@ -656,6 +659,9 @@
       "wikidata": "Q12173919",
       "goodreads": "https://www.goodreads.com/author/show/13547881.Yuri_Yarmish"
     },
+    "Ivan Andreievici Krîlov": {
+      "wikidata": "Q191480"
+    },
     "Jean de La Fontaine": {
       "wikidata": "Q49496",
       "goodreads": "https://www.goodreads.com/author/show/82948"
@@ -825,6 +831,9 @@
       "wikidata": "Q2609058",
       "goodreads": "https://www.goodreads.com/author/show/3171846"
     },
+    "Mărioara Sterian": {
+      "wikidata": "Q101555050"
+    },
     "Melania Cârje": {
       "photo": {
         "src": "https://iiif.culturalia.ro/iiif/2/2000%2F01%2F01%2F_B-ANF%2F2019%2FNoiembrie%2FFoto%2FRuxandra%20Fulger_noiembrie%2FFoto%20Ruxandra%20Fulger%2F1A197500911.jpg/full/320,/0/default.jpg",
@@ -968,9 +977,6 @@
         "by": "LiteralmenteMisu"
       }
     },
-    "Mărioara Sterian": {
-      "wikidata": "Q101555050"
-    },
     "Nicolae Batzaria": {
       "goodreads": "https://www.goodreads.com/author/show/4178063"
     },
@@ -1019,18 +1025,11 @@
     "P. L. Travers": {
       "goodreads": "https://www.goodreads.com/author/show/6872556"
     },
-    "PS Siluan": {
-      "wikidata": "Q12740829",
-      "wikipedia": "https://ro.wikipedia.org/wiki/Siluan_%C8%98pan",
-      "photo": {
-        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Preasfintitul_siluan_episcop_al_episcopiei_ortodoxe_romane_a_italiei.jpg/330px-Preasfintitul_siluan_episcop_al_episcopiei_ortodoxe_romane_a_italiei.jpg",
-        "page": "https://commons.wikimedia.org/wiki/File:Preasfintitul_siluan_episcop_al_episcopiei_ortodoxe_romane_a_italiei.jpg",
-        "license": "CC0",
-        "by": "theofania.it"
-      }
-    },
     "Passionaria Stoicescu": {
       "goodreads": "https://www.goodreads.com/author/show/4504526"
+    },
+    "Paul de Musset": {
+      "goodreads": "https://www.goodreads.com/author/show/1199564"
     },
     "Paul Sava": {
       "photo": {
@@ -1039,9 +1038,6 @@
         "license": "Public domain",
         "by": null
       }
-    },
-    "Paul de Musset": {
-      "goodreads": "https://www.goodreads.com/author/show/1199564"
     },
     "Petre Crăciun": {
       "goodreads": "https://www.goodreads.com/author/show/7023362"
@@ -1073,6 +1069,16 @@
     "Piotr Ilici Ceaikovski": {
       "wikidata": "Q7315"
     },
+    "PS Siluan": {
+      "wikidata": "Q12740829",
+      "wikipedia": "https://ro.wikipedia.org/wiki/Siluan_%C8%98pan",
+      "photo": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Preasfintitul_siluan_episcop_al_episcopiei_ortodoxe_romane_a_italiei.jpg/330px-Preasfintitul_siluan_episcop_al_episcopiei_ortodoxe_romane_a_italiei.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Preasfintitul_siluan_episcop_al_episcopiei_ortodoxe_romane_a_italiei.jpg",
+        "license": "CC0",
+        "by": "theofania.it"
+      }
+    },
     "Radu Dunăreanu": {
       "wikidata": "Q110131370"
     },
@@ -1092,6 +1098,9 @@
       "wikidata": "Q52669406",
       "wikipedia": "https://ro.wikipedia.org/wiki/Raisa_Lungu-Ploaie"
     },
+    "Răzvan Popa": {
+      "wikidata": "Q12740253"
+    },
     "Robert L. May": {
       "wikidata": "Q1252286",
       "goodreads": "https://www.goodreads.com/author/show/18684038"
@@ -1110,9 +1119,6 @@
         "by": "Arhiva Națională de Filme",
         "source": "Culturalia"
       }
-    },
-    "Răzvan Popa": {
-      "wikidata": "Q12740253"
     },
     "Sabin Păutza": {
       "wikidata": "Q25465348",
@@ -1152,6 +1158,9 @@
     },
     "Silviu Cotiușcă": {
       "goodreads": "https://www.goodreads.com/author/show/40843414"
+    },
+    "Sînziana Popescu": {
+      "goodreads": "https://www.goodreads.com/author/show/4495911"
     },
     "Sorin Dinculescu": {
       "photo": {
@@ -1196,8 +1205,46 @@
     "Suzanne Bogeat": {
       "goodreads": "https://www.goodreads.com/author/show/16103997"
     },
-    "Sînziana Popescu": {
-      "goodreads": "https://www.goodreads.com/author/show/4495911"
+    "Ștefan Bănică": {
+      "wikidata": "Q277032"
+    },
+    "Ștefan Mareș": {
+      "photo": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Stefan_Mares_din_%22Secunda_58%22_de_Dorel_Dorian%2C1961.jpg/330px-Stefan_Mares_din_%22Secunda_58%22_de_Dorel_Dorian%2C1961.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Stefan_Mares_din_%22Secunda_58%22_de_Dorel_Dorian,1961.jpg",
+        "license": "CC BY-SA 4.0",
+        "by": "DUMITRU DRAGAN"
+      }
+    },
+    "Ștefan Radof": {
+      "photo": {
+        "src": "https://iiif.culturalia.ro/iiif/2/2000%2F01%2F01%2F_B-ANF%2F2019%2FNoiembrie%2FFoto%2FRuxandra%20Fulger_noiembrie%2FFoto%20Ruxandra%20Fulger%2F1A197300605.jpg/full/320,/0/default.jpg",
+        "page": "https://culturalia.ro/entities/bf40b749-90c8-4474-a483-69db8b983a42/view",
+        "license": "CC BY-SA 4.0",
+        "by": "Arhiva Națională de Filme",
+        "source": "Culturalia"
+      }
+    },
+    "Ștefan Sileanu": {
+      "photo": {
+        "src": "https://iiif.culturalia.ro/iiif/2/2000%2F01%2F01%2F_B-ANF%2F2020%2Ffebruarie%2Fresurse_foto_tabele%2FAmalia%20Bebu_februarie%2FAmalia%20Bebu_foto%20februarie%2F1A197803202.jpg/full/320,/0/default.jpg",
+        "page": "https://culturalia.ro/entities/0d6c7ae9-7776-4cec-9274-e19a31d09b39/view",
+        "license": "CC BY-SA 4.0",
+        "by": "Arhiva Națională de Filme",
+        "source": "Culturalia"
+      }
+    },
+    "Ștefan Tita": {
+      "goodreads": "https://www.goodreads.com/author/show/7325992"
+    },
+    "Ștefan Velniciuc": {
+      "photo": {
+        "src": "https://iiif.culturalia.ro/iiif/2/2000%2F01%2F01%2F_B-ANF%2F2019%2FNoiembrie%2FFoto%2FAmalia%20Bebu_noiembrie%2FFoto%20Amalia%20Bebu%2F1A197400108.jpg/full/320,/0/default.jpg",
+        "page": "https://culturalia.ro/entities/fdfd6e38-1cc1-4267-9276-605ef063ba33/view",
+        "license": "CC BY-SA 4.0",
+        "by": "Arhiva Națională de Filme",
+        "source": "Culturalia"
+      }
     },
     "Teatrul Ion Creangă": {
       "wikidata": "Q18549765",
@@ -1338,52 +1385,11 @@
       "wikidata": "Q692",
       "goodreads": "https://www.goodreads.com/author/show/947"
     },
+    "Wolfgang Amadeus Mozart": {
+      "wikidata": "Q254"
+    },
     "Zizi Șerban": {
       "wikidata": "Q12744057"
-    },
-    "Édouard de Laboulaye": {
-      "goodreads": "https://www.goodreads.com/author/show/41487"
-    },
-    "Ștefan Bănică": {
-      "wikidata": "Q277032"
-    },
-    "Ștefan Mareș": {
-      "photo": {
-        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Stefan_Mares_din_%22Secunda_58%22_de_Dorel_Dorian%2C1961.jpg/330px-Stefan_Mares_din_%22Secunda_58%22_de_Dorel_Dorian%2C1961.jpg",
-        "page": "https://commons.wikimedia.org/wiki/File:Stefan_Mares_din_%22Secunda_58%22_de_Dorel_Dorian,1961.jpg",
-        "license": "CC BY-SA 4.0",
-        "by": "DUMITRU DRAGAN"
-      }
-    },
-    "Ștefan Radof": {
-      "photo": {
-        "src": "https://iiif.culturalia.ro/iiif/2/2000%2F01%2F01%2F_B-ANF%2F2019%2FNoiembrie%2FFoto%2FRuxandra%20Fulger_noiembrie%2FFoto%20Ruxandra%20Fulger%2F1A197300605.jpg/full/320,/0/default.jpg",
-        "page": "https://culturalia.ro/entities/bf40b749-90c8-4474-a483-69db8b983a42/view",
-        "license": "CC BY-SA 4.0",
-        "by": "Arhiva Națională de Filme",
-        "source": "Culturalia"
-      }
-    },
-    "Ștefan Sileanu": {
-      "photo": {
-        "src": "https://iiif.culturalia.ro/iiif/2/2000%2F01%2F01%2F_B-ANF%2F2020%2Ffebruarie%2Fresurse_foto_tabele%2FAmalia%20Bebu_februarie%2FAmalia%20Bebu_foto%20februarie%2F1A197803202.jpg/full/320,/0/default.jpg",
-        "page": "https://culturalia.ro/entities/0d6c7ae9-7776-4cec-9274-e19a31d09b39/view",
-        "license": "CC BY-SA 4.0",
-        "by": "Arhiva Națională de Filme",
-        "source": "Culturalia"
-      }
-    },
-    "Ștefan Tita": {
-      "goodreads": "https://www.goodreads.com/author/show/7325992"
-    },
-    "Ștefan Velniciuc": {
-      "photo": {
-        "src": "https://iiif.culturalia.ro/iiif/2/2000%2F01%2F01%2F_B-ANF%2F2019%2FNoiembrie%2FFoto%2FAmalia%20Bebu_noiembrie%2FFoto%20Amalia%20Bebu%2F1A197400108.jpg/full/320,/0/default.jpg",
-        "page": "https://culturalia.ro/entities/fdfd6e38-1cc1-4267-9276-605ef063ba33/view",
-        "license": "CC BY-SA 4.0",
-        "by": "Arhiva Națională de Filme",
-        "source": "Culturalia"
-      }
     }
   },
   "stories": {

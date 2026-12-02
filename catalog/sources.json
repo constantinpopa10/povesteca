@@ -358,5 +358,55 @@
       "ro": "Basme clasice citite de Sonia, cu muzică de început și final și, în unele episoade, efecte sonore.",
       "en": "Classic fairy tales read by Sonia, with opening and closing music and sound effects in some episodes."
     }
+  },
+  {
+    "id": "yt-teatrul-din-podul-meu",
+    "name": "Teatrul din Podul Meu",
+    "type": "youtube",
+    "url": "https://www.youtube.com/channel/UCj_zmC_AyRGGlkxLELQ7Lsg",
+    "description": {
+      "ro": "Canalul oficial al companiei Teatrul din Podul Meu: povești jucate și narate pentru copii, inclusiv seria „Ocolul Pământului în 80 de povești” cu basme din întreaga lume.",
+      "en": "Official channel of Teatrul din Podul Meu: acted and narrated children’s tales, including the “Around the World in 80 Stories” folklore series."
+    }
+  },
+  {
+    "id": "yt-teatrul-stela-popescu",
+    "name": "Teatrul „Stela Popescu” București",
+    "type": "youtube",
+    "url": "https://www.youtube.com/@teatrulstelapopescu3930",
+    "description": {
+      "ro": "Canalul oficial al Teatrului „Stela Popescu” din București: basme clasice, schițe de Emil Gârleanu și Mircea Sântimbreanu și fabule rostite de actori precum Manuela Hărăbor, Crina Matei, Sorin Aurel Sandu și Ana-Maria Ivan.",
+      "en": "Official channel of Bucharest’s Stela Popescu Theatre: classic fairy tales, stories by Emil Gârleanu and Mircea Sântimbreanu, and fables performed by the theatre’s actors."
+    }
+  },
+  {
+    "id": "yt-teatrul-ariel",
+    "name": "Teatrul „Ariel” Târgu Mureș",
+    "type": "youtube",
+    "url": "https://www.youtube.com/channel/UCWuhqK6OdZ3JXEP7qnv8gHg",
+    "description": {
+      "ro": "Canalul oficial al Teatrului pentru Copii și Tineret „Ariel” din Târgu Mureș: povești de seară și dramatizări pentru copii interpretate de actorii teatrului, cu muzică și design sonor original.",
+      "en": "Official channel of the Ariel Theatre for Children and Youth in Târgu Mureș: bedtime stories and dramatizations performed by resident actors with original music and sound design."
+    }
+  },
+  {
+    "id": "yt-teatrul-mic",
+    "name": "Teatrul Mic București",
+    "type": "youtube",
+    "url": "https://www.youtube.com/channel/UCEQfgr4xU2EWxekbmNrioHg",
+    "description": {
+      "ro": "Canalul oficial al Teatrului Mic din București: aventurile lui Pippi Șosețica și povești scurte interpretate de actrițe precum Irina Velcescu, Manuela Hărăbor și Gabriela Iacob.",
+      "en": "Official channel of Bucharest’s Teatrul Mic: Pippi Longstocking episodes and short children’s stories read by the theatre’s actors."
+    }
+  },
+  {
+    "id": "yt-teatrul-piticot-arad",
+    "name": "Teatrul de Animație „Piticot” Arad",
+    "type": "youtube",
+    "url": "https://www.youtube.com/channel/UChdnxy8AyaNVL6N2fHQVJ8Q",
+    "description": {
+      "ro": "Spectacole integrale de teatru de păpuși și marionete și lecturi de actor ale Teatrului de Animație „Piticot” din Arad, publicate de Centrul Municipal de Cultură Arad.",
+      "en": "Full puppet and marionette theatre shows and actor story readings by Arad’s Piticot Animation Theatre, published by Centrul Municipal de Cultură Arad."
+    }
   }
 ]
