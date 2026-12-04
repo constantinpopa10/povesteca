@@ -54,6 +54,9 @@ export function useClock() {
 
 const isAudio = (t) => t === 'archive' || t === 'audio';
 const isHls = (url) => /\.m3u8(\?|$)/i.test(url || '');
+const isPlayable = (l) => isAudio(l?.type) || l?.type === 'youtube';
+const playbackError = (status) => status === 408 || status === 429 || (status >= 500 && status < 600)
+  ? 'sourceUnavailable' : 'playErr';
 const engineType = () => versionById.get(state.player.id)?.links[state.player.link]?.type;
 
 export function play(id, from, linkIdx = 0) {
@@ -72,7 +75,7 @@ export function play(id, from, linkIdx = 0) {
   const lim = e0 || (s0 + v.duration);
   const start = from === 'start' ? s0 : typeof from === 'number' ? from
     : savedRel > 10 && savedRel < v.duration - 20 ? s0 + savedRel : s0;
-  setPlayer({ id, status: 'loading', link: idx, error: false });
+  setPlayer({ id, status: 'loading', link: idx, error: null });
   clock.duration = lim;
   tick(start, lim);
   addHistory(id);
@@ -103,7 +106,7 @@ export function switchLink(idx) {
   const { start: sNext, end: eNext } = spanOf(v, next);
   const at = sNext + Math.max(0, clock.time - spanOf(v, state.player.link).start);
   stopEngines();
-  setPlayer({ status: 'loading', link: next, error: false });
+  setPlayer({ status: 'loading', link: next, error: null });
   const lim = eNext || (sNext + v.duration);
   clock.duration = lim;
   tick(at, lim);
@@ -112,21 +115,21 @@ export function switchLink(idx) {
 
 function startLink(v, i, at) {
   const l = v.links[i];
-  if (!l || !['archive', 'audio', 'youtube'].includes(l.type)) return setPlayer({ status: 'error' });
+  if (!isPlayable(l)) return setPlayer({ status: 'error' });
   setPlayer({ link: i, status: 'loading' });
   (isAudio(l.type) ? startAudio : startYouTube)(v, l, at);
   mediaSession(v);
 }
-function nextLink() {
-  const v = versionById.get(state.player.id);
+function nextLink(error = 'playErr') {
+  const { id, link } = state.player;
+  const v = versionById.get(id);
   stopEngines();
-  if (v) {
-    const next = state.player.link + 1;
-    const { start: sNext, end: eNext } = spanOf(v, next);
-    const at = sNext + Math.max(0, clock.time - spanOf(v, state.player.link).start);
-    clock.duration = eNext || (sNext + v.duration);
-    startLink(v, next, at);
-  }
+  const next = link + 1;
+  if (!isPlayable(v?.links[next])) return setPlayer({ status: 'error', error });
+  const { start: sNext, end: eNext } = spanOf(v, next);
+  const at = sNext + Math.max(0, clock.time - spanOf(v, link).start);
+  clock.duration = eNext || (sNext + v.duration);
+  startLink(v, next, at);
 }
 
 function applyPendingSeek() {
@@ -162,7 +165,22 @@ function ensureAudio() {
     if (audioActive && !audio.ended && state.player.status !== 'ended') { setPlayer({ status: 'paused' }); savePos(); }
   });
   audio.addEventListener('ended', () => audioActive && finish());
-  audio.addEventListener('error', () => { if (audioActive && !hls) nextLink(); });
+  audio.addEventListener('error', async () => {
+    if (!audioActive || hls) return;
+    const { id, link } = state.player;
+    const v = versionById.get(id);
+    if (isPlayable(v?.links[link + 1])) return nextLink();
+    const seq = loadSeq;
+    let status;
+    // shortcut: native audio hides HTTP errors, so check headers when the source allows it.
+    if ([MediaError.MEDIA_ERR_NETWORK, MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED].includes(audio.error?.code)) {
+      try {
+        const response = await fetch(audioUrl(v.links[link]), { method: 'HEAD', signal: AbortSignal.timeout(2500) });
+        status = response.status;
+      } catch {}
+    }
+    if (seq === loadSeq) nextLink(playbackError(status));
+  });
 }
 
 async function startAudio(v, l, at) {
@@ -171,12 +189,16 @@ async function startAudio(v, l, at) {
   audioActive = true;
   audio.volume = 1;
   const url = audioUrl(l);
+  const playAudio = () => audio.play().catch(() => {
+    if (seq === loadSeq && !audio.error) setPlayer({ status: 'paused' });
+  });
   if (isHls(url)) {
     let Hls;
     try {
       ({ default: Hls } = await import('hls.js/light'));
     } catch {
-      return nextLink();
+      if (seq === loadSeq) nextLink();
+      return;
     }
     if (seq !== loadSeq || !audioActive) return;
     if (Hls.isSupported()) {
@@ -188,7 +210,7 @@ async function startAudio(v, l, at) {
       h.on(Hls.Events.MANIFEST_PARSED, () => {
         if (seq !== loadSeq) return;
         audio.defaultPlaybackRate = audio.playbackRate = state.rate;
-        audio.play().catch(() => setPlayer({ status: 'paused' }));
+        playAudio();
       });
       h.on(Hls.Events.ERROR, (_, data) => {
         if (seq !== loadSeq || !data?.fatal) return;
@@ -197,7 +219,7 @@ async function startAudio(v, l, at) {
           h.recoverMediaError();
           return;
         }
-        nextLink();
+        nextLink(playbackError(data.response?.code));
       });
       h.attachMedia(audio);
       return;
@@ -206,13 +228,13 @@ async function startAudio(v, l, at) {
     pendingSeek = at > 0 ? at : null;
     audio.src = url;
     audio.defaultPlaybackRate = audio.playbackRate = state.rate;
-    audio.play().catch(() => setPlayer({ status: 'paused' }));
+    playAudio();
     return;
   }
   pendingSeek = at > 0 ? at : null;
   audio.src = url + (at > 0 ? `#t=${Math.floor(at)}` : '');
   audio.defaultPlaybackRate = audio.playbackRate = state.rate; // a new src resets playbackRate to the default
-  audio.play().catch(() => setPlayer({ status: 'paused' }));
+  playAudio();
 }
 
 function loadYT() {
@@ -232,7 +254,7 @@ async function startYouTube(v, l, at) {
   const seq = ++loadSeq;
   await loadYT();
   if (seq !== loadSeq || state.player.id !== v.id || !ytHost) return;
-  if (!window.YT?.Player) return setPlayer({ status: 'error' });
+  if (!window.YT?.Player) return nextLink();
   const el = document.createElement('div');
   ytHost.replaceChildren(el);
   const { end } = spanOf(v, state.player.link);
@@ -262,7 +284,7 @@ async function startYouTube(v, l, at) {
       },
     });
   } catch {
-    return setPlayer({ status: 'error' });
+    return nextLink();
   }
   clearInterval(poll);
   poll = setInterval(() => {
@@ -435,24 +457,26 @@ export function Dock() {
   const p = s.player;
   const v = versionById.get(p.id);
   const link = v?.links[p.link];
+  const hasVideo = link?.type === 'youtube' && p.status !== 'error';
   const mirrorName = link && v.links.length > 1 ? linkLabel(link, sourceById.get(v.sourceId), v.links) : null;
   useEffect(pinDock); // its height changes when it opens, closes or shows a video
   return (
-    <div class={'dock' + (v ? ' open' : '') + (link?.type === 'youtube' ? ' has-video' : '') + (p.status === 'playing' ? ' playing' : '')} aria-hidden={!v}>
+    <div class={'dock' + (v ? ' open' : '') + (hasVideo ? ' has-video' : '') + (p.status === 'playing' ? ' playing' : '')} aria-hidden={!v}>
       <div class="yt-frame" ref={(el) => { ytHost = el; }} />
-      {link?.type === 'youtube' && <p class="yt-note">{t.ytNote}</p>}
+      {hasVideo && <p class="yt-note">{t.ytNote}</p>}
       {v && (
         <div class="dock-bar" role="region" aria-label={t.nowPlaying}>
           <a class="dock-info" href={`/inregistrare/${v.id}`}>
             <Cover src={cover(v, 56)} title={storyById.get(v.storyId).title} seed={v.id} size={56} />
             <span class="dock-text">
               <strong>{storyById.get(v.storyId).title}</strong>
-              <small>{p.status === 'loading' ? t.loading : p.status === 'error' ? t.playErr : mirrorName ? `${v.title} · ${mirrorName}` : v.title}</small>
+              <small>{p.status === 'loading' ? t.loading : mirrorName ? `${v.title} · ${mirrorName}` : v.title}</small>
             </span>
           </a>
           {p.status === 'error'
             ? (
               <div class="dock-err-actions">
+                <p class="dock-error" role="alert">{t[p.error] || t.playErr}</p>
                 {v.links.length > 1 && <button type="button" class="btn primary small" onClick={() => switchLink()}>{`${t.switchSource} (${((p.link + 1) % v.links.length) + 1}/${v.links.length})`}</button>}
                 <a class="btn ghost small" href={linkUrl(link || v.links[0])} target="_blank" rel="noopener">{t.openAt}<Icon n="ext" size={16} /></a>
               </div>
@@ -503,7 +527,7 @@ export function Night() {
     ...versions.filter((x) => x.moods.includes('somn')),
   ].filter((x, i, a) => x.id !== p.id && a.indexOf(x) === i);
   const [picks] = useState(() => shuffle(sleepy).slice(0, 4));
-  const controllable = v && ['archive', 'audio', 'youtube'].includes(v.links[p.link]?.type) && p.status !== 'error';
+  const controllable = isPlayable(v?.links[p.link]) && p.status !== 'error';
   const timers = [10, 20, 30];
   return (
     <div class="night" ref={ref} role="dialog" aria-modal="true" aria-label={t.nightH}>
@@ -523,7 +547,7 @@ export function Night() {
                 <SourcePick v={v} p={p} cls="chip">{`${t.switchShort} (${p.link + 1}/${v.links.length})`}</SourcePick>
               </p>
             )}
-            {p.status !== 'error' && <><Controls big /><Progress big /></>}
+            {p.status === 'error' ? <p role="alert">{t[p.error] || t.playErr}</p> : <><Controls big /><Progress big /></>}
             <div class="night-timer">
               <p class="label">{t.stopAfter}</p>
               {controllable ? (

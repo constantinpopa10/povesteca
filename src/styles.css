@@ -528,6 +528,7 @@ body:has(.dock.has-video) { padding-bottom: calc(var(--dock-h) + 248px); }
 .dock-text small { color: var(--muted); font-weight: 600; }
 .dock-main { grid-area: main; display: flex; align-items: center; gap: 8px; min-width: 0; }
 .dock-err-actions { grid-area: main; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dock-error { flex-basis: 100%; margin: 0; }
 .dock-bar > .btn { grid-area: main; justify-self: start; }
 .dock-side { grid-area: side; display: flex; align-items: center; gap: 4px; }
 .dock-switch { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px 10px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: 13px; font-weight: 800; white-space: nowrap; cursor: pointer; }

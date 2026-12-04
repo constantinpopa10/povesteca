@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.47.5] - 2026-12-04
+
+### Fixed
+- When a recording won't play, the player suggests trying again later or picking another story.
+
 ## [1.47.4] - 2026-12-02
 
 ### Changed

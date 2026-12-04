@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.47.5] - 2026-12-04
+
+### Fixed
+- Când o înregistrare nu pornește, playerul te îndeamnă să încerci mai târziu sau să alegi altă poveste.
+
 ## [1.47.4] - 2026-12-02
 
 ### Changed
