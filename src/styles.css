@@ -527,8 +527,13 @@ body:has(.dock.has-video) { padding-bottom: calc(var(--dock-h) + 248px); }
 .dock-text strong, .dock-text small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dock-text small { color: var(--muted); font-weight: 600; }
 .dock-main { grid-area: main; display: flex; align-items: center; gap: 8px; min-width: 0; }
-.dock-err-actions { grid-area: main; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.dock-error { flex-basis: 100%; margin: 0; }
+.dock-err-actions { grid-area: main; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; min-width: 0; }
+.dock-error { flex: 1 1 12rem; margin: 0; font-size: .9rem; line-height: 1.35; }
+.dock-error-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+@container (max-width: 480px) {
+  .dock-open-source.btn { min-width: 44px; padding-inline: 0; }
+  .dock-open-source span { display: none; }
+}
 .dock-bar > .btn { grid-area: main; justify-self: start; }
 .dock-side { grid-area: side; display: flex; align-items: center; gap: 4px; }
 .dock-switch { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px 10px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: 13px; font-weight: 800; white-space: nowrap; cursor: pointer; }
@@ -578,6 +583,7 @@ input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius
   /* the two sides share the room equally whatever is in them, so play, pause and the bar never move
      when a recording has other sources or the sleep timer runs */
   .dock-bar { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); grid-template-areas: 'info main side'; padding-inline: 24px; align-items: center; }
+  .dock-bar:has(.dock-error) { grid-template-columns: minmax(9rem, 1fr) minmax(0, max-content) auto; }
   .dock-side { justify-content: flex-end; }
   .dock-info .cover { width: 56px; }
 }

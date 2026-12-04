@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.47.6] - 2026-12-04
+
+### Fixed
+- Playback messages and buttons sit on one row on desktop. The button to open the source takes up less space on phones.
+
 ## [1.47.5] - 2026-12-04
 
 ### Fixed

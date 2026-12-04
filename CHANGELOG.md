@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.47.6] - 2026-12-04
+
+### Fixed
+- Mesajul de redare și butoanele încap pe același rând la desktop. Pe telefon, butonul de deschidere la sursă ocupă mai puțin loc.
+
 ## [1.47.5] - 2026-12-04
 
 ### Fixed

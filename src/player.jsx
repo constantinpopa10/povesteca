@@ -477,13 +477,15 @@ export function Dock() {
             ? (
               <div class="dock-err-actions">
                 <p class="dock-error" role="alert">{t[p.error] || t.playErr}</p>
-                {v.links.length > 1 && <button type="button" class="btn primary small" onClick={() => switchLink()}>{`${t.switchSource} (${((p.link + 1) % v.links.length) + 1}/${v.links.length})`}</button>}
-                <a class="btn ghost small" href={linkUrl(link || v.links[0])} target="_blank" rel="noopener">{t.openAt}<Icon n="ext" size={16} /></a>
+                <div class="dock-error-buttons">
+                  {v.links.length > 1 && <button type="button" class="btn primary small" onClick={() => switchLink()}>{`${t.switchShort} (${((p.link + 1) % v.links.length) + 1}/${v.links.length})`}</button>}
+                  <a class="btn ghost small dock-open-source" href={linkUrl(link || v.links[0])} target="_blank" rel="noopener" aria-label={t.openAt} title={t.openAt}><span>{t.openAt}</span><Icon n="ext" size={16} /></a>
+                </div>
               </div>
             )
             : <div class="dock-main"><Controls /><Progress /></div>}
           <div class="dock-side">
-            {v.links.length > 1 && (
+            {v.links.length > 1 && p.status !== 'error' && (
               <SourcePick v={v} p={p} cls="dock-switch">{`${p.link + 1}/${v.links.length}`}<span class="sw-txt">{` · ${t.switchShort}`}</span></SourcePick>
             )}
             <SleepChip />
