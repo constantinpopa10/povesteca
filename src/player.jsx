@@ -526,14 +526,20 @@ function Controls({ big }) {
   const busy = p.status === 'playing' || p.status === 'loading';
   return (
     <div class={'controls' + (big ? ' big' : '')}>
-      {!big && <span class="dock-m-only"><RatePick /></span>}
-      <button type="button" class="icon-btn skip" aria-label={t.back15} onClick={() => seekBy(-15)}><Icon n="back" /><small>15</small></button>
-      <button type="button" class={'main-play' + (p.status === 'loading' ? ' loading' : '')} aria-label={busy ? t.pause : t.play} onClick={toggle}>
-        <Icon n={busy ? 'pause' : 'play'} size={big ? 34 : 26} />
-      </button>
-      <button type="button" class="icon-btn skip" aria-label={t.fwd30} onClick={() => seekBy(30)}><Icon n="fwd" /><small>30</small></button>
-      {!big && <button type="button" class="icon-btn nav-surprise" aria-label={t.surprise} title={t.surprise} onClick={() => surprise()}><Icon n="shuffle" /></button>}
-      {!big && <button type="button" class="icon-btn dock-m-only" aria-label={t.night} title={t.night} onClick={() => setPlayer({ night: true })}><Icon n="moon" /></button>}
+      {!big && <span class="dock-m-only controls-start"><RatePick /></span>}
+      <span class="controls-mid">
+        <button type="button" class="icon-btn skip" aria-label={t.back15} onClick={() => seekBy(-15)}><Icon n="back" /><small>15</small></button>
+        <button type="button" class={'main-play' + (p.status === 'loading' ? ' loading' : '')} aria-label={busy ? t.pause : t.play} onClick={toggle}>
+          <Icon n={busy ? 'pause' : 'play'} size={big ? 34 : 26} />
+        </button>
+        <button type="button" class="icon-btn skip" aria-label={t.fwd30} onClick={() => seekBy(30)}><Icon n="fwd" /><small>30</small></button>
+      </span>
+      {!big && (
+        <span class="controls-end">
+          <button type="button" class="icon-btn nav-surprise" aria-label={t.surprise} title={t.surprise} onClick={() => surprise()}><Icon n="shuffle" /></button>
+          <button type="button" class="icon-btn dock-m-only" aria-label={t.night} title={t.night} onClick={() => setPlayer({ night: true })}><Icon n="moon" /></button>
+        </span>
+      )}
     </div>
   );
 }

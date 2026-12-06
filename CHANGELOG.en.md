@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.49.1] - 2026-12-06
+
+### Changed
+- On phones, play/pause and `-15s` / `+30s` now sit centered, playback speed (`1×`) aligns to the left edge, and Surprise me and Good night align to the right edge.
+
 ## [1.49.0] - 2026-12-06
 
 ### Added

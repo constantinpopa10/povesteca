@@ -548,6 +548,7 @@ body:has(.dock.has-video) { padding-bottom: calc(var(--dock-h) + 248px); }
 .dock-rate:hover { background: var(--surface-2); }
 .dock-rate.on { background: var(--surface-2); box-shadow: inset 0 0 0 1.5px var(--line); }
 .controls { display: flex; align-items: center; gap: 4px; }
+.controls-mid, .controls-end { display: inline-flex; align-items: center; gap: inherit; }
 .controls .skip { display: none; }
 .controls .skip small { position: absolute; font-size: 9px; font-weight: 800; top: 50%; left: 50%; transform: translate(-50%, -38%); }
 .main-play { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--primary); color: var(--primary-ink); display: grid; place-items: center; flex: none; transition: transform .15s; }
@@ -626,8 +627,18 @@ input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius
   .dock-bar:has(.dock-error) .dock-d-rate { display: none; }
   .dock .dock-vol { display: none; }
   .dock-main .pick-list { left: 0; right: auto; }
+  .dock-main .controls {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+    align-items: center;
+    column-gap: 0;
+    width: 100%;
+  }
+  .controls-start { justify-self: start; }
+  .controls-mid { justify-self: center; gap: 4px; }
+  .controls-end { justify-self: end; gap: 4px; }
 }
-@container (max-width: 390px) { .controls { gap: 2px; } }
+@container (max-width: 390px) { .controls-mid, .controls-end { gap: 2px; } }
 /* one row from 1100 px: below that the bar would be too short, so the controls keep a row of their own */
 @media (min-width: 1100px) { body:has(.dock.open) { --dock-h: 96px; } }
 @container (min-width: 1100px) {

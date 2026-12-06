@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.49.1] - 2026-12-06
+
+### Changed
+- Pe telefon, butonul de redare/pauză și cele de `-15` / `+30` secunde stau acum centrate, viteza (`1×`) la marginea stângă, iar „Surprinde-mă!” și „Noapte bună” la marginea dreaptă.
+
 ## [1.49.0] - 2026-12-06
 
 ### Added
