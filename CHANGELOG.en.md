@@ -2,6 +2,14 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.49.0] - 2026-12-06
+
+### Added
+- Volume control in the player on computers: works for all stories (including YouTube), remembers your level, and fades out with the sleep timer.
+
+### Changed
+- On phones, playback speed (`1×`) moved left of `-15s` and Good night moved right of Surprise me, giving the story title more room.
+
 ## [1.48.0] - 2026-12-06
 
 ### Added

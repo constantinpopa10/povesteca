@@ -30,6 +30,9 @@ const P = {
   disc: <g><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="2.3" /></g>,
   filter: <path d="M4 6h16M7 12h10M10 18h4" />,
   library: <g><path d="M5 4.5v15M9.5 4.5v15M14 5.5l4.3 14" /><path d="M3 19.5h18" /></g>,
+  vol0: <g><path d="M11 5L6 9H2v6h4l5 4V5z" /><path d="M22 9l-6 6M16 9l6 6" /></g>,
+  vol1: <g><path d="M11 5L6 9H2v6h4l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /></g>,
+  vol2: <g><path d="M11 5L6 9H2v6h4l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.5a9.5 9.5 0 0 1 0 13" /></g>,
 };
 export const Icon = ({ n, size = 22, ...p }) => (
   <svg class="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" {...p}>{P[n]}</svg>

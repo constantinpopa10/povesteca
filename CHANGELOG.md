@@ -2,6 +2,14 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.49.0] - 2026-12-06
+
+### Added
+- Control de volum în player pe calculator: funcționează la toate poveștile (inclusiv YouTube), ține minte nivelul ales și scade treptat odată cu temporizatorul de somn.
+
+### Changed
+- Pe telefon, viteza de redare (`1×`) a coborât în stânga lui `-15` secunde, iar „Noapte bună” în dreapta butonului „Surprinde-mă!”, lăsând mai mult loc titlului.
+
 ## [1.48.0] - 2026-12-06
 
 ### Added

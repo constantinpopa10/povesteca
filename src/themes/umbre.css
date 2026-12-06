@@ -125,6 +125,7 @@
 
 /* ---- the player: the front edge of the stage ---- */
 [data-theme='umbre'] .dock-bar { background: var(--surface); border-top: 0; box-shadow: 0 -3px 0 var(--ink), 0 -8px 0 var(--wood), 0 -14px 30px rgb(40 12 0 / 45%); }
+[data-theme='umbre'] .dock-vol { border: 2px solid var(--ink); background: var(--surface); }
 
 /* ---- the footer: the stage floor ---- */
 [data-theme='umbre'] .site-foot {

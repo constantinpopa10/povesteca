@@ -150,6 +150,8 @@
   background: var(--walnut); color: var(--ink); border-top: 0; box-shadow: 0 -4px 0 #d8ad55, 0 -7px 0 #6e4a1c, 0 -14px 24px rgb(0 0 0 / 25%);
 }
 [data-theme='radio'] .dock-bar .icon-btn:hover { background: rgb(255 220 160 / 12%); }
+[data-theme='radio'] .dock-bar .dock-vol { border-color: #6e4a1c; background: rgb(18 10 5 / 55%); }
+[data-theme='radio'] .dock-bar .dock-vol:hover, [data-theme='radio'] .dock-bar .dock-vol:focus-within { border-color: #c99a45; }
 [data-theme='radio'] .dock-info .cover { box-shadow: 0 0 0 2px #c99a45; }
 [data-theme='radio'] .dock.playing .dock-info .cover { animation: radio-eye 1.6s ease-in-out infinite alternate; }
 @keyframes radio-eye { from { box-shadow: 0 0 0 2px #c99a45, 0 0 4px 1px rgb(43 214 106 / 30%); } to { box-shadow: 0 0 0 2px #2bd66a, 0 0 14px 3px rgb(43 214 106 / 70%); } }

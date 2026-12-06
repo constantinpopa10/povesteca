@@ -14,6 +14,8 @@ import { Icon, Cover, Pick } from './ui.jsx';
  */
 let audio, hls, yt, ytHost, ytApi, poll, sleepTimer, lastSave = 0;
 let audioActive = false, pendingSeek = null, loadSeq = 0;
+let lastVol = state.volume > 0 ? state.volume : 100;
+let ytReady = false, prevYtMuted = null, prevYtVol = null;
 
 // time changes every second; keep it out of the main store so pages don't re-render
 const clock = { time: 0, duration: 0 };
@@ -44,7 +46,7 @@ function tick(time, duration) {
   const p = state.player, v = versionById.get(p.id), { start, end } = spanOf(v, p.link);
   if (end && time >= end) return finish();
   if (v && Date.now() - lastSave > 15000 && time > start + 5) { lastSave = Date.now(); saveTime(v, p.link, time); }
-  if (p.sleepAt && audio && isAudio(engineType())) audio.volume = Math.max(0, Math.min(1, (p.sleepAt - Date.now()) / 10000));
+  if (p.sleepAt) applyVolume();
 }
 export function useClock() {
   const [, f] = useState(0);
@@ -58,6 +60,29 @@ const isPlayable = (l) => isAudio(l?.type) || l?.type === 'youtube';
 const playbackError = (status) => status === 408 || status === 429 || (status >= 500 && status < 600)
   ? 'sourceUnavailable' : 'playErr';
 const engineType = () => versionById.get(state.player.id)?.links[state.player.link]?.type;
+const fadeFactor = () => {
+  const { sleepAt } = state.player;
+  return sleepAt ? Math.max(0, Math.min(1, (sleepAt - Date.now()) / 10000)) : 1;
+};
+function applyVolume(ytTarget = yt, fade = fadeFactor()) {
+  const muted = state.muted || state.volume === 0;
+  const v = muted ? 0 : Math.max(0, Math.min(100, state.volume * fade));
+  if (audio) {
+    audio.muted = muted;
+    audio.volume = v / 100;
+  }
+  if (ytTarget) {
+    try {
+      if (muted) ytTarget.mute?.();
+      else {
+        ytTarget.unMute?.();
+        ytTarget.setVolume?.(Math.round(v));
+      }
+      prevYtMuted = muted;
+      if (!muted) prevYtVol = Math.round(v);
+    } catch {}
+  }
+}
 
 export function play(id, from, linkIdx = 0) {
   const v = versionById.get(id);
@@ -187,7 +212,7 @@ async function startAudio(v, l, at) {
   const seq = ++loadSeq;
   ensureAudio();
   audioActive = true;
-  audio.volume = 1;
+  applyVolume();
   const url = audioUrl(l);
   const playAudio = () => audio.play().catch(() => {
     if (seq === loadSeq && !audio.error) setPlayer({ status: 'paused' });
@@ -252,6 +277,9 @@ function loadYT() {
 }
 async function startYouTube(v, l, at) {
   const seq = ++loadSeq;
+  ytReady = false;
+  prevYtMuted = null;
+  prevYtVol = null;
   await loadYT();
   if (seq !== loadSeq || state.player.id !== v.id || !ytHost) return;
   if (!window.YT?.Player) return nextLink();
@@ -264,7 +292,13 @@ async function startYouTube(v, l, at) {
       host: 'https://www.youtube-nocookie.com', videoId: l.id, width: '100%', height: '100%',
       playerVars: { start: Math.floor(at), ...(end ? { end } : {}), autoplay: 1, playsinline: 1, rel: 0 },
       events: {
-        onReady: (e) => { if (seq !== loadSeq) return; e.target.setPlaybackRate(state.rate); e.target.playVideo(); },
+        onReady: (e) => {
+          if (seq !== loadSeq) return;
+          e.target.setPlaybackRate(state.rate);
+          applyVolume(e.target);
+          ytReady = true;
+          e.target.playVideo();
+        },
         onPlaybackRateChange: (e) => set({ rate: e.data }), // changed from YouTube's own settings menu
         onStateChange: (e) => {
           if (seq !== loadSeq) return;
@@ -290,7 +324,32 @@ async function startYouTube(v, l, at) {
   poll = setInterval(() => {
     if (!yt?.getCurrentTime) return;
     const t = yt.getCurrentTime();
-    if (at > 0 && t < 1 && yt.getPlayerState?.() !== window.YT.PlayerState.PLAYING) return;
+    const st = yt.getPlayerState?.();
+    if (at > 0 && t < 1 && st !== window.YT.PlayerState.PLAYING) return;
+    // keep our slider in sync if the listener adjusts mute/volume inside the YouTube frame
+    if (ytReady && !state.player.sleepAt && st === window.YT.PlayerState.PLAYING) {
+      try {
+        const m = Boolean(yt.isMuted?.());
+        const yv = yt.getVolume?.();
+        if (prevYtMuted !== null && m !== prevYtMuted) {
+          prevYtMuted = m;
+          if (m) {
+            if (state.volume > 0) lastVol = state.volume;
+            set({ muted: true });
+          } else {
+            const next = typeof yv === 'number' && Number.isFinite(yv) && yv > 0 ? Math.round(yv) : (state.volume || lastVol || 100);
+            lastVol = next;
+            prevYtVol = next;
+            set({ volume: next, muted: false });
+          }
+        } else if (!m && typeof yv === 'number' && Number.isFinite(yv) && prevYtVol !== null && Math.abs(yv - prevYtVol) >= 2) {
+          const next = Math.max(0, Math.min(100, Math.round(yv)));
+          prevYtVol = next;
+          if (next > 0) lastVol = next;
+          set({ volume: next, muted: next === 0 });
+        }
+      } catch {}
+    }
     tick(t, yt.getDuration());
   }, 1000);
 }
@@ -310,6 +369,9 @@ function stopEngines() {
   loadSeq++;
   audioActive = false;
   pendingSeek = null;
+  ytReady = false;
+  prevYtMuted = null;
+  prevYtVol = null;
   clearInterval(poll);
   if (hls) { try { hls.destroy(); } catch {} hls = null; }
   if (audio) { audio.pause(); audio.removeAttribute('src'); audio.load(); }
@@ -326,7 +388,8 @@ export function toggle() {
   if (p.status === 'error') return;
   if (p.status === 'ended') return play(p.id, 'start');
   if (p.status === 'playing' || p.status === 'loading') return pauseEngines();
-  if (isAudio(engineType())) { audio.volume = 1; audio.play().catch(() => {}); } else yt?.playVideo?.();
+  applyVolume();
+  if (isAudio(engineType())) audio.play().catch(() => {}); else yt?.playVideo?.();
 }
 export function seekTo(t) {
   pendingSeek = null;
@@ -339,6 +402,22 @@ export function setRate(r) {
   if (audio) audio.defaultPlaybackRate = audio.playbackRate = r;
   yt?.setPlaybackRate?.(r);
 }
+export function setVolume(vol) {
+  const next = Math.max(0, Math.min(100, Math.round(vol)));
+  if (next > 0) lastVol = next;
+  set({ volume: next, muted: next === 0 });
+  applyVolume();
+}
+export function toggleMute() {
+  if (state.muted || state.volume === 0) {
+    const next = state.volume > 0 ? state.volume : (lastVol || 100);
+    set({ volume: next, muted: false });
+  } else {
+    lastVol = state.volume;
+    set({ muted: true });
+  }
+  applyVolume();
+}
 export const seekBy = (d) => {
   const v = versionById.get(state.player.id), { start } = spanOf(v);
   seekTo(Math.max(start, Math.min(spanEnd(v) || 1e9, clock.time + d)));
@@ -350,7 +429,7 @@ export function closePlayer() {
 
 export function setSleep(min) {
   clearTimeout(sleepTimer);
-  if (audio) audio.volume = 1;
+  applyVolume(yt, 1);
   if (min === 'end') return setPlayer({ sleepAt: 0, sleepMin: 0, sleepEnd: true });
   if (!min) return setPlayer({ sleepAt: 0, sleepMin: 0, sleepEnd: false });
   const at = Date.now() + min * 60e3;
@@ -411,6 +490,35 @@ function Progress({ big }) {
   );
 }
 
+function RatePick() {
+  const s = useStore();
+  const [t] = useT();
+  return (
+    <Pick label={t.speed} cls={'dock-rate' + (s.rate !== 1 ? ' on' : '')} value={s.rate} items={RATES.map((r) => [r, r.toLocaleString(s.lang) + '×'])} onPick={setRate}>
+      {s.rate.toLocaleString(s.lang) + '×'}
+    </Pick>
+  );
+}
+
+function VolumeControl({ big }) {
+  const s = useStore();
+  const [t] = useT();
+  const vol = s.muted ? 0 : s.volume;
+  const icon = vol === 0 ? 'vol0' : vol <= 50 ? 'vol1' : 'vol2';
+  return (
+    <div class={'dock-vol' + (big ? ' big' : '') + (vol === 0 ? ' muted' : '')}>
+      <button type="button" class="icon-btn vol-btn" aria-label={vol === 0 ? t.unmute : t.mute}
+        title={vol === 0 ? t.unmute : t.mute} aria-pressed={vol === 0} onClick={toggleMute}>
+        <Icon n={icon} size={20} />
+      </button>
+      <input type="range" class="vol-range" min="0" max="100" step="1" value={vol}
+        aria-label={t.volume} aria-valuetext={`${vol}%`} title={`${t.volume}: ${vol}%`}
+        style={{ '--p': `${vol}%` }}
+        onInput={(e) => setVolume(+e.currentTarget.value)} />
+    </div>
+  );
+}
+
 function Controls({ big }) {
   const s = useStore();
   const [t] = useT();
@@ -418,12 +526,14 @@ function Controls({ big }) {
   const busy = p.status === 'playing' || p.status === 'loading';
   return (
     <div class={'controls' + (big ? ' big' : '')}>
+      {!big && <span class="dock-m-only"><RatePick /></span>}
       <button type="button" class="icon-btn skip" aria-label={t.back15} onClick={() => seekBy(-15)}><Icon n="back" /><small>15</small></button>
       <button type="button" class={'main-play' + (p.status === 'loading' ? ' loading' : '')} aria-label={busy ? t.pause : t.play} onClick={toggle}>
         <Icon n={busy ? 'pause' : 'play'} size={big ? 34 : 26} />
       </button>
       <button type="button" class="icon-btn skip" aria-label={t.fwd30} onClick={() => seekBy(30)}><Icon n="fwd" /><small>30</small></button>
       {!big && <button type="button" class="icon-btn nav-surprise" aria-label={t.surprise} title={t.surprise} onClick={() => surprise()}><Icon n="shuffle" /></button>}
+      {!big && <button type="button" class="icon-btn dock-m-only" aria-label={t.night} title={t.night} onClick={() => setPlayer({ night: true })}><Icon n="moon" /></button>}
     </div>
   );
 }
@@ -489,10 +599,9 @@ export function Dock() {
               <SourcePick v={v} p={p} cls="dock-switch">{`${p.link + 1}/${v.links.length}`}<span class="sw-txt">{` · ${t.switchShort}`}</span></SourcePick>
             )}
             <SleepChip />
-            <Pick label={t.speed} cls={'dock-rate' + (s.rate !== 1 ? ' on' : '')} value={s.rate} items={RATES.map((r) => [r, r.toLocaleString(s.lang) + '×'])} onPick={setRate}>
-              {s.rate.toLocaleString(s.lang) + '×'}
-            </Pick>
-            <button type="button" class="icon-btn" aria-label={t.night} onClick={() => setPlayer({ night: true })}><Icon n="moon" /></button>
+            {p.status !== 'error' && <VolumeControl />}
+            <span class="dock-d-only dock-d-rate"><RatePick /></span>
+            <button type="button" class="icon-btn dock-d-only" aria-label={t.night} title={t.night} onClick={() => setPlayer({ night: true })}><Icon n="moon" /></button>
             <button type="button" class="icon-btn" aria-label={t.closePlayer} onClick={closePlayer}><Icon n="close" /></button>
           </div>
         </div>
@@ -549,7 +658,7 @@ export function Night() {
                 <SourcePick v={v} p={p} cls="chip">{`${t.switchShort} (${p.link + 1}/${v.links.length})`}</SourcePick>
               </p>
             )}
-            {p.status === 'error' ? <p role="alert">{t[p.error] || t.playErr}</p> : <><Controls big /><Progress big /></>}
+            {p.status === 'error' ? <p role="alert">{t[p.error] || t.playErr}</p> : <><Controls big /><Progress big /><VolumeControl big /></>}
             <div class="night-timer">
               <p class="label">{t.stopAfter}</p>
               {controllable ? (
