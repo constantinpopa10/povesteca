@@ -2,7 +2,7 @@
 
 **Ascultă pe [povesteca.top](https://povesteca.top/)**
 
-**1294 de povești și 1685 de înregistrări**
+**3521 de povești, 4197 de înregistrări, 44 de surse și 110 colecții**
 
 Povesteca e o bibliotecă de povești audio de calitate în limba română: teatru radiofonic și alte povești jucate de actori, cu regie, muzică sau efecte sonore. Le adună de pe Internet Archive, YouTube și alte surse publice și le poți asculta direct în pagină.
 
@@ -12,11 +12,13 @@ Nu are conturi, reclame sau AI și nu găzduiește fișiere audio.
 
 Doar producții făcute ca să fie ascultate: teatru radiofonic, discuri de povești cu actori, muzică și efecte, povești spuse de un actor. Lecturile cu voce sintetică și canalele care urcă în masă înregistrări de proveniență neclară nu intră în catalog. Toate poveștile sunt în limba română, au cel puțin 3 minute, sunt potrivite pentru copii de până la 10 ani și fără povești cu subiect religios.
 
-Acum sunt 1294 de povești și 1685 de înregistrări, din 36 de surse gratuite:
+Acum sunt 3521 de povești și 4197 de înregistrări, grupate în 110 colecții, din 44 de surse gratuite:
 
 - [Discuri Electrecord digitizate](https://archive.org/details/romanianvinyl) (Internet Archive). Pentru fiecare disc, regia, distribuția, muzica și anul sunt luate de pe disc.
 - [Biblioteca Maia Martin](https://archive.org/details/bibliotecamaiamartin) (Internet Archive)
 - [Povești Audio Vinil](https://archive.org/search?query=%22Povesti+Audio+Vinil%22) (Internet Archive)
+- [Arhiva Teatru Radiofonic – Povești](https://archive.org/details/TeatruRadiofonic-Povesti64kbs) (Internet Archive)
+- [Povești clasice și dramatizări](https://archive.org/details/robert-louis-stevenson-comoara-din-insula) (Internet Archive)
 - [eTeatru (Teatrul Național Radiofonic)](https://eteatru.ro/spectacole/povesti/) (audio direct MP3)
 - [Arhiva Radio România](https://radio-arhive.ro/teme/emisiuni-pentru-copii-i-tineret/101) (audio direct MP3, „Noapte bună, copii!” și Teatrul Național Radiofonic pentru Copii)
 - [Radio Moldova (Teleradio-Moldova)](https://radiomoldova.md/s/ro/73) (audio direct HLS, „Teatru la microfon pentru copii” și „Povestea de seară”)
@@ -42,7 +44,6 @@ Acum sunt 1294 de povești și 1685 de înregistrări, din 36 de surse gratuite:
 - [Povești alese](https://www.youtube.com/@mihaiamarie7370) (YouTube)
 - [MiniPovești](https://minipovesti.ro/) (audio direct MP3 și YouTube)
 - [Teatrul Evreiesc de Stat](https://www.youtube.com/@teatrulevreiesc) (YouTube, „Regatul poveștilor”)
-- [Teatrul Arlechino Brașov](https://www.youtube.com/@teatrularlechinobrasov4590) (YouTube, spectacole-lectură)
 - [Teatrul Municipal Baia Mare](https://www.youtube.com/@TeatrulBM) (YouTube, „Povești la gura sobei”)
 - [Sidonia Drăgușanu](https://www.youtube.com/channel/UCBMPavAgV70gjzqQdtoXf2Q) (YouTube, povești citite la radio de Rodica Mandache)
 - [Poveștile de vineri seara](https://podcast.srr.ro/RRA/povestile-de-vineri-seara/-s_1-c_8901) (audio direct MP3, Radio România Actualități)
@@ -50,6 +51,13 @@ Acum sunt 1294 de povești și 1685 de înregistrări, din 36 de surse gratuite:
 - [Povești cu Nekta](https://www.youtube.com/channel/UCEar0g9AvbQct_mot364iqw) (YouTube, basme narate de Nekta Ioana Dedu)
 - [HiKiddo](https://www.youtube.com/@hikiddo) (YouTube, povești terapeutice, fabule și basme narate)
 - [Ora Magică](https://podcasters.spotify.com/pod/show/sonia08) (audio direct și YouTube, basme clasice citite de Sonia)
+- [Teatrul „Stela Popescu” București](https://www.youtube.com/@teatrulstelapopescu3930) (YouTube, basme, fabule și schițe)
+- [Teatrul „Ariel” Târgu Mureș](https://www.youtube.com/channel/UCWuhqK6OdZ3JXEP7qnv8gHg) (YouTube, povești de seară și dramatizări)
+- [Teatrul Mic București](https://www.youtube.com/channel/UCEQfgr4xU2EWxekbmNrioHg) (YouTube, „Pippi Șosețica” și povești scurte)
+- [Cufărul cu povești (Alina Iga)](https://podcasters.spotify.com/pod/show/cufarulcupovesti) (audio direct MP3)
+- [Povești Pentru Suflet (Adrian Nache)](https://podcasters.spotify.com/pod/show/povesti-pentru-suflet) (audio direct MP3)
+- [Povești din căsuța bunicilor (Mariana Lucinschi)](https://podcasters.spotify.com/pod/show/mariana-lucinschi) (audio direct MP3)
+- [Biblioteca Magică (Andreea Tincaba)](https://podcasters.spotify.com/pod/show/andreeatincaba) (audio direct MP3)
 
 O poveste poate avea mai multe înregistrări, iar pe pagina poveștii le compari după durată, tip de producție și distribuție. Micul Prinț, de exemplu, are două montări diferite. Unele detalii, cum ar fi vârsta potrivită, atmosfera sau cât de multe efecte sonore are o înregistrare, sunt estimate și apar cu semnul „≈”.
 
