@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.50.2] - 2026-12-06
+
+### Fixed
+- Fixed broken or wrong “Open source” links for the Culturalia open archive and eight collections (Culturalia, eTeatru, Radio România Archive, and Itsy Bitsy).
+
 ## [1.50.1] - 2026-12-06
 
 ### Fixed

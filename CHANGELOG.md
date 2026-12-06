@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.50.2] - 2026-12-06
+
+### Fixed
+- Am reparat linkurile „Deschide sursa” greșite sau nefuncționale de la Arhiva deschisă Culturalia și de la opt colecții (Culturalia, eTeatru, Arhiva Radio România și Itsy Bitsy).
+
 ## [1.50.1] - 2026-12-06
 
 ### Fixed

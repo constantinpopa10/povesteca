@@ -22,7 +22,7 @@ Acum sunt 3522 de povești și 4199 de înregistrări, grupate în 110 colecții
 - [eTeatru (Teatrul Național Radiofonic)](https://eteatru.ro/spectacole/povesti/) (audio direct MP3)
 - [Arhiva Radio România](https://radio-arhive.ro/teme/emisiuni-pentru-copii-i-tineret/101) (audio direct MP3, „Noapte bună, copii!” și Teatrul Național Radiofonic pentru Copii)
 - [Radio Moldova (Teleradio-Moldova)](https://radiomoldova.md/s/ro/73) (audio direct HLS, „Teatru la microfon pentru copii” și „Povestea de seară”)
-- [Arhiva deschisă Culturalia („Pe unde”)](https://mariuscomper.uk/pe-unde/) (audio direct MP3)
+- [Arhiva deschisă Culturalia („Pe unde”)](https://culturalia.ro/) (audio direct MP3)
 - [Radio România Târgu Mureș](https://www.radiomures.ro/stiri/categorie-podcast/povesti-pentru-copii) (MP3, seria „Povești de iarnă”)
 - [Poveștile Cristinei](https://povestilecristinei.ro/) (povești de Cristina și Alex Donovici în format audio)
 - [A Fost Odată](https://afostodata.ro/) (audio direct MP3, inclusiv „Români de poveste” și „Patrimoniu”)
