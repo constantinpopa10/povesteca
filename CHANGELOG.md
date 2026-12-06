@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.50.1] - 2026-12-06
+
+### Fixed
+- Dacă serviciul de voturi dă o eroare internă, aplicația anunță acum că voturile nu merg temporar, în loc să arate înregistrările fără niciun vot.
+
 ## [1.50.0] - 2026-12-06
 
 ### Added

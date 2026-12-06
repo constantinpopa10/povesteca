@@ -11,9 +11,14 @@ const mem = { rsum: {}, rcount: {}, keys: new Map() }; // dev only
 
 async function redis(cmds) {
   if (!URL) return memRedis(cmds);
-  const r = await fetch(`${URL}/pipeline`, { method: 'POST', headers: { authorization: `Bearer ${TOKEN}` }, body: JSON.stringify(cmds) });
+  const r = await fetch(`${URL}/pipeline`, { method: 'POST', headers: { authorization: `Bearer ${TOKEN}`, 'content-type': 'application/json' }, body: JSON.stringify(cmds) });
   if (!r.ok) throw new Error('redis ' + r.status);
-  return (await r.json()).map((x) => x.result);
+  const rows = await r.json();
+  if (!Array.isArray(rows) || rows.length !== cmds.length) throw new Error('redis bad response');
+  return rows.map((x) => {
+    if (!x || x.error) throw new Error(x?.error || 'redis error');
+    return x.result;
+  });
 }
 function memRedis(cmds) {
   return cmds.map((cmd) => {
