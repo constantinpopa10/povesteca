@@ -2,6 +2,7 @@
   "name": "povesteca",
   "private": true,
   "version": "1.49.1",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

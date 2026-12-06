@@ -178,3 +178,5 @@ Vite + Preact. Catalogul ajunge în browser separat de cod, ca o actualizare a a
 ## Drepturi
 
 Povesteca nu copiază și nu găzduiește înregistrări. Trimite la paginile originale și folosește playerele publice ale platformelor. Dacă o sursă scoate o înregistrare, ea nu mai pornește nici aici, iar linkul se scoate din catalog. Dacă deții drepturile asupra unei înregistrări și vrei să fie scoasă, deschide un issue.
+
+Codul aplicației este publicat sub licența [MIT](LICENSE).
