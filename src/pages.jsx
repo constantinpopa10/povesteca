@@ -783,13 +783,15 @@ export function AboutPage() {
         <section class="about-card" aria-labelledby="about-built">
           <h2 id="about-built">{t.aboutBuiltH}</h2>
           <p>
-            {built.after ? (
+            {built.before}
+            {built.mid && (
               <>
-                {built.before}
-                <button type="button" class="link-btn about-changes" aria-haspopup="dialog" title={t.news} onClick={() => set({ news: true })}>{changes}</button>
-                {built.after}
+                <button type="button" class="link-btn about-inline" aria-haspopup="dialog" title={t.news} onClick={() => set({ news: true })}>{changes}</button>
+                {built.mid}
               </>
-            ) : built.before}
+            )}
+            <a class="link-btn about-inline" href={`${REPO}/blob/main/AGENTS.md`} target="_blank" rel="noopener">{built.rules}</a>
+            {built.end}
           </p>
           <p>{t.aboutBuiltP2}</p>
           <p>{t.aboutBuiltP3}</p>
