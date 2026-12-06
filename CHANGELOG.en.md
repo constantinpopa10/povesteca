@@ -2,6 +2,14 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.48.0] - 2026-12-06
+
+### Added
+- **New stories:** 43 stories and 81 recordings added from Digitized Electrecord Discs, Maia Martin Library, Povești Audio Vinil, Arhiva Teatru Radiofonic, Teatru Radiofonic, Teatru pe Vinil, and Ady Magdici (including *Cosette*, *Ninigra și Aligru*, *Căpitanul D’Artagnan*, *Iarna pe uliță*, *Magazinul cu jucării*, and *Sciții și Darius împărat*).
+
+### Changed
+- Added 74 alternative playback links (YouTube and Internet Archive) across 68 existing catalog recordings, merged 4 duplicate recordings, and enriched author, director, and cast pages with verified links and portraits.
+
 ## [1.47.6] - 2026-12-04
 
 ### Fixed

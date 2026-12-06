@@ -80886,5 +80886,926 @@
       "ro": "O fetiță pe nume Ana își mută floarea preferată, o mușcată, într-un ghiveci nou, dar din cauza drumului lung, planta se rupe. Cu multă grijă și dragoste, Ana reușește să o vindece, iar mușcata înflorește din nou.",
       "en": "A little girl named Ana moves her favorite flower, a geranium, into a new pot, but the plant breaks during the long journey. With great care and love, Ana manages to heal it, and the geranium blooms again."
     }
+  },
+  {
+    "id": "cosette",
+    "title": "Cosette",
+    "author": "Victor Hugo",
+    "genre": "roman",
+    "themes": [
+      "curaj",
+      "prietenie",
+      "bunatate",
+      "familie"
+    ],
+    "characters": [
+      "Cosette",
+      "Jean Valjean",
+      "Soții Thénardier",
+      "Éponine"
+    ],
+    "summary": {
+      "ro": "Orfana Cosette îndură munca grea și răutatea soților Thénardier la hanul din Montfermeil. În ajunul Crăciunului, când iese singură în pădure după apă, îl întâlnește pe Jean Valjean, care o ia cu el.",
+      "en": "Young orphan Cosette endures harsh chores and cruelty at the Thénardier inn in Montfermeil. On Christmas Eve, while fetching water alone in the dark woods, she meets Jean Valjean, who rescues her."
+    },
+    "origin": "french",
+    "year": 1862
+  },
+  {
+    "id": "capitanul-dartagnan",
+    "title": "Căpitanul D'Artagnan",
+    "author": "Sacha Lichy",
+    "genre": "roman",
+    "themes": [
+      "prietenie",
+      "curaj",
+      "aventura",
+      "dreptate"
+    ],
+    "characters": [
+      "D'Artagnan",
+      "Athos",
+      "Porthos",
+      "Aramis"
+    ],
+    "summary": {
+      "ro": "După douăzeci de ani, D’Artagnan își adună vechii tovarăși mușchetari pentru o nouă misiune primejdioasă. Împreună înfruntă intrigile de la curte și își țin legământul de prietenie.",
+      "en": "Twenty years on, D’Artagnan gathers his old musketeer companions for a risky new mission. Together they navigate court intrigues and stand by their bond of friendship."
+    },
+    "origin": "french",
+    "year": 1966
+  },
+  {
+    "id": "ninigra-si-aligru",
+    "title": "Ninigra și Aligru",
+    "author": "Nina Cassian",
+    "genre": "basm",
+    "themes": [
+      "animale",
+      "prietenie",
+      "curaj",
+      "aventura"
+    ],
+    "characters": [
+      "Ninigra",
+      "Aligru"
+    ],
+    "summary": {
+      "ro": "Doi pui de tigru, Ninigra și Aligru, pornesc prin junglă, se rătăcesc prin mlaștini și ajung prizonierii unor animale neînduplecate. Cu ajutorul unui papagal isteț și mult curaj, cei doi scapă și își descoperă prietenia.",
+      "en": "Two tiger cubs, Ninigra and Aligru, wander into the jungle, lose their way in a swamp, and fall captive to strange creatures. Helped by a clever parrot, they find the courage to escape together."
+    },
+    "origin": "romanian",
+    "year": 1969
+  },
+  {
+    "id": "magazinul-cu-jucarii",
+    "title": "Magazinul cu jucării",
+    "author": "Alexandru T. Popescu",
+    "genre": "basm",
+    "themes": [
+      "jucarii",
+      "imaginatie",
+      "prietenie",
+      "alegeri"
+    ],
+    "characters": [
+      "Dina",
+      "Iepurașul Teofil"
+    ],
+    "summary": {
+      "ro": "Dina și iepurașul Teofil trec printr-o oglindă fermecată dintr-un magazin cu jucării. Dincolo de ea dau peste făpturi năstrușnice și trec prin încercări care le pun prietenia la probă.",
+      "en": "Dina and her rabbit Teofil step through an enchanted mirror inside a toy shop. Beyond it they meet quirky creatures and face tests of friendship."
+    },
+    "origin": "romanian",
+    "year": 1994
+  },
+  {
+    "id": "grota-ursilor",
+    "title": "Grota urșilor",
+    "author": "André Massepain",
+    "genre": "roman",
+    "themes": [
+      "aventura",
+      "prietenie",
+      "curiozitate",
+      "natura"
+    ],
+    "characters": [
+      "Jacques",
+      "Joëlle",
+      "Betty"
+    ],
+    "summary": {
+      "ro": "În vacanța din Munții Pirinei, doi copii și prietenii lor găsesc o peșteră ascunsă. Alături de un arheolog, ei dau peste urme preistorice și pornesc o cercetare plină de surprize.",
+      "en": "On holiday in the Pyrenees, two children and their local friends find a hidden cave. With an archaeologist’s help, they uncover prehistoric traces and set off on a thrilling exploration."
+    },
+    "origin": "french",
+    "year": 1966
+  },
+  {
+    "id": "iarna-pe-ulita",
+    "title": "Iarna pe uliță",
+    "author": "George Coșbuc",
+    "genre": "poveste",
+    "themes": [
+      "iarna",
+      "copilarie",
+      "umor",
+      "joc"
+    ],
+    "characters": [
+      "Bătrâna",
+      "Copiii din sat"
+    ],
+    "summary": {
+      "ro": "După prima ninsoare, ulița satului se umple de copii cu sănii și chiote. Când trece o bătrână gârbovită prin nămeți, ceata o întâmpină cu glume năzdrăvane.",
+      "en": "After the first heavy snow, village children fill the lane with sleds and laughter. When a stooped old woman walks past, the noisy crowd stops for a playful tease."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "iovan-iorgovan",
+    "title": "Iovan Iorgovan",
+    "author": "folclor românesc",
+    "genre": "legenda",
+    "themes": [
+      "curaj"
+    ],
+    "characters": [
+      "Iovan Iorgovan",
+      "Garafina",
+      "Maria",
+      "Anuța",
+      "Balaurul",
+      "Șopârla"
+    ],
+    "summary": {
+      "ro": "Voinicul Iovan Iorgovan pleacă pe Valea Cernei ca să își scape surorile răpite de un balaur fioros. Trecând peste primejdii și vrăji, el înfruntă dihania și aduce liniștea în munți.",
+      "en": "Brave Iovan Iorgovan sets out along the Cerna Valley to rescue his sisters from a fierce dragon. Overcoming traps and perils, he confronts the beast and restores peace to the mountains."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "legenda-inului",
+    "title": "Legenda inului",
+    "author": "folclor românesc",
+    "genre": "legenda",
+    "themes": [
+      "bunatate",
+      "natura"
+    ],
+    "characters": [
+      "Păstor",
+      "Regina Zânelor"
+    ],
+    "summary": {
+      "ro": "Un păstor milos primește în dar de la zâne sămânța unei flori albastre necunoscute. Îngrijind-o cu răbdare, el descoperă inul și își învață satul cum să toarcă fire pentru haine.",
+      "en": "A kind shepherd receives the seeds of a mysterious blue flower from fairies. Tending it carefully, he discovers flax and teaches his village how to spin linen."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "parinti-vrednici",
+    "title": "Părinți vrednici",
+    "author": "Ion Agârbiceanu",
+    "genre": "poveste",
+    "themes": [
+      "natura",
+      "curaj"
+    ],
+    "characters": [
+      "Tatăl",
+      "Dinu",
+      "Gaițele"
+    ],
+    "summary": {
+      "ro": "Plimbându-se prin pădure cu fiul său Dinu, un tată îi arată cum două gaițe își apără fără teamă puii din cuib în fața unui răpitor. Priveliștea devine pentru copil o lecție vie despre grija părintească.",
+      "en": "Walking in the woods with his son Dinu, a father points out two jays fiercely defending their chicks from a predator. Watching them gives the boy a vivid lesson in parental courage."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "legenda-vrancei",
+    "title": "Legenda Vrancei",
+    "author": "Alexandru Odobescu",
+    "genre": "legenda",
+    "themes": [
+      "istorie"
+    ],
+    "characters": [
+      "Ștefan cel Mare",
+      "Bătrâna Vrancea",
+      "Cei șapte feciori"
+    ],
+    "summary": {
+      "ro": "Bătrâna Vrâncioaia își trimite cei șapte feciori în sprijinul lui Ștefan cel Mare după o luptă grea cu turcii. Drept mulțumire pentru vitejia lor, domnitorul le dăruiește munții Vrancei, din care se trag satele ținutului.",
+      "en": "Old mother Vrâncioaia sends her seven sons to rally behind Stephen the Great after a hard battle with the Ottomans. In gratitude for their bravery, the ruler grants them the Vrancea mountains."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "te-rog-fat-frumos",
+    "title": "Te rog, Făt-Frumos",
+    "author": "George Șovu",
+    "genre": "basm",
+    "themes": [
+      "familie",
+      "bunatate"
+    ],
+    "characters": [
+      "Mihaela",
+      "Bunica",
+      "Făt-Frumos"
+    ],
+    "summary": {
+      "ro": "Văzându-și bunica bolnavă și abătută, o fetiță îi citește cu glas cald un basm cu Făt-Frumos ca să-i aline suferința și să-i aducă din nou zâmbetul.",
+      "en": "Seeing her grandmother ill and downcast, a little girl reads her a fairy tale about Făt-Frumos to comfort her and bring back her smile."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "oglinda-fermecata",
+    "title": "Oglinda fermecată",
+    "author": "Nicolae Cochinescu",
+    "genre": "basm",
+    "themes": [
+      "magie",
+      "prietenie",
+      "adevar"
+    ],
+    "characters": [
+      "Roxana",
+      "Împăratul",
+      "Brândușa",
+      "Zâna",
+      "Sfetnicul"
+    ],
+    "summary": {
+      "ro": "Prințesa Roxana primește o oglindă fermecată în care se vede adevărata față a fiecărui om, dincolo de vorbe măgulitoare. Cu ajutorul ei, fata învață să deosebească prietenia sinceră de prefăcătorie.",
+      "en": "Princess Roxana receives an enchanted mirror that reveals every person’s true nature beneath flattering words. With its help, she learns to tell genuine friendship from deceit."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "moartea-lui-castor",
+    "title": "Moartea lui Castor",
+    "author": "Ioan Alexandru Brătescu-Voinești",
+    "genre": "poveste",
+    "themes": [
+      "dragoste",
+      "pierdere",
+      "familie",
+      "animale"
+    ],
+    "characters": [
+      "Castor",
+      "Dinu",
+      "Maria",
+      "Mama"
+    ],
+    "summary": {
+      "ro": "Copiii unei familii își rememorează dragostea și devotamentul lui Castor, bătrânul câine credincios al casei, la despărțirea de el, amintindu-și de anii petrecuți împreună.",
+      "en": "The children of a family remember the loyalty and warmth of Castor, their faithful old dog, as they bid farewell to their lifelong companion."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "cele-douasprezece-dumicaturi-de-paine",
+    "title": "Cele douăsprezece dumicături de pâine",
+    "author": "basm popular sârb",
+    "genre": "basm",
+    "themes": [
+      "bunatate",
+      "dragoste",
+      "magie"
+    ],
+    "characters": [
+      "Împărat",
+      "Băiat",
+      "Femeie",
+      "Fecior"
+    ],
+    "summary": {
+      "ro": "Un împărat pornește să caute o mamă bună pentru fiul său și dă peste o femeie cu daruri tainice, care îi pune la încercare inima și dreptatea prin douăsprezece bucăți de pâine.",
+      "en": "An emperor searching for a kind mother for his son meets a woman with secret gifts who tests his heart and fairness through twelve morsels of bread."
+    },
+    "origin": "serbian"
+  },
+  {
+    "id": "olarul-si-zugravul",
+    "title": "Olarul și zugravul",
+    "author": "poveste populară arabă",
+    "genre": "basm",
+    "themes": [
+      "prietenie",
+      "invidie",
+      "intelepciune"
+    ],
+    "characters": [
+      "Olarul",
+      "Zugravul",
+      "Împăratul"
+    ],
+    "summary": {
+      "ro": "Un olar și un zugrav, odinioară buni prieteni, ajung să se certe din invidie după ce primesc comenzi rivale de la curtea împărătească, până când o întâmplare cu tâlc le deschide ochii.",
+      "en": "A potter and a painter, once close friends, fall into bitter envy over rival royal commissions until an unexpected twist brings them back to their senses."
+    },
+    "origin": "oriental"
+  },
+  {
+    "id": "saracul-si-cei-trei-galbeni",
+    "title": "Săracul și cei trei galbeni",
+    "author": "poveste populară franceză",
+    "genre": "basm",
+    "themes": [
+      "haine",
+      "harnicie"
+    ],
+    "characters": [
+      "Săracul",
+      "Hangiul",
+      "Croitorul"
+    ],
+    "summary": {
+      "ro": "Un om sărac își cumpără haine îngrijite cu trei galbeni găsiți pe drum și se vede dintr-odată primit cu respect de oameni care altădată îl ocoleau.",
+      "en": "A poor man spends three found gold coins on neat clothes and suddenly finds himself welcomed with respect by the same townsfolk who once ignored him."
+    },
+    "origin": "french"
+  },
+  {
+    "id": "ciobanul-la-insuratoare",
+    "title": "Ciobanul la însurătoare",
+    "author": "folclor românesc",
+    "genre": "basm",
+    "themes": [
+      "inselaciune"
+    ],
+    "characters": [
+      "Ciobanul",
+      "Baba",
+      "Fata"
+    ],
+    "summary": {
+      "ro": "Un cioban plecat în satul vecin după mireasă cade în capcana unei bătrâne șirete, dar găsește un șiretlic hazliu ca să iasă basma curată.",
+      "en": "A shepherd traveling to a neighboring village to find a bride falls into a cunning old woman’s trap, then thinks up a witty trick to turn the tables."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "o-copila-buna-intr-o-lume-rea",
+    "title": "O copilă bună într-o lume rea",
+    "author": "poveste populară arabă",
+    "genre": "basm",
+    "themes": [
+      "generozitate",
+      "bunatate",
+      "magie"
+    ],
+    "characters": [
+      "Fata",
+      "Tatăl",
+      "Judecătorul"
+    ],
+    "summary": {
+      "ro": "O copilă orfană, rămasă doar cu binecuvântarea și o bucată de pâine de la tatăl ei, împarte puținul pe care îl are cu cei nevoiași și își înfruntă vecinii răuvoitori prin bunătate și adevăr.",
+      "en": "An orphan girl left with only her dying father’s blessing and a piece of bread shares what little she has with the needy and overcomes spiteful neighbors through kindness."
+    },
+    "origin": "oriental"
+  },
+  {
+    "id": "voinicul-cel-fara-de-tata",
+    "title": "Voinicul cel fără de tată",
+    "author": "Petre Ispirescu",
+    "genre": "basm",
+    "themes": [
+      "aventura",
+      "curaj"
+    ],
+    "characters": [
+      "Voinicul",
+      "Zâna",
+      "Zmeul",
+      "Calul"
+    ],
+    "summary": {
+      "ro": "Un flăcău viteaz pleacă în lume să își afle obârșia și să își facă un rost. Ajutat de o zână și un cal năzdrăvan, el trece prin probe grele și învinge zmeii care îi ațin calea.",
+      "en": "A brave young man sets out into the world to uncover his origins. Aided by a fairy and a magical steed, he passes hard trials and defeats the dragons barring his path."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "voinicul-cel-cu-cartea-in-mana-nascut",
+    "title": "Voinicul cel cu cartea în mână născut",
+    "author": "Petre Ispirescu",
+    "genre": "basm",
+    "themes": [
+      "magie",
+      "curaj",
+      "perseverenta"
+    ],
+    "characters": [
+      "Voinicul",
+      "Împăratul",
+      "Baba"
+    ],
+    "summary": {
+      "ro": "Un copil născut cu o carte tainică în mână crește văzând cu ochii și pornește la drum pentru a împlini menirea scrisă în ea, înfruntând piedici și vrăjmași.",
+      "en": "A boy born holding a mysterious book grows fast and sets off to fulfill the destiny written in its pages, overcoming enemies and trials along the way."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "hotul-imparat",
+    "title": "Hoțul împărat",
+    "author": "Petre Ispirescu",
+    "genre": "basm",
+    "themes": [
+      "intelepciune"
+    ],
+    "characters": [
+      "Împărat",
+      "Fiul",
+      "Soția",
+      "Hoți"
+    ],
+    "summary": {
+      "ro": "Trimis de tatăl său împărat să învețe toate meșteșugurile, un fecior deprinde până și iscusința hoților. Prin istețime și curaj, el își dovedește vrednicia și ajunge să domnească cu înțelepciune.",
+      "en": "Sent by his emperor father to master every craft, a prince even learns the cunning ways of thieves. Through wit and courage, he proves worthy to inherit the throne."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "rodiile-de-aur",
+    "title": "Rodiile de aur",
+    "author": "poveste populară estoniană",
+    "genre": "basm",
+    "themes": [
+      "magie",
+      "aventura"
+    ],
+    "characters": [
+      "Regele",
+      "Prințul",
+      "Canarul",
+      "Țăranul"
+    ],
+    "summary": {
+      "ro": "Dintr-un pom fermecat al regelui dispar într-una rodiile de aur. Plecat pe urmele hoțului cu ajutorul unui canar vorbitor, prințul trece prin încercări magice și dezleagă taina.",
+      "en": "Golden pomegranates keep vanishing from the king’s enchanted tree. Guided by a talking canary, the prince sets out after the thief and solves the mystery."
+    },
+    "origin": "estonian"
+  },
+  {
+    "id": "fata-din-gutuia-de-aur",
+    "title": "Fata din gutuia de aur",
+    "author": "basm popular polonez",
+    "genre": "basm",
+    "themes": [
+      "magie",
+      "curaj",
+      "dragoste"
+    ],
+    "characters": [
+      "Prinț",
+      "Bătrână",
+      "Balaur",
+      "Fată"
+    ],
+    "summary": {
+      "ro": "Un prinț pleacă în căutarea fetei vrăjite închise într-o gutuie de aur. Cu ajutorul unor daruri fermecate și al curajului său, el rupe vraja și o eliberează.",
+      "en": "A prince journeys to find an enchanted maiden trapped inside a golden quince. Aided by magical gifts and his own courage, he breaks the spell and frees her."
+    },
+    "origin": "polish"
+  },
+  {
+    "id": "macius-cel-cuminte",
+    "title": "Maciuș cel cuminte",
+    "author": "basm popular polonez",
+    "genre": "basm",
+    "themes": [
+      "ascultare",
+      "curiozitate",
+      "aventura"
+    ],
+    "characters": [
+      "Maciuș",
+      "Frații",
+      "Ciobanii",
+      "Umbra"
+    ],
+    "summary": {
+      "ro": "Mezinul Maciuș, socotit cuminte dar naiv de frații săi, pornește la drum și trece prin tot felul de întâmplări primejdioase, dovedind până la urmă cât de departe te duc istețimea și inima bună.",
+      "en": "Young Maciuș, dismissed as naive by his brothers, sets out on a perilous journey and proves how far wit and a kind heart can carry him."
+    },
+    "origin": "polish"
+  },
+  {
+    "id": "olwen-fiica-gigantului-ysbaddaden",
+    "title": "Olwen, fiica gigantului Ysbaddaden",
+    "author": "basm popular galez",
+    "genre": "basm",
+    "themes": [
+      "aventura",
+      "curaj",
+      "dragoste"
+    ],
+    "characters": [
+      "Culhwch",
+      "Ysbaddaden",
+      "Olwen",
+      "Arthur",
+      "Mabon",
+      "Caw"
+    ],
+    "summary": {
+      "ro": "Pentru a se putea însura cu Olwen, tânărul Culhwch trebuie să împlinească sarcinile aproape imposibile cerute de uriașul Ysbaddaden. Însuși regele Arthur și cavalerii săi pornesc alături de el în căutarea minunilor.",
+      "en": "To win the hand of Olwen, young Culhwch must complete near-impossible tasks set by the giant Ysbaddaden. King Arthur and his knights join the quest across magical lands."
+    },
+    "origin": "welsh"
+  },
+  {
+    "id": "numai-cu-vitele-se-scoate-saracia-din-casa",
+    "title": "Numai cu vitele se scoate sărăcia din casă",
+    "author": "Petre Ispirescu",
+    "genre": "basm",
+    "themes": [
+      "harnicie",
+      "sacrificiu"
+    ],
+    "characters": [
+      "Țăranul",
+      "Nea Goie",
+      "Soția",
+      "Ciobanul"
+    ],
+    "summary": {
+      "ro": "Un țăran sărac dar cumpătat ascultă povața unui bătrân și își cumpără o pereche de boi cu ultimii bani. Îngrijindu-și gospodăria cu hărnicie, își scoate treptat casa din sărăcie.",
+      "en": "A poor yet steady farmer follows an elder’s advice and spends his last coins on a pair of oxen. Through patient work on his homestead, he gradually lifts his family out of poverty."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "tarancuta-cea-isteata",
+    "title": "Țărăncuța cea isteață",
+    "author": "Petre Ispirescu",
+    "genre": "basm",
+    "themes": [
+      "intelepciune"
+    ],
+    "characters": [
+      "Țărăncuță",
+      "Împărat"
+    ],
+    "summary": {
+      "ro": "O fată de țăran dezleagă ghicitori încuietoare și ajunge soția împăratului. Când o neînțelegere o alungă de la palat, ea folosește aceeași istețime ca să recâștige dragostea lui.",
+      "en": "A peasant girl solves impossible riddles and marries the emperor. Banished after a misunderstanding, she uses her wit to win back his trust and love."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "luceafarul-de-ziua-si-luceafarul-de-noapte",
+    "title": "Luceafărul de ziua și Luceafărul de noapte",
+    "author": "Petre Ispirescu",
+    "genre": "basm",
+    "themes": [
+      "identitate",
+      "magie",
+      "sacrificiu"
+    ],
+    "characters": [
+      "Busuioc",
+      "Siminoc",
+      "Împăratul",
+      "Împărăteasa",
+      "Muma Pădurii"
+    ],
+    "summary": {
+      "ro": "Doi feciori crescuți la palat ca frații trec printr-o serie de vrăji și despărțiri, până când un tărâm fermecat le scoate la iveală obârșia și legătura tainică dintre ei.",
+      "en": "Two boys raised like brothers at the royal court face spells and separations until an enchanted realm reveals their true origins and secret bond."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "mos-craciun-si-duhurile-din-pestera",
+    "title": "Moș Crăciun și duhurile din peșteră",
+    "author": "L. Frank Baum",
+    "genre": "basm",
+    "themes": [
+      "craciun",
+      "aventura",
+      "generozitate",
+      "magie"
+    ],
+    "characters": [
+      "Moș Crăciun",
+      "Nutăr",
+      "Petăr",
+      "Chiltăr",
+      "Uisc",
+      "Spiridușii"
+    ],
+    "summary": {
+      "ro": "Duhurile peșterii îl răpesc pe Moș Crăciun chiar înainte de sărbători ca să oprească împărțirea darurilor. Spiridușii lui pornesc pe urmele răpitorilor și salvează Crăciunul la timp.",
+      "en": "Cave spirits kidnap Santa Claus right before the holidays to stop him from delivering gifts. His loyal elves set off in pursuit and rescue him in time for Christmas."
+    },
+    "origin": "american"
+  },
+  {
+    "id": "ursul-si-vulpea",
+    "title": "Ursul și vulpea",
+    "author": "folclor românesc",
+    "genre": "basm",
+    "themes": [
+      "prietenie",
+      "natura"
+    ],
+    "characters": [
+      "Ursul Pandele",
+      "Vulpea Dalila",
+      "Albinele"
+    ],
+    "summary": {
+      "ro": "Pe muntele Vlădeasa, ursul Pandele, mare iubitor de miere, se împrietenește cu Dalila, vulpea cea hoțomană, și o convinge printr-o poveste cu haz să lase găinile și să treacă la fructe și legume.",
+      "en": "On Mount Vlădeasa, honey-loving bear Pandele befriends mischievous fox Dalila and playfully talks her into trading stolen hens for forest fruits and vegetables."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "darul-zanei",
+    "title": "Darul zânei",
+    "author": "poveste populară germană",
+    "genre": "basm",
+    "themes": [
+      "magie",
+      "transformare"
+    ],
+    "characters": [
+      "Lota",
+      "Zâna"
+    ],
+    "summary": {
+      "ro": "Lota, fiica unui pescar, primește prin vrajă rochia de zână la care visa, dar bogăția o face trufașă și rea. Când își pierde chipul în oglindă, înțelege cât de scump se plătește vanitatea.",
+      "en": "Lota, a fisherman’s daughter, is granted the fairy gown she wished for, yet vanity makes her haughty and unkind until a startling curse teaches her humility."
+    },
+    "origin": "german"
+  },
+  {
+    "id": "copilul-printesei-indiene",
+    "title": "Copilul prințesei indiene",
+    "author": "poveste populară indiană",
+    "genre": "basm",
+    "themes": [
+      "familie",
+      "magie"
+    ],
+    "characters": [
+      "Savitri",
+      "Nair",
+      "Copilul"
+    ],
+    "summary": {
+      "ro": "Când un duh rău îi răpește copilul, prințesa Savitri pleacă singură pe un drum plin de primejdii ca să își smulgă pruncul din mâinile vrăjmașului.",
+      "en": "When an evil spirit steals her baby, Princess Savitri sets out alone on a dangerous quest to rescue her child."
+    },
+    "origin": "indian"
+  },
+  {
+    "id": "argatul-cel-istet",
+    "title": "Argatul cel isteț",
+    "author": "folclor românesc",
+    "genre": "basm",
+    "themes": [
+      "istetime",
+      "egoism",
+      "dreptate"
+    ],
+    "characters": [
+      "Argatul",
+      "Stăpânul",
+      "Vecinul"
+    ],
+    "summary": {
+      "ro": "Un argat pus pe șotii îi dă o lecție stăpânului său zgârcit, întorcând cu haz fiecare poruncă împotriva lăcomiei lui.",
+      "en": "A clever farmhand teaches his greedy master a humorous lesson by turning every unfair order back against him."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "mosneagul",
+    "title": "Moșneagul",
+    "author": [
+      "Simona Vasiliu",
+      "Dan Vasiliu"
+    ],
+    "genre": "basm",
+    "themes": [
+      "bunatate",
+      "generozitate",
+      "magie"
+    ],
+    "characters": [
+      "Moșneagul",
+      "Ilinka",
+      "Mama"
+    ],
+    "summary": {
+      "ro": "Un moșneag drumeț pornit prin lume cu puteri tainice găsește adăpost la o familie săracă dar primitoare și îi răsplătește bunătatea cu belșug.",
+      "en": "A wandering old man with secret powers finds shelter with a poor yet generous family and rewards their kindness."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "andriusa",
+    "title": "Andriușa",
+    "author": "basm popular rus",
+    "genre": "basm",
+    "themes": [
+      "calatorie",
+      "magie",
+      "dragoste"
+    ],
+    "characters": [
+      "Andriușa",
+      "Tatiana",
+      "Împăratul"
+    ],
+    "summary": {
+      "ro": "Tânărul Andriușa pornește în lume să își încerce norocul și, cu ajutorul unor tovarăși năzdrăvani și al magiei, trece peste toate încercările.",
+      "en": "Young Andriusa sets out into the world to seek his fortune and, aided by magical companions, overcomes every trial."
+    },
+    "origin": "russian"
+  },
+  {
+    "id": "povestea-preafrumoasei-eliza",
+    "title": "Povestea preafrumoasei Eliza",
+    "author": "poveste populară franceză",
+    "genre": "basm",
+    "themes": [
+      "dragoste",
+      "curaj",
+      "aventura",
+      "magie"
+    ],
+    "characters": [
+      "Eliza",
+      "Jaque",
+      "Împăratul",
+      "Mărul",
+      "Viespea"
+    ],
+    "summary": {
+      "ro": "Prințesa Eliza este ținută prizonieră într-un castel păzit de balauri. Un tânăr curajos, ajutat de un măr, o viespe și un șoricel recunoscători, pornește să o elibereze.",
+      "en": "Princess Eliza is held captive in a dragon-guarded castle. A brave youth aided by a grateful apple, wasp, and little mouse sets off to rescue her."
+    },
+    "origin": "french"
+  },
+  {
+    "id": "fetii-logofetii",
+    "title": "Feți, logofeți",
+    "author": "Eugenia Stoica",
+    "genre": "basm",
+    "themes": [
+      "familie",
+      "calatorie",
+      "magie"
+    ],
+    "characters": [
+      "Tudor",
+      "Ana",
+      "Ion",
+      "Ileana"
+    ],
+    "summary": {
+      "ro": "Pădurarul Tudor și soția lui, Ana, trăiesc fericiți la poalele muntelui, cu un singur dor în suflet: să aibă copii. O întâmplare fermecată le aduce în casă pe Ion și Ileana, umplându-le gospodăria de veselie.",
+      "en": "Forester Tudor and his wife Ana live peacefully at the foot of the mountains, wishing only for children. A touch of magic brings Ion and Ileana into their home, filling their lives with joy."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "balaurul-cel-cu-sapte-capete",
+    "title": "Balaurul cel cu șapte capete",
+    "author": "Petre Ispirescu",
+    "genre": "basm",
+    "themes": [
+      "intelepciune"
+    ],
+    "characters": [
+      "Balaurul",
+      "Viteazul",
+      "Bucătarul",
+      "Împăratul",
+      "Fata împăratului"
+    ],
+    "summary": {
+      "ro": "Un viteaz înfruntă un balaur cu șapte capete pentru a salva fiica împăratului și a reda liniștea împărăției, dovedind curaj și cumpătare.",
+      "en": "A brave warrior faces a seven-headed dragon to rescue the emperor’s daughter and bring peace back to the realm."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "de-ce-este-marea-sarata",
+    "title": "De ce este marea sărată",
+    "author": "basm popular japonez",
+    "genre": "basm",
+    "themes": [
+      "magie",
+      "harnicie",
+      "egoism"
+    ],
+    "characters": [
+      "Fratele harnic",
+      "Fratele leneș",
+      "Bătrânul cu barbă albă"
+    ],
+    "summary": {
+      "ro": "Doi frați, unul harnic și altul lacom, ajung pe rând stăpâni pe o râșniță fermecată care macină orice îi ceri. Fratele lacom fuge cu ea pe mare fără să știe cuvântul de oprire, și râșnița macină sare pe fundul apei până azi.",
+      "en": "Two brothers, one hardworking and the other greedy, come into possession of a magic mill that grinds whatever you wish. When the greedy brother flees with it across the sea without knowing how to stop it, the mill grinds salt on the ocean floor forever."
+    },
+    "origin": "japanese"
+  },
+  {
+    "id": "pestera-zanelor",
+    "title": "Peștera Zânelor",
+    "author": "Alexandru Mitru",
+    "genre": "legenda",
+    "themes": [
+      "curaj",
+      "aventura",
+      "magie",
+      "dreptate"
+    ],
+    "characters": [
+      "Voinicul",
+      "Zânele"
+    ],
+    "summary": {
+      "ro": "Un voinic neînfricat pornește către o peșteră păzită de zâne ca să aducă liniște în ținutul său. Trecând peste încercări grele, descoperă prețul înțelepciunii și al curajului.",
+      "en": "A fearless youth sets off toward an enchanted cave guarded by fairies to bring peace to his land, learning the worth of wisdom and courage along the way."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "luna-si-fantana",
+    "title": "Luna și fântâna",
+    "author": "Valeria Boiculesi",
+    "genre": "poveste",
+    "themes": [
+      "natura",
+      "imaginatie",
+      "prietenie",
+      "noapte"
+    ],
+    "characters": [
+      "Luna",
+      "Greierele",
+      "Fântâna"
+    ],
+    "summary": {
+      "ro": "Într-o seară liniștită, Luna pornește în căutarea viorii sale rătăcite cu ajutorul unui greiere prietenos. Împreună ascultă glasurile nopții până când cântecul revine pe cer.",
+      "en": "On a quiet evening, the Moon searches for her lost violin with a friendly cricket, listening to the voices of the night until music returns to the sky."
+    },
+    "origin": "romanian"
+  },
+  {
+    "id": "randunica-spune-o-poveste",
+    "title": "Rândunica spune o poveste",
+    "author": "Hans Christian Andersen",
+    "genre": "poveste",
+    "themes": [
+      "animale",
+      "natura",
+      "bunatate",
+      "prietenie"
+    ],
+    "characters": [
+      "Rândunica",
+      "Puii de rândunică"
+    ],
+    "summary": {
+      "ro": "O rândunică harnică își clădește cuibul și le arată puilor frumusețea lumii din jur. Încercările drumului și grija față de cei apropiați devin lecții calde de bunătate.",
+      "en": "A diligent swallow builds her nest and shows her chicks the wonders of the world around them, turning each trial along the way into a lesson in kindness."
+    },
+    "origin": "danish"
+  },
+  {
+    "id": "scitii-si-darius-imparat",
+    "title": "Sciții și Darius împărat",
+    "author": "Gheorghe Tomozei",
+    "genre": "legenda",
+    "themes": [
+      "intelepciune",
+      "razboi",
+      "istorie"
+    ],
+    "characters": [
+      "Darius",
+      "Idantirsos",
+      "Sades"
+    ],
+    "summary": {
+      "ro": "Regele persan Darius își poartă oștile împotriva sciților, dar aceștia ocolesc lupta fățișă și îi trimit daruri cu tâlc — o pasăre, un șoarece, o broască și cinci săgeți — înfrângându-i trufia prin înțelepciune.",
+      "en": "Persian king Darius marches against the Scythians, who avoid open battle and instead send him a riddle in gifts — a bird, a mouse, a frog, and five arrows — humbling the invader with wit."
+    },
+    "origin": "romanian"
   }
 ]

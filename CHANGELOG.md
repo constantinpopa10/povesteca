@@ -2,6 +2,14 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.48.0] - 2026-12-06
+
+### Added
+- **Povești noi:** 43 de povești și 81 de înregistrări noi din Discuri Electrecord digitizate, Biblioteca Maia Martin, Povești Audio Vinil, Arhiva Teatru Radiofonic, Teatru Radiofonic, Teatru pe Vinil și Ady Magdici (inclusiv „Cosette”, „Ninigra și Aligru”, „Căpitanul D’Artagnan”, „Iarna pe uliță”, „Magazinul cu jucării” și „Sciții și Darius împărat”).
+
+### Changed
+- Am adăugat 74 de surse alternative (YouTube și Internet Archive) pe 68 de înregistrări deja aflate în catalog, am reunit 4 înregistrări dublate și am completat paginile de autori, regizori și actori cu legături și portrete verificate.
+
 ## [1.47.6] - 2026-12-04
 
 ### Fixed

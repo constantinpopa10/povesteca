@@ -339,6 +339,11 @@
         "type": "archive",
         "id": "274178049",
         "file": "274178049.mp4"
+      },
+      {
+        "type": "archive",
+        "id": "IonCreangaDanilaPrepeleacRegiaVirgilRaiciu",
+        "file": "Ion Creanga - Danila Prepeleac regia Virgil Raiciu.mp3"
       }
     ],
     "duration": 2919,
@@ -1007,6 +1012,16 @@
         "type": "archive",
         "id": "274211268",
         "file": "274211268.mp4"
+      },
+      {
+        "type": "archive",
+        "id": "petre-ispirescu-praslea-cel-voinic-si-merele-de-aur",
+        "file": "Petre Ispirescu/Petre Ispirescu -  Tugulea tatii.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Tugulea Tatii (Petre Ispirescu).mp3"
       }
     ],
     "duration": 1580,
@@ -1755,6 +1770,13 @@
         "type": "archive",
         "id": "274218341",
         "file": "274218341.mp4"
+      },
+      {
+        "type": "archive",
+        "id": "1.-palatul-de-clestar-2.-pacala-in-satul-lui-povesti-audio-vinil",
+        "file": "1.Palatul De Cleștar 2.Păcală În Satul Lui (povesti audio vinil).mp3",
+        "start": 0,
+        "end": 1593
       }
     ],
     "duration": 1574,
@@ -2077,6 +2099,11 @@
     "title": "Cocoșelul neascultător",
     "sourceId": "arhiva-discuri-electrecord",
     "links": [
+      {
+        "type": "youtube",
+        "id": "eFE1FOvzWKw",
+        "via": "Teatru Radiofonic"
+      },
       {
         "type": "archive",
         "id": "302188811",
@@ -5416,6 +5443,11 @@
         "via": "Teatru Radiofonic"
       },
       {
+        "type": "youtube",
+        "id": "vqcLb46si7s",
+        "via": "Teatru Radiofonic"
+      },
+      {
         "type": "archive",
         "id": "304399773",
         "file": "304399773.mp4"
@@ -6584,6 +6616,11 @@
         "type": "youtube",
         "id": "LahLd4Tfw10",
         "via": "Teatru pe Vinil"
+      },
+      {
+        "type": "archive",
+        "id": "AlexandruMitruLegendaMariiNegregetmedia.info",
+        "file": "Alexandru Mitru - Legenda Marii Negre (getmedia.info).mp3"
       }
     ],
     "duration": 1628,
@@ -6674,6 +6711,11 @@
         "type": "youtube",
         "id": "vHEGCo_3vXE",
         "via": "Teatru pe Vinil"
+      },
+      {
+        "type": "archive",
+        "id": "AlexandruMitruLegendaDunariigetmedia.info",
+        "file": "Alexandru Mitru - Legenda Dunarii (getmedia.info).mp3"
       }
     ],
     "duration": 1271,
@@ -6739,6 +6781,16 @@
         "url": "https://eteatru.ro/uploads/modules/news/0/2026/8/26/521/17877781303bdee508.mp3",
         "page": "https://eteatru.ro/spectacole/legenda-capului-midia-id521.html",
         "via": "eTeatru"
+      },
+      {
+        "type": "youtube",
+        "id": "aRdGaCbhrFQ",
+        "via": "Teatru Radiofonic"
+      },
+      {
+        "type": "archive",
+        "id": "101LegendeRomanestiLegendaCapuluiMidia",
+        "file": "101 Legende Romanesti - Legenda Capului Midia.mp3"
       }
     ],
     "duration": 1715,
@@ -7071,6 +7123,11 @@
         "type": "youtube",
         "id": "gaC2J8RsG4U",
         "via": "Teatru pe Vinil"
+      },
+      {
+        "type": "archive",
+        "id": "101LegendeRomanestiLegendaSiriului1970",
+        "file": "101 Legende Romanesti - Legenda Siriului ( 1970 ).mp3"
       }
     ],
     "duration": 1328,
@@ -7320,6 +7377,11 @@
         "type": "youtube",
         "id": "7o5D5NymbU8",
         "via": "Teatru pe Vinil"
+      },
+      {
+        "type": "archive",
+        "id": "101LegendeRomanestiLegendaDinCodrulVlasiei",
+        "file": "101 Legende Romanesti - Legenda din codrul Vlasiei.mp3"
       }
     ],
     "duration": 1256,
@@ -8584,6 +8646,11 @@
         "url": "https://eteatru.ro/uploads/modules/news/0/2026/5/31/394/17803028787be45231.mp3",
         "page": "https://eteatru.ro/spectacole/facerea-lumii-o-legenda-din-popol-vuh-cartea-sacra-a-vechilor-mayasi-id394.html",
         "via": "eTeatru"
+      },
+      {
+        "type": "archive",
+        "id": "FacereaLumiiLegendaMayasa",
+        "file": "Facerea lumii - Legenda Mayasa.mp3"
       }
     ],
     "duration": 3568,
@@ -8772,6 +8839,13 @@
         "url": "https://eteatru.ro/uploads/modules/news/0/2026/5/31/389/178030308042fd5635.mp3",
         "page": "https://eteatru.ro/spectacole/siegfried-si-kriemhilde-id389.html",
         "via": "eTeatru"
+      },
+      {
+        "type": "youtube",
+        "id": "T1b3v61qVoQ",
+        "start": 0,
+        "end": 3412,
+        "via": "Teatru pe Vinil"
       }
     ],
     "duration": 3571,
@@ -9034,6 +9108,13 @@
         "url": "https://eteatru.ro/uploads/modules/news/0/2026/5/31/390/1780303067b9c21825.mp3",
         "page": "https://eteatru.ro/spectacole/razbunarea-kriemhildei-si-amurgul-nibelungilor-id390.html",
         "via": "eTeatru"
+      },
+      {
+        "type": "youtube",
+        "id": "T1b3v61qVoQ",
+        "start": 3412,
+        "end": 6605,
+        "via": "Teatru pe Vinil"
       }
     ],
     "duration": 3353,
@@ -12381,6 +12462,11 @@
         "url": "https://eteatru.ro/uploads/modules/news/0/2026/3/12/281/1773319433e9c74987.mp3",
         "page": "https://eteatru.ro/spectacole/partea-poetului-id281.html",
         "via": "eTeatru"
+      },
+      {
+        "type": "youtube",
+        "id": "Yo-RHdP2ygg",
+        "via": "Teatru Radiofonic"
       }
     ],
     "duration": 407,
@@ -12574,6 +12660,11 @@
         "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Septembrie/Marta/4_132640_02.mp3",
         "page": "https://culturalia.ro/entities/87c004e3-f67f-44a0-8688-3a95f7570e8d/view",
         "via": "Culturalia"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Povestea Unui Om Lenes Var1 (Ion Creanga).mp3"
       }
     ],
     "duration": 428,
@@ -13332,6 +13423,11 @@
         "type": "archive",
         "id": "IonCreangaPovesteaLuiStanPatituRegiaVasileManta",
         "file": "Ion Creanga - Povestea lui Stan Patitu regia Vasile Manta.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Povestea lui Stan Patitu.mp3"
       }
     ],
     "duration": 3139,
@@ -13478,6 +13574,11 @@
         "type": "youtube",
         "id": "AyHtmoesfpg",
         "via": "Ady Magdici"
+      },
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Danila prepeleac-2008.mp3"
       }
     ],
     "duration": 2876,
@@ -14970,6 +15071,11 @@
         "url": "https://eteatru.ro/uploads/modules/news/0/2026/3/12/267/1773384849a6f6882d.mp3",
         "page": "https://eteatru.ro/spectacole/povestea-unui-om-lenes-id267.html",
         "via": "eTeatru"
+      },
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Povestea unui om lenes.mp3"
       }
     ],
     "duration": 401,
@@ -15225,6 +15331,11 @@
         "type": "youtube",
         "id": "itAhSWpu69k",
         "via": "Teatru Radiofonic"
+      },
+      {
+        "type": "archive",
+        "id": "304417359",
+        "file": "304417359.mp4"
       }
     ],
     "duration": 3420,
@@ -23448,6 +23559,11 @@
         "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Septembrie/Marta/4_132666_02.mp3",
         "page": "https://culturalia.ro/entities/859722c5-632e-4977-84fa-df89962b9495/view",
         "via": "Culturalia"
+      },
+      {
+        "type": "archive",
+        "id": "PetreIspirescuCaineleLenes",
+        "file": "Petre Ispirescu - Cainele lenes.mp3"
       }
     ],
     "duration": 399,
@@ -23507,6 +23623,11 @@
         "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Septembrie/Marta/4_132921_02.mp3",
         "page": "https://culturalia.ro/entities/85a65c5e-9d01-4a35-8645-b75929460254/view",
         "via": "Culturalia"
+      },
+      {
+        "type": "archive",
+        "id": "FratiiGrimmSoricelulCelAlb",
+        "file": "Fratii Grimm - Soricelul cel alb.mp3"
       }
     ],
     "duration": 512,
@@ -24883,6 +25004,11 @@
         "type": "archive",
         "id": "303805861",
         "file": "303805861.mp4"
+      },
+      {
+        "type": "archive",
+        "id": "HansChristianAndersenFetitaCuChibrituriLecturaOctavianCotescu",
+        "file": "Hans Christian Andersen, Fetita cu chibrituri, lectura Octavian Cotescu.mp3"
       }
     ],
     "duration": 397,
@@ -27054,6 +27180,11 @@
         "via": "Teatru Subtitrat"
       },
       {
+        "type": "youtube",
+        "id": "UBGP8qvRz-Q",
+        "via": "Teatru Radiofonic"
+      },
+      {
         "type": "archive",
         "id": "274164026",
         "file": "274164026.mp4"
@@ -27340,6 +27471,11 @@
     "title": "Nătângul și domnița întristată, dramatizare de Mircea Popescu",
     "sourceId": "arhiva-discuri-electrecord",
     "links": [
+      {
+        "type": "youtube",
+        "id": "9PapLyMxlcU",
+        "via": "Teatru Radiofonic"
+      },
       {
         "type": "archive",
         "id": "302366626",
@@ -30735,6 +30871,11 @@
     "sourceId": "arhiva-discuri-electrecord",
     "links": [
       {
+        "type": "youtube",
+        "id": "wN0WaVDOYBM",
+        "via": "Teatru Radiofonic"
+      },
+      {
         "type": "archive",
         "id": "302201904",
         "file": "302201904.mp4"
@@ -32096,6 +32237,11 @@
     "sourceId": "arhiva-discuri-electrecord",
     "links": [
       {
+        "type": "youtube",
+        "id": "FJ7VlXd5xGs",
+        "via": "Teatru Radiofonic"
+      },
+      {
         "type": "archive",
         "id": "302020256",
         "file": "302020256.mp4"
@@ -33417,6 +33563,11 @@
     "title": "Morcoveață, dramatizare de Boris Petrof",
     "sourceId": "arhiva-discuri-electrecord",
     "links": [
+      {
+        "type": "youtube",
+        "id": "OGyuAtSuNrM",
+        "via": "Teatru Radiofonic"
+      },
       {
         "type": "archive",
         "id": "304100109",
@@ -37252,6 +37403,11 @@
     "sourceId": "arhiva-maia-martin",
     "links": [
       {
+        "type": "youtube",
+        "id": "ap4xGE-jA8I",
+        "via": "Teatru pe Vinil"
+      },
+      {
         "type": "archive",
         "id": "101LegendeRomanestiMostenireaLuiBurebista",
         "file": "101 Legende Romanesti - Mostenirea lui Burebista.mp3"
@@ -40417,6 +40573,11 @@
         "type": "youtube",
         "id": "3Cj_VS4YzlA",
         "via": "Teatru Radiofonic"
+      },
+      {
+        "type": "youtube",
+        "id": "CdzoUqX7hXw",
+        "via": "Ady Magdici"
       },
       {
         "type": "archive",
@@ -46380,6 +46541,11 @@
         "type": "youtube",
         "id": "V6u9uPnMw0I",
         "via": "Teatru Radiofonic"
+      },
+      {
+        "type": "archive",
+        "id": "303936093",
+        "file": "303936093.mp4"
       }
     ],
     "duration": 3369,
@@ -50917,6 +51083,11 @@
         "type": "youtube",
         "id": "bXpEdq7KnqM",
         "via": "Teatru pe Vinil"
+      },
+      {
+        "type": "archive",
+        "id": "BasmAromanPastorulMinaSiMusataLumii",
+        "file": "Basm aroman - Pastorul Mina si Musata Lumii.mp3"
       }
     ],
     "duration": 3202,
@@ -51002,6 +51173,11 @@
         "type": "youtube",
         "id": "84r0I-rEyGc",
         "via": "Teatru pe Vinil"
+      },
+      {
+        "type": "archive",
+        "id": "RobulOglindarBasmOriental",
+        "file": "Robul oglindar Basm oriental.mp3"
       }
     ],
     "duration": 1402,
@@ -51412,6 +51588,11 @@
         "type": "archive",
         "id": "TeatruRadiofonic-Povesti64kbs",
         "file": "Teatru Radiofonic - Povesti (64kbs)/Puricele Nazdravan.MP3"
+      },
+      {
+        "type": "archive",
+        "id": "301970306",
+        "file": "301970306.mp4"
       }
     ],
     "duration": 1475,
@@ -51877,6 +52058,11 @@
         "type": "youtube",
         "id": "ig06VONpRfQ",
         "via": "Teatru pe Vinil"
+      },
+      {
+        "type": "youtube",
+        "id": "p-8vIQQbaQ4",
+        "via": "Teatru Radiofonic"
       }
     ],
     "duration": 3085,
@@ -52231,6 +52417,11 @@
         "type": "youtube",
         "id": "DDsZRfXgHsU",
         "via": "Teatru pe Vinil"
+      },
+      {
+        "type": "archive",
+        "id": "274197011",
+        "file": "274197011.mp4"
       }
     ],
     "duration": 1448,
@@ -61953,6 +62144,16 @@
         "type": "youtube",
         "id": "p8-P8TeC9C8",
         "via": "Teatru Radiofonic"
+      },
+      {
+        "type": "archive",
+        "id": "IvanTurbincaDeIonCreanga",
+        "file": "Ivan Turbinca, de Ion Creanga.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Ivan Turbinca (Ion Creanga).Mp3"
       }
     ],
     "duration": 2122,
@@ -62254,6 +62455,11 @@
         "type": "youtube",
         "id": "SHN__hOWW4g",
         "via": "Ady Magdici"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Fata Babei Si Fata Mosneagului.mp3"
       }
     ],
     "duration": 1158,
@@ -62289,6 +62495,16 @@
         "type": "youtube",
         "id": "E3NstMWx0Mk",
         "via": "Ady Magdici"
+      },
+      {
+        "type": "youtube",
+        "id": "hEE0noFmAlg",
+        "via": "Teatru Radiofonic"
+      },
+      {
+        "type": "youtube",
+        "id": "-QNhYo_tYgI",
+        "via": "Teatru pe Vinil"
       }
     ],
     "duration": 4363,
@@ -63016,6 +63232,11 @@
         "type": "youtube",
         "id": "XOpVWwMzkew",
         "via": "Ady Magdici"
+      },
+      {
+        "type": "youtube",
+        "id": "uSbrm3CIugU",
+        "via": "Teatru Radiofonic"
       }
     ],
     "duration": 2862,
@@ -63187,6 +63408,11 @@
         "type": "youtube",
         "id": "GqV15kEpfys",
         "via": "Ady Magdici"
+      },
+      {
+        "type": "youtube",
+        "id": "ZWvVpMMMl_8",
+        "via": "Teatru Radiofonic"
       }
     ],
     "duration": 1515,
@@ -63221,6 +63447,11 @@
         "type": "youtube",
         "id": "iEsYFmSArWg",
         "via": "Ady Magdici"
+      },
+      {
+        "type": "youtube",
+        "id": "uXK5GzjMw-s",
+        "via": "Teatru Radiofonic"
       }
     ],
     "duration": 2958,
@@ -63292,6 +63523,11 @@
         "type": "youtube",
         "id": "-zxySj0lMug",
         "via": "Ady Magdici"
+      },
+      {
+        "type": "youtube",
+        "id": "4qVYpbcFf1U",
+        "via": "Teatru Radiofonic"
       }
     ],
     "duration": 3211,
@@ -64056,6 +64292,16 @@
         "type": "youtube",
         "id": "F2dv0_V7EUw",
         "via": "Teatru pe Vinil"
+      },
+      {
+        "type": "archive",
+        "id": "PovestiUlciorulFermecat",
+        "file": "(Povesti)_-_Ulciorul_fermecat.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "301986378",
+        "file": "301986378.mp4"
       }
     ],
     "duration": 973,
@@ -70274,6 +70520,11 @@
         "type": "youtube",
         "id": "8Mv4ZcLItwA",
         "via": "Teatru Radiofonic"
+      },
+      {
+        "type": "archive",
+        "id": "304455011",
+        "file": "304455011.mp4"
       }
     ],
     "duration": 3086,
@@ -71838,6 +72089,11 @@
         "type": "youtube",
         "id": "PpclGPnCYzs",
         "via": "Teatru Radiofonic"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Privighetoarea (Hans Christian Andersen).mp3"
       }
     ],
     "duration": 1752,
@@ -71912,6 +72168,13 @@
         "type": "youtube",
         "id": "pS4EnbjCShI",
         "via": "Teatru Radiofonic"
+      },
+      {
+        "type": "archive",
+        "id": "1.-palatul-de-clestar-2.-pacala-in-satul-lui-povesti-audio-vinil",
+        "file": "1.Palatul De Cleștar 2.Păcală În Satul Lui (povesti audio vinil).mp3",
+        "start": 1594,
+        "end": 3041
       }
     ],
     "duration": 1413,
@@ -71955,6 +72218,16 @@
         "type": "youtube",
         "id": "VqZkSoCkwBY",
         "via": "Teatru Radiofonic"
+      },
+      {
+        "type": "youtube",
+        "id": "qAH4ia7qQto",
+        "via": "Ady Magdici"
+      },
+      {
+        "type": "archive",
+        "id": "IonCreangaMosIonRoataSiUnirea1982RegiaTitelConstantinescu",
+        "file": "Ion Creanga - Mos Ion Roata si unirea 1982 regia Titel Constantinescu.mp3"
       }
     ],
     "duration": 2109,
@@ -72284,6 +72557,11 @@
         "type": "youtube",
         "id": "ekMgjT9ETXs",
         "via": "Teatru Radiofonic"
+      },
+      {
+        "type": "archive",
+        "id": "304089196",
+        "file": "304089196.mp4"
       }
     ],
     "duration": 5160,
@@ -73929,6 +74207,11 @@
     },
     "links": [
       {
+        "type": "youtube",
+        "id": "kO3a5-_-hZ8",
+        "via": "Teatru Radiofonic"
+      },
+      {
         "type": "archive",
         "id": "274219907",
         "file": "274219907.mp4"
@@ -75396,6 +75679,11 @@
         "url": "https://anchor.fm/s/53af64ac/podcast/play/50586949/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-3-14%2F259749086-44100-2-d8eb18c030ab.m4a",
         "page": "https://podcasters.spotify.com/pod/show/povesti-pentru-copii/episodes/Poveti-asculttoare-Greuceanu-de-Petre-Ispirescu-e1h69s5",
         "via": "Povești ascultătoare"
+      },
+      {
+        "type": "archive",
+        "id": "PETREISPIRESCUGREUCEANU",
+        "file": "PETRE ISPIRESCU - GREUCEANU.mp3"
       }
     ],
     "cover": false,
@@ -80773,6 +81061,11 @@
         "url": "https://latimp.eu/wp-content/uploads/2020/06/16033226/Piciul-teatru-radiofonic-pentru-copii-Alphonse-Daudet-latimp.eu_.mp3",
         "page": "https://latimp.eu/piciul-teatru-audio-pentru-copii-alphonse-daudet/",
         "via": "LaTimp.eu"
+      },
+      {
+        "type": "youtube",
+        "id": "SfME7tY_S98",
+        "via": "Teatru Radiofonic"
       }
     ],
     "duration": 3437,
@@ -80889,6 +81182,11 @@
         "url": "https://latimp.eu/wp-content/uploads/2020/07/30182333/Seara-bunului-plac-de-Andre-teatru-radiofonic-pentru-copii.m4a",
         "page": "https://latimp.eu/tara-bunului-plac-de-andre-maurois-teatru-radiofonic-pentru-copii/",
         "via": "LaTimp.eu"
+      },
+      {
+        "type": "youtube",
+        "id": "cUrw7OhhsM4",
+        "via": "Teatru Radiofonic"
       }
     ],
     "duration": 2902,
@@ -80973,6 +81271,11 @@
         "url": "https://latimp.eu/wp-content/uploads/2020/06/13131815/Mihai-Voda-si-calaul-legenda-populara.mp3",
         "page": "https://latimp.eu/mihai-voda-si-calaul-legenda-populara-romaneasca-1970/",
         "via": "LaTimp.eu"
+      },
+      {
+        "type": "youtube",
+        "id": "apUMIamQozY",
+        "via": "Teatru Radiofonic"
       }
     ],
     "duration": 1063,
@@ -81408,6 +81711,11 @@
         "url": "https://latimp.eu/wp-content/uploads/2019/10/29193831/Cele-doua-privighetori-Dumitru-Solomon.mp3",
         "page": "https://latimp.eu/cele-doua-privighetori-de-dumitru-solomon-1990-teatru-la-microfon/",
         "via": "LaTimp.eu"
+      },
+      {
+        "type": "youtube",
+        "id": "RRq9SxGBBfw",
+        "via": "Teatru Radiofonic"
       }
     ],
     "duration": 3363,
@@ -81504,6 +81812,11 @@
         "url": "https://latimp.eu/wp-content/uploads/2019/09/01171006/Sora-saracilor-de-Emile-Zola-2010poveste-pentru-copii.mp3",
         "page": "https://latimp.eu/sora-saracilor-de-emile-zola-basme-si-povesti-pentru-copii-2010/",
         "via": "LaTimp.eu"
+      },
+      {
+        "type": "youtube",
+        "id": "XDxLlq3KPqg",
+        "via": "Teatru Radiofonic"
       }
     ],
     "duration": 3494,
@@ -81891,6 +82204,11 @@
         "url": "https://latimp.eu/wp-content/uploads/2019/08/09064203/Cheile-tatarului-de-Mihai-Jemaneanu-legenda-1974.mp3",
         "page": "https://latimp.eu/cheile-tatarului-de-mihai-jemaneanu-legenda-1974/",
         "via": "LaTimp.eu"
+      },
+      {
+        "type": "youtube",
+        "id": "DXxBuVUgGIw",
+        "via": "Teatru Radiofonic"
       }
     ],
     "duration": 1606,
@@ -89932,6 +90250,11 @@
         "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Septembrie/Andra/4_132685_02.mp3",
         "page": "https://culturalia.ro/entities/70dd538e-8725-4f92-922f-d151a8f2b32d",
         "via": "Culturalia"
+      },
+      {
+        "type": "archive",
+        "id": "AculSiBarosulNoapteBunaCopiiNoapteBunaCopii",
+        "file": "Acul si barosul-Noapte buna copii - Noapte buna copii.mp3"
       }
     ],
     "duration": 451,
@@ -92836,6 +93159,11 @@
         "type": "youtube",
         "id": "YhCocpAiSmo",
         "via": "Clopoțelul Magic"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Capra Cu Trei Iezi (Ion Creanga).mp3"
       }
     ],
     "duration": 1303,
@@ -93217,6 +93545,11 @@
         "type": "youtube",
         "id": "fdwo3i1i5Eg",
         "via": "Clopoțelul Magic"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Fata Mosului Cea Cuminte (Ion Creanga).Mp3"
       }
     ],
     "duration": 1390,
@@ -94136,6 +94469,11 @@
         "type": "youtube",
         "id": "a267VsNzjCk",
         "via": "Sidonia Drăgușanu"
+      },
+      {
+        "type": "youtube",
+        "id": "-wDY3QtMKeQ",
+        "via": "Teatru Radiofonic"
       }
     ],
     "start": 0,
@@ -99385,6 +99723,11 @@
         "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Septembrie/Vezeteu/4_XW%201215_03.mp3",
         "page": "https://culturalia.ro/entities/7b27f5cf-9630-4a5d-b2f0-0880d9d5d7b0/view",
         "via": "Culturalia"
+      },
+      {
+        "type": "archive",
+        "id": "302214991",
+        "file": "302214991.mp4"
       }
     ],
     "audioVerified": "2026-12-01"
@@ -99957,6 +100300,11 @@
         "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Septembrie/Marta/4_132917_02.mp3",
         "page": "https://culturalia.ro/entities/79730a6b-88c9-49bc-a5a8-e5af00b30634/view",
         "via": "Culturalia"
+      },
+      {
+        "type": "archive",
+        "id": "BasmSlovacPovesteaCuPurcelusulCareAMancatUnLup",
+        "file": "Basm slovac - Povestea cu purcelusul care a mancat un lup.mp3"
       }
     ],
     "audioVerified": "2026-12-01"
@@ -177729,6 +178077,11 @@
         "url": "https://resource.culturalia.ro/public/2000/01/01/_Z:/B-SRR/2020/Octombrie/Vezeteu/I_CD-54_01.mp3",
         "page": "https://culturalia.ro/entities/f8d9334f-a26d-4aba-8088-fa4056abbd75/view",
         "via": "Culturalia"
+      },
+      {
+        "type": "archive",
+        "id": "IonCreangaCapraCuTreiIezi",
+        "file": "Ion Creanga - Capra cu trei iezi.mp3"
       }
     ],
     "duration": 508,
@@ -178741,6 +179094,11 @@
     "sourceId": "arhiva-teatru-radiofonic-povesti",
     "links": [
       {
+        "type": "youtube",
+        "id": "UyJp3ZXpORM",
+        "via": "Ady Magdici"
+      },
+      {
         "type": "archive",
         "id": "TeatruRadiofonic-Povesti64kbs",
         "file": "Teatru Radiofonic - Povesti (64kbs)/Povestea Prostiei (Ion Creanga).mp3"
@@ -178895,6 +179253,11 @@
         "type": "archive",
         "id": "TeatruRadiofonic-Povesti64kbs",
         "file": "Teatru Radiofonic - Povesti (64kbs)/Punguta Cu Doi Bani.mp3"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Punguta Cu Doi Bani 2 (Ion Creanga).mp3"
       }
     ],
     "duration": 1011,
@@ -178945,42 +179308,6 @@
       "aventuroasa"
     ],
     "age": 6,
-    "quality": 3,
-    "cover": false,
-    "addedAt": "2026-12-02",
-    "audioVerified": "2026-12-02",
-    "estimated": [
-      "sfx",
-      "music",
-      "moods",
-      "age",
-      "quality",
-      "kind",
-      "voices"
-    ]
-  },
-  {
-    "id": "punguta-cu-doi-bani-arhiva-var2",
-    "storyId": "punguta-cu-doi-bani",
-    "title": "Punguța cu doi bani (dramatizare)",
-    "sourceId": "arhiva-teatru-radiofonic-povesti",
-    "links": [
-      {
-        "type": "archive",
-        "id": "TeatruRadiofonic-Povesti64kbs",
-        "file": "Teatru Radiofonic - Povesti (64kbs)/Punguta Cu Doi Bani 2 (Ion Creanga).mp3"
-      }
-    ],
-    "duration": 1011,
-    "kind": "teatru-radiofonic",
-    "voices": "mai-multe",
-    "sfx": "bogate",
-    "music": "importanta",
-    "moods": [
-      "amuzanta",
-      "aventuroasa"
-    ],
-    "age": 5,
     "quality": 3,
     "cover": false,
     "addedAt": "2026-12-02",
@@ -179523,6 +179850,11 @@
     "sourceId": "arhiva-povesti-clasice",
     "links": [
       {
+        "type": "youtube",
+        "id": "cWJ0mzcIxVE",
+        "via": "Ady Magdici"
+      },
+      {
         "type": "archive",
         "id": "ion-creanga-amintiri-din-copilarie",
         "file": "Ion Creanga - Amintiri din copilarie.mp3"
@@ -179933,6 +180265,11 @@
     "sourceId": "arhiva-povesti-clasice",
     "links": [
       {
+        "type": "youtube",
+        "id": "-hJt8Fbfyto",
+        "via": "Teatru Radiofonic"
+      },
+      {
         "type": "archive",
         "id": "robert-louis-stevenson-comoara-din-insula",
         "file": "Carabusul de aur.mp3"
@@ -180118,6 +180455,11 @@
     "title": "Fram, ursul polar (teatru radiofonic)",
     "sourceId": "arhiva-teatru-radiofonic-povesti",
     "links": [
+      {
+        "type": "youtube",
+        "id": "fZ9u9U34ELM",
+        "via": "Teatru Radiofonic"
+      },
       {
         "type": "archive",
         "id": "TeatruRadiofonic-Povesti64kbs",
@@ -180409,43 +180751,6 @@
       "intensa"
     ],
     "age": 5,
-    "quality": 3,
-    "cover": false,
-    "addedAt": "2026-12-02",
-    "audioVerified": "2026-12-02",
-    "estimated": [
-      "sfx",
-      "music",
-      "moods",
-      "age",
-      "quality",
-      "kind",
-      "voices"
-    ]
-  },
-  {
-    "id": "fata-mosului-cea-cuminte-arhiva-lectura",
-    "storyId": "fata-mosului-cea-cuminte",
-    "title": "Fata babei și fata moșneagului",
-    "sourceId": "arhiva-teatru-radiofonic-povesti",
-    "links": [
-      {
-        "type": "archive",
-        "id": "TeatruRadiofonic-Povesti64kbs",
-        "file": "Teatru Radiofonic - Povesti (64kbs)/Fata Babei Si Fata Mosneagului.mp3"
-      }
-    ],
-    "duration": 1160,
-    "kind": "narata",
-    "voices": "narator",
-    "sfx": "discrete",
-    "music": "importanta",
-    "moods": [
-      "amuzanta",
-      "magica",
-      "aventuroasa"
-    ],
-    "age": 6,
     "quality": 3,
     "cover": false,
     "addedAt": "2026-12-02",
@@ -181007,42 +181312,6 @@
     ]
   },
   {
-    "id": "capra-cu-trei-iezi-arhiva-tr",
-    "storyId": "capra-cu-trei-iezi",
-    "title": "Capra cu trei iezi (dramatizare)",
-    "sourceId": "arhiva-teatru-radiofonic-povesti",
-    "links": [
-      {
-        "type": "archive",
-        "id": "TeatruRadiofonic-Povesti64kbs",
-        "file": "Teatru Radiofonic - Povesti (64kbs)/Capra Cu Trei Iezi (Ion Creanga).mp3"
-      }
-    ],
-    "duration": 1302,
-    "kind": "teatru-radiofonic",
-    "voices": "distributie",
-    "sfx": "bogate",
-    "music": "importanta",
-    "moods": [
-      "amuzanta",
-      "aventuroasa"
-    ],
-    "age": 5,
-    "quality": 4,
-    "cover": false,
-    "addedAt": "2026-12-02",
-    "audioVerified": "2026-12-02",
-    "estimated": [
-      "sfx",
-      "music",
-      "moods",
-      "age",
-      "quality",
-      "kind",
-      "voices"
-    ]
-  },
-  {
     "id": "doi-copii-cu-parul-de-aur-arhiva-2",
     "storyId": "doi-copii-cu-parul-de-aur",
     "title": "Doi copii cu părul de aur",
@@ -181218,47 +181487,6 @@
     ],
     "age": 6,
     "quality": 3,
-    "cover": false,
-    "addedAt": "2026-12-02",
-    "audioVerified": "2026-12-02",
-    "estimated": [
-      "sfx",
-      "music",
-      "moods",
-      "age",
-      "quality",
-      "kind",
-      "voices"
-    ]
-  },
-  {
-    "id": "tugulea-arhiva",
-    "storyId": "tugulea",
-    "title": "Țugulea tatii",
-    "sourceId": "arhiva-povesti-clasice",
-    "links": [
-      {
-        "type": "archive",
-        "id": "petre-ispirescu-praslea-cel-voinic-si-merele-de-aur",
-        "file": "Petre Ispirescu/Petre Ispirescu -  Tugulea tatii.mp3"
-      },
-      {
-        "type": "archive",
-        "id": "TeatruRadiofonic-Povesti64kbs",
-        "file": "Teatru Radiofonic - Povesti (64kbs)/Tugulea Tatii (Petre Ispirescu).mp3"
-      }
-    ],
-    "duration": 1575,
-    "kind": "teatru-radiofonic",
-    "voices": "distributie",
-    "sfx": "bogate",
-    "music": "importanta",
-    "moods": [
-      "aventuroasa",
-      "magica"
-    ],
-    "age": 6,
-    "quality": 4,
     "cover": false,
     "addedAt": "2026-12-02",
     "audioVerified": "2026-12-02",
@@ -199919,5 +200147,3805 @@
       "age",
       "quality"
     ]
+  },
+  {
+    "id": "cosette-ady",
+    "storyId": "cosette",
+    "title": "Cosette",
+    "sourceId": "yt-ady-magdici",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "hMHEzM-0j-E",
+        "via": "Ady Magdici"
+      },
+      {
+        "type": "archive",
+        "id": "TeatruRadiofonic-Povesti64kbs",
+        "file": "Teatru Radiofonic - Povesti (64kbs)/Cosette (Victor Hugo).mp3"
+      }
+    ],
+    "duration": 3306,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "linistitoare"
+    ],
+    "age": 8,
+    "quality": 5,
+    "cover": "https://i.ytimg.com/vi/hMHEzM-0j-E/hqdefault.jpg",
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "director": "Titel Constantinescu",
+      "adaptation": "Titel Constantinescu",
+      "music": "Nicolae Neagoe",
+      "cast": [
+        {
+          "name": "Alexandrina Halic"
+        },
+        {
+          "name": "Jeanine Stavarache"
+        },
+        {
+          "name": "Daniela Anencov"
+        },
+        {
+          "name": "Constantin Dinulescu"
+        },
+        {
+          "name": "Cornel Vulpe"
+        },
+        {
+          "name": "Silvia Năstase"
+        },
+        {
+          "name": "Ion Pavlescu"
+        },
+        {
+          "name": "Cristina Deleanu"
+        },
+        {
+          "name": "Marina Maican-Velcescu"
+        },
+        {
+          "name": "Anne-Marie Ziegler"
+        },
+        {
+          "name": "Ion Punea"
+        },
+        {
+          "name": "Nicolae Stângaciu"
+        },
+        {
+          "name": "Nicolae Crișu"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inima-de-piatra-vinil",
+    "storyId": "inima-rece",
+    "title": "Inima de piatră",
+    "sourceId": "yt-teatru-pe-vinil",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "a_3lSJGzRiw",
+        "via": "Teatru pe Vinil"
+      }
+    ],
+    "duration": 3349,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 8,
+    "quality": 5,
+    "cover": "https://i.ytimg.com/vi/a_3lSJGzRiw/hqdefault.jpg",
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "director": "Flavia Buref",
+      "adaptation": "Flavia Buref",
+      "cast": [
+        {
+          "name": "Cristian Iacob"
+        },
+        {
+          "name": "Crina Mureșan"
+        },
+        {
+          "name": "Constantin Codrescu"
+        },
+        {
+          "name": "Nicolae Pomoje"
+        },
+        {
+          "name": "Monica Ghiuță"
+        },
+        {
+          "name": "Mihai Dinvale"
+        },
+        {
+          "name": "Sorin Gheorghiu"
+        },
+        {
+          "name": "Cornel Vulpe"
+        },
+        {
+          "name": "Silviu Stănculescu"
+        },
+        {
+          "name": "Mircea Albulescu"
+        },
+        {
+          "name": "Florian Pittiș"
+        },
+        {
+          "name": "Flavia Buref"
+        }
+      ]
+    }
+  },
+  {
+    "id": "capitanul-dartagnan-1966",
+    "storyId": "capitanul-dartagnan",
+    "title": "Căpitanul D'Artagnan sau Cei trei plus unu mușchetari după 20 de ani",
+    "sourceId": "yt-teatru-radiofonic",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "OqNO187LcEg",
+        "via": "Teatru Radiofonic"
+      }
+    ],
+    "duration": 4956,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "intensa"
+    ],
+    "age": 8,
+    "quality": 5,
+    "cover": "https://i.ytimg.com/vi/OqNO187LcEg/hqdefault.jpg",
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 1966,
+    "credits": {
+      "director": "Eugen Todoran",
+      "music": "Timuș Alexandrescu",
+      "cast": [
+        {
+          "name": "Ion Lucian"
+        },
+        {
+          "name": "Septimiu Sever"
+        },
+        {
+          "name": "Dem Rădulescu"
+        },
+        {
+          "name": "Mihai Pălădescu"
+        },
+        {
+          "name": "Mircea Crișan"
+        },
+        {
+          "name": "Grigore Vasiliu-Birlic"
+        },
+        {
+          "name": "Jean Lorin Florescu"
+        },
+        {
+          "name": "Gheorghe Dinică"
+        },
+        {
+          "name": "Mircea Albulescu"
+        },
+        {
+          "name": "Vasilica Tastaman"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ninigra-si-aligru-1969",
+    "storyId": "ninigra-si-aligru",
+    "title": "Ninigra și Aligru",
+    "sourceId": "yt-teatru-radiofonic",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "C0aJ3NlcX18",
+        "via": "Teatru Radiofonic"
+      }
+    ],
+    "duration": 3228,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "amuzanta"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": "https://i.ytimg.com/vi/C0aJ3NlcX18/hqdefault.jpg",
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 1969,
+    "credits": {
+      "director": "Margareta Niculescu",
+      "music": "Anatol Vieru",
+      "narrator": [
+        "Dan Tufaru"
+      ],
+      "cast": [
+        {
+          "name": "Mariana Mihuț"
+        },
+        {
+          "name": "Olga Tudorache"
+        },
+        {
+          "name": "Nelly Sterian"
+        },
+        {
+          "name": "Toma Caragiu"
+        },
+        {
+          "name": "Iustin Grad"
+        },
+        {
+          "name": "Constantin Gabor"
+        },
+        {
+          "name": "Brândușa Zaița-Silvestru"
+        }
+      ]
+    }
+  },
+  {
+    "id": "motanul-incaltat-1993",
+    "storyId": "motanul-incaltat",
+    "title": "Motanul încălțat (adaptare după Ludwig Tieck)",
+    "sourceId": "yt-teatru-radiofonic",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "-c8OT_NPi7U",
+        "via": "Teatru Radiofonic"
+      }
+    ],
+    "duration": 3229,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 5,
+    "cover": "https://i.ytimg.com/vi/-c8OT_NPi7U/hqdefault.jpg",
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 1993,
+    "credits": {
+      "director": "Titel Constantinescu",
+      "adaptation": "Titel Constantinescu",
+      "music": "Nicolae Neagoe",
+      "soundDesign": "Vasile Manta",
+      "narrator": [
+        "Virgil Ogășanu"
+      ],
+      "cast": [
+        {
+          "name": "Mitică Popescu"
+        },
+        {
+          "name": "Virginia Mirea"
+        },
+        {
+          "name": "Mircea Constantinescu"
+        },
+        {
+          "name": "Mihai Dinvale"
+        },
+        {
+          "name": "Petre Lupu"
+        },
+        {
+          "name": "Nicolae Pomoje"
+        },
+        {
+          "name": "Mihai Niculescu"
+        },
+        {
+          "name": "Mihai Velcescu"
+        },
+        {
+          "name": "Nicolae Iliescu"
+        },
+        {
+          "name": "Ștefan Velniciuc"
+        },
+        {
+          "name": "Ion Pavlescu"
+        },
+        {
+          "name": "Ion Siminie"
+        },
+        {
+          "name": "Ion Punea"
+        },
+        {
+          "name": "Boris Petroff"
+        },
+        {
+          "name": "Nicolae Călugărița"
+        },
+        {
+          "name": "Gheorghe Pufulete"
+        },
+        {
+          "name": "Nicolae Crișu"
+        }
+      ]
+    }
+  },
+  {
+    "id": "visul-lui-danila-prepeleac-1997",
+    "storyId": "danila-prepeleac",
+    "title": "Visul lui Dănilă Prepeleac",
+    "sourceId": "yt-teatru-radiofonic",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "LybE3zPF_cc",
+        "via": "Teatru Radiofonic"
+      }
+    ],
+    "duration": 3555,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 5,
+    "cover": "https://i.ytimg.com/vi/LybE3zPF_cc/hqdefault.jpg",
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 1997,
+    "credits": {
+      "director": "Eugen Apostol",
+      "adaptation": "Eugen Apostol",
+      "music": "Eugen Bertea",
+      "cast": [
+        {
+          "name": "Lucian Ifrim"
+        },
+        {
+          "name": "Ion Gheorghe Arcudeanu"
+        },
+        {
+          "name": "Mirela Busuioc"
+        },
+        {
+          "name": "Dumitru Anghel"
+        },
+        {
+          "name": "Ștefan Mareș"
+        },
+        {
+          "name": "Gheorghe Pufulete"
+        }
+      ]
+    }
+  },
+  {
+    "id": "magazinul-cu-jucarii-1994",
+    "storyId": "magazinul-cu-jucarii",
+    "title": "Magazinul cu jucării",
+    "sourceId": "yt-teatru-radiofonic",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "SN0pBtmpr5Q",
+        "via": "Teatru Radiofonic"
+      }
+    ],
+    "duration": 2764,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": "https://i.ytimg.com/vi/SN0pBtmpr5Q/hqdefault.jpg",
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 1994,
+    "credits": {
+      "cast": [
+        {
+          "name": "Jeanine Stavarache"
+        },
+        {
+          "name": "Anca Sigartău"
+        },
+        {
+          "name": "Ion Lucian"
+        },
+        {
+          "name": "Paula Sorescu-Lucian"
+        },
+        {
+          "name": "Eugen Cristea"
+        },
+        {
+          "name": "Vasile Menzel"
+        },
+        {
+          "name": "Boris Petroff"
+        }
+      ]
+    }
+  },
+  {
+    "id": "grota-ursilor-1966",
+    "storyId": "grota-ursilor",
+    "title": "Grota urșilor",
+    "sourceId": "yt-teatru-radiofonic",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "BjG3Zba5Dt8",
+        "via": "Teatru Radiofonic"
+      }
+    ],
+    "duration": 2986,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "misterioasa"
+    ],
+    "age": 7,
+    "quality": 4,
+    "cover": "https://i.ytimg.com/vi/BjG3Zba5Dt8/hqdefault.jpg",
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 1966,
+    "credits": {
+      "director": "Dan Puican",
+      "adaptation": "Ned David"
+    }
+  },
+  {
+    "id": "iarna-pe-ulita-patrichi",
+    "storyId": "iarna-pe-ulita",
+    "title": "Iarna pe uliță, în lectura Ginei Patrichi",
+    "sourceId": "yt-teatru-radiofonic",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "KyWEDw1NRog",
+        "via": "Teatru Radiofonic"
+      },
+      {
+        "type": "youtube",
+        "id": "W4xPZHA46Ls",
+        "via": "Teatru Radiofonic"
+      }
+    ],
+    "duration": 235,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta",
+      "linistitoare"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": "https://i.ytimg.com/vi/KyWEDw1NRog/hqdefault.jpg",
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Gina Patrichi"
+      ]
+    }
+  },
+  {
+    "id": "vizita-ady",
+    "storyId": "vizita",
+    "title": "Vizita (lectură radiofonică)",
+    "sourceId": "yt-ady-magdici",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "VHlg-1TiJqA",
+        "via": "Ady Magdici"
+      },
+      {
+        "type": "youtube",
+        "id": "z7jfS9F_6ss",
+        "via": "Teatru Radiofonic"
+      }
+    ],
+    "duration": 473,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 7,
+    "quality": 4,
+    "cover": "https://i.ytimg.com/vi/VHlg-1TiJqA/hqdefault.jpg",
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "vizita-radio-teatru",
+    "storyId": "vizita",
+    "title": "Vizita (teatru radiofonic)",
+    "sourceId": "yt-teatru-radiofonic",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "b-HUY9_NG2g",
+        "via": "Teatru Radiofonic"
+      }
+    ],
+    "duration": 472,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 7,
+    "quality": 5,
+    "cover": "https://i.ytimg.com/vi/b-HUY9_NG2g/hqdefault.jpg",
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "lacul-cu-elefanti-1965",
+    "storyId": "lacul-cu-elefanti",
+    "title": "Lacul cu elefanți",
+    "sourceId": "yt-teatru-radiofonic",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "8l12lP8WcoM",
+        "via": "Teatru Radiofonic"
+      }
+    ],
+    "duration": 3178,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "intensa"
+    ],
+    "age": 9,
+    "quality": 5,
+    "cover": "https://i.ytimg.com/vi/8l12lP8WcoM/hqdefault.jpg",
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ],
+    "year": 1965
+  },
+  {
+    "id": "sfarleaza-cu-fofeaza-1963",
+    "storyId": "sfarleaza-cu-fofeaza",
+    "title": "Sfârlează cu Fofează",
+    "sourceId": "yt-teatru-radiofonic",
+    "links": [
+      {
+        "type": "youtube",
+        "id": "9DxrORVkKmI",
+        "via": "Teatru Radiofonic"
+      }
+    ],
+    "duration": 3330,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 5,
+    "cover": "https://i.ytimg.com/vi/9DxrORVkKmI/hqdefault.jpg",
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 1963,
+    "credits": {
+      "director": "Dan Puican",
+      "adaptation": "Dan Puican",
+      "music": "Timuș Alexandrescu",
+      "cast": [
+        {
+          "role": "Toader Mândruță",
+          "name": "Alexandru Arșinel"
+        },
+        {
+          "role": "Moș Spirule",
+          "name": "Dem Rădulescu"
+        },
+        {
+          "role": "Ileana",
+          "name": "Stela Popescu"
+        },
+        {
+          "role": "Comandorul Stavrat",
+          "name": "Dan Puican"
+        },
+        {
+          "role": "Aloman",
+          "name": "Mihai Fotino"
+        },
+        {
+          "role": "Căpitanul",
+          "name": "Ștefan Mihăilescu-Brăila"
+        },
+        {
+          "role": "Inspectorul",
+          "name": "Ion Lucian"
+        },
+        {
+          "role": "Mecanicul",
+          "name": "Mitică Popescu"
+        }
+      ]
+    }
+  },
+  {
+    "id": "iovan-iorgovan-disc",
+    "storyId": "iovan-iorgovan",
+    "title": "Iovan Iorgovan",
+    "sourceId": "arhiva-discuri-electrecord",
+    "links": [
+      {
+        "type": "archive",
+        "id": "274241448",
+        "file": "274241448.mp4"
+      }
+    ],
+    "duration": 1298,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "intensa",
+      "aventuroasa"
+    ],
+    "age": 8,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "director": "Dan Puican",
+      "narrator": [
+        "Tina Ionescu"
+      ],
+      "cast": [
+        {
+          "role": "Garafina",
+          "name": "Jeanine Stavarache"
+        },
+        {
+          "role": "Maria",
+          "name": "Stela Popescu"
+        },
+        {
+          "role": "Anuța",
+          "name": "Valeria Seciu"
+        },
+        {
+          "role": "Balaurul",
+          "name": "Boris Ciornei"
+        },
+        {
+          "role": "Iovan Iorgovan",
+          "name": "Nicolae Pomoje"
+        },
+        {
+          "role": "Șopârla",
+          "name": "Victoria Mierlescu"
+        },
+        {
+          "role": "Moșneagul",
+          "name": "Nicolae Luchian-Botez"
+        },
+        {
+          "role": "Vocea apei Cernei",
+          "name": "Rodica Sanda Țuțuianu"
+        }
+      ]
+    }
+  },
+  {
+    "id": "legenda-inului-disc",
+    "storyId": "legenda-inului",
+    "title": "Legenda inului, în lectura Alexandrinei Halic",
+    "sourceId": "arhiva-discuri-electrecord",
+    "links": [
+      {
+        "type": "archive",
+        "id": "305349828",
+        "file": "305349828.mp4"
+      }
+    ],
+    "duration": 415,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "magica"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Alexandrina Halic"
+      ]
+    },
+    "disc": {
+      "label": "Electrecord",
+      "code": "CS 0148",
+      "title": "Legende",
+      "url": "https://www.discogs.com/release/8628095"
+    }
+  },
+  {
+    "id": "parinti-vrednici-1980-disc",
+    "storyId": "parinti-vrednici",
+    "title": "Părinți vrednici, în lectura lui Ion Caramitru",
+    "sourceId": "arhiva-discuri-electrecord",
+    "links": [
+      {
+        "type": "archive",
+        "id": "305570553",
+        "file": "305570553.mp4"
+      }
+    ],
+    "duration": 429,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 1980,
+    "credits": {
+      "narrator": [
+        "Ion Caramitru"
+      ]
+    },
+    "disc": {
+      "label": "Electrecord",
+      "code": "CS 0139",
+      "title": "Culegere de texte din literatura română pentru copii (clasele I–IV) III"
+    }
+  },
+  {
+    "id": "legenda-vrancei-disc",
+    "storyId": "legenda-vrancei",
+    "title": "Legenda Vrancei, în lectura lui Octavian Cotescu",
+    "sourceId": "arhiva-discuri-electrecord",
+    "links": [
+      {
+        "type": "archive",
+        "id": "305351636",
+        "file": "305351636.mp4"
+      }
+    ],
+    "duration": 572,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "linistitoare"
+    ],
+    "age": 7,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Octavian Cotescu"
+      ]
+    },
+    "disc": {
+      "label": "Electrecord",
+      "code": "CS 0148",
+      "title": "Legende",
+      "url": "https://www.discogs.com/release/8628095"
+    }
+  },
+  {
+    "id": "vizita-disc",
+    "storyId": "vizita",
+    "title": "Vizita, în lectura lui Octavian Cotescu",
+    "sourceId": "arhiva-discuri-electrecord",
+    "links": [
+      {
+        "type": "archive",
+        "id": "304584228",
+        "file": "304584228.mp4"
+      }
+    ],
+    "duration": 562,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa"
+    ],
+    "age": 8,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Octavian Cotescu"
+      ]
+    },
+    "disc": {
+      "label": "Electrecord",
+      "code": "CS 043",
+      "title": "Disc pentru școlari clasa a IV-a",
+      "url": "https://www.discogs.com/release/6891590"
+    }
+  },
+  {
+    "id": "darul-spiridusilor-disc",
+    "storyId": "darul-spiridusilor",
+    "title": "Dansul spiridușilor, în lectura lui Octavian Cotescu",
+    "sourceId": "arhiva-discuri-electrecord",
+    "links": [
+      {
+        "type": "archive",
+        "id": "304131436",
+        "file": "304131436.mp4"
+      }
+    ],
+    "duration": 406,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "magica"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Octavian Cotescu"
+      ]
+    },
+    "disc": {
+      "label": "Electrecord",
+      "code": "EXE 02984",
+      "title": "Cenușăreasa / Dansul spiridușilor",
+      "url": "https://www.discogs.com/release/2784842"
+    }
+  },
+  {
+    "id": "te-rog-fat-frumos-1980-disc",
+    "storyId": "te-rog-fat-frumos",
+    "title": "Te rog, Făt-Frumos, în lectura lui Ion Caramitru",
+    "sourceId": "arhiva-discuri-electrecord",
+    "links": [
+      {
+        "type": "archive",
+        "id": "305578218",
+        "file": "305578218.mp4"
+      }
+    ],
+    "duration": 478,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "linistitoare"
+    ],
+    "age": 6,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 1980,
+    "credits": {
+      "narrator": [
+        "Ion Caramitru"
+      ]
+    },
+    "disc": {
+      "label": "Electrecord",
+      "code": "CS 0139",
+      "title": "Culegere de texte din literatura română pentru copii (clasele I–IV) III"
+    }
+  },
+  {
+    "id": "oglinda-fermecata-disc",
+    "storyId": "oglinda-fermecata",
+    "title": "Oglinda fermecată",
+    "sourceId": "arhiva-discuri-electrecord",
+    "links": [
+      {
+        "type": "archive",
+        "id": "302032786",
+        "file": "302032786.mp4"
+      }
+    ],
+    "duration": 1226,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "educativa"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "director": "Dan Puican",
+      "cast": [
+        {
+          "role": "Prințesa Roxana",
+          "name": "Mariana Mihuț"
+        },
+        {
+          "role": "Împăratul",
+          "name": "Aurel Rogalski"
+        },
+        {
+          "role": "Brândușa",
+          "name": "Atena Demetriad"
+        },
+        {
+          "role": "Zâna Oglinzilor",
+          "name": "Tina Ionescu"
+        },
+        {
+          "role": "Sfetnicul",
+          "name": "Jean Reder"
+        },
+        {
+          "name": "Minel Klepper"
+        },
+        {
+          "name": "Ion Pascu"
+        },
+        {
+          "name": "Gheorghe Pufulete"
+        }
+      ]
+    }
+  },
+  {
+    "id": "moartea-lui-castor-1980-disc",
+    "storyId": "moartea-lui-castor",
+    "title": "Moartea lui Castor, în lectura lui Ion Caramitru",
+    "sourceId": "arhiva-discuri-electrecord",
+    "links": [
+      {
+        "type": "archive",
+        "id": "304671221",
+        "file": "304671221.mp4"
+      }
+    ],
+    "duration": 623,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "linistitoare"
+    ],
+    "age": 8,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 1980,
+    "credits": {
+      "narrator": [
+        "Ion Caramitru"
+      ]
+    },
+    "disc": {
+      "label": "Electrecord",
+      "code": "CS 0141",
+      "title": "Culegere de texte din literatura română pentru copii (clasele I–IV) III",
+      "url": "https://www.discogs.com/release/8627979"
+    }
+  },
+  {
+    "id": "domnul-goe-disc",
+    "storyId": "domnul-goe",
+    "title": "Domnul Goe, în lectura lui Paul Sava",
+    "sourceId": "arhiva-discuri-electrecord",
+    "links": [
+      {
+        "type": "archive",
+        "id": "305158443",
+        "file": "305158443.mp4"
+      }
+    ],
+    "duration": 608,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 7,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Paul Sava"
+      ]
+    },
+    "disc": {
+      "label": "Electrecord",
+      "code": "CS 07",
+      "title": "Disc pentru manualul de limba română clasa a VI-a",
+      "url": "https://www.discogs.com/release/15917274"
+    }
+  },
+  {
+    "id": "doi-feti-cu-stea-in-frunte-disc",
+    "storyId": "doi-feti-cu-stea-in-frunte",
+    "title": "Doi feți cu stea în frunte, în lectura lui Ion Caramitru",
+    "sourceId": "arhiva-discuri-electrecord",
+    "links": [
+      {
+        "type": "archive",
+        "id": "304517201",
+        "file": "304517201.mp4"
+      }
+    ],
+    "duration": 1400,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "intensa"
+    ],
+    "age": 7,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Ion Caramitru"
+      ]
+    },
+    "disc": {
+      "label": "Electrecord",
+      "code": "CS 042",
+      "title": "Disc pentru școlari clasa a III-a",
+      "url": "https://www.discogs.com/release/6891418"
+    }
+  },
+  {
+    "id": "cele-douasprezece-dumicaturi-de-paine-arhiva",
+    "storyId": "cele-douasprezece-dumicaturi-de-paine",
+    "title": "Cele douăsprezece dumicături de pâine",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmSarbescCeleDouasprezeceDumicaturiDePaine",
+        "file": "Basm sarbesc - Cele douasprezece dumicaturi de paine.mp3"
+      }
+    ],
+    "duration": 571,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "linistitoare",
+      "misterioasa"
+    ],
+    "age": 6,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Sorin Gheorghiu"
+      ],
+      "cast": [
+        {
+          "name": "Bogdan Caragea"
+        },
+        {
+          "name": "Ruxandra Sireteanu"
+        },
+        {
+          "name": "George Ivașcu"
+        },
+        {
+          "name": "Cristian Iacob"
+        },
+        {
+          "name": "Anne-Marie Ziegler"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tinerete-fara-batranete-arhiva",
+    "storyId": "tinerete-fara-batranete",
+    "title": "Tinerețe fără bătrânețe și viață fără de moarte",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "PetreIspirescuTinereteFaraBatraneteV3",
+        "file": "Petre Ispirescu - Tinerete fara batranete v3.mp3"
+      }
+    ],
+    "duration": 1248,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "olarul-si-zugravul-arhiva",
+    "storyId": "olarul-si-zugravul",
+    "title": "Olarul și zugravul",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmArabOlarulSiZugravul",
+        "file": "Basm arab - Olarul si zugravul.mp3"
+      }
+    ],
+    "duration": 509,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "educativa"
+    ],
+    "age": 6,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "director": "Simona Vasiliu",
+      "adaptation": "Sanda Socoliuc",
+      "cast": [
+        {
+          "name": "George Ivașcu"
+        },
+        {
+          "name": "Dumitru Chesa"
+        },
+        {
+          "name": "Bogdan Caragea"
+        },
+        {
+          "name": "Sorin Gheorghiu"
+        }
+      ]
+    }
+  },
+  {
+    "id": "saracul-si-cei-trei-galbeni-arhiva",
+    "storyId": "saracul-si-cei-trei-galbeni",
+    "title": "Săracul și cei trei galbeni",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmFrancezSaraculSiCeiTreiGalbeni",
+        "file": "Basm francez - Saracul si cei trei galbeni.mp3"
+      }
+    ],
+    "duration": 350,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Mircea Constantinescu"
+      ]
+    }
+  },
+  {
+    "id": "ciobanul-la-insuratoare-arhiva",
+    "storyId": "ciobanul-la-insuratoare",
+    "title": "Ciobanul la însurătoare",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmPopularCiobanulLaInsuratoare",
+        "file": "Basm Popular - Ciobanul la insuratoare.mp3"
+      }
+    ],
+    "duration": 239,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 7,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "insir-te-margarite-arhiva-2",
+    "storyId": "insir-te-margarite",
+    "title": "Înșir-te, mărgăritare",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "PetreIspirescuInsiraTeMargaritare",
+        "file": "Petre Ispirescu - Insira-te margaritare.mp3"
+      }
+    ],
+    "duration": 1102,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "magica"
+    ],
+    "age": 6,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "o-copila-buna-intr-o-lume-rea-arhiva",
+    "storyId": "o-copila-buna-intr-o-lume-rea",
+    "title": "O copilă bună într-o lume rea",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmArabOCopilaBunaIntrOLumeRea",
+        "file": "Basm arab - O copila buna intr o lume rea.mp3"
+      }
+    ],
+    "duration": 401,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "educativa"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "voinicul-cel-fara-de-tata-arhiva",
+    "storyId": "voinicul-cel-fara-de-tata",
+    "title": "Voinicul cel fără de tată",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "PetreIspirescuVoiniculCelFaraDeTata",
+        "file": "Petre Ispirescu - Voinicul cel fara de tata.mp3"
+      }
+    ],
+    "duration": 1687,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa"
+    ],
+    "age": 7,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "soarecele-si-pisica-arhiva",
+    "storyId": "soarecele-si-pisica",
+    "title": "Șoarecele și pisica",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "FratiiGrimmSoareceleSiPisica",
+        "file": "Fratii Grimm - Soarecele si pisica.mp3"
+      }
+    ],
+    "duration": 560,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "intensa"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "cast": [
+        {
+          "name": "Bogdan Caragea"
+        },
+        {
+          "name": "Ioana Popovici-Chelaru"
+        },
+        {
+          "name": "Cristian Iacob"
+        }
+      ]
+    }
+  },
+  {
+    "id": "fata-mosului-cea-cuminte-si-harnica-arhiva",
+    "storyId": "fata-mosului-cea-cuminte-si-harnica",
+    "title": "Fata moșului și fata babei",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "FratiiGrimmFataMosuluiCeaCuminteSiHarnicaSiFataBabeiCeaHainaSiUrata",
+        "file": "Fratii Grimm - Fata mosului cea cuminte si harnica si fata babei cea haina si urata.mp3"
+      }
+    ],
+    "duration": 552,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "educativa",
+      "intensa"
+    ],
+    "age": 4,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "sfoara-de-fum-arhiva",
+    "storyId": "sfoara-de-fum",
+    "title": "Sfoara de fum",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmAfricanSfoaraDeFum",
+        "file": "Basm african - Sfoara de fum.mp3"
+      }
+    ],
+    "duration": 446,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "adaptation": "Sanda Socoliuc",
+      "narrator": [
+        "Sanda Socoliuc"
+      ],
+      "cast": [
+        {
+          "name": "Bogdan Caragea"
+        },
+        {
+          "name": "Ruxandra Sireteanu"
+        },
+        {
+          "name": "George Ivașcu"
+        },
+        {
+          "name": "Anne-Marie Ziegler"
+        },
+        {
+          "name": "Sorin Gheorghiu"
+        },
+        {
+          "name": "Dumitru Chesa"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alba-ca-zapada-arhiva",
+    "storyId": "alba-ca-zapada",
+    "title": "Albă ca Zăpada și cei șapte pitici",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "FratiiGrimmAlbaCaZapadaSiCeiSaptePiticiV2",
+        "file": "Fratii Grimm - Alba Ca Zapada si cei sapte pitici v2.mp3"
+      }
+    ],
+    "duration": 2947,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica"
+    ],
+    "age": 4,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "voinicul-cel-cu-cartea-in-mana-nascut-arhiva",
+    "storyId": "voinicul-cel-cu-cartea-in-mana-nascut",
+    "title": "Voinicul cel cu cartea în mână născut",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "VoiniculCelCuCarteaInManaNascut",
+        "file": "Voinicul cel cu cartea in mana nascut.mp3"
+      }
+    ],
+    "duration": 2329,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica"
+    ],
+    "age": 6,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "hotul-imparat-arhiva",
+    "storyId": "hotul-imparat",
+    "title": "Hoțul împărat",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "PetreIspirescuHotulImparat",
+        "file": "Petre Ispirescu - Hotul imparat.mp3"
+      }
+    ],
+    "duration": 1744,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "educativa",
+      "amuzanta"
+    ],
+    "age": 7,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ]
+  },
+  {
+    "id": "rodiile-de-aur-arhiva",
+    "storyId": "rodiile-de-aur",
+    "title": "Rodiile de aur",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmEstonianRodiileDeAur",
+        "file": "Basm estonian - Rodiile de aur.mp3"
+      }
+    ],
+    "duration": 597,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "misterioasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Sorin Gheorghiu"
+      ]
+    }
+  },
+  {
+    "id": "fata-din-gutuia-de-aur-arhiva",
+    "storyId": "fata-din-gutuia-de-aur",
+    "title": "Fata din gutuia de aur",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmPolonezFataDinGutuiaDeAur",
+        "file": "Basm polonez - Fata din gutuia de aur.mp3"
+      }
+    ],
+    "duration": 566,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "macius-cel-cuminte-arhiva",
+    "storyId": "macius-cel-cuminte",
+    "title": "Maciuș cel cuminte",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmPolonezMaciusCelCuminte",
+        "file": "Basm polonez - Macius cel cuminte.mp3"
+      }
+    ],
+    "duration": 569,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "educativa"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Ruxandra Sireteanu"
+      ],
+      "cast": [
+        {
+          "name": "Violeta Mitescu"
+        },
+        {
+          "name": "George Ivașcu"
+        },
+        {
+          "name": "Petre Lupu"
+        },
+        {
+          "name": "Sorin Gheorghiu"
+        }
+      ]
+    }
+  },
+  {
+    "id": "olwen-fiica-gigantului-ysbaddaden-arhiva",
+    "storyId": "olwen-fiica-gigantului-ysbaddaden",
+    "title": "Olwen, fiica gigantului Ysbaddaden",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmGalezOlwenFiicaGigantuluiYsbaddaden",
+        "file": "Basm galez - Olwen fiica gigantului Ysbaddaden.mp3"
+      }
+    ],
+    "duration": 3452,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 7,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 2005,
+    "credits": {
+      "director": "Vasile Manta",
+      "adaptation": "Sanda Socoliuc",
+      "music": "George Marcu",
+      "soundDesign": "Mihnea Chelaru",
+      "cast": [
+        {
+          "name": "Ionuț Chivu"
+        },
+        {
+          "name": "Radu Amzulescu"
+        },
+        {
+          "name": "Gelu Nițu"
+        },
+        {
+          "name": "Mircea Albulescu"
+        },
+        {
+          "name": "Adina Andrei"
+        },
+        {
+          "name": "Ion Arcudeanu"
+        },
+        {
+          "name": "Violeta Berbiuc"
+        },
+        {
+          "name": "Titi Dumitrescu"
+        },
+        {
+          "name": "Dan Aștilean"
+        },
+        {
+          "name": "Dragoș Ionescu"
+        }
+      ]
+    }
+  },
+  {
+    "id": "acul-si-barosul-arhiva",
+    "storyId": "acul-si-barosul",
+    "title": "Acul și baroșul",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "IonCreangaAculSiBarosul",
+        "file": "ion creanga-acul si barosul.mp3"
+      }
+    ],
+    "duration": 295,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "educativa"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "numai-cu-vitele-se-scoate-saracia-din-casa-arhiva",
+    "storyId": "numai-cu-vitele-se-scoate-saracia-din-casa",
+    "title": "Numai cu vitele se scoate sărăcia din casă",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "NumaiCuViteleSeScoateSaraciaDinCasa",
+        "file": "Numai cu vitele se scoate saracia din casa.mp3"
+      }
+    ],
+    "duration": 685,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica"
+    ],
+    "age": 7,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ]
+  },
+  {
+    "id": "tugulea-arhiva",
+    "storyId": "tugulea",
+    "title": "Țugulea Făt-Frumos",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "PetreIspirescuTuguleaTatii",
+        "file": "Petre Ispirescu Tugulea Tatii.mp3"
+      }
+    ],
+    "duration": 1614,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Gheorghe Oancea"
+      ],
+      "cast": [
+        {
+          "name": "Mircea Șeptilici"
+        },
+        {
+          "name": "Rodica Sanda Țuțuianu"
+        },
+        {
+          "name": "Valeriu Paraschiv"
+        },
+        {
+          "name": "Eugen Racoți"
+        },
+        {
+          "name": "Ruxandra Sireteanu"
+        },
+        {
+          "name": "Genoveva Preda"
+        },
+        {
+          "name": "Mihai Stan"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tarancuta-cea-isteata-arhiva",
+    "storyId": "tarancuta-cea-isteata",
+    "title": "Țărăncuța cea isteață",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "PetreIspirescuTarancutaCeaIsteata",
+        "file": "Petre Ispirescu - Tarancuta cea isteata.mp3"
+      }
+    ],
+    "duration": 560,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "cast": [
+        {
+          "name": "George Ivașcu"
+        },
+        {
+          "name": "Anne-Marie Ziegler"
+        },
+        {
+          "name": "Sorin Gheorghiu"
+        },
+        {
+          "name": "Bogdan Caragea"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luceafarul-de-ziua-si-luceafarul-de-noapte-arhiva",
+    "storyId": "luceafarul-de-ziua-si-luceafarul-de-noapte",
+    "title": "Luceafărul de ziua și Luceafărul de noapte",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "PetreIspirescuLuceafarulDeZiuaSiLuceafarulDeNoapte",
+        "file": "Petre Ispirescu - Luceafarul de ziua si Luceafarul de noapte.mp3"
+      }
+    ],
+    "duration": 771,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "intensa",
+      "linistitoare"
+    ],
+    "age": 8,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "mos-craciun-si-duhurile-din-pestera-arhiva",
+    "storyId": "mos-craciun-si-duhurile-din-pestera",
+    "title": "Moș Crăciun și duhurile din peșteră",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "MosCraciunSiDuhurileDinPestera",
+        "file": "Mos Craciun si duhurile din pestera.mp3"
+      }
+    ],
+    "duration": 574,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "amuzanta"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "director": "Florin Bădic",
+      "adaptation": "Sanda Socoliuc",
+      "music": "Mihnea Chelaru",
+      "cast": [
+        {
+          "name": "Mircea Constantinescu"
+        },
+        {
+          "name": "Dan Condurache"
+        },
+        {
+          "name": "Ioana Calotă"
+        },
+        {
+          "name": "Petre Lupu"
+        },
+        {
+          "name": "Vlad Ivanov"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ursul-si-vulpea-arhiva",
+    "storyId": "ursul-si-vulpea",
+    "title": "Ursul și vulpea",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmPopularUrsulSiVulpea",
+        "file": "Basm popular - Ursul si vulpea.mp3"
+      }
+    ],
+    "duration": 425,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "linistitoare"
+    ],
+    "age": 4,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "cast": [
+        {
+          "name": "Ruxandra Sireteanu"
+        },
+        {
+          "name": "Ioana Popovici-Chelaru"
+        },
+        {
+          "name": "Petre Lupu"
+        }
+      ]
+    }
+  },
+  {
+    "id": "darul-zanei-arhiva",
+    "storyId": "darul-zanei",
+    "title": "Darul zânei",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmGermanDarulZanei",
+        "file": "Basm german - Darul zanei.mp3"
+      }
+    ],
+    "duration": 326,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Ruxandra Sireteanu"
+      ]
+    }
+  },
+  {
+    "id": "copilul-printesei-indiene-arhiva",
+    "storyId": "copilul-printesei-indiene",
+    "title": "Copilul prințesei indiene",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmIndianCopilulPrinteseiIndiene",
+        "file": "Basm indian - Copilul printesei indiene.mp3"
+      }
+    ],
+    "duration": 504,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "intensa",
+      "misterioasa"
+    ],
+    "age": 7,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "argatul-cel-istet-arhiva",
+    "storyId": "argatul-cel-istet",
+    "title": "Argatul cel isteț",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmPopularArgatulCelIstet",
+        "file": "Basm popular - Argatul cel istet.mp3"
+      }
+    ],
+    "duration": 499,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "educativa"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Mircea Constantinescu"
+      ],
+      "cast": [
+        {
+          "name": "Cristian Iacob"
+        },
+        {
+          "name": "Ruxandra Sireteanu"
+        },
+        {
+          "name": "Ioana Popovici-Chelaru"
+        },
+        {
+          "name": "Petre Lupu"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mosneagul-arhiva",
+    "storyId": "mosneagul",
+    "title": "Moșneagul",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmDeSearaMosneagulDeSimonaSiDanVasiliu",
+        "file": "Basm de seara - Mosneagul de Simona si Dan Vasiliu.mp3"
+      }
+    ],
+    "duration": 588,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica"
+    ],
+    "age": 4,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "cast": [
+        {
+          "name": "Mircea Constantinescu"
+        },
+        {
+          "name": "Ruxandra Sireteanu"
+        },
+        {
+          "name": "Dan Condurache"
+        },
+        {
+          "name": "Petre Lupu"
+        },
+        {
+          "name": "Violeta Mitescu"
+        },
+        {
+          "name": "Ioana Popovici-Chelaru"
+        }
+      ]
+    }
+  },
+  {
+    "id": "andriusa-arhiva",
+    "storyId": "andriusa",
+    "title": "Andriușa",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmRusescAndriusa",
+        "file": "Basm rusesc - Andriusa.mp3"
+      }
+    ],
+    "duration": 1564,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "pacala-in-satul-lui-arhiva",
+    "storyId": "pacala-in-satul-lui",
+    "title": "Păcală",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "IoanSlaviciPacala",
+        "file": "Ioan Slavici, Pacala.mp3"
+      }
+    ],
+    "duration": 2462,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 4,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "povestea-preafrumoasei-eliza-arhiva",
+    "storyId": "povestea-preafrumoasei-eliza",
+    "title": "Povestea preafrumoasei Eliza",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmFrancezPovesteaPreafrumoaseiEliza",
+        "file": "Basm francez - Povestea preafrumoasei Eliza.mp3"
+      }
+    ],
+    "duration": 1645,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "linistitoare"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "director": "Georgeta Răboj",
+      "adaptation": "Georgeta Răboj",
+      "narrator": [
+        "Boris Petroff"
+      ],
+      "cast": [
+        {
+          "name": "Costina Ciuciulică"
+        },
+        {
+          "name": "Marius Călugărița"
+        },
+        {
+          "name": "Julietta Strâmbeanu"
+        },
+        {
+          "name": "Romeo Stavăr"
+        },
+        {
+          "name": "Ion Siminie"
+        },
+        {
+          "name": "Ion Chelaru"
+        },
+        {
+          "name": "Violeta Berbiuc"
+        },
+        {
+          "name": "Sorin Gheorghiu"
+        },
+        {
+          "name": "Gheorghe Pufulete"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pasarea-de-foc-afanasiev-arhiva",
+    "storyId": "pasarea-de-foc-afanasiev",
+    "title": "Pasărea de foc",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmRusescPasareaDeFoc",
+        "file": "Basm rusesc - Pasarea de foc.mp3"
+      }
+    ],
+    "duration": 559,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "director": "Janina Dicu",
+      "adaptation": "Sanda Socoliuc, Vasile Socoliuc",
+      "music": "Cristian Matei",
+      "narrator": [
+        "Ruxandra Sireteanu"
+      ],
+      "cast": [
+        {
+          "name": "Marius Rizea"
+        },
+        {
+          "name": "Andrei Barbu"
+        },
+        {
+          "name": "Mihai Constantin"
+        }
+      ]
+    }
+  },
+  {
+    "id": "fetii-logofetii-arhiva",
+    "storyId": "fetii-logofetii",
+    "title": "Feți, logofeți",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmRomanescFetiiLogofetii",
+        "file": "Basm romanesc - Fetii logofetii.mp3"
+      }
+    ],
+    "duration": 1628,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "misterioasa",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "adaptation": "Eugenia Stoica"
+    }
+  },
+  {
+    "id": "harap-alb-arhiva",
+    "storyId": "harap-alb",
+    "title": "Harap-Alb",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "IonCreangaHarapAlb",
+        "file": "Ion Creanga_-_Harap_Alb.mp3"
+      }
+    ],
+    "duration": 3231,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "amuzanta"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ]
+  },
+  {
+    "id": "balaurul-cel-cu-sapte-capete-arhiva",
+    "storyId": "balaurul-cel-cu-sapte-capete",
+    "title": "Balaurul cel cu șapte capete",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BalaurulCelCu7Capete",
+        "file": "Balaurul cel cu 7 capete.mp3"
+      }
+    ],
+    "duration": 826,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica"
+    ],
+    "age": 6,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "de-ce-este-marea-sarata-arhiva",
+    "storyId": "de-ce-este-marea-sarata",
+    "title": "De ce este marea sărată",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "BasmJaponezDeCeEsteMareaSarata",
+        "file": "Basm japonez - De ce este marea sarata.mp3"
+      }
+    ],
+    "duration": 430,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica"
+    ],
+    "age": 4,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "capra-cu-trei-iezi-arhiva-3",
+    "storyId": "capra-cu-trei-iezi",
+    "title": "Capra cu trei iezi",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "IonCreangaCapraCuTreiIeziVarianta2",
+        "file": "Ion Creanga - Capra cu trei iezi varianta 2.mp3"
+      }
+    ],
+    "duration": 1447,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "intensa",
+      "amuzanta"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "povestea-unui-om-lenes-arhiva",
+    "storyId": "povestea-unui-om-lenes",
+    "title": "Povestea unui om leneș",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "IonCreangaPovesteaUnuiOmLenes",
+        "file": "Ion Creanga - Povestea unui om lenes.mp3"
+      }
+    ],
+    "duration": 1533,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 6,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ]
+  },
+  {
+    "id": "pestera-zanelor-moldova",
+    "storyId": "pestera-zanelor",
+    "title": "Peștera Zânelor (Radio Moldova)",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "AlexandruMitruPesteraZanelorSiIleanaSanzianaRadioMoldova",
+        "file": "Alexandru Mitru - Pestera Zanelor si Ileana Sanziana ( radio Moldova ) (getmedia.info).mp3"
+      }
+    ],
+    "duration": 1490,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ],
+    "start": 0,
+    "end": 1490,
+    "credits": {
+      "adaptation": "Alexandru Mitru"
+    }
+  },
+  {
+    "id": "ileana-sanziana-moldova",
+    "storyId": "ileana-sanziana",
+    "title": "Ileana Sânziana (Radio Moldova)",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "AlexandruMitruPesteraZanelorSiIleanaSanzianaRadioMoldova",
+        "file": "Alexandru Mitru - Pestera Zanelor si Ileana Sanziana ( radio Moldova ) (getmedia.info).mp3"
+      }
+    ],
+    "duration": 1603,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica"
+    ],
+    "age": 6,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ],
+    "start": 1491,
+    "end": 3094,
+    "credits": {
+      "adaptation": "Alexandru Mitru"
+    }
+  },
+  {
+    "id": "luna-si-fantana-vinil",
+    "storyId": "luna-si-fantana",
+    "title": "Luna și fântâna",
+    "sourceId": "arhiva-povesti-vinil",
+    "links": [
+      {
+        "type": "archive",
+        "id": "povestiri-pentru-cei-mici-povesti-audio-vinil",
+        "file": "Povestiri pentru cei mici (Povesti audio vinil).mp3"
+      }
+    ],
+    "duration": 1348,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "educativa",
+      "linistitoare"
+    ],
+    "age": 4,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ],
+    "start": 0,
+    "end": 1348
+  },
+  {
+    "id": "tupa-tup-vinil",
+    "storyId": "tupa-tup",
+    "title": "Țupa-Țup",
+    "sourceId": "arhiva-povesti-vinil",
+    "links": [
+      {
+        "type": "archive",
+        "id": "povestiri-pentru-cei-mici-povesti-audio-vinil",
+        "file": "Povestiri pentru cei mici (Povesti audio vinil).mp3"
+      }
+    ],
+    "duration": 1258,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "educativa",
+      "linistitoare"
+    ],
+    "age": 4,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ],
+    "start": 1348,
+    "end": 2606
+  },
+  {
+    "id": "randunica-spune-o-poveste-vinil",
+    "storyId": "randunica-spune-o-poveste",
+    "title": "Rândunica spune o poveste",
+    "sourceId": "arhiva-povesti-vinil",
+    "links": [
+      {
+        "type": "archive",
+        "id": "1.-randunica-spune-o-poveste-2.-tovaras-de-drum-povesti-audio-vinil",
+        "file": "1.Rândunica spune o poveste 2.Tovarăș de drum (Povești audio vinil).mp3"
+      }
+    ],
+    "duration": 1704,
+    "kind": "dramatizare",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "linistitoare"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "start": 0,
+    "end": 1704,
+    "credits": {
+      "director": "Nadia Gârleșteanu"
+    }
+  },
+  {
+    "id": "scitii-si-darius-imparat-vinil",
+    "storyId": "scitii-si-darius-imparat",
+    "title": "Sciții și Darius împărat",
+    "sourceId": "arhiva-povesti-vinil",
+    "links": [
+      {
+        "type": "archive",
+        "id": "scitii-si-darius-imparat-povesti-audio-vinil-legende-mituri-povestiri",
+        "file": "Sciții și Darius împărat (Povești audio vinil) Legende,Mituri,Povestiri.mp3"
+      }
+    ],
+    "duration": 1691,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "intensa"
+    ],
+    "age": 10,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "director": "Cristian Munteanu",
+      "narrator": [
+        "Gheorghe Cozorici"
+      ],
+      "cast": [
+        {
+          "role": "Darius Împărat",
+          "name": "Emil Botta"
+        },
+        {
+          "role": "Aplies",
+          "name": "Emil Liptac"
+        },
+        {
+          "role": "Fiala",
+          "name": "Jean Lorin Florescu"
+        },
+        {
+          "name": "Jean Reder"
+        },
+        {
+          "name": "George Mărutză"
+        },
+        {
+          "name": "Sorin Gheorghiu"
+        }
+      ]
+    }
+  },
+  {
+    "id": "babele-vinil",
+    "storyId": "babele",
+    "title": "Babele",
+    "sourceId": "arhiva-povesti-vinil",
+    "links": [
+      {
+        "type": "archive",
+        "id": "y-2mate.com-1.-cetatea-2.-babele-povesti-audio-vinil-mituri-legende-povestiri-11s-2-bze-1-j-58",
+        "file": "y2mate.com - 1.Cetatea 2.Babele (Povești audio vinil) Mituri,Legende,Povestiri_11s2BZe1J58.mp3"
+      }
+    ],
+    "duration": 1455,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "misterioasa"
+    ],
+    "age": 6,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "start": 1560,
+    "end": 3015,
+    "credits": {
+      "cast": [
+        {
+          "name": "Sorin Postelnicu"
+        },
+        {
+          "name": "Răzvan Ionescu"
+        },
+        {
+          "name": "Mihai Mereuță"
+        },
+        {
+          "name": "Corrado Negreanu"
+        },
+        {
+          "name": "Lili Nica-Dumitrescu"
+        },
+        {
+          "name": "Ruxandra Sireteanu"
+        },
+        {
+          "name": "Jeanine Stavarache"
+        },
+        {
+          "name": "Marina Maican-Velcescu"
+        },
+        {
+          "name": "Rodica Sanda Țuțuianu"
+        },
+        {
+          "name": "Valentin Teodosiu"
+        },
+        {
+          "name": "Nicolae Călugărița"
+        },
+        {
+          "name": "Ion Chelaru"
+        },
+        {
+          "name": "Aurelian Georgescu"
+        },
+        {
+          "name": "Mircea Jida"
+        },
+        {
+          "name": "Mircea Dăscăliuc"
+        },
+        {
+          "name": "Dan Bobe"
+        }
+      ]
+    }
+  },
+  {
+    "id": "virtelnita-fermecata-vinil",
+    "storyId": "rumpelstiltskin",
+    "title": "Vîrtelnița fermecată",
+    "sourceId": "arhiva-povesti-vinil",
+    "links": [
+      {
+        "type": "archive",
+        "id": "1.-frumoasa-asenel-2.-virtelnita-fermecata-povesti-audio-vinil",
+        "file": "1.Frumoasa Așenel 2.Vîrtelnița Fermecată (povesti audio vinil).mp3"
+      }
+    ],
+    "duration": 1585,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "magica"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality",
+      "kind",
+      "voices"
+    ],
+    "start": 1441,
+    "end": 3026
+  },
+  {
+    "id": "balaioara-arhiva",
+    "storyId": "balaioara",
+    "title": "Bălăioara",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "robert-louis-stevenson-comoara-din-insula",
+        "file": "Balaioara.mp3"
+      }
+    ],
+    "duration": 1202,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Gheorghe Oancea"
+      ],
+      "cast": [
+        {
+          "name": "Magda Popovici"
+        },
+        {
+          "name": "Stela Furcovici"
+        },
+        {
+          "name": "Constantin Dinulescu"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cartea-junglei-vinil",
+    "storyId": "cartea-junglei",
+    "title": "Cartea Junglei",
+    "sourceId": "arhiva-povesti-vinil",
+    "links": [
+      {
+        "type": "archive",
+        "id": "povestiri-din-cartea-junglei-povesti-audio-vinil-de-rudyard-kipling",
+        "file": "Povestiri din cartea junglei (Povesti audio vinil) de  Rudyard Kipling.mp3"
+      }
+    ],
+    "duration": 3345,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "amuzanta"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Eusebiu Ștefănescu"
+      ]
+    }
+  },
+  {
+    "id": "punguta-cu-doi-bani-disc",
+    "storyId": "punguta-cu-doi-bani",
+    "title": "Punguța cu doi bani",
+    "sourceId": "arhiva-discuri-electrecord",
+    "links": [
+      {
+        "type": "archive",
+        "id": "274175643",
+        "file": "274175643.mp4"
+      },
+      {
+        "type": "archive",
+        "id": "274298342",
+        "file": "274298342.mp4"
+      }
+    ],
+    "duration": 561,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "amuzanta",
+      "intensa"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ]
+  },
+  {
+    "id": "gandacelul-garleanu-disc",
+    "storyId": "gandacelul-garleanu",
+    "title": "Gândăcelul, în lectura Alexandrinei Halic",
+    "sourceId": "arhiva-discuri-electrecord",
+    "links": [
+      {
+        "type": "archive",
+        "id": "302215861",
+        "file": "302215861.mp4"
+      }
+    ],
+    "duration": 375,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Alexandrina Halic"
+      ]
+    }
+  },
+  {
+    "id": "danila-prepeleac-1971-arhiva",
+    "storyId": "danila-prepeleac",
+    "title": "Dănilă Prepeleac",
+    "sourceId": "arhiva-povesti-clasice",
+    "links": [
+      {
+        "type": "archive",
+        "id": "ion-creanga-amintiri-din-copilarie",
+        "file": "Ion Creanga - Danila Prepeleac (1971).mp3"
+      }
+    ],
+    "duration": 2994,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "amuzanta"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "year": 1971
+  },
+  {
+    "id": "cei-trei-ursi-sadoveanu-disc",
+    "storyId": "cei-trei-ursi",
+    "title": "Cei trei urși, în lectura lui Constantin Moruzan",
+    "sourceId": "arhiva-discuri-electrecord",
+    "links": [
+      {
+        "type": "archive",
+        "id": "302217236",
+        "file": "302217236.mp4"
+      }
+    ],
+    "duration": 265,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "bogate",
+    "music": "ambientala",
+    "moods": [
+      "intensa"
+    ],
+    "age": 4,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "adaptation": "Mihail Sadoveanu",
+      "narrator": [
+        "Constantin Moruzan"
+      ]
+    }
+  },
+  {
+    "id": "gandacelul-garleanu-arhiva",
+    "storyId": "gandacelul-garleanu",
+    "title": "Gândăcelul",
+    "sourceId": "arhiva-maia-martin",
+    "links": [
+      {
+        "type": "archive",
+        "id": "EmilGarleanuGandacelul",
+        "file": "Emil Garleanu_-_Gandacelul.mp3"
+      }
+    ],
+    "duration": 390,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "linistitoare"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "kind",
+      "voices",
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ]
+  },
+  {
+    "id": "oltul-si-muresul-disc",
+    "storyId": "oltul-si-muresul",
+    "title": "Legenda Mureșului și Oltului, în lectura lui Dinu Ianculescu",
+    "sourceId": "arhiva-discuri-electrecord",
+    "links": [
+      {
+        "type": "archive",
+        "id": "305366109",
+        "file": "305366109.mp4"
+      }
+    ],
+    "duration": 283,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "aventuroasa"
+    ],
+    "age": 6,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Dinu Ianculescu"
+      ]
+    },
+    "disc": {
+      "label": "Electrecord",
+      "code": "CS 0148",
+      "title": "Legende",
+      "url": "https://www.discogs.com/release/8628095"
+    }
+  },
+  {
+    "id": "caprioara-disc",
+    "storyId": "caprioara",
+    "title": "Căprioara, în lectura Valeriei Seciu",
+    "sourceId": "arhiva-discuri-electrecord",
+    "links": [
+      {
+        "type": "archive",
+        "id": "304530151",
+        "file": "304530151.mp4"
+      }
+    ],
+    "duration": 183,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "discrete",
+    "music": "ambientala",
+    "moods": [
+      "linistitoare"
+    ],
+    "age": 7,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Valeria Seciu"
+      ]
+    },
+    "disc": {
+      "label": "Electrecord",
+      "code": "CS 042",
+      "title": "Disc pentru școlari clasa a III-a",
+      "url": "https://www.discogs.com/release/6891418"
+    }
+  },
+  {
+    "id": "frumoasa-din-padurea-adormita-disc-2",
+    "storyId": "frumoasa-din-padurea-adormita",
+    "title": "Frumoasa din pădurea adormită, în lectura Valeriei Seciu",
+    "sourceId": "arhiva-discuri-electrecord",
+    "links": [
+      {
+        "type": "archive",
+        "id": "304538088",
+        "file": "304538088.mp4"
+      }
+    ],
+    "duration": 552,
+    "kind": "narata",
+    "voices": "narator",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "linistitoare"
+    ],
+    "age": 4,
+    "quality": 5,
+    "cover": false,
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ],
+    "credits": {
+      "narrator": [
+        "Valeria Seciu"
+      ]
+    },
+    "disc": {
+      "label": "Electrecord",
+      "code": "CS 042",
+      "title": "Disc pentru școlari clasa a III-a",
+      "url": "https://www.discogs.com/release/6891418"
+    }
   }
 ]

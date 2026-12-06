@@ -312,6 +312,10 @@
     "by": "Teatrul magazine from June 1, 1965 (No. 6, year X), available at Digiteca Arcanum . This is a cropped version of the ima"
    }
   },
+  "Anatol Vieru": {
+   "wikidata": "Q487472",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Anatol_Vieru"
+  },
   "Anatole France": {
    "wikidata": "Q42443",
    "photo": {
@@ -371,6 +375,10 @@
     "by": "AGERPRES, cropped by Ionutzmovie"
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Andi_Vasluianu"
+  },
+  "André Massepain": {
+   "wikidata": "Q2848262",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Andr%C3%A9_Massepain"
   },
   "André Maurois": {
    "wikidata": "Q224029",
@@ -1653,6 +1661,16 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Emanoil_Petru%C8%9B"
   },
+  "Emil Botta": {
+   "wikidata": "Q371755",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Emil_Botta",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Emil_Botta.jpg/330px-Emil_Botta.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Emil_Botta.jpg",
+    "license": "Attribution",
+    "by": "The National Museum of Romanian History"
+   }
+  },
   "Emil Coșeru": {
    "wikidata": "Q66456994",
    "wikipedia": "https://ro.wikipedia.org/wiki/Emil_Co%C8%99eru"
@@ -2209,6 +2227,11 @@
    "wikipedia": "https://en.wikipedia.org/wiki/George_Sand",
    "goodreads": "https://www.goodreads.com/author/show/1464"
   },
+  "George Șovu": {
+   "wikidata": "Q12729011",
+   "wikipedia": "https://ro.wikipedia.org/wiki/George_%C8%98ovu",
+   "goodreads": "https://www.goodreads.com/author/show/14626881"
+  },
   "George Vraca": {
    "wikidata": "Q12729008",
    "photo": {
@@ -2266,6 +2289,16 @@
    "wikidata": "Q12729138",
    "wikipedia": "https://ro.wikipedia.org/wiki/Gheorghe_D%C4%83nil%C4%83"
   },
+  "Gheorghe Dinică": {
+   "wikidata": "Q371720",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Gheorghe_Dinic%C4%83",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Gheorghe_Dinic%C4%83.jpg/330px-Gheorghe_Dinic%C4%83.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gheorghe_Dinic%C4%83.jpg",
+    "license": "CC BY 2.0",
+    "by": "Mihai Biriş from Romania"
+   }
+  },
   "Gheorghe Ionescu-Gion": {
    "wikidata": "Q4202749",
    "photo": {
@@ -2293,6 +2326,11 @@
   "Gheorghe Soare": {
    "wikidata": "Q28726246",
    "wikipedia": "https://ro.wikipedia.org/wiki/Gheorghe_Soare"
+  },
+  "Gheorghe Tomozei": {
+   "wikidata": "Q18548637",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Gheorghe_Tomozei",
+   "goodreads": "https://www.goodreads.com/author/show/6983126"
   },
   "Gheorghe Urschi": {
    "wikidata": "Q4477291",
@@ -2651,6 +2689,17 @@
   "Ioana Ginghină": {
    "wikidata": "Q12730763",
    "wikipedia": "https://ro.wikipedia.org/wiki/Ioana_Ginghin%C4%83"
+  },
+  "Ion Agârbiceanu": {
+   "wikidata": "Q937060",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Ion_Ag%C3%A2rbiceanu",
+   "goodreads": "https://www.goodreads.com/author/show/1984911",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Ion_Agarbiceanu1.jpg/330px-Ion_Agarbiceanu1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ion_Agarbiceanu1.jpg",
+    "license": "Public domain",
+    "by": "Publisher: Biblioteca Județeană \"Octavian Goga\" Cluj / \"Octavian Goga\" Cluj County Library"
+   }
   },
   "Ion Anghel": {
    "wikidata": "Q12730787",
@@ -3603,6 +3652,16 @@
    "wikidata": "Q18539080",
    "wikipedia": "https://ro.wikipedia.org/wiki/Marcelo_Cobzariu"
   },
+  "Margareta Niculescu": {
+   "wikidata": "Q2407899",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Margareta_Niculescu",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/9/94/Margareta_Niculescu_1978.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Margareta_Niculescu_1978.jpg",
+    "license": "CC0",
+    "by": "Bert Verhoeff for Anefo"
+   }
+  },
   "Margareta Pogonat": {
    "wikidata": "Q194848",
    "photo": {
@@ -4044,6 +4103,16 @@
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Mihai_Mereu%C8%9B%C4%83"
   },
+  "Mihai Pălădescu": {
+   "wikidata": "Q18545265",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Mihai_P%C4%83l%C4%83descu",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Mihai_Paladescu.jpg/330px-Mihai_Paladescu.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mihai_Paladescu.jpg",
+    "license": "Public domain",
+    "by": "Ileana Muncaciu"
+   }
+  },
   "Mihai Popescu": {
    "wikidata": "Q20817004",
    "photo": {
@@ -4167,6 +4236,16 @@
   "Mircea Constantinescu": {
    "wikidata": "Q28058437",
    "wikipedia": "https://ro.wikipedia.org/wiki/Mircea_Constantinescu_(actor,_n._1952)"
+  },
+  "Mircea Crișan": {
+   "wikidata": "Q96510",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Mircea_Cri%C8%99an",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Mircea_Krishan.jpg/330px-Mircea_Krishan.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mircea_Krishan.jpg",
+    "license": "CC BY-SA 3.0 de",
+    "by": "Udo Grimberg"
+   }
   },
   "Mircea Jida": {
    "wikidata": "Q101419646",
@@ -5207,6 +5286,10 @@
     "by": "Puschellblume"
    }
   },
+  "Stela Furcovici": {
+   "wikidata": "Q52653294",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Stela_Furcovici"
+  },
   "Stela Popescu": {
    "wikidata": "Q14500720",
    "photo": {
@@ -5676,6 +5759,16 @@
    "wikidata": "Q18547352",
    "wikipedia": "https://ro.wikipedia.org/wiki/Vasile_Rebreanu"
   },
+  "Vasilica Tastaman": {
+   "wikidata": "Q16593728",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Vasilica_Tastaman",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Vasilica_Tastaman_in_Cinema_magazine%2C_1977.jpg/330px-Vasilica_Tastaman_in_Cinema_magazine%2C_1977.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Vasilica_Tastaman_in_Cinema_magazine,_1977.jpg",
+    "license": "Public domain",
+    "by": "Cinema , anul XV, nr. 1 (169), ianuarie 1977, p. 1"
+   }
+  },
   "Velimir Maximilian": {
    "wikidata": "Q12743297",
    "photo": {
@@ -5743,6 +5836,17 @@
     "by": "Ion Chibzii from Chisinau. , Moldova."
    },
    "wikipedia": "https://ro.wikipedia.org/wiki/Victor_Gherlac"
+  },
+  "Victor Hugo": {
+   "wikidata": "Q535",
+   "wikipedia": "https://en.wikipedia.org/wiki/Victor_Hugo",
+   "goodreads": "https://www.goodreads.com/author/show/13661",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Victor_Hugo_by_%C3%89tienne_Carjat_1876_-_full.jpg/330px-Victor_Hugo_by_%C3%89tienne_Carjat_1876_-_full.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Victor_Hugo_by_%C3%89tienne_Carjat_1876_-_full.jpg",
+    "license": "Public domain",
+    "by": "Étienne Carjat"
+   }
   },
   "Victor Ion Popa": {
    "wikidata": "Q7926026",
@@ -6306,6 +6410,11 @@
    "wikipedia": "https://en.wikipedia.org/wiki/A_House_of_Pomegranates",
    "goodreads": "https://www.goodreads.com/book/show/191204"
   },
+  "cosette": {
+   "wikidata": "Q2453276",
+   "wikipedia": "https://en.wikipedia.org/wiki/Cosette",
+   "goodreads": "https://www.goodreads.com/work/editions/3208463"
+  },
   "cosite-de-aur": {
    "wikidata": "Q7007548",
    "wikipedia": "https://en.wikipedia.org/wiki/New_Fairy_Tales._First_Volume",
@@ -6360,6 +6469,11 @@
    "wikidata": "Q189811",
    "wikipedia": "https://en.wikipedia.org/wiki/David_Copperfield",
    "goodreads": "https://www.goodreads.com/work/editions/4711940"
+  },
+  "de-ce-este-marea-sarata": {
+   "wikidata": "Q7997920",
+   "wikipedia": "https://en.wikipedia.org/wiki/Why_the_Sea_is_Salt",
+   "goodreads": "https://www.goodreads.com/book/show/25744212"
   },
   "de-la-apenini-la-anzi": {
    "wikidata": "Q11336",
@@ -6732,6 +6846,10 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Dwarf_Nose",
    "goodreads": "https://www.goodreads.com/book/show/377529"
   },
+  "iarna-pe-ulita": {
+   "wikidata": "Q12730220",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Iarna_pe_uli%C8%9B%C4%83"
+  },
   "ib-si-cristina": {
    "wikidata": "Q16994658",
    "wikipedia": "https://en.wikipedia.org/wiki/Ib_and_Little_Christina",
@@ -6800,6 +6918,10 @@
    "wikidata": "Q189509",
    "wikipedia": "https://en.wikipedia.org/wiki/The_Jungle_Book",
    "goodreads": "https://www.goodreads.com/work/editions/17441265"
+  },
+  "iovan-iorgovan": {
+   "wikidata": "Q3078152",
+   "wikipedia": "https://ro.wikipedia.org/wiki/Iovan_Iorgovan"
   },
   "ispravile-lui-sisif": {
    "wikidata": "Q102561",
@@ -6970,6 +7092,9 @@
    "wikidata": "Q190323",
    "wikipedia": "https://en.wikipedia.org/wiki/Atalanta"
   },
+  "moartea-lui-castor": {
+   "goodreads": "https://www.goodreads.com/book/show/20642572"
+  },
   "momo": {
    "wikidata": "Q874381",
    "wikipedia": "https://en.wikipedia.org/wiki/Momo_(novel)",
@@ -6979,6 +7104,11 @@
    "wikidata": "Q128918",
    "wikipedia": "https://en.wikipedia.org/wiki/Poil_de_Carotte",
    "goodreads": "https://www.goodreads.com/book/show/20662888"
+  },
+  "mos-craciun-si-duhurile-din-pestera": {
+   "wikidata": "Q4180222",
+   "wikipedia": "https://en.wikipedia.org/wiki/The_Life_and_Adventures_of_Santa_Claus",
+   "goodreads": "https://www.goodreads.com/book/show/24612144"
   },
   "mos-ion-roata-si-unirea": {
    "wikidata": "Q653594",
@@ -7036,6 +7166,9 @@
    "wikipedia": "https://en.wikipedia.org/wiki/The_Wonderful_Adventures_of_Nils",
    "goodreads": "https://www.goodreads.com/book/show/21950006"
   },
+  "ninigra-si-aligru": {
+   "goodreads": "https://www.goodreads.com/book/show/40540572"
+  },
   "noi-intamplari-cu-mary-poppins": {
    "wikidata": "Q858705",
    "wikipedia": "https://en.wikipedia.org/wiki/Mary_Poppins_(book_series)",
@@ -7063,6 +7196,11 @@
    "wikidata": "Q164974",
    "wikipedia": "https://en.wikipedia.org/wiki/Oliver_Twist",
    "goodreads": "https://www.goodreads.com/work/editions/3057979"
+  },
+  "olwen-fiica-gigantului-ysbaddaden": {
+   "wikidata": "Q389906",
+   "wikipedia": "https://en.wikipedia.org/wiki/Culhwch_and_Olwen",
+   "goodreads": "https://www.goodreads.com/book/show/51523335"
   },
   "omul-de-flori-cu-barba-de-matase": {
    "goodreads": "https://www.goodreads.com/book/show/74044472"
