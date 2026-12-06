@@ -1,16 +1,17 @@
 {
   "wrong": {
-    "Gheorghe Popovici": "Q12729207",
-    "Dan Bălan": "Q314206",
-    "Oana Stancu": "Q18548093",
-    "Dumitru Petrescu": "Q12726713",
-    "Alexandru Minculescu": "Q20970222",
-    "Gheorghe Șfaițer": "Q18540429",
     "Alex Dima": "Q77290985",
-    "Nicolae Rădulescu": "Q28730607",
-    "Susan Quinn": "Q7648305",
+    "Alexandru Minculescu": "Q20970222",
+    "Dan Bălan": "Q314206",
+    "Dumitru Petrescu": "Q12726713",
     "Eugen Todoran": "Q18549785",
-    "Nicolae Cochinescu": "Q18539082"
+    "Gheorghe Popovici": "Q12729207",
+    "Gheorghe Șfaițer": "Q18540429",
+    "Marina Ilie": "Q135088206",
+    "Nicolae Cochinescu": "Q18539082",
+    "Nicolae Rădulescu": "Q28730607",
+    "Oana Stancu": "Q18548093",
+    "Susan Quinn": "Q7648305"
   },
   "people": {
     "Adelin Petrișor": {
@@ -269,6 +270,9 @@
     },
     "Cristina Donovici": {
       "goodreads": "https://www.goodreads.com/author/show/18632398.Cristina_Donovici"
+    },
+    "Dan Aștilean": {
+      "wikipedia": "https://ro.wikipedia.org/wiki/Dan_A%C8%99tilean"
     },
     "Daniel Badale": {
       "wikidata": "Q25466893"
@@ -1771,6 +1775,10 @@
       "wikidata": "Q124331324",
       "wikipedia": "https://en.wikipedia.org/wiki/The_Twelve_Dancing_Princesses",
       "goodreads": "https://www.goodreads.com/work/editions/64402869"
+    },
+    "cele-douasprezece-luni-ale-anului": {
+      "wikidata": "Q7770813",
+      "wikipedia": "https://en.wikipedia.org/wiki/The_Twelve_Months_(fairy_tale)"
     },
     "cenusareasa": {
       "wikidata": "Q11841",

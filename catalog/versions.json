@@ -203947,5 +203947,205 @@
       "title": "Disc pentru școlari clasa a III-a",
       "url": "https://www.discogs.com/release/6891418"
     }
+  },
+  {
+    "id": "privighetoarea-2026-eteatru",
+    "storyId": "privighetoarea",
+    "title": "Privighetoarea (2026)",
+    "sourceId": "eteatru",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://eteatru.ro/uploads/modules/news/0/2026/12/6/576/17965492632e209917.mp3",
+        "page": "https://eteatru.ro/spectacole/privighetoarea-id576.html",
+        "via": "eTeatru"
+      }
+    ],
+    "duration": 2909,
+    "year": 2026,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "magica",
+      "linistitoare",
+      "aventuroasa"
+    ],
+    "age": 5,
+    "quality": 5,
+    "cover": "https://eteatru.ro/img.php?u=https%3A%2F%2Feteatru.ro%2Fuploads%2Fmodules%2Fnews%2F0%2F2026%2F12%2F6%2F576%2F17965491452769977a.jpg&w=500&h=750&c=1",
+    "credits": {
+      "director": "Gavriil Pinte",
+      "adaptation": "Gavriil Pinte",
+      "music": "Mădălin Cristescu",
+      "cast": [
+        {
+          "role": "Împăratul",
+          "name": "Constantin Dinulescu"
+        },
+        {
+          "role": "Privighetoarea",
+          "name": "Cristina Constantinescu"
+        },
+        {
+          "role": "Fata",
+          "name": "Ana Maria Bălescu"
+        },
+        {
+          "role": "Grădinarul",
+          "name": "Daniel Badale"
+        },
+        {
+          "role": "Pescarul",
+          "name": "Zoltan Octavian Butuc"
+        },
+        {
+          "role": "Marele sfetnic",
+          "name": "Alexandru Bindea"
+        },
+        {
+          "role": "Maestrul de cântece",
+          "name": "Mircea Constantinescu"
+        },
+        {
+          "role": "Poștașul",
+          "name": "Valentin Teodosiu"
+        },
+        {
+          "role": "Doctorul",
+          "name": "Dan Aștilean"
+        },
+        {
+          "role": "Ceasornicarul",
+          "name": "Vasile Toma"
+        },
+        {
+          "role": "Moartea",
+          "name": "Mariana Zaharia"
+        },
+        {
+          "role": "Doamnă de onoare",
+          "name": "Felicia Pinte"
+        },
+        {
+          "role": "Doamnă de onoare",
+          "name": "Violeta Berbiuc"
+        },
+        {
+          "role": "Doamnă de onoare",
+          "name": "Janina Tudor"
+        },
+        {
+          "role": "Sfetnic",
+          "name": "Petrișor Stan"
+        },
+        {
+          "role": "Sfetnic",
+          "name": "Radu Bânzaru"
+        },
+        {
+          "role": "Sfetnic",
+          "name": "Petre Nicolae"
+        },
+        {
+          "role": "Servitor",
+          "name": "Dorin Andone"
+        },
+        {
+          "role": "Servitor",
+          "name": "Constantin Lupescu"
+        },
+        {
+          "role": "Servitor",
+          "name": "Remus Stănescu"
+        }
+      ]
+    },
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ]
+  },
+  {
+    "id": "cele-douasprezece-luni-ale-anului-eteatru",
+    "storyId": "cele-douasprezece-luni-ale-anului",
+    "title": "Cele douăsprezece luni ale anului",
+    "sourceId": "eteatru",
+    "links": [
+      {
+        "type": "audio",
+        "url": "https://eteatru.ro/uploads/modules/news/0/2026/11/29/570/17959498301864823d.mp3",
+        "page": "https://eteatru.ro/spectacole/cele-douasprezece-luni-ale-anului-id570.html",
+        "via": "eTeatru"
+      }
+    ],
+    "duration": 1301,
+    "year": 2026,
+    "kind": "teatru-radiofonic",
+    "voices": "distributie",
+    "sfx": "bogate",
+    "music": "importanta",
+    "moods": [
+      "aventuroasa",
+      "magica",
+      "intensa"
+    ],
+    "age": 6,
+    "quality": 5,
+    "cover": "https://eteatru.ro/img.php?u=https%3A%2F%2Feteatru.ro%2Fuploads%2Fmodules%2Fnews%2F0%2F2026%2F11%2F29%2F570%2F1795951261fa02b1a3.jpg&w=500&h=750&c=1",
+    "credits": {
+      "director": "Cezarina Udrescu",
+      "adaptation": "Marina Ilie, Oana Cristea Grigorescu",
+      "music": "Stelică Muscalu",
+      "cast": [
+        {
+          "role": "Povestitorul",
+          "name": "Dan Aștilean"
+        },
+        {
+          "role": "Mama",
+          "name": "Coca Bloos"
+        },
+        {
+          "role": "Olena",
+          "name": "Mădălina Anea"
+        },
+        {
+          "role": "Marușka",
+          "name": "Ana Maria Bălescu"
+        },
+        {
+          "role": "Ianuarie",
+          "name": "Florin Zamfirescu"
+        },
+        {
+          "role": "Martie",
+          "name": "Alin Potop"
+        },
+        {
+          "role": "Iunie",
+          "name": "Daniel Badale"
+        },
+        {
+          "role": "Septembrie",
+          "name": "Daniel Tudorică"
+        }
+      ]
+    },
+    "addedAt": "2026-12-06",
+    "audioVerified": "2026-12-06",
+    "estimated": [
+      "sfx",
+      "music",
+      "moods",
+      "age",
+      "quality"
+    ]
   }
 ]

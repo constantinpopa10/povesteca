@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.50.0] - 2026-12-06
+
+### Added
+- **New stories:** one new story (*Cele douăsprezece luni ale anului*) and two new 2026 radio plays from eTeatru (including the new *Privighetoarea* production directed by Gavriil Pinte).
+
 ## [1.49.1] - 2026-12-06
 
 ### Changed

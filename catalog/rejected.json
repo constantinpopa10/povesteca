@@ -14315,6 +14315,46 @@
       ],
       "reason": "Poveste religioasă despre un miracol săvârșit de Pruncul Iisus, exclusă conform regulilor catalogului.",
       "date": "2026-12-06"
+    },
+    {
+      "id": "cu-capu-n-nori-eteatru",
+      "title": "Cu capu-n nori",
+      "links": [
+        "audio:https://eteatru.ro/uploads/modules/news/0/2026/5/15/381/1778866634ca7cb246.mp3",
+        "page:https://eteatru.ro/spectacole/cu-capu-n-nori-id381.html"
+      ],
+      "reason": "Dramă psihologică și socială contemporană despre presiunea școlară și etichetarea copiilor, adresată adulților, părinților și profesorilor (10+ ani, audit audio Gemini + eTeatru).",
+      "date": "2026-12-06"
+    },
+    {
+      "id": "spectacolul-eteatru",
+      "title": "Spectacolul",
+      "links": [
+        "audio:https://eteatru.ro/uploads/modules/news/0/2025/12/19/174/17661205624635fac1.mp3",
+        "page:https://eteatru.ro/spectacole/spectacolul-id174.html"
+      ],
+      "reason": "Satiră socială amară despre bullying, conformism și vanitatea adulților la serbările școlare, potrivită peste 10 ani și adresată în principal adolescenților/adulților (audit audio Gemini + eTeatru).",
+      "date": "2026-12-06"
+    },
+    {
+      "id": "mama-ucide-uriasul-eteatru",
+      "title": "Mama ucide uriașul",
+      "links": [
+        "audio:https://eteatru.ro/uploads/modules/news/0/2025/12/18/130/1766117204d2c3b738.mp3",
+        "page:https://eteatru.ro/spectacole/mama-ucide-uriasul-id130.html"
+      ],
+      "reason": "Producție experimentală/dramatică pentru adulți (16+) despre traume și temeri familiale, neeligibilă <= 10 ani (audit audio Gemini + eTeatru).",
+      "date": "2026-12-06"
+    },
+    {
+      "id": "poveste-de-carnaval-eteatru",
+      "title": "Poveste de carnaval",
+      "links": [
+        "audio:https://eteatru.ro/uploads/modules/news/0/2026/8/26/505/178777756152862cbc.mp3",
+        "page:https://eteatru.ro/spectacole/poveste-de-carnaval-id505.html"
+      ],
+      "reason": "Comedie muzicală de moravuri pentru adulți (14+), cu aluzii și umor satiric matur pe motive din Vasile Alecsandri (audit audio Gemini + eTeatru).",
+      "date": "2026-12-06"
     }
   ]
 }

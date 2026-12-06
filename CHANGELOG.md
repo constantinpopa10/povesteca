@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.50.0] - 2026-12-06
+
+### Added
+- **Povești noi:** o poveste nouă („Cele douăsprezece luni ale anului”) și două spectacole noi de teatru radiofonic din 2026 de pe eTeatru (inclusiv noua montare „Privighetoarea” în regia lui Gavriil Pinte).
+
 ## [1.49.1] - 2026-12-06
 
 ### Changed

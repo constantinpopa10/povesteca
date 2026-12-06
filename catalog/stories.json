@@ -81807,5 +81807,34 @@
       "en": "Persian king Darius marches against the Scythians, who avoid open battle and instead send him a riddle in gifts — a bird, a mouse, a frog, and five arrows — humbling the invader with wit."
     },
     "origin": "romanian"
+  },
+  {
+    "id": "cele-douasprezece-luni-ale-anului",
+    "title": "Cele douăsprezece luni ale anului",
+    "author": "poveste populară slovacă",
+    "origin": "slovak",
+    "genre": "basm",
+    "themes": [
+      "iarna",
+      "natura",
+      "bunatate",
+      "magie",
+      "invidie"
+    ],
+    "characters": [
+      "Marușka",
+      "Olena",
+      "Mama vitregă",
+      "Ianuarie",
+      "Martie",
+      "Iunie",
+      "Septembrie"
+    ],
+    "summary": {
+      "ro": "O poveste populară slovacă: mama vitregă și fiica ei, Olena, o alungă pe Marușka în pădurea înghețată după violete, fragi și mere roșii în miez de iarnă. În poiană, fata dă peste cele douăsprezece luni ale anului adunate în jurul focului, care îi împlinesc pe rând rugămințile, în timp ce lăcomia surorii și a mamei vitrege le pierde în viscol.",
+      "en": "A Slovak folk tale: a stepmother and her daughter Olena send Maruška into the frozen forest to gather violets, wild strawberries, and red apples in midwinter. In a clearing, the girl meets the twelve months of the year gathered around a fire, who grant her each wish, while her stepsister and stepmother's greed leaves them lost in the blizzard."
+    },
+    "age": 6,
+    "addedAt": "2026-12-06"
   }
 ]
