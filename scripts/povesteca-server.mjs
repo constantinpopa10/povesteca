@@ -23,6 +23,7 @@ let castVersions = new Map();
 let castSessions = {};
 let castDeviceCache = new Map();
 let castDeviceCacheAt = 0;
+let castScanPending = null;
 let writeQueue = Promise.resolve();
 let castWriteQueue = Promise.resolve();
 const sharedKeys = ['favStories', 'favVersions', 'favPeople', 'favSources', 'favCols'];
@@ -121,8 +122,13 @@ async function scanCastDevices() {
   return [...found.values()];
 }
 async function getCastDevice(ip) {
-  if (Date.now() - castDeviceCacheAt > 30000) await scanCastDevices();
+  await cachedCastDevices();
   return castDeviceCache.get(ip) || null;
+}
+async function cachedCastDevices() {
+  if (castDeviceCacheAt && Date.now() - castDeviceCacheAt < 30000) return [...castDeviceCache.values()];
+  if (!castScanPending) castScanPending = scanCastDevices().finally(() => { castScanPending = null; });
+  return castScanPending;
 }
 function mediaUrl(link) {
   if (link.type === 'youtube' && typeof link.id === 'string') return 'https://www.youtube.com/watch?v=' + encodeURIComponent(link.id);
@@ -165,7 +171,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.51.0' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.51.1' });
   if (url.pathname === '/api/shared') {
     if (req.method === 'GET') return send(res, 200, shared);
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
@@ -209,7 +215,7 @@ async function api(req, res, url) {
     const ip = url.searchParams.get('device');
     if (ip && !/^(?:\d{1,3}\.){3}\d{1,3}$/.test(ip)) return send(res, 400, { error:'bad' });
     try {
-      const devices = ip ? [await getCastDevice(ip)].filter(Boolean) : await scanCastDevices();
+      const devices = ip ? [await getCastDevice(ip)].filter(Boolean) : await cachedCastDevices();
       if (ip && !devices.length) return send(res, 404, { error:'device_not_found' });
       const results = await Promise.allSettled(devices.map(readCastSession));
       if (ip && results[0].status === 'rejected') throw results[0].reason;

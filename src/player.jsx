@@ -711,6 +711,7 @@ function SleepChip() {
 function CastControl({ v, linkIndex, seek, volume }) {
   const s = useStore();
   const [loading, setLoading] = useState(false);
+  const [connectingIp, setConnectingIp] = useState(null);
   const [open, setOpen] = useState(false);
   const [scanning, setScanning] = useState(false);
   const [notice, setNotice] = useState('');
@@ -736,11 +737,12 @@ function CastControl({ v, linkIndex, seek, volume }) {
   }
 
   async function castTo(device) {
-    setLoading(true);
-    setNotice(t.castConnecting);
     const previousDevice = state.player.castDevice;
     const sameDevice = previousDevice?.ip === device.ip;
-    if (sameDevice) { setOpen(false); setLoading(false); return; }
+    if (sameDevice) { setOpen(false); return; }
+    setLoading(true);
+    setConnectingIp(device.ip);
+    setNotice(t.castConnecting);
     try {
       if (previousDevice && !sameDevice && !await sendCastControl('stop')) throw new Error('stop');
       const castVolume = sameDevice ? state.player.castVolume ?? volume : volume;
@@ -780,7 +782,7 @@ function CastControl({ v, linkIndex, seek, volume }) {
       setOpen(false);
       setNotice(t.castPlaying(activeDevice.name || activeDevice.ip));
     } catch { setNotice(t.castStartError); }
-    finally { setLoading(false); }
+    finally { setConnectingIp(null); setLoading(false); }
   }
 
   async function stopCast() {
@@ -804,11 +806,15 @@ function CastControl({ v, linkIndex, seek, volume }) {
       {open && (
         <div class="cast-device-menu" role="group" aria-label={t.castLabel}>
           {(castDevice && !s.castDevices.some(d => d.ip === castDevice.ip) ? [castDevice, ...s.castDevices] : s.castDevices).map((device) => (
-            <button type="button" class="cast-device-option" key={device.ip} disabled={loading}
+            <button type="button" class={'cast-device-option' + (connectingIp === device.ip ? ' connecting' : '')} key={device.ip} disabled={loading}
               aria-pressed={castDevice?.ip === device.ip} onClick={() => castTo(device)}>
-              <strong>{castDevice?.ip === device.ip ? '✓ ' : ''}{device.name}</strong><small>{device.model}</small>
+              <strong>{castDevice?.ip === device.ip ? '✓ ' : ''}{device.name}</strong>
+              <small>{connectingIp === device.ip ? t.castConnecting : device.model}</small>
+              {connectingIp === device.ip && <span class="cast-connecting-indicator" aria-hidden="true" />}
             </button>
           ))}
+          {connectingIp && <span class="cast-sr-status" role="status">{t.castConnectingTo(s.castDevices.find(d => d.ip === connectingIp)?.name || connectingIp)}</span>}
+          {!loading && notice === t.castStartError && <small role="alert">{notice}</small>}
           {scanning && <small role="status">{t.castSearching}</small>}
           {!scanning && !s.castDevices.length && !castDevice && <small role="status">{notice || t.castNone}</small>}
         </div>
@@ -852,7 +858,7 @@ export function Dock() {
         const session = castIp
           ? (body.sessions || []).find((item) => item.device?.ip === castIp)
           : (body.sessions || [])[0];
-        if (session && (!state.playerClosed || state.player.id)) adoptCastSession(session);
+        if (session) adoptCastSession(session);
         else if (castIp && state.player.castDevice?.ip === castIp) {
           setPlayer({
             castDevice: null,
@@ -871,7 +877,8 @@ export function Dock() {
             rememberPlayer();
           }
         }
-        if (!stopped && (!castIp || (session && castIp === session.device.ip))) timer = setTimeout(checkCast, castIp ? 4000 : 30000);
+        if (!session && suppressedCastIp && !castIp) suppressedCastIp = null;
+        if (!stopped && (!castIp || (session && castIp === session.device.ip))) timer = setTimeout(checkCast, castIp ? 4000 : 5000);
       } catch {
         if (!castIp && state.castAvailable) set({ castAvailable: false });
         if (castIp && state.player.castDevice?.ip === castIp) setPlayer({ castUnknown: true });

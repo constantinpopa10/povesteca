@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.51.1] - 2026-12-09
+
+### Fixed
+- Aparatul ales este evidențiat în timpul conectării Cast, iar playerul preia mai repede redarea Cast pe celelalte dispozitive.
+
 ## [1.51.0] - 2026-12-09
 
 ### Added

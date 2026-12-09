@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.51.1] - 2026-12-09
+
+### Fixed
+- Highlight the selected device while connecting and detect Cast playback faster on other devices.
+
 ## [1.51.0] - 2026-12-09
 
 ### Added
