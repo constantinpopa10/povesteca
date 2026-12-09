@@ -12,6 +12,7 @@ const CATALOG = process.env.POVESTECA_CATALOG || path.join(HOME, 'povesteca', 'c
 const DATA_DIR = process.env.POVESTECA_DATA_DIR || path.join(HOME, '.local', 'share', 'povesteca');
 const DATA_FILE = path.join(DATA_DIR, 'ratings.json');
 const CAST_FILE = path.join(DATA_DIR, 'cast-sessions.json');
+const SHARED_FILE = path.join(DATA_DIR, 'shared-library.json');
 const HOST = '0.0.0.0';
 const PREFIX = process.env.PREFIX || '/data/data/com.termux/files/usr';
 const CATT_BIN = path.join(PREFIX, 'bin', 'catt');
@@ -24,6 +25,9 @@ let castDeviceCache = new Map();
 let castDeviceCacheAt = 0;
 let writeQueue = Promise.resolve();
 let castWriteQueue = Promise.resolve();
+const sharedKeys = ['favStories', 'favVersions', 'favPeople', 'favSources', 'favCols'];
+let shared = { favorites: {}, history: [], positions: {} };
+let sharedWriteQueue = Promise.resolve();
 
 async function loadState() {
   await fs.mkdir(DATA_DIR, { recursive: true });
@@ -37,6 +41,8 @@ async function loadState() {
   castVersions = new Map(versions.map(v => [v.id, v]));
   try { castSessions = JSON.parse(await fs.readFile(CAST_FILE, 'utf8')); }
   catch (e) { if (e.code !== 'ENOENT') console.error('Cast sessions unreadable:', e.message); }
+  try { shared = JSON.parse(await fs.readFile(SHARED_FILE, 'utf8')); }
+  catch (e) { if (e.code !== 'ENOENT') throw e; }
 }
 function persist() {
   const snapshot = JSON.stringify(state);
@@ -55,6 +61,15 @@ function persistCast() {
     await fs.rename(tmp, CAST_FILE);
   });
   return castWriteQueue;
+}
+function persistShared() {
+  const snapshot = JSON.stringify(shared, null, 2);
+  sharedWriteQueue = sharedWriteQueue.catch(() => {}).then(async () => {
+    const tmp = SHARED_FILE + '.tmp';
+    await fs.writeFile(tmp, snapshot, { mode: 0o600 });
+    await fs.rename(tmp, SHARED_FILE);
+  });
+  return sharedWriteQueue;
 }
 function pruneExpiredVotes() {
   const now = Date.now();
@@ -151,6 +166,39 @@ async function readCastSession(device) {
 }
 async function api(req, res, url) {
   if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.51.0' });
+  if (url.pathname === '/api/shared') {
+    if (req.method === 'GET') return send(res, 200, shared);
+    if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
+    let body;
+    try { body = await requestBody(req); } catch { return send(res, 400, { error:'bad' }); }
+    if (!Array.isArray(body.ops) || body.ops.length > 500) return send(res, 400, { error:'bad' });
+    for (const op of body.ops) {
+      if (!op || typeof op.id !== 'string' || op.id.length > 300 || !Number.isFinite(op.at) || op.at <= 0
+          || !['favorite', 'position', 'history', 'clearHistory'].includes(op.type)
+          || (op.type === 'favorite' && (!sharedKeys.includes(op.key) || typeof op.value !== 'boolean'))
+          || (op.type === 'position' && !(op.value === null || (Number.isFinite(op.value) && op.value >= 0 && op.value <= 43200)))) {
+        return send(res, 400, { error:'bad' });
+      }
+    }
+    for (const op of body.ops) {
+      if (op.type === 'favorite') {
+        const group = shared.favorites[op.key] ||= {};
+        if (!group[op.id] || group[op.id].at < op.at) group[op.id] = { value:op.value, at:op.at };
+      } else if (op.type === 'position') {
+        if (!shared.positions[op.id] || shared.positions[op.id].at < op.at) shared.positions[op.id] = { value:op.value, at:op.at };
+      } else if (op.type === 'history') {
+        const existing = shared.history.find(item => item.id === op.id);
+        if (op.at > (shared.clearedAt || 0) && (!existing || existing.at < op.at))
+          shared.history = [{ id:op.id, at:op.at }, ...shared.history.filter(item => item.id !== op.id)]
+            .sort((a, b) => b.at - a.at).slice(0, 40);
+      } else {
+        shared.clearedAt = Math.max(shared.clearedAt || 0, op.at);
+        shared.history = shared.history.filter(item => item.at > shared.clearedAt);
+      }
+    }
+    try { await persistShared(); return send(res, 200, shared); }
+    catch (e) { console.error('Could not save shared library:', e.message); return send(res, 503, { error:'off' }); }
+  }
   if (url.pathname === '/api/cast/devices') {
     if (req.method !== 'GET') return send(res, 405, { error:'method' }, { allow:'GET' });
     try { return send(res, 200, { devices: await scanCastDevices() }); }

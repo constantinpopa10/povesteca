@@ -7,6 +7,7 @@ Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare î
 ### Added
 - Redă poveștile pe Chromecast și controlează de aici redarea, poziția și volumul, chiar după reîncărcarea paginii.
 - Păstrează povestea și poziția după oprirea Cast, inclusiv pe alt dispozitiv; boxa activă este bifată și Cast se poate opri direct.
+- Pe serverul local, favoritele, istoricul și pozițiile din povești se sincronizează între dispozitive.
 
 ## [1.50.2] - 2026-12-06
 
