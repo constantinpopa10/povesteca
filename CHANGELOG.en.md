@@ -2,6 +2,12 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.51.0] - 2026-12-09
+
+### Added
+- Cast stories to a Chromecast and control playback, position and volume from Povesteca, even after reloading the page.
+- Keep the story and position after stopping Cast, including on another device; the active speaker is checked and Cast can be stopped directly.
+
 ## [1.50.2] - 2026-12-06
 
 ### Fixed

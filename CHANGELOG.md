@@ -2,6 +2,12 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.51.0] - 2026-12-09
+
+### Added
+- Redă poveștile pe Chromecast și controlează de aici redarea, poziția și volumul, chiar după reîncărcarea paginii.
+- Păstrează povestea și poziția după oprirea Cast, inclusiv pe alt dispozitiv; boxa activă este bifată și Cast se poate opri direct.
+
 ## [1.50.2] - 2026-12-06
 
 ### Fixed

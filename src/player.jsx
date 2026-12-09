@@ -14,12 +14,26 @@ import { Icon, Cover, Pick } from './ui.jsx';
  */
 let audio, hls, yt, ytHost, ytApi, poll, sleepTimer, lastSave = 0;
 let audioActive = false, pendingSeek = null, loadSeq = 0;
+let castControlQueue = Promise.resolve(), castVolumeTimer, suppressedCastIp = null;
 let lastVol = state.volume > 0 ? state.volume : 100;
 let ytReady = false, prevYtMuted = null, prevYtVol = null;
 
 // time changes every second; keep it out of the main store so pages don't re-render
 const clock = { time: 0, duration: 0 };
 const clockSubs = new Set();
+const remembered = state.savedPlayer;
+if (!state.playerClosed && remembered && versionById.has(remembered.id)
+    && isFinite(remembered.time) && Number.isInteger(remembered.link)
+    && versionById.get(remembered.id).links[remembered.link]) {
+  clock.time = Math.max(0, remembered.time);
+  clock.duration = Math.max(0, remembered.duration || 0);
+  setPlayer({ id: remembered.id, link: remembered.link, status: 'paused' });
+}
+function rememberPlayer() {
+  const p = state.player;
+  if (!p.id) return;
+  set({ savedPlayer: { id: p.id, link: p.link, time: clock.time, duration: clock.duration }, playerClosed: false });
+}
 const spanOf = (v, i = state.player.link) => {
   const l = v?.links?.[i];
   return { start: l?.start ?? v?.start ?? 0, end: l?.end ?? v?.end ?? 0 };
@@ -45,7 +59,7 @@ function tick(time, duration) {
   clockSubs.forEach((f) => f());
   const p = state.player, v = versionById.get(p.id), { start, end } = spanOf(v, p.link);
   if (end && time >= end) return finish();
-  if (v && Date.now() - lastSave > 15000 && time > start + 5) { lastSave = Date.now(); saveTime(v, p.link, time); }
+  if (v && Date.now() - lastSave > 15000) { lastSave = Date.now(); saveTime(v, p.link, time); rememberPlayer(); }
   if (p.sleepAt) applyVolume();
 }
 export function useClock() {
@@ -94,6 +108,10 @@ export function play(id, from, linkIdx = 0) {
     window.open(linkUrl(link), '_blank', 'noopener');
     return;
   }
+  if (state.player.castDevice) {
+    void sendCastControl('stop');
+    setPlayer({ castDevice: null, castVolume: null, castMuted: false, castPending: false });
+  }
   stopEngines();
   const { start: s0, end: e0 } = spanOf(v, idx);
   const savedRel = savedOffset(v, state.pos[id]);
@@ -101,6 +119,7 @@ export function play(id, from, linkIdx = 0) {
   const start = from === 'start' ? s0 : typeof from === 'number' ? from
     : savedRel > 10 && savedRel < v.duration - 20 ? s0 + savedRel : s0;
   setPlayer({ id, status: 'loading', link: idx, error: null });
+  set({ playerClosed: false });
   clock.duration = lim;
   tick(start, lim);
   addHistory(id);
@@ -126,7 +145,7 @@ export function surprise(list = versions) {
 }
 export function switchLink(idx) {
   const v = versionById.get(state.player.id);
-  if (!v || v.links.length < 2) return;
+  if (!v || v.links.length < 2 || state.player.castDevice) return;
   const next = typeof idx === 'number' ? idx : (state.player.link + 1) % v.links.length;
   const { start: sNext, end: eNext } = spanOf(v, next);
   const at = sNext + Math.max(0, clock.time - spanOf(v, state.player.link).start);
@@ -358,10 +377,12 @@ function savePos() {
   const { id, link } = state.player;
   const v = versionById.get(id);
   if (v) saveTime(v, link, clock.time);
+  rememberPlayer();
 }
 function finish() {
   const { id } = state.player;
-  pauseEngines();
+  if (state.player.castDevice) void sendCastControl('stop');
+  else pauseEngines();
   const pos = { ...state.pos }; delete pos[id];
   set({ pos, player: { ...state.player, status: 'ended', sleepAt: 0, sleepEnd: false } });
 }
@@ -383,15 +404,114 @@ function pauseEngines() {
   yt?.pauseVideo?.();
 }
 
+function setCastClock(time, duration) {
+  if (Number.isFinite(time)) clock.time = time;
+  if (Number.isFinite(duration) && duration > 0) clock.duration = duration;
+  clockSubs.forEach((f) => f());
+}
+
+function adoptCastSession(session) {
+  const v = versionById.get(session?.versionId);
+  if (!v || !session.device?.ip || session.device.ip === suppressedCastIp || !isPlayable(v.links[session.linkIndex])) return false;
+  const changedDevice = state.player.castDevice?.ip !== session.device.ip;
+  if (changedDevice && (audioActive || yt)) stopEngines();
+  if (state.player.id !== v.id) addHistory(v.id);
+  const playerState = String(session.playerState).toUpperCase();
+  const status = playerState === 'PLAYING' ? 'playing' : playerState === 'BUFFERING' ? 'loading' : 'paused';
+  const volume = Number.isFinite(session.volume) ? Math.max(0, Math.min(100, Math.round(session.volume))) : state.volume;
+  setPlayer({
+    id: v.id,
+    link: session.linkIndex,
+    status,
+    time: session.currentTime,
+    duration: session.duration,
+    castDevice: session.device,
+    castVolume: volume,
+    castLastVolume: volume || state.player.castLastVolume || state.volume || 100,
+    castMuted: Boolean(session.muted),
+    castPending: false,
+    castError: false,
+    castUnknown: false,
+    castSaveError: false,
+  });
+  tick(session.currentTime, session.duration);
+  rememberPlayer();
+  return true;
+}
+
+function sendCastControl(action, value) {
+  const device = state.player.castDevice;
+  if (!device) return Promise.resolve(false);
+  if (action === 'stop') { suppressedCastIp = device.ip; clearTimeout(castVolumeTimer); }
+  const before = state.player.status;
+  const stoppedStory = { versionId: state.player.id, linkIndex: state.player.link, currentTime: clock.time, duration: clock.duration };
+  const pending = action === 'play' || action === 'pause';
+  setPlayer({
+    castPending: pending,
+    castError: false,
+    ...(action === 'pause' ? { status: 'paused' } : action === 'play' ? { status: 'loading' } : {}),
+  });
+  const send = async () => {
+    try {
+      const r = await fetch('/api/cast/control', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ device: device.ip, action, value,
+          ...(action === 'stop' ? stoppedStory : {}) }),
+      });
+      if (!r.ok) throw new Error('cast control');
+      const result = await r.json().catch(() => ({}));
+      if (action === 'stop') {
+        suppressedCastIp = device.ip;
+        if (state.player.castDevice?.ip === device.ip) setPlayer({ castDevice: null, castVolume: null, castMuted: false, castPending: false, castSaveError: result.saved === false, status: state.player.status === 'ended' ? 'ended' : 'paused' });
+        if (state.player.castDevice == null && state.player.id) rememberPlayer();
+        return true;
+      }
+      if (action === 'play' || action === 'pause') setPlayer({ status: action === 'play' ? 'playing' : 'paused' });
+      try {
+        const status = await fetch(`/api/cast/status?device=${encodeURIComponent(device.ip)}`);
+        if (status.ok) {
+          const body = await status.json();
+          if (body.sessions?.[0]) adoptCastSession(body.sessions[0]);
+        }
+      } catch {
+        // The command succeeded; the next poll can refresh its exact state.
+      }
+      if (action === 'pause' || action === 'seek') rememberPlayer();
+      return true;
+    } catch {
+      if (action === 'stop' && suppressedCastIp === device.ip) suppressedCastIp = null;
+      if (state.player.castDevice?.ip === device.ip) setPlayer({ status: before, castPending: false, castError: true });
+      return false;
+    } finally {
+      if (state.player.castDevice?.ip === device.ip) setPlayer({ castPending: false });
+    }
+  };
+  const task = castControlQueue.then(send, send);
+  castControlQueue = task.catch(() => false);
+  return task;
+}
+
 export function toggle() {
   const p = state.player;
   if (p.status === 'error') return;
+  if (p.castDevice) return sendCastControl(p.status === 'playing' || p.status === 'loading' ? 'pause' : 'play');
   if (p.status === 'ended') return play(p.id, 'start');
   if (p.status === 'playing' || p.status === 'loading') return pauseEngines();
+  if (!audioActive && !yt) {
+    const v = versionById.get(p.id);
+    if (v) return startLink(v, p.link, clock.time);
+    return;
+  }
   applyVolume();
   if (isAudio(engineType())) audio.play().catch(() => {}); else yt?.playVideo?.();
 }
 export function seekTo(t) {
+  if (state.player.castDevice) {
+    setCastClock(t);
+    rememberPlayer();
+    return sendCastControl('seek', t);
+  }
   pendingSeek = null;
   if (isAudio(engineType()) && audio) audio.currentTime = t; else yt?.seekTo?.(t, true);
   tick(t);
@@ -404,11 +524,24 @@ export function setRate(r) {
 }
 export function setVolume(vol) {
   const next = Math.max(0, Math.min(100, Math.round(vol)));
+  if (state.player.castDevice) {
+    setPlayer({ castVolume: next, castLastVolume: next || state.player.castLastVolume || state.volume || 100, castMuted: next === 0, castError: false });
+    clearTimeout(castVolumeTimer);
+    castVolumeTimer = setTimeout(() => sendCastControl('volume', next), 180);
+    return;
+  }
   if (next > 0) lastVol = next;
   set({ volume: next, muted: next === 0 });
   applyVolume();
 }
 export function toggleMute() {
+  if (state.player.castDevice) {
+    const p = state.player;
+    const next = p.castMuted || p.castVolume === 0 ? (p.castLastVolume || state.volume || lastVol || 100) : 0;
+    setPlayer({ castVolume: next, castLastVolume: next || p.castLastVolume || state.volume || 100, castMuted: next === 0, castError: false });
+    clearTimeout(castVolumeTimer);
+    return sendCastControl('volume', next);
+  }
   if (state.muted || state.volume === 0) {
     const next = state.volume > 0 ? state.volume : (lastVol || 100);
     set({ volume: next, muted: false });
@@ -423,8 +556,10 @@ export const seekBy = (d) => {
   seekTo(Math.max(start, Math.min(spanEnd(v) || 1e9, clock.time + d)));
 };
 export function closePlayer() {
+  if (state.player.castDevice) void sendCastControl('stop');
   savePos(); stopEngines(); clearTimeout(sleepTimer);
-  setPlayer({ id: null, status: 'idle', sleepAt: 0, sleepEnd: false, night: false });
+  setPlayer({ id: null, status: 'idle', sleepAt: 0, sleepEnd: false, night: false, castDevice: null, castVolume: null, castMuted: false });
+  set({ savedPlayer: null, playerClosed: true });
 }
 
 export function setSleep(min) {
@@ -433,7 +568,11 @@ export function setSleep(min) {
   if (min === 'end') return setPlayer({ sleepAt: 0, sleepMin: 0, sleepEnd: true });
   if (!min) return setPlayer({ sleepAt: 0, sleepMin: 0, sleepEnd: false });
   const at = Date.now() + min * 60e3;
-  sleepTimer = setTimeout(() => { pauseEngines(); setPlayer({ sleepAt: 0 }); }, min * 60e3);
+  sleepTimer = setTimeout(() => {
+    if (state.player.castDevice) void sendCastControl('pause');
+    else pauseEngines();
+    setPlayer({ sleepAt: 0 });
+  }, min * 60e3);
   setPlayer({ sleepAt: at, sleepMin: min, sleepEnd: false });
 }
 
@@ -503,10 +642,12 @@ function RatePick() {
 function VolumeControl({ big }) {
   const s = useStore();
   const [t] = useT();
-  const vol = s.muted ? 0 : s.volume;
+  const vol = s.player.castDevice
+    ? (s.player.castMuted ? 0 : s.player.castVolume ?? s.volume)
+    : s.muted ? 0 : s.volume;
   const icon = vol === 0 ? 'vol0' : vol <= 50 ? 'vol1' : 'vol2';
   return (
-    <div class={'dock-vol' + (big ? ' big' : '') + (vol === 0 ? ' muted' : '')}>
+    <div class={'dock-vol' + (big ? ' big' : '') + (s.player.castDevice ? ' cast-volume' : '') + (vol === 0 ? ' muted' : '')}>
       <button type="button" class="icon-btn vol-btn" aria-label={vol === 0 ? t.unmute : t.mute}
         title={vol === 0 ? t.unmute : t.mute} aria-pressed={vol === 0} onClick={toggleMute}>
         <Icon n={icon} size={20} />
@@ -523,10 +664,10 @@ function Controls({ big }) {
   const s = useStore();
   const [t] = useT();
   const p = s.player;
-  const busy = p.status === 'playing' || p.status === 'loading';
+  const busy = p.status === 'playing' || p.status === 'loading' || p.castPending;
   return (
     <div class={'controls' + (big ? ' big' : '')}>
-      {!big && <span class="dock-m-only controls-start"><RatePick /></span>}
+      {!big && <span class="dock-m-only controls-start">{!p.castDevice && <RatePick />}</span>}
       <span class="controls-mid">
         <button type="button" class="icon-btn skip" aria-label={t.back15} onClick={() => seekBy(-15)}><Icon n="back" /><small>15</small></button>
         <button type="button" class={'main-play' + (p.status === 'loading' ? ' loading' : '')} aria-label={busy ? t.pause : t.play} onClick={toggle}>
@@ -567,15 +708,179 @@ function SleepChip() {
   );
 }
 
+function CastControl({ v, linkIndex, seek, volume }) {
+  const s = useStore();
+  const [loading, setLoading] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [scanning, setScanning] = useState(false);
+  const [notice, setNotice] = useState('');
+  const [t] = useT();
+  const castDevice = s.player.castDevice;
+  const supported = isPlayable(v.links[linkIndex]);
+  useEffect(() => { if (!castDevice) setNotice(''); }, [castDevice?.ip]);
+
+  async function showDevices() {
+    if (open) { setOpen(false); setNotice(''); return; }
+    setOpen(true);
+    setScanning(true);
+    setNotice(t.castSearching);
+    try {
+      const r = await fetch('/api/cast/devices');
+      const body = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error('scan');
+      const found = body.devices || [];
+      set({ castDevices: found });
+      setNotice(found.length ? '' : t.castNone);
+    } catch { setNotice(t.castControlError); }
+    finally { setScanning(false); }
+  }
+
+  async function castTo(device) {
+    setLoading(true);
+    setNotice(t.castConnecting);
+    const previousDevice = state.player.castDevice;
+    const sameDevice = previousDevice?.ip === device.ip;
+    if (sameDevice) { setOpen(false); setLoading(false); return; }
+    try {
+      if (previousDevice && !sameDevice && !await sendCastControl('stop')) throw new Error('stop');
+      const castVolume = sameDevice ? state.player.castVolume ?? volume : volume;
+      const r = await fetch('/api/cast', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          versionId: v.id,
+          linkIndex,
+          device: device.ip,
+          seekSeconds: Math.max(0, Math.floor(clock.time || 0)),
+          volume: Math.max(0, Math.min(100, Math.round(castVolume))),
+        }),
+      });
+      const body = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(body.error || 'cast');
+      stopEngines();
+      suppressedCastIp = null;
+      const activeDevice = { ...device, ...body.device, ip: device.ip };
+      const at = Math.max(0, Math.floor(clock.time || 0));
+      addHistory(v.id);
+      setPlayer({
+        id: v.id,
+        link: linkIndex,
+        status: 'playing',
+        castDevice: activeDevice,
+        castVolume,
+        castLastVolume: castVolume || state.volume || 100,
+        castMuted: castVolume === 0,
+        castPending: false,
+        castError: false,
+        castSaveError: false,
+      });
+      setCastClock(at, clock.duration);
+      mediaSession(v);
+      rememberPlayer();
+      setOpen(false);
+      setNotice(t.castPlaying(activeDevice.name || activeDevice.ip));
+    } catch { setNotice(t.castStartError); }
+    finally { setLoading(false); }
+  }
+
+  async function stopCast() {
+    setLoading(true);
+    const stopped = await sendCastControl('stop');
+    setNotice(stopped ? '' : t.castControlError);
+    setLoading(false);
+  }
+
+  const statusText = s.player.castSaveError ? t.castSaveError : s.player.castError
+    ? t.castControlError
+    : s.player.castUnknown ? t.castUnknown
+    : castDevice ? t.castPlaying(castDevice.name || castDevice.ip) : notice;
+  return (
+    <div class="cast-control">
+      <button type="button" class="dock-switch cast-button" aria-label={t.castLabel} title={t.castLabel}
+        disabled={!supported || loading} aria-expanded={open} onClick={showDevices}>
+        {loading ? t.castConnecting : t.castButton}
+      </button>
+      {castDevice && <button type="button" class="dock-switch cast-button cast-stop" aria-label={t.castStop} title={t.castStop} disabled={loading} onClick={stopCast}>{t.castStop}</button>}
+      {open && (
+        <div class="cast-device-menu" role="group" aria-label={t.castLabel}>
+          {(castDevice && !s.castDevices.some(d => d.ip === castDevice.ip) ? [castDevice, ...s.castDevices] : s.castDevices).map((device) => (
+            <button type="button" class="cast-device-option" key={device.ip} disabled={loading}
+              aria-pressed={castDevice?.ip === device.ip} onClick={() => castTo(device)}>
+              <strong>{castDevice?.ip === device.ip ? '✓ ' : ''}{device.name}</strong><small>{device.model}</small>
+            </button>
+          ))}
+          {scanning && <small role="status">{t.castSearching}</small>}
+          {!scanning && !s.castDevices.length && !castDevice && <small role="status">{notice || t.castNone}</small>}
+        </div>
+      )}
+      {statusText && <small class="cast-notice" role="status">{statusText}</small>}
+    </div>
+  );
+}
+
 export function Dock() {
   const s = useStore();
   const [t] = useT();
   const p = s.player;
   const v = versionById.get(p.id);
   const link = v?.links[p.link];
-  const hasVideo = link?.type === 'youtube' && p.status !== 'error';
+  const hasVideo = !p.castDevice && link?.type === 'youtube' && p.status !== 'error';
   const mirrorName = link && v.links.length > 1 ? linkLabel(link, sourceById.get(v.sourceId), v.links) : null;
   useEffect(pinDock); // its height changes when it opens, closes or shows a video
+  const castIp = p.castDevice?.ip || null;
+  useEffect(() => {
+    let timer, stopped = false;
+    async function checkCast() {
+      try {
+        const path = castIp ? `/api/cast/status?device=${encodeURIComponent(castIp)}` : '/api/cast/status';
+        const r = await fetch(path);
+        if (!r.ok) {
+          if (!castIp && r.status === 404) {
+            if (state.castAvailable) set({ castAvailable: false });
+            return;
+          }
+          throw new Error('Cast status');
+        }
+        if (!/json/i.test(r.headers.get('content-type') || '')) {
+          if (state.castAvailable) set({ castAvailable: false });
+          return;
+        }
+        const body = await r.json();
+        if (stopped) return;
+        if (!state.castAvailable) set({ castAvailable: true });
+        if (Array.isArray(body.devices) && !castIp) set({ castDevices: body.devices });
+        const session = castIp
+          ? (body.sessions || []).find((item) => item.device?.ip === castIp)
+          : (body.sessions || [])[0];
+        if (session && (!state.playerClosed || state.player.id)) adoptCastSession(session);
+        else if (castIp && state.player.castDevice?.ip === castIp) {
+          setPlayer({
+            castDevice: null,
+            castVolume: null,
+            castMuted: false,
+            castPending: false,
+            castError: false,
+            status: state.player.status === 'ended' ? 'ended' : 'paused',
+          });
+          rememberPlayer();
+        } else if (!castIp && !state.player.id && !state.playerClosed && body.recent) {
+          const recent = body.recent, version = versionById.get(recent.versionId);
+          if (version && Number.isInteger(recent.linkIndex) && version.links[recent.linkIndex]) {
+            setPlayer({ id:version.id, link:recent.linkIndex, status:'paused' });
+            setCastClock(recent.currentTime, recent.duration);
+            rememberPlayer();
+          }
+        }
+        if (!stopped && (!castIp || (session && castIp === session.device.ip))) timer = setTimeout(checkCast, castIp ? 4000 : 30000);
+      } catch {
+        if (!castIp && state.castAvailable) set({ castAvailable: false });
+        if (castIp && state.player.castDevice?.ip === castIp) setPlayer({ castUnknown: true });
+        if (!stopped) timer = setTimeout(checkCast, castIp ? 5000 : 15000);
+      }
+    }
+    checkCast();
+    return () => { stopped = true; clearTimeout(timer); };
+  }, [castIp]);
   return (
     <div class={'dock' + (v ? ' open' : '') + (hasVideo ? ' has-video' : '') + (p.status === 'playing' ? ' playing' : '')} aria-hidden={!v}>
       <div class="yt-frame" ref={(el) => { ytHost = el; }} />
@@ -601,12 +906,13 @@ export function Dock() {
             )
             : <div class="dock-main"><Controls /><Progress /></div>}
           <div class="dock-side">
-            {v.links.length > 1 && p.status !== 'error' && (
+            {v.links.length > 1 && p.status !== 'error' && !p.castDevice && (
               <SourcePick v={v} p={p} cls="dock-switch">{`${p.link + 1}/${v.links.length}`}<span class="sw-txt">{` · ${t.switchShort}`}</span></SourcePick>
             )}
+            {p.status !== 'error' && s.castAvailable && <CastControl v={v} linkIndex={p.link} seek={clock.time} volume={s.volume} />}
             <SleepChip />
             {p.status !== 'error' && <VolumeControl />}
-            <span class="dock-d-only dock-d-rate"><RatePick /></span>
+            <span class="dock-d-only dock-d-rate">{!p.castDevice && <RatePick />}</span>
             <button type="button" class="icon-btn dock-d-only" aria-label={t.night} title={t.night} onClick={() => setPlayer({ night: true })}><Icon n="moon" /></button>
             <button type="button" class="icon-btn" aria-label={t.closePlayer} onClick={closePlayer}><Icon n="close" /></button>
           </div>
@@ -658,7 +964,7 @@ export function Night() {
             <Cover src={cover(v, 180)} title={storyById.get(v.storyId).title} seed={v.id} />
             <h3>{storyById.get(v.storyId).title}</h3>
             <p class="muted">{v.title}</p>
-            {v.links.length > 1 && (
+            {v.links.length > 1 && !p.castDevice && (
               <p class="night-source">
                 <span>{linkLabel(v.links[p.link], sourceById.get(v.sourceId), v.links)}</span>
                 <SourcePick v={v} p={p} cls="chip">{`${t.switchShort} (${p.link + 1}/${v.links.length})`}</SourcePick>

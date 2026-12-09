@@ -3,7 +3,7 @@ import { DICT } from './i18n.js';
 
 // --- tiny global store: everything personal lives in localStorage, nothing leaves the browser
 const KEY = 'povesteca:v1';
-const DEFAULTS = { lang: 'ro', theme: 'clasic', favStories: [], favVersions: [], favPeople: [], favSources: [], favCols: [], history: [], pos: {}, votes: {}, lastVoteAt: 0, rate: 1, volume: 100, muted: false, maxAge: 10, ageAsked: false };
+const DEFAULTS = { lang: 'ro', theme: 'clasic', favStories: [], favVersions: [], favPeople: [], favSources: [], favCols: [], history: [], pos: {}, votes: {}, lastVoteAt: 0, rate: 1, volume: 100, muted: false, maxAge: 10, ageAsked: false, savedPlayer: null, playerClosed: false };
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
 
@@ -11,6 +11,8 @@ export const state = {
   ...DEFAULTS, ...saved,
   // not persisted
   ratings: {}, ratingsOk: null,
+  castAvailable: false,
+  castDevices: [],
   news: false, // the "What's new" dialog is open, from the footer or the About page
   details: false, // the catalog's long texts have arrived (loadDetails in data.js)
   searchReady: false, // the search index is built (prepareSearch in data.js)
