@@ -66,6 +66,8 @@ export const IMAGE_MODELS = Object.freeze([
   { id:'@cf/leonardo/lucid-origin', provider:'cloudflare', name:'Leonardo Lucid Origin' },
   { id:'@cf/leonardo/phoenix-1.0', provider:'cloudflare', name:'Leonardo Phoenix 1.0' },
   { id:'edenai:image/generation/stabilityai/sd3.5-large', provider:'edenai', name:'Stability AI SD 3.5 Large' },
+  { id:'edenai-universal:image/generation/ovhcloud/stable-diffusion-xl-base-v10',
+    provider:'edenai', name:'OVHcloud · Stable Diffusion XL Base V10', isFree:true },
   { id:'pollinations:black-forest-labs/flux.1-schnell', provider:'pollinations', name:'FLUX.1 Schnell' },
   { id:'minimax:MiniMax-H3-Image', provider:'minimax', name:'H3 Image' },
   { id:'minimax:MiniMax-H3-Image-Highspeed', provider:'minimax', name:'H3 Image Highspeed' },

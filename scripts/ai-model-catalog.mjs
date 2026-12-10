@@ -6,6 +6,7 @@ import {
 const NVIDIA_MODELS_URL = 'https://integrate.api.nvidia.com/v1/models';
 const CLOUDFLARE_MODELS_URL = 'https://api.cloudflare.com/client/v4/accounts';
 const EDENAI_MODELS_URL = 'https://api.edenai.run/v3/images/models?view=models';
+const EDENAI_UNIVERSAL_IMAGE_MODELS_URL = 'https://api.edenai.run/v3/info/image/generation';
 const EDENAI_TRANSCRIPTION_MODELS_URL = 'https://api.edenai.run/v3/audio/transcriptions/models?view=models';
 const POLLINATIONS_MODELS_URL = 'https://gen.pollinations.ai/image/models';
 const MINIMAX_MODELS_URL = 'https://api.minimax.io/v1/models';
@@ -69,6 +70,30 @@ function normalizeEdenAIModels(data) {
     }
   }
   return [...models.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function normalizeEdenAIUniversalImageModels(data) {
+  if (!Array.isArray(data?.models)) return [];
+  return data.models.flatMap(model => {
+    const id = model?.model;
+    if (typeof id !== 'string' || !/^image\/generation\/[a-z0-9][a-z0-9 ._/-]{1,250}$/i.test(id))
+      return [];
+    const [, , provider, ...modelNameParts] = id.split('/');
+    if (!provider || !modelNameParts.length) return [];
+    const providerName = {
+      ovhcloud:'OVHcloud', stabilityai:'Stability AI', openai:'OpenAI',
+      google:'Google', minimax:'MiniMax', replicate:'Replicate',
+    }[provider.toLowerCase()] || provider[0].toUpperCase() + provider.slice(1);
+    const modelName = modelNameParts.join(' ').replace(/[-_]+/g, ' ')
+      .replace(/\b\w/g, char => char.toUpperCase())
+      .replace(/\bXl\b/g, 'XL').replace(/\bSd\b/g, 'SD').replace(/\bGpt\b/g, 'GPT')
+      .replace(/\bV(\d)/g, 'V$1');
+    const free = model?.pricing?.price === 0 || model?.pricing?.price_unit_type === 'free';
+    return [{
+      id:`edenai-universal:${id}`, provider:'edenai',
+      name:`${providerName} · ${modelName}`, ...(free ? { isFree:true } : {}),
+    }];
+  }).sort((a, b) => a.name.localeCompare(b.name));
 }
 
 function normalizePollinationsModels(data) {
@@ -212,6 +237,19 @@ export async function fetchEdenAIImageModels({ request = fetch } = {}) {
   }
 }
 
+export async function fetchEdenAIUniversalImageModels({ request = fetch } = {}) {
+  const fallback = IMAGE_MODELS.filter(model => model.id.startsWith('edenai-universal:'));
+  try {
+    const data = await getJson(request, EDENAI_UNIVERSAL_IMAGE_MODELS_URL, {
+      headers:{ accept:'application/json' },
+    });
+    const models = normalizeEdenAIUniversalImageModels(data);
+    return models.length ? models : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export async function fetchEdenAITranscriptionModels({ apiKey, request = fetch } = {}) {
   const fallback = TRANSCRIPTION_MODELS.filter(model => model.provider === 'edenai');
   if (!apiKey) return fallback;
@@ -268,12 +306,13 @@ export async function fetchPollinationsImageModels({ request = fetch } = {}) {
 export async function fetchAIModelCatalog({
   accountId, cloudflareToken, minimaxApiKey, edenApiKey, pollinationsApiKey, request = fetch,
 } = {}) {
-  const [nvidiaText, cloudflareText, cloudflareImage, edenai, pollinations,
+  const [nvidiaText, cloudflareText, cloudflareImage, edenai, edenaiUniversal, pollinations,
     minimaxText, cloudflareTranscription, edenaiTranscription, pollinationsTranscription] = await Promise.all([
     fetchNvidiaTextModels({ request }),
     fetchCloudflareTextModels({ accountId, apiToken:cloudflareToken, request }),
     fetchCloudflareImageModels({ accountId, apiToken:cloudflareToken, request }),
     fetchEdenAIImageModels({ request }),
+    fetchEdenAIUniversalImageModels({ request }),
     fetchPollinationsImageModels({ request }),
     fetchMiniMaxTextModels({ apiKey:minimaxApiKey, request }),
     fetchCloudflareTranscriptionModels({ accountId, apiToken:cloudflareToken, request }),
@@ -282,7 +321,7 @@ export async function fetchAIModelCatalog({
   ]);
   return {
     text:[...nvidiaText, ...cloudflareText, ...minimaxText],
-    image:[...cloudflareImage, ...edenai, ...pollinations,
+    image:[...cloudflareImage, ...edenai, ...edenaiUniversal, ...pollinations,
       ...IMAGE_MODELS.filter(model => model.provider === 'minimax')],
     transcription:[...cloudflareTranscription, ...edenaiTranscription, ...pollinationsTranscription,
       ...TRANSCRIPTION_MODELS.filter(model => model.provider === 'minimax')],

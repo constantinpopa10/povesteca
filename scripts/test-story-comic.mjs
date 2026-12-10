@@ -100,6 +100,24 @@ assert.deepEqual(await generateComicImage({
 }), { error:'image_not_configured' });
 assert.equal(cloudflareCalls, 1);
 const edenImageModel = 'edenai:image/generation/stabilityai/sd3.5-large';
+const edenUniversalModel = 'edenai-universal:image/generation/ovhcloud/stable-diffusion-xl-base-v10';
+let universalPayload;
+assert.deepEqual(await generateComicImage({
+  story:{ title:'Test' }, panel:comic.pages[0].panels[0],
+  model:edenUniversalModel, edenApiKey:'test-eden-key',
+  request:async (url, opts) => {
+    assert.equal(url, 'https://api.edenai.run/v3/universal-ai');
+    assert.equal(opts.headers.authorization, 'Bearer test-eden-key',
+      'Universal AI uses the same EdenAI key as the existing image endpoint');
+    universalPayload = JSON.parse(opts.body);
+    return { ok:true, json:async () => ({ status:'success', output:{ items:[{ image:jpeg }] } }) };
+  },
+}), { artwork:`data:image/jpeg;base64,${jpeg}` });
+assert.deepEqual(universalPayload, {
+  model:'image/generation/ovhcloud/stable-diffusion-xl-base-v10',
+  input:{ text:universalPayload.input.text, resolution:'1024x1024', num_images:1 },
+});
+assert.match(universalPayload.input.text, /Scena 0-0/);
 let edenPayload;
 assert.deepEqual(await generateComicImage({
   story:{ title:'Test' }, panel:comic.pages[0].panels[0], model:edenImageModel, edenApiKey:'test-eden-key',

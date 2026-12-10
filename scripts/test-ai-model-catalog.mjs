@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {
-  fetchAIModelCatalog, fetchCloudflareImageModels, fetchNvidiaTextModels,
+  fetchAIModelCatalog, fetchCloudflareImageModels, fetchEdenAIUniversalImageModels,
+  fetchNvidiaTextModels,
 } from './ai-model-catalog.mjs';
 
 const nvidiaModels = [
@@ -24,6 +25,17 @@ const edenModels = [
   { id:'sd3.5-large', mode:'image_generation', endpoints:[{ id:'stabilityai/sd3.5-large', owned_by:'stabilityai', model_name:'sd3.5-large' }] },
   { id:'gemini-pro', mode:'chat', endpoints:[{ id:'google/gemini-pro' }] },
 ];
+const edenUniversalModels = [
+  {
+    model:'image/generation/ovhcloud/stable-diffusion-xl-base-v10',
+    pricing:{ price:0, price_unit_type:'free', currency:'USD' },
+  },
+  {
+    model:'image/generation/pruna/p-image',
+    pricing:{ price:0.005, price_unit_type:'image', currency:'USD' },
+  },
+  { model:'image/object_detection/amazon' },
+];
 const pollinationsModels = [
   { name:'black-forest-labs/flux.2-klein-4b', title:'FLUX.2 Klein 4B', category:'image', input_modalities:['text'], output_modalities:['image'], supported_endpoints:['/image/{prompt}'] },
   { name:'community/sharktide/flux-2-pro:azure', title:'FLUX.2 Pro Azure', category:'image', input_modalities:['text'], output_modalities:['image'], supported_endpoints:['/image/{prompt}'] },
@@ -46,6 +58,10 @@ const request = async (url, options) => {
     edenCalls++;
     assert.equal(options.headers.authorization, undefined, 'model discovery never sends the generation key');
     return { ok:true, json:async () => ({ data:edenModels }) };
+  }
+  if (url === 'https://api.edenai.run/v3/info/image/generation') {
+    assert.equal(options.headers.accept, 'application/json');
+    return { ok:true, json:async () => ({ models:edenUniversalModels }) };
   }
   if (url === 'https://api.edenai.run/v3/audio/transcriptions/models?view=models') {
     edenTranscriptionCalls++;
@@ -92,6 +108,11 @@ assert.ok(catalog.image.some(model => model.id === '@cf/black-forest-labs/flux-2
 assert.ok(!catalog.image.some(model => model.id === '@cf/lykon/dreamshaper-8-lcm'));
 assert.ok(!catalog.image.some(model => /whisper/i.test(model.id)));
 assert.ok(catalog.image.some(model => model.id === 'edenai:image/generation/stabilityai/sd3.5-large'));
+assert.ok(catalog.image.some(model => model.id === 'edenai-universal:image/generation/ovhcloud/stable-diffusion-xl-base-v10'
+  && /OVHcloud.*Stable Diffusion XL Base V10/i.test(model.name) && model.isFree === true),
+'Universal AI image models and their free pricing are listed in Admin');
+assert.ok(catalog.image.some(model => model.id === 'edenai-universal:image/generation/pruna/p-image'));
+assert.ok(!catalog.image.some(model => model.id.includes('image/object_detection')));
 assert.ok(!catalog.image.some(model => model.id.includes('gemini-pro')));
 assert.ok(catalog.image.some(model => model.id === 'pollinations:black-forest-labs/flux.2-klein-4b'));
 assert.ok(catalog.image.some(model => model.id === 'pollinations:community/sharktide/flux-2-pro:azure'));
@@ -110,6 +131,12 @@ assert.equal(edenCalls, 1);
 assert.equal(edenTranscriptionCalls, 1);
 assert.equal(pollinationsCalls, 1);
 assert.equal(pollinationsTranscriptionCalls, 1);
+const fallbackEdenUniversal = await fetchEdenAIUniversalImageModels({
+  request:async () => { throw new Error('offline'); },
+});
+assert.ok(fallbackEdenUniversal.some(model => model.id
+  === 'edenai-universal:image/generation/ovhcloud/stable-diffusion-xl-base-v10' && model.isFree),
+'the advertised free Universal AI model remains selectable when EdenAI model discovery is unavailable');
 
 const fallbackNvidia = await fetchNvidiaTextModels({
   request:async () => { throw new Error('offline'); },

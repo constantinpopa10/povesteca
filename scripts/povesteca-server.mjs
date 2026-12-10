@@ -185,7 +185,7 @@ function textModelConfigured(provider) {
 }
 function providerForModel(model, provider) {
   if (provider) return provider;
-  if (model?.startsWith('edenai:')) return 'edenai';
+  if (model?.startsWith('edenai:') || model?.startsWith('edenai-universal:')) return 'edenai';
   if (model?.startsWith('pollinations:')) return 'pollinations';
   if (model?.startsWith('minimax:')) return 'minimax';
   if (model?.startsWith('@cf/')) return 'cloudflare';
@@ -315,7 +315,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.66.11' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.67.0' });
   if (url.pathname === '/api/admin/ai-settings') {
     if (req.method === 'GET') return send(res, 200, { settings:aiSettings });
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });

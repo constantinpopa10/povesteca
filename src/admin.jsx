@@ -111,6 +111,8 @@ export function AdminPage() {
     model.provider === settings?.transcriptionProvider);
   const testTextModels = availableTextModels(textTestProvider);
   const testImageModels = availableImageModels(imageTestProvider);
+  const imageModelName = model => `${model.name}${model.isFree
+    ? (lang === 'en' ? ' · Free' : ' · Gratuit') : ''}`;
   const withSelected = (list, id) => id && !list.some(model => model.id === id)
     ? [{ id, provider:'', name:`${id} · salvat` }, ...list] : list;
 
@@ -123,7 +125,8 @@ export function AdminPage() {
     }
   }
   function chooseImageProvider(provider, test = false) {
-    const first = availableImageModels(provider)[0]?.id || '';
+    const choices = availableImageModels(provider);
+    const first = (choices.find(model => model.isFree) || choices[0])?.id || '';
     if (test) {
       setImageTestProvider(provider); setImageTestModel(first); setImageChat([]);
     } else {
@@ -198,7 +201,7 @@ export function AdminPage() {
           <select value={settings.imageModel}
             onChange={event => setSettings({ ...settings, imageModel:event.currentTarget.value })}>
             {withSelected(imageModels, settings.imageModel).map(model =>
-              <option value={model.id} key={model.id}>{model.name}</option>)}
+              <option value={model.id} key={model.id}>{imageModelName(model)}</option>)}
           </select>
         </label>
         <label>
@@ -353,7 +356,7 @@ export function AdminPage() {
           <select value={imageTestModel}
             onChange={event => setImageTestModel(event.currentTarget.value)}>
             {withSelected(testImageModels, imageTestModel).map(model =>
-              <option value={model.id} key={model.id}>{model.name}</option>)}
+              <option value={model.id} key={model.id}>{imageModelName(model)}</option>)}
           </select>
         </label>
         <div class="admin-image-chat-log" aria-live="polite">

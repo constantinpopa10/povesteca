@@ -270,11 +270,46 @@ export async function generateComicImage({
   if (style?.imagePrompt && !promptTemplate.includes('{{style}}'))
     prompt += ` Visual style: ${style.imagePrompt}`;
   try {
-    const imageProvider = provider || (model.startsWith('edenai:') ? 'edenai'
+    const imageProvider = provider || (model.startsWith('edenai:') || model.startsWith('edenai-universal:') ? 'edenai'
       : model.startsWith('pollinations:') ? 'pollinations'
         : model.startsWith('minimax:') ? 'minimax' : 'cloudflare');
     if (imageProvider === 'edenai') {
       if (!edenApiKey) return { error:'image_not_configured' };
+      if (model.startsWith('edenai-universal:')) {
+        const response = await request('https://api.edenai.run/v3/universal-ai', {
+          method:'POST',
+          headers:{ authorization:`Bearer ${edenApiKey}`, 'content-type':'application/json', accept:'application/json' },
+          body:JSON.stringify({
+            model:model.slice('edenai-universal:'.length),
+            input:{ text:prompt, resolution:'1024x1024', num_images:1 },
+          }),
+          signal:AbortSignal.timeout(120000),
+        });
+        if (!response.ok) return {
+          error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable',
+          httpStatus:response.status,
+          ...(retryAfterSeconds(response) ? { retryAfterSeconds:retryAfterSeconds(response) } : {}),
+        };
+        const data = await response.json();
+        if (data?.status !== 'success') return { error:'image_provider_unavailable' };
+        const item = data?.output?.items?.[0];
+        const image = item?.image;
+        if (typeof image === 'string') {
+          const dataUri = image.match(/^data:image\/[a-z0-9.+-]+;base64,([a-z0-9+/=]+)$/i);
+          if (dataUri) return artworkFromBase64(dataUri[1]);
+          if (!/^https?:\/\//i.test(image)) return artworkFromBase64(image);
+        }
+        const remote = typeof image === 'string' && /^https?:\/\//i.test(image)
+          ? image : item?.image_resource_url;
+        if (typeof remote !== 'string') return { error:'invalid_image' };
+        const imageUrl = new URL(remote);
+        if (imageUrl.protocol !== 'https:' || !(imageUrl.hostname === 'edenai.run'
+            || imageUrl.hostname.endsWith('.edenai.run'))) return { error:'invalid_image' };
+        const imageResponse = await request(imageUrl.toString(), { signal:AbortSignal.timeout(30000), redirect:'error' });
+        if (!imageResponse.ok) return { error:'image_provider_unavailable', httpStatus:imageResponse.status };
+        const bytes = Buffer.from(await imageResponse.arrayBuffer());
+        return artworkFromBytes(bytes);
+      }
       const response = await request('https://api.edenai.run/v3/images/generations', {
         method:'POST',
         headers:{ authorization:`Bearer ${edenApiKey}`, 'content-type':'application/json', accept:'application/json' },

@@ -30,7 +30,7 @@ const validTextModel = (provider, value) => typeof value === 'string' && ({
 }[provider]?.test(value) || false);
 const validImageModel = (provider, value) => typeof value === 'string' && ({
   cloudflare:/^@cf\/[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i,
-  edenai:/^edenai:image\/generation\/[a-z0-9][a-z0-9 ._/-]{1,250}$/i,
+  edenai:/^(?:edenai:image\/generation\/|edenai-universal:image\/generation\/)[a-z0-9][a-z0-9 ._/-]{1,250}$/i,
   pollinations:/^pollinations:[a-z0-9][a-z0-9._:/-]{1,200}$/i,
   minimax:/^minimax:(?:MiniMax-H3-Image(?:-Highspeed)?|image-01)$/i,
 }[provider]?.test(value) || false);
@@ -47,7 +47,7 @@ export function validateAISettings(value) {
   const imagePrompt = value?.imagePrompt === LEGACY_DEFAULT_IMAGE_PROMPT
     ? DEFAULT_IMAGE_PROMPT : value?.imagePrompt ?? DEFAULT_IMAGE_PROMPT;
   let textProvider = value?.textProvider ?? (textModel.startsWith('@cf/') ? 'cloudflare' : 'nvidia');
-  let imageProvider = value?.imageProvider ?? (imageModel.startsWith('edenai:') ? 'edenai'
+  let imageProvider = value?.imageProvider ?? (imageModel.startsWith('edenai') ? 'edenai'
     : imageModel.startsWith('pollinations:') ? 'pollinations'
       : imageModel.startsWith('minimax:') ? 'minimax' : 'cloudflare');
   if (!['nvidia', 'cloudflare', 'minimax-coding-plan'].includes(textProvider)

@@ -66,6 +66,8 @@ try {
   assert.equal(validateAISettings({ ...updated, imagePrompt:LEGACY_DEFAULT_IMAGE_PROMPT }).imagePrompt,
     DEFAULT_AI_SETTINGS.imagePrompt, 'the built-in old image prompt migrates to the scene-focused prompt');
   assert.ok(validateAISettings({ ...updated, imageProvider:'edenai', imageModel:'edenai:image/generation/stabilityai/sd3.5-large' }));
+  assert.ok(validateAISettings({ ...updated, imageProvider:'edenai',
+    imageModel:'edenai-universal:image/generation/ovhcloud/stable-diffusion-xl-base-v10' }));
   assert.ok(validateAISettings({ ...updated, imageProvider:'pollinations', imageModel:'pollinations:black-forest-labs/flux.1-schnell' }));
   assert.ok(validateAISettings({ ...updated, imageProvider:'pollinations', imageModel:'pollinations:community/sharktide/flux-2-pro:azure' }));
   assert.equal(validateAISettings({ ...updated, imageModel:'pollinations:../../external' }), null);
