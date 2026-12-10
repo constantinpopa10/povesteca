@@ -5,7 +5,7 @@ import { useT } from './store.js';
 
 const COPY = {
     title:'Povestea în imagini', open:'Citește povestea în imagini', close:'Închide',
-    intro:'La cerere, audio-ul este trimis la Cloudflare pentru transcriere, apoi textul la NVIDIA pentru scenariul comic-ului. Transcrierea nu se salvează; scenariul și imaginile finalizate se păstrează pe server pentru a fi reutilizate.',
+    intro:'La cerere, audio-ul este trimis la Cloudflare pentru transcriere, apoi textul la NVIDIA pentru scenariul comic-ului. Transcrierea se salvează pe server și este disponibilă pe celelalte dispozitive.',
     start:'Pregătește comic', working:'Pregătim pagina', retry:'Reia panourile lipsă',
     unavailable:'Transcrierea nu oferă destule momente pentru un comic fidel.',
     error:'Nu am putut pregăti povestea în imagini. Încearcă mai târziu.',
@@ -14,6 +14,7 @@ const COPY = {
     searchUnavailable:'Nu am putut căuta imagini acum. Încearcă din nou mai târziu.',
     prev:'Pagina anterioară', next:'Pagina următoare', page:(n) => `Pagina ${n} din 4`,
     unavailableKey:'Generarea de text nu este configurată pe server.',
+    invalidResponse:'Modelul de text nu a returnat un scenariu de comic valid după mai multe încercări. Transcrierea este salvată; poți încerca din nou mai târziu.',
     transcribing:'Transcriem înregistrarea…',
     sourceUnavailable:'Nu am putut accesa audio-ul acestei înregistrări pentru transcriere. Înregistrările disponibile doar pe YouTube nu se transcriu automat.',
     audioTooLarge:'Fișierul audio este prea mare pentru transcrierea automată.',
@@ -23,7 +24,7 @@ const COPY = {
 };
 
 export function Comic({ story, version, onClose }) {
-  const [ui] = useT();
+  const [ui, lang] = useT();
   const ref = useRef();
   const [comic, setComic] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -34,7 +35,7 @@ export function Comic({ story, version, onClose }) {
   const t = {
     ...COPY,
     intro:youtubeCaptions
-      ? 'Folosim subtitrările românești ale clipului YouTube și trimitem textul la NVIDIA pentru scenariul comic-ului. Subtitrările nu se salvează; scenariul și imaginile finalizate se păstrează pe server pentru a fi reutilizate.'
+      ? 'Folosim subtitrările românești ale clipului YouTube și trimitem textul la NVIDIA pentru scenariul comic-ului. Transcrierea se salvează pe server și este disponibilă pe celelalte dispozitive.'
       : COPY.intro,
     sourceUnavailable:youtubeCaptions
       ? 'Nu am găsit subtitrări românești disponibile pentru acest clip YouTube.'
@@ -132,6 +133,9 @@ export function Comic({ story, version, onClose }) {
   function messageFor(code) {
     if (code === 'insufficient_context') return t.unavailable;
     if (code === 'not_configured') return t.unavailableKey;
+    if (code === 'invalid_response') return lang === 'en'
+      ? 'The text model did not return a valid comic script after several attempts. The transcript is saved; try again later.'
+      : t.invalidResponse;
     if (code === 'image_not_configured') return 'Generarea imaginilor nu este configurată pe server.';
     if (code === 'image_rate_limit') return 'S-a atins limita de imagini. Încearcă mai târziu.';
     if (code === 'image_search_unavailable') return t.searchUnavailable;

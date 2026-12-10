@@ -2,6 +2,12 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.58.1] - 2026-12-10
+
+### Fixed
+- Transcripts are saved on the server and can be reused on other devices.
+- Comic errors identify invalid responses from the text model.
+
 ## [1.58.0] - 2026-12-10
 
 ### Added

@@ -23,6 +23,7 @@ const CAST_FILE = path.join(DATA_DIR, 'cast-sessions.json');
 const SHARED_FILE = path.join(DATA_DIR, 'shared-library.json');
 const COMICS_FILE = path.join(DATA_DIR, 'comics.json');
 const QUIZZES_FILE = path.join(DATA_DIR, 'quizzes.json');
+const TRANSCRIPTS_FILE = path.join(DATA_DIR, 'transcripts.json');
 const HOST = '0.0.0.0';
 const PREFIX = process.env.PREFIX || '/data/data/com.termux/files/usr';
 const CATT_BIN = path.join(PREFIX, 'bin', 'catt');
@@ -36,7 +37,6 @@ let aiModelCatalog = null;
 let aiModelCatalogUntil = 0;
 const quizPending = new Map(), quizRates = new Map();
 const transcriptionPending = new Map(), transcriptionRates = new Map();
-const transcriptionCache = new Map();
 const comicPending = new Map(), comicRates = new Map();
 let castSessions = {};
 let castDeviceCache = new Map();
@@ -48,6 +48,7 @@ const sharedKeys = ['favStories', 'favVersions', 'favPeople', 'favSources', 'fav
 let shared = { favorites: {}, history: [], positions: {} };
 let comics = {};
 let quizzes = {};
+let transcripts = {};
 let sharedWriteQueue = Promise.resolve();
 
 async function loadState() {
@@ -71,6 +72,14 @@ async function loadState() {
   catch (e) { if (e.code !== 'ENOENT') console.error('Comics data unreadable:', e.message); }
   try { quizzes = JSON.parse(await fs.readFile(QUIZZES_FILE, 'utf8')); }
   catch (e) { if (e.code !== 'ENOENT') console.error('Quiz data unreadable:', e.message); }
+  try {
+    const saved = JSON.parse(await fs.readFile(TRANSCRIPTS_FILE, 'utf8'));
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+      transcripts = Object.fromEntries(Object.entries(saved).filter(([, item]) =>
+        item && typeof item.transcript === 'string' && item.transcript.trim().length > 0
+        && item.transcript.length <= 100000 && typeof item.source === 'string'));
+    }
+  } catch (e) { if (e.code !== 'ENOENT') console.error('Transcripts unreadable:', e.message); }
   for (const comic of Object.values(comics)) {
     if (comic.status === 'generating') {
       comic.status = 'failed';
@@ -125,6 +134,26 @@ function persistQuizzes() {
     await fs.rename(tmp, QUIZZES_FILE);
   });
   return quizWriteQueue;
+}
+let transcriptWriteQueue = Promise.resolve();
+function persistTranscripts() {
+  const snapshot = JSON.stringify(transcripts);
+  transcriptWriteQueue = transcriptWriteQueue.catch(() => {}).then(async () => {
+    const tmp = TRANSCRIPTS_FILE + '.tmp';
+    await fs.writeFile(tmp, snapshot, { mode:0o600 });
+    await fs.rename(tmp, TRANSCRIPTS_FILE);
+  });
+  return transcriptWriteQueue;
+}
+async function saveTranscript(version, transcript, source) {
+  if (typeof transcript !== 'string' || transcript.trim().length < 40 || transcript.length > 100000) return;
+  if (transcripts[version.id]) return;
+  transcripts[version.id] = { transcript:transcript.trim(), source };
+  try { await persistTranscripts(); }
+  catch (error) {
+    delete transcripts[version.id];
+    throw error;
+  }
 }
 function pruneExpiredVotes() {
   const now = Date.now();
@@ -226,7 +255,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.58.0' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.58.1' });
   if (url.pathname === '/api/admin/ai-settings') {
     if (req.method === 'GET') return send(res, 200, { settings:aiSettings });
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
@@ -269,12 +298,8 @@ async function api(req, res, url) {
     if (!version) return send(res, 404, { error:'not_found' });
     const usesYouTubeCaptions = version.links.some(link => link.type === 'youtube')
       && !version.links.some(link => link.type === 'audio' || link.type === 'archive');
-    const cached = transcriptionCache.get(version.id);
-    if (cached?.until > Date.now()) return send(res, 200, cached.result);
-    if (cached) transcriptionCache.delete(version.id);
-    if (transcriptionCache.size > 200) {
-      for (const [id, entry] of transcriptionCache) if (entry.until <= Date.now()) transcriptionCache.delete(id);
-    }
+    const savedTranscript = transcripts[version.id];
+    if (savedTranscript) return send(res, 200, savedTranscript);
     let pending = transcriptionPending.get(version.id);
     if (!pending) {
       const who = ipKey(req), now = Date.now();
@@ -295,7 +320,11 @@ async function api(req, res, url) {
         : result.error === 'transcription_not_configured' ? 503
           : result.error === 'transcription_rate_limit' ? 429 : 502, result);
       const response = { ...result, source:usesYouTubeCaptions ? 'youtube-captions' : 'cloudflare-whisper' };
-      transcriptionCache.set(version.id, { result:response, until:Date.now() + 30 * 60 * 1000 });
+      try { await saveTranscript(version, response.transcript, response.source); }
+      catch (error) {
+        console.error('Could not save transcript:', error.message);
+        return send(res, 500, { error:'transcript_storage_unavailable' });
+      }
       return send(res, 200, response);
     } catch (error) {
       console.error('Transcription request failed:', error.name);
@@ -325,6 +354,14 @@ async function api(req, res, url) {
     if (!version || !story) return send(res, 404, { error:'not_found' });
     if (typeof body.transcript !== 'string' || body.transcript.length < 40 || body.transcript.length > 100000)
       return send(res, 422, { error:'transcription_required' });
+    try {
+      await saveTranscript(version, body.transcript, version.links.some(link => link.type === 'youtube')
+        && !version.links.some(link => link.type === 'audio' || link.type === 'archive')
+        ? 'youtube-captions' : 'cloudflare-whisper');
+    } catch (error) {
+      console.error('Could not save transcript:', error.message);
+      return send(res, 500, { error:'transcript_storage_unavailable' });
+    }
     const cacheKey = version.id + ':' + aiSettings.textModel + ':'
       + createHash('sha256').update(body.transcript).digest('hex');
     if (quizzes[cacheKey]?.quiz) return send(res, 200, { quiz:quizzes[cacheKey].quiz });
@@ -378,6 +415,16 @@ async function api(req, res, url) {
     if (!story) return send(res, 404, { error:'not_found' });
     const version = typeof body.versionId === 'string' ? castVersions.get(body.versionId) : null;
     if (!version || version.storyId !== story.id) return send(res, 404, { error:'not_found' });
+    if (typeof body.transcript === 'string') {
+      try {
+        await saveTranscript(version, body.transcript, version.links.some(link => link.type === 'youtube')
+          && !version.links.some(link => link.type === 'audio' || link.type === 'archive')
+          ? 'youtube-captions' : 'cloudflare-whisper');
+      } catch (error) {
+        console.error('Could not save transcript:', error.message);
+        return send(res, 500, { error:'transcript_storage_unavailable' });
+      }
+    }
     const existing = comics[body.storyId];
     if (existing?.status === 'complete') return send(res, 200, { comic:existing });
     if (!existing?.pages?.length && (typeof body.transcript !== 'string'

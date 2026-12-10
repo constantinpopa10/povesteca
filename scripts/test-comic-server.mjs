@@ -32,6 +32,13 @@ const savedQuiz = { questions:[{ question:'Întrebare persistentă?', options:['
 await writeFile(path.join(dir, 'quizzes.json'), JSON.stringify({
   'seeded-quiz':{ versionId:storedVersion.id, model:TEXT_MODELS[1].id, quiz:savedQuiz, updatedAt:Date.now() },
 }));
+const savedTranscript = {
+  transcript:'Transcriere deja salvată, disponibilă și pe celălalt dispozitiv.',
+  source:'cloudflare-whisper',
+};
+await writeFile(path.join(dir, 'transcripts.json'), JSON.stringify({
+  [storedVersion.id]:savedTranscript,
+}));
 const port = 19120 + Math.floor(Math.random() * 500);
 const env = { ...process.env, NVIDIA_API_KEY:liveText ? process.env.NVIDIA_API_KEY : '', CLOUDFLARE_API_TOKEN:'', CLOUDFLARE_ACCOUNT_ID:'', POVESTECA_PORT:String(port), POVESTECA_DATA_DIR:dir,
   POVESTECA_ROOT:path.resolve('dist'), POVESTECA_CATALOG:path.resolve('catalog/versions.json'),
@@ -49,7 +56,7 @@ try {
   }
   assert.ok(ready, 'Isolated server did not start: ' + stderr);
   const health = await fetch(base + '/api/health');
-  assert.deepEqual(await health.json(), { ok:true, version:'1.58.0' });
+  assert.deepEqual(await health.json(), { ok:true, version:'1.58.1' });
   const defaultSettingsResponse = await fetch(base + '/api/admin/ai-settings');
   assert.equal(defaultSettingsResponse.status, 200);
   assert.deepEqual((await defaultSettingsResponse.json()).settings, {
@@ -91,12 +98,21 @@ try {
   });
   assert.equal(transcription.status, 503);
   assert.equal((await transcription.json()).error, 'transcription_not_configured');
+  const savedTranscriptionResponse = await fetch(base + '/api/transcribe', {
+    method:'POST', headers:{ 'content-type':'application/json' },
+    body:JSON.stringify({ versionId:storedVersion.id }),
+  });
+  assert.equal(savedTranscriptionResponse.status, 200, 'a transcript saved on the server is reusable');
+  assert.deepEqual(await savedTranscriptionResponse.json(), savedTranscript);
   const quizResponse = await fetch(base + '/api/quiz', {
     method:'POST', headers:{ 'content-type':'application/json' },
     body:JSON.stringify({ versionId, transcript:'Transcriere de test suficient de lungă pentru întrebări.' }),
   });
   assert.equal(quizResponse.status, 503);
   assert.equal((await quizResponse.json()).error, 'not_configured');
+  const savedTranscripts = JSON.parse(await readFile(path.join(dir, 'transcripts.json'), 'utf8'));
+  assert.equal(savedTranscripts[versionId].transcript, 'Transcriere de test suficient de lungă pentru întrebări.',
+    'a transcript submitted for another activity is persisted for reuse');
   if (liveYoutube) {
     const youtubeVersion = catalogVersions.find(item => item.id === 'fetita-cu-lalele-in-par-tic');
     assert.ok(youtubeVersion, 'The Romanian YouTube-caption test recording is missing');
