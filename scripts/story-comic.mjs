@@ -93,7 +93,9 @@ export async function generateComicImage({
       const response = await request('https://api.edenai.run/v3/images/generations', {
         method:'POST',
         headers:{ authorization:`Bearer ${edenApiKey}`, 'content-type':'application/json', accept:'application/json' },
-        body:JSON.stringify({ model:model.slice('edenai:'.length), prompt, size:'1024x1024', n:1 }),
+        body:JSON.stringify({
+          model:model.slice('edenai:image/generation/'.length), prompt, size:'1024x1024', n:1,
+        }),
         signal:AbortSignal.timeout(120000),
       });
       if (!response.ok) {

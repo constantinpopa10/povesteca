@@ -85,7 +85,7 @@ assert.deepEqual(await generateComicImage({
   },
 }), { artwork:`data:image/jpeg;base64,${jpeg}` });
 assert.deepEqual(edenPayload, {
-  model:'image/generation/stabilityai/sd3.5-large',
+  model:'stabilityai/sd3.5-large',
   prompt:edenPayload.prompt, size:'1024x1024', n:1,
 });
 assert.match(edenPayload.prompt, /Scena 0-0/);
