@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.66.9] - 2026-12-10
+
+### Changed
+- Butoanele pentru întrebări și benzi desenate folosesc acum același stil vizual.
+
 ## [1.66.8] - 2026-12-10
 
 ### Added

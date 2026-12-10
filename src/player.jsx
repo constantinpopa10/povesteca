@@ -927,7 +927,7 @@ export function Dock() {
             )
             : <div class="dock-main"><Controls /><Progress /></div>}
             <div class="dock-side">
-            {(p.status === 'ended' || s.showActivitiesEarly) && <button type="button" class="dock-switch cast-button" onClick={() => setQuizOpen(true)}>Întrebări despre poveste</button>}
+            {(p.status === 'ended' || s.showActivitiesEarly) && <button type="button" class="btn ghost small cast-button quiz-launch" onClick={() => setQuizOpen(true)}>Întrebări despre poveste</button>}
             {comicEligible && <button type="button" class="btn ghost small cast-button comic-launch" onClick={() => setComicOpen(true)}>Citește povestea în imagini</button>}
             {v.links.length > 1 && p.status !== 'error' && !p.castDevice && (
               <SourcePick v={v} p={p} cls="dock-switch">{`${p.link + 1}/${v.links.length}`}<span class="sw-txt">{` · ${t.switchShort}`}</span></SourcePick>

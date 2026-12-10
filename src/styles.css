@@ -750,7 +750,7 @@ body:has(.night) .dock-bar { display: none; }
 .comic-style-select small { color: var(--muted); }
 .comic-log-toggle { min-height: 40px; margin-block: .35rem; }
 .comic-logs { max-height: 18rem; overflow: auto; padding: .8rem; border-radius: 10px; background: var(--surface-2); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; font-size: .78rem; }
-.comic-launch { min-height: 44px; max-width: 10rem; white-space: normal; line-height: 1.15; }
+.quiz-launch, .comic-launch { min-height: 44px; max-width: 10rem; white-space: normal; line-height: 1.15; }
 .comic-panels { display: grid; grid-template-columns: 1fr; gap: .75rem; }
 .comic-panel { position: relative; overflow: hidden; min-width: 0; border: 2px solid var(--ink); border-radius: 12px; background: var(--surface-2); }
 .comic-panel img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
