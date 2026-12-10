@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { storyById, storyFits } from './data.js';
+import { storyById, storyFits, versionById } from './data.js';
 import { getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
 import { useT } from './store.js';
 
@@ -15,6 +15,10 @@ const COPY = {
     prev:'Pagina anterioară', next:'Pagina următoare', page:(n) => `Pagina ${n} din 4`,
     unavailableKey:'Generarea de text nu este configurată pe server.',
     invalidResponse:'Modelul de text nu a returnat un scenariu de comic valid după mai multe încercări. Transcrierea este salvată; poți încerca din nou mai târziu.',
+    regenerate:'Regenerează povestea', deleteImages:'Șterge imaginile generate',
+    confirmRegenerate:'Se vor face apeluri noi către modelele AI pentru poveste și imagini, care pot costa. Continui?',
+    confirmDeleteImages:'Ștergi definitiv de pe server toate imaginile generate pentru această poveste? Textul și panourile vor rămâne.',
+    deleteImagesError:'Nu am putut șterge imaginile. Încearcă din nou.',
     transcribing:'Transcriem înregistrarea…',
     sourceUnavailable:'Nu am putut accesa audio-ul acestei înregistrări pentru transcriere. Înregistrările disponibile doar pe YouTube nu se transcriu automat.',
     audioTooLarge:'Fișierul audio este prea mare pentru transcrierea automată.',
@@ -31,7 +35,8 @@ export function Comic({ story, version, onClose }) {
   const [working, setWorking] = useState(false);
   const [error, setError] = useState('');
   const [page, setPage] = useState(0);
-  const youtubeCaptions = usesYouTubeCaptions(version);
+  const sourceVersion = version || versionById.get(comic?.sourceVersionId) || null;
+  const youtubeCaptions = usesYouTubeCaptions(sourceVersion);
   const t = {
     ...COPY,
     intro:youtubeCaptions
@@ -62,14 +67,14 @@ export function Comic({ story, version, onClose }) {
     return () => { active = false; clearTimeout(timer); dialog?.close(); };
   }, [story.id]);
 
-  async function start() {
+  async function start({ regenerate = false } = {}) {
     setError('');
     setWorking(true);
-    let transcript = getTranscript(version?.id)?.text || '';
-    if (!comic?.pages?.length) {
-      if (!version) { setError(t.sourceUnavailable); setWorking(false); return; }
+    let transcript = getTranscript(sourceVersion?.id)?.text || '';
+    if (regenerate || !comic?.pages?.length) {
+      if (!sourceVersion) { setError(t.sourceUnavailable); setWorking(false); return; }
       if (!transcript) {
-        const result = await transcribeVersion(version.id);
+        const result = await transcribeVersion(sourceVersion.id);
         transcript = result.transcript;
         if (!transcript) {
           setError(transcriptionMessage(result.error));
@@ -81,7 +86,10 @@ export function Comic({ story, version, onClose }) {
     try {
       const r = await fetch('/api/comics', {
         method:'POST', headers:{ 'content-type':'application/json' },
-        body:JSON.stringify({ storyId:story.id, versionId:version?.id, transcript }),
+        body:JSON.stringify({
+          storyId:story.id, versionId:sourceVersion?.id, transcript,
+          ...(regenerate ? { action:'regenerate' } : {}),
+        }),
       });
       const body = await r.json().catch(() => ({}));
       if (!r.ok && r.status !== 202) {
@@ -92,6 +100,32 @@ export function Comic({ story, version, onClose }) {
       }
       setComic(body.comic || { status:'generating', pages:[] });
     } catch { setError(t.error); }
+    finally { setWorking(false); }
+  }
+
+  async function startRegeneration() {
+    if (working || !window.confirm(lang === 'en'
+      ? 'This makes new AI calls for the story and illustrations, which may cost money. Continue?'
+      : t.confirmRegenerate)) return;
+    await start({ regenerate:true });
+  }
+
+  async function removeGeneratedImages() {
+    if (working || !window.confirm(lang === 'en'
+      ? 'Permanently delete all generated images for this story from the server? The story text and panels will remain.'
+      : t.confirmDeleteImages)) return;
+    setWorking(true);
+    setError('');
+    try {
+      const response = await fetch('/api/comics', {
+        method:'POST', headers:{ 'content-type':'application/json' },
+        body:JSON.stringify({ storyId:story.id, versionId:sourceVersion?.id, action:'delete-images' }),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok || !body.comic) throw new Error('delete-images');
+      setComic(body.comic);
+      setPage(0);
+    } catch { setError(lang === 'en' ? 'Could not delete the images. Try again.' : t.deleteImagesError); }
     finally { setWorking(false); }
   }
 
@@ -163,6 +197,14 @@ export function Comic({ story, version, onClose }) {
         <button type="button" class="btn primary comic-start" disabled={working} onClick={start}>
           {comic?.pages?.length ? t.retry : t.start}
         </button>}
+      {!loading && comic && comic.status !== 'generating' && <div class="comic-actions">
+        <button type="button" class="btn ghost" disabled={working} onClick={startRegeneration}>
+          {lang === 'en' ? 'Regenerate story' : t.regenerate}
+        </button>
+        {done > 0 && <button type="button" class="btn ghost" disabled={working} onClick={removeGeneratedImages}>
+          {lang === 'en' ? 'Delete generated images' : t.deleteImages}
+        </button>}
+      </div>}
       {pageData && <section class="comic-page" aria-label={t.page(page + 1)}>
         <div class="comic-panels">
           {pageData.panels.map((panel, i) => <article class="comic-panel" key={`${page}-${i}`}>

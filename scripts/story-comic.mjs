@@ -1,7 +1,8 @@
+import { requestTextCompletion } from './ai-text-provider.mjs';
+
 // Comic text is generated from catalogue metadata only. Artwork stays a separate,
 // replaceable provider so dialogue is always rendered as accessible HTML.
 export const COMIC_MODEL = 'nvidia/nemotron-3.5-bolt-e4b';
-const ENDPOINT = 'https://integrate.api.nvidia.com/v1/chat/completions';
 export const COMIC_IMAGE_MODEL = '@cf/black-forest-labs/flux-1-schnell';
 const clean = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
 
@@ -29,12 +30,13 @@ export function validateComic(value, { allowFewerPanels = false } = {}) {
   if (allowFewerPanels && totalPanels < 4) return null;
   return { pages };
 }
-
 export async function generateComic({
-  story, transcript, apiKey, request = fetch, model = COMIC_MODEL, retries = 3, onProgress = async () => {},
+  story, transcript, apiKey, cloudflareAccountId, cloudflareApiToken,
+  request = fetch, model = COMIC_MODEL, retries = 3, onProgress = async () => {},
 }) {
   if (!clean(transcript, 100000) || transcript.trim().length < 40) return { error:'insufficient_context' };
-  if (!apiKey) return { error:'not_configured' };
+  if (model.startsWith('@cf/') ? (!cloudflareAccountId || !cloudflareApiToken) : !apiKey)
+    return { error:'not_configured' };
   const retryCount = Number.isInteger(retries) ? Math.max(0, Math.min(5, retries)) : 3;
   const fullAttempts = retryCount + 1;
   const totalAttempts = fullAttempts + 1;
@@ -44,14 +46,16 @@ export async function generateComic({
   const messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
   const send = async (attempt, phase, currentMessages) => {
     await onProgress({ phase, attempt, totalAttempts });
-    const response = await request(ENDPOINT, {
-      method:'POST', headers:{ 'content-type':'application/json', authorization:`Bearer ${apiKey}` },
-      signal:AbortSignal.timeout(45000),
-      body:JSON.stringify({
-        model, stream:false, temperature:0.2, max_tokens:3500,
-        chat_template_kwargs:{ enable_thinking:false }, response_format:{ type:'json_object' }, messages:currentMessages,
-      }),
+    const providerRequest = await requestTextCompletion({
+      model, apiKey, cloudflareAccountId, cloudflareApiToken, request,
+      body:{
+        stream:false, temperature:0.2, max_tokens:3500,
+        ...(model.startsWith('@cf/') ? {} : { chat_template_kwargs:{ enable_thinking:false } }),
+        response_format:{ type:'json_object' }, messages:currentMessages,
+      },
     });
+    if (providerRequest.error) return providerRequest;
+    const response = providerRequest.response;
     if (!response.ok) return { error:'provider_unavailable' };
     const data = await response.json();
     if (data.choices?.[0]?.finish_reason === 'length') return { retry:true, content:data.choices?.[0]?.message?.content || '' };
@@ -81,7 +85,6 @@ export async function generateComic({
   if (shorterComic) return { comic:shorterComic };
   return { error:finalResult.parsed?.unavailable === true ? 'insufficient_context' : 'invalid_response' };
 }
-
 export async function generateComicImage({
   story, panel, accountId, apiToken, edenApiKey, pollinationsApiKey,
   request = fetch, model = COMIC_IMAGE_MODEL,

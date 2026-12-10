@@ -16,6 +16,8 @@ const cloudflareModels = [
   { name:'@cf/black-forest-labs/flux-2-klein-4b', task:{ name:'Text-to-Image' }, deprecated:false },
   { name:'@cf/lykon/dreamshaper-8-lcm', task:{ name:'Text-to-Image' }, deprecated:true },
   { name:'@cf/openai/whisper-large-v3-turbo', task:{ name:'Automatic Speech Recognition' }, deprecated:false },
+  { name:'@cf/meta/llama-3.1-8b-instruct', task:{ name:'Text Generation' }, deprecated:false },
+  { name:'@cf/meta/llama-3.1-8b-instruct-old', task:{ name:'Text Generation' }, deprecated:true },
 ];
 const edenModels = [
   { id:'sd3.5-large', mode:'image_generation', endpoints:[{ id:'stabilityai/sd3.5-large', owned_by:'stabilityai', model_name:'sd3.5-large' }] },
@@ -28,7 +30,7 @@ const pollinationsModels = [
   { name:'google/veo-3', title:'Veo 3', category:'video', input_modalities:['text'], output_modalities:['video'], supported_endpoints:['/video/{prompt}'] },
   { name:'openai/gpt-5.4-nano', title:'GPT 5.4 Nano', category:'text', input_modalities:['text'], output_modalities:['text'], supported_endpoints:['/text/{prompt}'] },
 ];
-let nvidiaCalls = 0, cloudflareCalls = 0, edenCalls = 0, pollinationsCalls = 0;
+let nvidiaCalls = 0, cloudflareImageCalls = 0, cloudflareTextCalls = 0, edenCalls = 0, pollinationsCalls = 0;
 const request = async (url, options) => {
   if (url === 'https://integrate.api.nvidia.com/v1/models') {
     nvidiaCalls++;
@@ -45,11 +47,14 @@ const request = async (url, options) => {
     return { ok:true, json:async () => pollinationsModels };
   }
   const parsed = new URL(url);
-  cloudflareCalls++;
   assert.match(parsed.pathname, /\/accounts\/[a-z0-9]+\/ai\/models\/search$/);
-  assert.equal(parsed.searchParams.get('task'), 'Text-to-Image');
   assert.equal(parsed.searchParams.has('include_deprecated'), false);
   assert.equal(options.headers.authorization, 'Bearer test-token');
+  if (parsed.searchParams.get('task') === 'Text Generation') cloudflareTextCalls++;
+  else {
+    cloudflareImageCalls++;
+    assert.equal(parsed.searchParams.get('task'), 'Text-to-Image');
+  }
   return { ok:true, json:async () => ({ success:true, result:cloudflareModels, result_info:{ total_pages:1 } }) };
 };
 
@@ -58,6 +63,11 @@ const catalog = await fetchAIModelCatalog({
 });
 assert.ok(catalog.text.some(model => model.id === 'moonshotai/kimi-k3.1-pro'));
 assert.ok(catalog.text.some(model => model.id === 'nvidia/ising-calibration-1.5-31b'));
+assert.ok(catalog.text.some(model => model.id === '@cf/meta/llama-3.1-8b-instruct'
+  && model.name === 'Cloudflare · @cf/meta/llama-3.1-8b-instruct'));
+assert.ok(catalog.text.some(model => model.id === 'moonshotai/kimi-k3.1-pro'
+  && model.name.startsWith('NVIDIA · ')));
+assert.ok(!catalog.text.some(model => model.id.endsWith('-old')));
 assert.ok(!catalog.text.some(model => /embed|gliner|decider/i.test(model.id)));
 assert.ok(catalog.image.some(model => model.id === '@cf/black-forest-labs/flux-2-dev'));
 assert.ok(catalog.image.some(model => model.id === '@cf/black-forest-labs/flux-2-klein-4b'));
@@ -69,7 +79,8 @@ assert.ok(catalog.image.some(model => model.id === 'pollinations:black-forest-la
 assert.ok(catalog.image.some(model => model.id === 'pollinations:community/sharktide/flux-2-pro:azure'));
 assert.ok(!catalog.image.some(model => /veo|gpt-5/i.test(model.id)));
 assert.equal(nvidiaCalls, 1);
-assert.equal(cloudflareCalls, 1);
+assert.equal(cloudflareImageCalls, 1);
+assert.equal(cloudflareTextCalls, 1);
 assert.equal(edenCalls, 1);
 assert.equal(pollinationsCalls, 1);
 

@@ -12,7 +12,7 @@ const validCloudflareId = value => typeof value === 'string'
 
 function modelName(id) {
   const found = [...TEXT_MODELS, ...IMAGE_MODELS].find(model => model.id === id);
-  return found?.name || id;
+  return found?.name || `NVIDIA · ${id}`;
 }
 
 function normalizeNvidiaModels(data) {
@@ -34,6 +34,16 @@ function normalizeCloudflareModels(data) {
     const fallback = IMAGE_MODELS.find(item => item.id === id);
     const name = modelName(id) === id ? fallback?.name || id : modelName(id);
     return [{ id, name }];
+  }).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function normalizeCloudflareTextModels(data) {
+  if (!Array.isArray(data)) return [];
+  return data.flatMap(model => {
+    const id = model?.name;
+    if (!validCloudflareId(id) || model?.task?.name !== 'Text Generation' || model?.deprecated === true)
+      return [];
+    return [{ id, name:`Cloudflare · ${id}` }];
   }).sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -108,6 +118,29 @@ export async function fetchCloudflareImageModels({
   }
 }
 
+export async function fetchCloudflareTextModels({
+  accountId, apiToken, request = fetch,
+} = {}) {
+  if (!accountId || !apiToken) return [];
+  try {
+    const allModels = [];
+    for (let page = 1; page <= 5; page++) {
+      const url = new URL(`${CLOUDFLARE_MODELS_URL}/${encodeURIComponent(accountId)}/ai/models/search`);
+      url.search = new URLSearchParams({ task:'Text Generation', per_page:'100', page:String(page) });
+      const data = await getJson(request, url.toString(), {
+        headers:{ authorization:`Bearer ${apiToken}`, accept:'application/json' },
+      });
+      if (!data.success || !Array.isArray(data.result)) throw new Error('Invalid Cloudflare model catalog');
+      allModels.push(...data.result);
+      if (data.result.length < 100
+          || (Number.isInteger(data.result_info?.total_pages) && page >= data.result_info.total_pages)) break;
+    }
+    return normalizeCloudflareTextModels(allModels);
+  } catch {
+    return [];
+  }
+}
+
 export async function fetchEdenAIImageModels({ request = fetch } = {}) {
   try {
     const response = await getJson(request, EDENAI_MODELS_URL, { headers:{ accept:'application/json' } });
@@ -129,11 +162,12 @@ export async function fetchPollinationsImageModels({ request = fetch } = {}) {
 }
 
 export async function fetchAIModelCatalog({ accountId, cloudflareToken, request = fetch } = {}) {
-  const [text, cloudflare, edenai, pollinations] = await Promise.all([
+  const [nvidiaText, cloudflareText, cloudflareImage, edenai, pollinations] = await Promise.all([
     fetchNvidiaTextModels({ request }),
+    fetchCloudflareTextModels({ accountId, apiToken:cloudflareToken, request }),
     fetchCloudflareImageModels({ accountId, apiToken:cloudflareToken, request }),
     fetchEdenAIImageModels({ request }),
     fetchPollinationsImageModels({ request }),
   ]);
-  return { text, image:[...cloudflare, ...edenai, ...pollinations] };
+  return { text:[...nvidiaText, ...cloudflareText], image:[...cloudflareImage, ...edenai, ...pollinations] };
 }

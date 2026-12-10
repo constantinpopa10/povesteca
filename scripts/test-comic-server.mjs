@@ -56,7 +56,7 @@ try {
   }
   assert.ok(ready, 'Isolated server did not start: ' + stderr);
   const health = await fetch(base + '/api/health');
-  assert.deepEqual(await health.json(), { ok:true, version:'1.58.1' });
+  assert.deepEqual(await health.json(), { ok:true, version:'1.59.0' });
   const defaultSettingsResponse = await fetch(base + '/api/admin/ai-settings');
   assert.equal(defaultSettingsResponse.status, 200);
   assert.deepEqual((await defaultSettingsResponse.json()).settings, {
@@ -88,6 +88,31 @@ try {
   });
   assert.equal(reuseComicResponse.status, 200);
   assert.equal((await reuseComicResponse.json()).comic.status, 'complete', 'completed comic is reused without generation');
+  const deleteImagesResponse = await fetch(base + '/api/comics', {
+    method:'POST', headers:{ 'content-type':'application/json' },
+    body:JSON.stringify({ storyId:storedStoryId, versionId:storedVersion.id, action:'delete-images' }),
+  });
+  assert.equal(deleteImagesResponse.status, 200);
+  const imageDeletedComic = (await deleteImagesResponse.json()).comic;
+  assert.equal(imageDeletedComic.pages[0].panels[0].artwork, undefined, 'image deletion removes artwork only');
+  assert.equal(imageDeletedComic.pages[0].panels[0].caption, 'Un ghiocel înflorește.', 'story text remains saved');
+  const regenerateResponse = await fetch(base + '/api/comics', {
+    method:'POST', headers:{ 'content-type':'application/json' },
+    body:JSON.stringify({
+      storyId:storedStoryId, versionId:storedVersion.id, action:'regenerate',
+      transcript:'Transcriere suficient de lungă pentru a cere un scenariu nou.',
+    }),
+  });
+  assert.equal(regenerateResponse.status, 202, 'regeneration starts a new model job');
+  let regeneratedComic;
+  for (let i = 0; i < 30; i++) {
+    regeneratedComic = (await (await fetch(base + '/api/comics?story=' + encodeURIComponent(storedStoryId))).json()).comic;
+    if (regeneratedComic.status !== 'generating') break;
+    await wait(100);
+  }
+  assert.equal(regeneratedComic.status, 'complete');
+  assert.equal(regeneratedComic.error, 'not_configured', 'mock environment blocks actual provider calls');
+  assert.equal(regeneratedComic.pages[0].panels[0].caption, 'Un ghiocel înflorește.');
   const invalidSettingsResponse = await fetch(base + '/api/admin/ai-settings', {
     method:'POST', headers:{ 'content-type':'application/json' },
     body:JSON.stringify({ ...customSettings, comicRetries:99 }),

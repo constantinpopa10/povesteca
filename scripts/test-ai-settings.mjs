@@ -28,6 +28,8 @@ try {
   assert.ok(validateAISettings({ ...updated, imageModel:'pollinations:black-forest-labs/flux.1-schnell' }));
   assert.ok(validateAISettings({ ...updated, imageModel:'pollinations:community/sharktide/flux-2-pro:azure' }));
   assert.equal(validateAISettings({ ...updated, imageModel:'pollinations:../../external' }), null);
+  assert.ok(validateAISettings({ ...updated, textModel:'@cf/meta/llama-3.1-8b-instruct' }));
+  assert.equal(validateAISettings({ ...updated, textModel:'@cf/../../external' }), null);
   assert.equal(validateAISettings({ ...updated, textModel:'nvidia/../../external' }), null);
   console.log('AI settings: defaults, validation and persistent updates passed.');
 } finally {

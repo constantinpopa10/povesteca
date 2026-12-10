@@ -1,6 +1,7 @@
+import { requestTextCompletion } from './ai-text-provider.mjs';
+
 // The provider only receives catalogue metadata, never a child's answers.
 export const QUIZ_MODEL = 'nvidia/nemotron-3.5-bolt-e4b';
-const ENDPOINT = 'https://integrate.api.nvidia.com/v1/chat/completions';
 const clean = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
 
 export function validateQuiz(value) {
@@ -14,10 +15,13 @@ export function validateQuiz(value) {
   }
   return { questions, openQuestion:value.openQuestion.trim() };
 }
-
-export async function generateQuiz({ story, version, transcript, apiKey, request = fetch, model = QUIZ_MODEL }) {
+export async function generateQuiz({
+  story, version, transcript, apiKey, cloudflareAccountId, cloudflareApiToken,
+  request = fetch, model = QUIZ_MODEL,
+}) {
   if (!clean(transcript, 100000) || transcript.trim().length < 40) return { error:'insufficient_context' };
-  if (!apiKey) return { error:'not_configured' };
+  if (model.startsWith('@cf/') ? (!cloudflareAccountId || !cloudflareApiToken) : !apiKey)
+    return { error:'not_configured' };
   const input = {
     title:story.title, author:story.author, transcript:transcript.trim(),
     recording:version.title, age:version.age || null,
@@ -29,16 +33,16 @@ export async function generateQuiz({ story, version, transcript, apiKey, request
   ];
   // Ask once more when the model breaks the required shape; never show an invalid result.
   for (let attempt = 0; attempt < 2; attempt++) {
-    const response = await request(ENDPOINT, {
-      method:'POST',
-      headers:{ 'content-type':'application/json', authorization:`Bearer ${apiKey}` },
-      signal:AbortSignal.timeout(45000),
-      body:JSON.stringify({
-        model, stream:false, temperature:0.1, max_tokens:1000,
-        chat_template_kwargs:{ enable_thinking:false }, response_format:{ type:'json_object' },
-        messages,
-      }),
+    const providerRequest = await requestTextCompletion({
+      model, apiKey, cloudflareAccountId, cloudflareApiToken, request,
+      body:{
+        stream:false, temperature:0.1, max_tokens:1000,
+        ...(model.startsWith('@cf/') ? {} : { chat_template_kwargs:{ enable_thinking:false } }),
+        response_format:{ type:'json_object' }, messages,
+      },
     });
+    if (providerRequest.error) return providerRequest;
+    const response = providerRequest.response;
     if (!response.ok) return { error:'provider_unavailable' };
     const data = await response.json();
     if (data.choices?.[0]?.finish_reason === 'length') return { error:'invalid_response' };

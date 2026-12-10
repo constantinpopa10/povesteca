@@ -40,6 +40,21 @@ assert.deepEqual(await generateQuiz({
   },
 }), { quiz });
 assert.equal(selectedModel, 'nvidia/configured-text-model');
+let cloudflareTextModel;
+assert.deepEqual(await generateQuiz({
+  story, version, transcript, cloudflareAccountId:'c'.repeat(32), cloudflareApiToken:'test-cloudflare-token',
+  model:'@cf/meta/llama-3.1-8b-instruct',
+  request:async (url, options) => {
+    assert.equal(url, `https://api.cloudflare.com/client/v4/accounts/${'c'.repeat(32)}/ai/v1/chat/completions`);
+    assert.equal(options.headers.authorization, 'Bearer test-cloudflare-token');
+    cloudflareTextModel = JSON.parse(options.body).model;
+    return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(quiz) } }] }) };
+  },
+}), { quiz });
+assert.equal(cloudflareTextModel, '@cf/meta/llama-3.1-8b-instruct');
+assert.deepEqual(await generateQuiz({
+  story, version, transcript, model:'@cf/meta/llama-3.1-8b-instruct',
+}), { error:'not_configured' });
 assert.deepEqual(await generateQuiz({ story, version, transcript, apiKey:'', request }), { error:'not_configured' });
 assert.deepEqual(await generateQuiz({ story, version, transcript:'Scurt', apiKey:'x', request }), { error:'insufficient_context' });
 assert.equal(calls, 1);

@@ -51,8 +51,13 @@ export function AdminPage() {
     } finally { setBusy(false); }
   }
 
+  const savedTextName = settings
+    ? settings.textModel.startsWith('@cf/')
+      ? `Cloudflare · ${settings.textModel} · salvat`
+      : `NVIDIA · ${settings.textModel} · salvat`
+    : '';
   const textModels = settings && models.text.some(model => model.id === settings.textModel)
-    ? models.text : settings ? [{ id:settings.textModel, name:`${settings.textModel} · salvat` }, ...models.text] : models.text;
+    ? models.text : settings ? [{ id:settings.textModel, name:savedTextName }, ...models.text] : models.text;
   const imageModels = settings && models.image.some(model => model.id === settings.imageModel)
     ? models.image : settings ? [{ id:settings.imageModel, name:`${settings.imageModel} · salvat` }, ...models.image] : models.image;
 

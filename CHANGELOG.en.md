@@ -2,6 +2,12 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.59.0] - 2026-12-10
+
+### Added
+- The text-model selector now includes Cloudflare models and labels each model's provider.
+- Regenerate an illustrated story with new model calls, or delete its generated images while keeping the story text.
+
 ## [1.58.1] - 2026-12-10
 
 ### Fixed

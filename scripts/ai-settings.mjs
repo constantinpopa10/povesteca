@@ -10,7 +10,10 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
 });
 
 const validTextModel = value => typeof value === 'string'
-  && /^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i.test(value);
+  && (
+    /^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i.test(value)
+    || /^@cf\/[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i.test(value)
+  );
 const validImageModel = value => typeof value === 'string'
   && (
     /^@cf\/[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i.test(value)

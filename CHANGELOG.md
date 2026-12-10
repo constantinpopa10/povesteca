@@ -2,6 +2,12 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.59.0] - 2026-12-10
+
+### Added
+- Selectorul de modele text include și Cloudflare, cu providerul afișat lângă fiecare model.
+- Povestea în imagini poate fi regenerată cu apeluri noi, iar imaginile generate pot fi șterse separat, păstrând textul.
+
 ## [1.58.1] - 2026-12-10
 
 ### Fixed

@@ -20,7 +20,7 @@ export const TEXT_MODELS = Object.freeze([
   'thinkingmachines/inkling-2-mini',
   'thinkingmachines/inkling-2-small',
   'z-ai/glm-5.3-flash',
-].map(id => ({ id, name:id })));
+].map(id => ({ id, name:`NVIDIA · ${id}` })));
 
 export const IMAGE_MODELS = Object.freeze([
   { id:'@cf/black-forest-labs/flux-1-schnell', name:'FLUX.1 Schnell' },

@@ -166,6 +166,11 @@ function ipKey(req) {
   const raw = req.socket.remoteAddress || 'unknown';
   return createHash('sha256').update(state.salt + ':' + raw).digest('hex');
 }
+function textModelConfigured(model) {
+  if (model.startsWith('@cf/'))
+    return Boolean(process.env.CLOUDFLARE_API_TOKEN && /^[a-f0-9]{32}$/i.test(process.env.CLOUDFLARE_ACCOUNT_ID || ''));
+  return Boolean(process.env.NVIDIA_API_KEY);
+}
 function send(res, status, data, extra = {}) {
   res.writeHead(status, { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store', 'x-content-type-options':'nosniff', ...extra });
   res.end(JSON.stringify(data));
@@ -255,7 +260,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.58.1' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.59.0' });
   if (url.pathname === '/api/admin/ai-settings') {
     if (req.method === 'GET') return send(res, 200, { settings:aiSettings });
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
@@ -365,7 +370,7 @@ async function api(req, res, url) {
     const cacheKey = version.id + ':' + aiSettings.textModel + ':'
       + createHash('sha256').update(body.transcript).digest('hex');
     if (quizzes[cacheKey]?.quiz) return send(res, 200, { quiz:quizzes[cacheKey].quiz });
-    if (!process.env.NVIDIA_API_KEY) return send(res, 503, { error:'not_configured' });
+    if (!textModelConfigured(aiSettings.textModel)) return send(res, 503, { error:'not_configured' });
     try {
       let pending = quizPending.get(cacheKey);
       if (!pending) {
@@ -374,7 +379,9 @@ async function api(req, res, url) {
         if (recent.length >= 10) return send(res, 429, { error:'rate_limit' });
         recent.push(now); quizRates.set(who, recent);
         pending = generateQuiz({
-          story, version, transcript:body.transcript, apiKey:process.env.NVIDIA_API_KEY, model:aiSettings.textModel,
+          story, version, transcript:body.transcript, apiKey:process.env.NVIDIA_API_KEY,
+          cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
+          cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN, model:aiSettings.textModel,
         });
         quizPending.set(cacheKey, pending);
         pending.finally(() => quizPending.delete(cacheKey)).catch(() => {});
@@ -415,6 +422,23 @@ async function api(req, res, url) {
     if (!story) return send(res, 404, { error:'not_found' });
     const version = typeof body.versionId === 'string' ? castVersions.get(body.versionId) : null;
     if (!version || version.storyId !== story.id) return send(res, 404, { error:'not_found' });
+    if (body.action === 'delete-images') {
+      const comic = comics[body.storyId];
+      if (!comic) return send(res, 404, { error:'not_found' });
+      if (comic.status === 'generating') return send(res, 409, { error:'comic_generating' });
+      for (const page of comic.pages || []) {
+        for (const panel of page.panels || []) delete panel.artwork;
+      }
+      comic.updatedAt = Date.now();
+      try { await persistComics(); }
+      catch (error) {
+        console.error('Could not delete comic images:', error.message);
+        return send(res, 500, { error:'comic_storage_unavailable' });
+      }
+      return send(res, 200, { comic });
+    }
+    if (body.action && body.action !== 'regenerate') return send(res, 400, { error:'bad' });
+    const regenerate = body.action === 'regenerate';
     if (typeof body.transcript === 'string') {
       try {
         await saveTranscript(version, body.transcript, version.links.some(link => link.type === 'youtube')
@@ -426,7 +450,8 @@ async function api(req, res, url) {
       }
     }
     const existing = comics[body.storyId];
-    if (existing?.status === 'complete') return send(res, 200, { comic:existing });
+    if (existing?.status === 'complete' && !regenerate) return send(res, 200, { comic:existing });
+    if (regenerate && existing?.status === 'generating') return send(res, 409, { error:'comic_generating' });
     if (!existing?.pages?.length && (typeof body.transcript !== 'string'
         || body.transcript.length < 40 || body.transcript.length > 100000))
       return send(res, 422, { error:'transcription_required' });
@@ -438,6 +463,7 @@ async function api(req, res, url) {
     if (recent.length >= 5) return send(res, 429, { error:'rate_limit' });
     recent.push(now); comicRates.set(who, recent);
     const jobSettings = { ...aiSettings };
+    const hadCompleteComic = existing?.status === 'complete';
     const pending = (async () => {
       let comic = comics[body.storyId] || {
         storyId:body.storyId, storyTitle:story.title, sourceVersionId:version.id, status:'generating', pages:[],
@@ -447,9 +473,11 @@ async function api(req, res, url) {
       comic.status = 'generating'; comic.error = null;
       comics[body.storyId] = comic;
       await persistComics();
-      if (!comic.pages.length) {
+      if (regenerate || !comic.pages.length) {
         const result = await generateComic({
           story, transcript:body.transcript, apiKey:process.env.NVIDIA_API_KEY,
+          cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
+          cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
           model:jobSettings.textModel, retries:jobSettings.comicRetries,
           onProgress:async progress => {
             comic.phase = progress.phase;
@@ -460,7 +488,8 @@ async function api(req, res, url) {
           },
         });
         if (!result.comic) {
-          comic.status = 'failed'; comic.error = result.error; comic.updatedAt = Date.now();
+          comic.status = hadCompleteComic ? 'complete' : 'failed';
+          comic.error = result.error; comic.updatedAt = Date.now();
           await persistComics();
           throw new Error(result.error);
         }

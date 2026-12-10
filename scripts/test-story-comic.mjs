@@ -140,6 +140,22 @@ const transcript = 'Aceasta este transcrierea poveștii testată pentru scenariu
 const story = { title:'Test', summary:{ ro:'Rezumatul vechi nu este folosit.' } };
 assert.deepEqual(await generateComic({ story, transcript, apiKey:'test', request }), { comic });
 assert.equal(calls, 1);
+let cloudflareTextBody;
+assert.deepEqual(await generateComic({
+  story, transcript, cloudflareAccountId:'c'.repeat(32), cloudflareApiToken:'test-cloudflare-token',
+  model:'@cf/meta/llama-3.1-8b-instruct',
+  request:async (url, opts) => {
+    assert.equal(url, `https://api.cloudflare.com/client/v4/accounts/${'c'.repeat(32)}/ai/v1/chat/completions`);
+    assert.equal(opts.headers.authorization, 'Bearer test-cloudflare-token');
+    cloudflareTextBody = JSON.parse(opts.body);
+    assert.equal(cloudflareTextBody.model, '@cf/meta/llama-3.1-8b-instruct');
+    assert.equal('chat_template_kwargs' in cloudflareTextBody, false);
+    return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(comic) } }] }) };
+  },
+}), { comic });
+assert.deepEqual(await generateComic({
+  story, transcript, model:'@cf/meta/llama-3.1-8b-instruct',
+}), { error:'not_configured' });
 assert.deepEqual(await generateComic({ story, transcript:'Prea scurt.', apiKey:'test', request }), { error:'insufficient_context' });
 assert.equal(calls, 1);
 
