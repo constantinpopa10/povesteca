@@ -124,6 +124,56 @@ assert.deepEqual(await generateComicImage({
 assert.deepEqual(await generateComicImage({
   story:{ title:'Test' }, panel:comic.pages[0].panels[0], model:'pollinations:black-forest-labs/flux.1-schnell',
 }), { error:'image_not_configured' });
+let minimaxImageBody;
+assert.deepEqual(await generateComicImage({
+  story:{ title:'Test' }, panel:comic.pages[0].panels[0], model:'minimax:image-01',
+  minimaxApiKey:'mock-minimax-key',
+  request:async (url, opts) => {
+    assert.equal(url, 'https://api.minimax.io/v1/image_generation');
+    assert.equal(opts.headers.authorization, 'Bearer mock-minimax-key');
+    minimaxImageBody = JSON.parse(opts.body);
+    return { ok:true, json:async () => ({ base_resp:{ status_code:0 }, data:{ image_base64:[jpeg] } }) };
+  },
+}), { artwork:`data:image/jpeg;base64,${jpeg}` });
+assert.equal(minimaxImageBody.model, 'image-01');
+assert.equal(minimaxImageBody.response_format, 'base64');
+const minimaxPngBytes = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00]);
+let minimaxH3Payload;
+assert.deepEqual(await generateComicImage({
+  story:{ title:'Test' }, panel:comic.pages[0].panels[0], model:'minimax:MiniMax-H3-Image',
+  minimaxApiKey:'mock-minimax-key',
+  request:async (url, opts) => {
+    if (url === 'https://api.minimax.io/v1/images/generations') {
+      minimaxH3Payload = JSON.parse(opts.body);
+      assert.equal(opts.headers.authorization, 'Bearer mock-minimax-key');
+      return { ok:true, json:async () => ({ data:[{ url:'https://cdn.minimax.io/mock.png' }] }) };
+    }
+    assert.equal(url, 'https://cdn.minimax.io/mock.png');
+    assert.equal(opts.redirect, 'error');
+    return { ok:true, arrayBuffer:async () => minimaxPngBytes };
+  },
+}), { artwork:`data:image/png;base64,${minimaxPngBytes.toString('base64')}` });
+assert.equal(minimaxH3Payload.model, 'MiniMax-H3-Image');
+assert.equal(minimaxH3Payload.response_format, 'url');
+const zaiPngBytes = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00]);
+let zaiImageBody;
+assert.deepEqual(await generateComicImage({
+  story:{ title:'Test' }, panel:comic.pages[0].panels[0], model:'zai:glm-image', zaiApiKey:'mock-zai-key',
+  request:async (url, opts) => {
+    if (url === 'https://api.z.ai/api/paas/v4/images/generations') {
+      assert.equal(opts.headers.authorization, 'Bearer mock-zai-key');
+      zaiImageBody = JSON.parse(opts.body);
+      return { ok:true, json:async () => ({ data:[{ url:'https://cdn.z.ai/mock.png' }] }) };
+    }
+    assert.equal(url, 'https://cdn.z.ai/mock.png');
+    assert.equal(opts.redirect, 'error');
+    return { ok:true, arrayBuffer:async () => zaiPngBytes };
+  },
+}), { artwork:`data:image/png;base64,${zaiPngBytes.toString('base64')}` });
+assert.equal(zaiImageBody.model, 'glm-image');
+assert.deepEqual(await generateComicImage({
+  story:{ title:'Test' }, panel:comic.pages[0].panels[0], model:'zai:glm-image',
+}), { error:'image_not_configured' });
 
 let calls = 0;
 const request = async (url, opts) => {

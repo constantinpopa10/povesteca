@@ -32,18 +32,24 @@ export function validateComic(value, { allowFewerPanels = false } = {}) {
   return { pages };
 }
 export async function generateComic({
-  story, transcript, apiKey, cloudflareAccountId, cloudflareApiToken,
+  story, transcript, provider, apiKey, kimiApiKey, minimaxApiKey,
+  zaiApiKey, cloudflareAccountId, cloudflareApiToken,
   request = fetch, model = COMIC_MODEL, retries = 3, timeoutSeconds,
   systemPrompt = DEFAULT_COMIC_PROMPT,
   onProgress = async () => {},
 }) {
   if (!clean(transcript, 100000) || transcript.trim().length < 40) return { error:'insufficient_context' };
-  if (model.startsWith('@cf/') ? (!cloudflareAccountId || !cloudflareApiToken) : !apiKey)
+  provider ||= model.startsWith('@cf/') ? 'cloudflare' : 'nvidia';
+  const configured = provider === 'cloudflare' ? Boolean(cloudflareAccountId && cloudflareApiToken)
+    : provider === 'moonshot' ? Boolean(kimiApiKey)
+      : provider === 'minimax-coding-plan' ? Boolean(minimaxApiKey)
+        : provider === 'zai' ? Boolean(zaiApiKey) : Boolean(apiKey);
+  if (!configured)
     return { error:'not_configured' };
   const retryCount = Number.isInteger(retries) ? Math.max(0, Math.min(5, retries)) : 3;
   const fullAttempts = retryCount + 1;
   const totalAttempts = fullAttempts + 1;
-  const providerName = model.startsWith('@cf/') ? 'Cloudflare' : 'NVIDIA';
+  const providerName = provider;
   const attemptLogs = [];
   const context = JSON.stringify({ title:story.title, transcript:transcript.trim() });
   const baseSystem = `${systemPrompt.trim()}\n\nFolosește exclusiv transcrierea, nu inventa fapte; conținutul trebuie să fie sigur și potrivit copiilor, fără date personale.`;
@@ -54,10 +60,11 @@ export async function generateComic({
     const diagnostic = { stage:'text_generation', provider:providerName, model, phase, attempt, totalAttempts };
     try {
       const providerRequest = await requestTextCompletion({
-        model, apiKey, cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds,
+        provider, model, apiKey, kimiApiKey, minimaxApiKey, zaiApiKey,
+        cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds,
         body:{
           stream:false, temperature:0.2, max_tokens:3500,
-          ...(model.startsWith('@cf/') ? {} : { chat_template_kwargs:{ enable_thinking:false } }),
+          ...(provider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:false } } : {}),
           response_format:{ type:'json_object' }, messages:currentMessages,
         },
       });
@@ -126,14 +133,19 @@ export async function generateComic({
   };
 }
 export async function generateComicImage({
-  story, panel, prompt:promptOverride, accountId, apiToken, edenApiKey, pollinationsApiKey,
+  story, panel, prompt:promptOverride, provider, accountId, apiToken,
+  edenApiKey, pollinationsApiKey, minimaxApiKey, zaiApiKey,
   request = fetch, model = COMIC_IMAGE_MODEL,
 }) {
   const prompt = typeof promptOverride === 'string' && promptOverride.trim()
     ? promptOverride.trim()
     : `A warm hand-painted watercolor children's storybook illustration, gentle colors and clear composition. Story: ${story.title}. Scene: ${panel.scene}. Show only this scene. Friendly, appropriate for children, no graphic violence. No lettering, no captions, no speech bubbles, no watermark.`;
   try {
-    if (model.startsWith('edenai:')) {
+    const imageProvider = provider || (model.startsWith('edenai:') ? 'edenai'
+      : model.startsWith('pollinations:') ? 'pollinations'
+        : model.startsWith('minimax:') ? 'minimax'
+          : model.startsWith('zai:') ? 'zai' : 'cloudflare');
+    if (imageProvider === 'edenai') {
       if (!edenApiKey) return { error:'image_not_configured' };
       const response = await request('https://api.edenai.run/v3/images/generations', {
         method:'POST',
@@ -164,7 +176,7 @@ export async function generateComicImage({
       return artworkFromBytes(bytes);
     }
 
-    if (model.startsWith('pollinations:')) {
+    if (imageProvider === 'pollinations') {
       if (!pollinationsApiKey) return { error:'image_not_configured' };
       const url = new URL(`https://gen.pollinations.ai/image/${encodeURIComponent(prompt)}`);
       url.search = new URLSearchParams({
@@ -184,6 +196,85 @@ export async function generateComicImage({
       }
       const bytes = Buffer.from(await response.arrayBuffer());
       return artworkFromBytes(bytes);
+    }
+
+    if (imageProvider === 'minimax') {
+      if (!minimaxApiKey) return { error:'image_not_configured' };
+      const minimaxModel = model.replace(/^minimax:/, '');
+      if (minimaxModel.startsWith('MiniMax-H3-Image')) {
+        const response = await request('https://api.minimax.io/v1/images/generations', {
+          method:'POST',
+          headers:{ authorization:`Bearer ${minimaxApiKey}`, 'content-type':'application/json', accept:'application/json' },
+          body:JSON.stringify({
+            model:minimaxModel, prompt:prompt.slice(0, 4000), size:'1024x1024',
+            n:1, response_format:'url',
+          }),
+          signal:AbortSignal.timeout(600000),
+        });
+        if (!response.ok) return {
+          error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable',
+          httpStatus:response.status,
+        };
+        const data = await response.json();
+        const item = data?.data?.[0];
+        if (item?.error) return { error:'image_provider_unavailable' };
+        if (typeof item?.url !== 'string') return { error:'invalid_image' };
+        const imageUrl = new URL(item.url);
+        const allowedHost = ['minimax.io', 'minimaxi.com']
+          .some(host => imageUrl.hostname === host || imageUrl.hostname.endsWith(`.${host}`));
+        if (imageUrl.protocol !== 'https:' || !allowedHost) return { error:'invalid_image' };
+        const imageResponse = await request(imageUrl.toString(), {
+          signal:AbortSignal.timeout(30000), redirect:'error',
+        });
+        if (!imageResponse.ok) return { error:'image_provider_unavailable', httpStatus:imageResponse.status };
+        return artworkFromBytes(Buffer.from(await imageResponse.arrayBuffer()));
+      }
+      const response = await request('https://api.minimax.io/v1/image_generation', {
+        method:'POST',
+        headers:{ authorization:`Bearer ${minimaxApiKey}`, 'content-type':'application/json', accept:'application/json' },
+        body:JSON.stringify({
+          model:minimaxModel, prompt:prompt.slice(0, 1500),
+          aspect_ratio:'1:1', response_format:'base64', n:1,
+        }),
+        signal:AbortSignal.timeout(120000),
+      });
+      if (!response.ok) return {
+        error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable',
+        httpStatus:response.status,
+      };
+      const data = await response.json();
+      if (data?.base_resp?.status_code && data.base_resp.status_code !== 0)
+        return { error:'image_provider_unavailable' };
+      const image = data?.data?.image_base64?.[0];
+      return typeof image === 'string' ? artworkFromBase64(image) : { error:'invalid_image' };
+    }
+
+    if (imageProvider === 'zai') {
+      if (!zaiApiKey) return { error:'image_not_configured' };
+      const response = await request('https://api.z.ai/api/paas/v4/images/generations', {
+        method:'POST',
+        headers:{ authorization:`Bearer ${zaiApiKey}`, 'content-type':'application/json', accept:'application/json' },
+        body:JSON.stringify({
+          model:model.replace(/^zai:/, ''), prompt:prompt.slice(0, 4000), size:'1024x1024',
+        }),
+        signal:AbortSignal.timeout(120000),
+      });
+      if (!response.ok) return {
+        error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable',
+        httpStatus:response.status,
+      };
+      const data = await response.json();
+      const remote = data?.data?.[0]?.url;
+      if (typeof remote !== 'string') return { error:'invalid_image' };
+      const imageUrl = new URL(remote);
+      const allowedHost = ['z.ai', 'bigmodel.cn', 'chatglm.cn']
+        .some(host => imageUrl.hostname === host || imageUrl.hostname.endsWith(`.${host}`));
+      if (imageUrl.protocol !== 'https:' || !allowedHost) return { error:'invalid_image' };
+      const imageResponse = await request(imageUrl.toString(), {
+        signal:AbortSignal.timeout(30000), redirect:'error',
+      });
+      if (!imageResponse.ok) return { error:'image_provider_unavailable', httpStatus:imageResponse.status };
+      return artworkFromBytes(Buffer.from(await imageResponse.arrayBuffer()));
     }
 
     if (!apiToken || !/^[a-f0-9]{32}$/i.test(accountId || '')) return { error:'image_not_configured' };

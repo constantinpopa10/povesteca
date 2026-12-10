@@ -201,6 +201,15 @@ function App() {
   const [t] = useT();
   useEffect(() => { loadRatings(); }, []);
   useEffect(() => {
+    let active = true;
+    fetch('/api/app-settings').then(response => response.ok ? response.json() : null)
+      .then(settings => {
+        if (active && typeof settings?.showActivitiesEarly === 'boolean')
+          set({ showActivitiesEarly:settings.showActivitiesEarly });
+      }).catch(() => {});
+    return () => { active = false; };
+  }, []);
+  useEffect(() => {
     document.documentElement.dataset.theme = s.theme;
     document.documentElement.lang = s.lang;
     runFx(s.theme);

@@ -2,6 +2,13 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.63.0] - 2026-12-10
+
+### Added
+- Choose providers and models separately for text and image generation, including Kimi, MiniMax and GLM text models, plus MiniMax and GLM text-to-image models.
+- Test text models in an unsaved conversation from Admin.
+- Questions and comic buttons appear after the listened-to story finishes; an Admin setting can show them before playback.
+
 ## [1.62.0] - 2026-12-10
 
 ### Added

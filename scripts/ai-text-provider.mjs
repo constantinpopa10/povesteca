@@ -1,11 +1,18 @@
-const NVIDIA_ENDPOINT = 'https://integrate.api.nvidia.com/v1/chat/completions';
+const TEXT_ENDPOINTS = Object.freeze({
+  nvidia:'https://integrate.api.nvidia.com/v1/chat/completions',
+  moonshot:'https://api.moonshot.ai/v1/chat/completions',
+  'minimax-coding-plan':'https://api.minimax.io/v1/chat/completions',
+  zai:'https://api.z.ai/api/paas/v4/chat/completions',
+});
 export const DEFAULT_TEXT_TIMEOUT_SECONDS = 90;
 
 export async function requestTextCompletion({
-  model, apiKey, cloudflareAccountId, cloudflareApiToken, request = fetch, body,
+  provider, model, apiKey, kimiApiKey, minimaxApiKey, zaiApiKey,
+  cloudflareAccountId, cloudflareApiToken, request = fetch, body,
   timeoutSeconds = DEFAULT_TEXT_TIMEOUT_SECONDS,
 }) {
-  if (model.startsWith('@cf/')) {
+  const resolvedProvider = provider || (model.startsWith('@cf/') ? 'cloudflare' : 'nvidia');
+  if (resolvedProvider === 'cloudflare') {
     if (!cloudflareAccountId || !/^[a-f0-9]{32}$/i.test(cloudflareAccountId)
         || !cloudflareApiToken) return { error:'not_configured' };
     const endpoint = `https://api.cloudflare.com/client/v4/accounts/${cloudflareAccountId}/ai/v1/chat/completions`;
@@ -17,10 +24,15 @@ export async function requestTextCompletion({
     });
     return { response };
   }
-  if (!apiKey) return { error:'not_configured' };
-  const response = await request(NVIDIA_ENDPOINT, {
+  const key = resolvedProvider === 'moonshot' ? kimiApiKey
+    : resolvedProvider === 'minimax-coding-plan' ? minimaxApiKey
+      : resolvedProvider === 'zai' ? zaiApiKey : apiKey;
+  const endpoint = TEXT_ENDPOINTS[resolvedProvider];
+  if (!endpoint) return { error:'invalid_text_provider' };
+  if (!key) return { error:'not_configured' };
+  const response = await request(endpoint, {
     method:'POST',
-    headers:{ 'content-type':'application/json', authorization:`Bearer ${apiKey}` },
+    headers:{ 'content-type':'application/json', authorization:`Bearer ${key}` },
     signal:AbortSignal.timeout(timeoutSeconds * 1000),
     body:JSON.stringify({ ...body, model }),
   });

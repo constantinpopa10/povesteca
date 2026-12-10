@@ -495,6 +495,8 @@ export function StoryPage({ id }) {
   const book = storyLinks(story.id);
   const summary = story.summary?.[lang] || story.summary?.ro || story.summary?.en;
   const ready = s.details;
+  const comicAvailable = s.showActivitiesEarly
+    || (s.player.status === 'ended' && versionById.get(s.player.id)?.storyId === story.id);
   return (
     <main id="main" tabindex="-1" class="wrap page">
       <section class="detail-hero">
@@ -507,7 +509,7 @@ export function StoryPage({ id }) {
           <div class="actions">
             {best && <PlayButton v={best} cls="btn primary big" label={t.play} />}
             <FavButton list="favStories" id={story.id} title={story.title} withText />
-            <button type="button" class="btn ghost" onClick={() => setComicOpen(true)}>Benzi desenate</button>
+            {comicAvailable && <button type="button" class="btn ghost" onClick={() => setComicOpen(true)}>Benzi desenate</button>}
             {best && <button type="button" class="btn ghost" onClick={() => setTranscriptOpen(true)}>{t.transcriptButton}</button>}
           </div>
           <dl class="tags">
@@ -614,6 +616,7 @@ export function VersionPage({ id }) {
   const others = (versionsByStory.get(story.id) || []).filter((x) => x.id !== v.id);
   const p = s.player;
   const ready = s.details;
+  const comicAvailable = s.showActivitiesEarly || (s.player.status === 'ended' && s.player.id === v.id);
   return (
     <main id="main" tabindex="-1" class="wrap page">
       <section class="detail-hero">
@@ -627,7 +630,7 @@ export function VersionPage({ id }) {
               ? <><PlayButton v={v} cls="btn primary big" label={t.resume(fmtTime(pos))} /><PlayButton v={v} cls="btn ghost" label={t.fromStart} from="start" /></>
               : <PlayButton v={v} cls="btn primary big" label={t.play} />}
             <FavButton list="favVersions" id={v.id} title={v.title} withText />
-            <button type="button" class="btn ghost" onClick={() => setComicOpen(true)}>Benzi desenate</button>
+            {comicAvailable && <button type="button" class="btn ghost" onClick={() => setComicOpen(true)}>Benzi desenate</button>}
             <button type="button" class="btn ghost" onClick={() => setTranscriptOpen(true)}>{t.transcriptButton}</button>
           </div>
           <Rate id={v.id} />

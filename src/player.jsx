@@ -845,7 +845,7 @@ export function Dock() {
   const [transcriptionNotice, setTranscriptionNotice] = useState('');
   const v = versionById.get(p.id);
   const story = v && storyById.get(v.storyId);
-  const comicEligible = p.status === 'ended' && Boolean(story);
+  const comicEligible = Boolean(story) && (p.status === 'ended' || s.showActivitiesEarly);
   const link = v?.links[p.link];
   const hasVideo = !p.castDevice && link?.type === 'youtube' && p.status !== 'error';
   const mirrorName = link && v.links.length > 1 ? linkLabel(link, sourceById.get(v.sourceId), v.links) : null;
@@ -968,7 +968,7 @@ export function Dock() {
               <button type="button" class="dock-transcription-dismiss" aria-label={t.dismissTranscriptNotice}
                 title={t.dismissTranscriptNotice} onClick={() => setTranscriptionNotice('')}>×</button>
             </small>}
-            {p.status === 'ended' && <button type="button" class="dock-switch cast-button" onClick={() => setQuizOpen(true)}>Întrebări despre poveste</button>}
+            {(p.status === 'ended' || s.showActivitiesEarly) && <button type="button" class="dock-switch cast-button" onClick={() => setQuizOpen(true)}>Întrebări despre poveste</button>}
             {comicEligible && <button type="button" class="btn ghost small cast-button comic-launch" onClick={() => setComicOpen(true)}>Citește povestea în imagini</button>}
             {v.links.length > 1 && p.status !== 'error' && !p.castDevice && (
               <SourcePick v={v} p={p} cls="dock-switch">{`${p.link + 1}/${v.links.length}`}<span class="sw-txt">{` · ${t.switchShort}`}</span></SourcePick>

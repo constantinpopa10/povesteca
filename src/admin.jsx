@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
-import { useT } from './store.js';
-import { IMAGE_MODELS, TEXT_MODELS } from './ai-models.js';
+import { set, useT } from './store.js';
+import {
+  IMAGE_MODELS, IMAGE_PROVIDERS, TEXT_MODELS, TEXT_PROVIDERS,
+} from './ai-models.js';
 
 export function AdminPage() {
   const [t, lang] = useT();
@@ -9,8 +11,14 @@ export function AdminPage() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [failed, setFailed] = useState(false);
-  const [testModel, setTestModel] = useState('');
-  const [prompt, setPrompt] = useState('');
+  const [textTestProvider, setTextTestProvider] = useState('nvidia');
+  const [textTestModel, setTextTestModel] = useState('');
+  const [textPrompt, setTextPrompt] = useState('');
+  const [textChat, setTextChat] = useState([]);
+  const [testingText, setTestingText] = useState(false);
+  const [imageTestProvider, setImageTestProvider] = useState('cloudflare');
+  const [imageTestModel, setImageTestModel] = useState('');
+  const [imagePrompt, setImagePrompt] = useState('');
   const [imageChat, setImageChat] = useState([]);
   const [testingImage, setTestingImage] = useState(false);
 
@@ -20,7 +28,13 @@ export function AdminPage() {
     fetch('/api/admin/ai-settings').then(async response => {
       const body = await response.json().catch(() => ({}));
       if (!response.ok || !body.settings) throw new Error('settings');
-      if (active) setSettings(body.settings);
+      if (active) {
+        setSettings(body.settings);
+        setTextTestProvider(body.settings.textProvider);
+        setTextTestModel(body.settings.textModel);
+        setImageTestProvider(body.settings.imageProvider);
+        setImageTestModel(body.settings.imageModel);
+      }
     }).catch(() => {
       if (active) { setFailed(true); setMessage('load-error'); }
     });
@@ -48,6 +62,7 @@ export function AdminPage() {
       const body = await response.json().catch(() => ({}));
       if (!response.ok || !body.settings) throw new Error('settings');
       setSettings(body.settings);
+      set({ showActivitiesEarly:body.settings.showActivitiesEarly });
       setMessage('saved');
     } catch {
       setFailed(true);
@@ -57,16 +72,17 @@ export function AdminPage() {
 
   async function testImage(event) {
     event.preventDefault();
-    const text = prompt.trim();
-    const model = testModel || settings?.imageModel;
+    const text = imagePrompt.trim();
+    const model = imageTestModel || settings?.imageModel;
+    const provider = imageTestProvider || settings?.imageProvider;
     if (!text || !model || testingImage) return;
-    setPrompt('');
+    setImagePrompt('');
     setTestingImage(true);
-    setImageChat(items => [...items, { prompt:text, model, pending:true }]);
+    setImageChat(items => [...items, { prompt:text, model, provider, pending:true }]);
     try {
       const response = await fetch('/api/admin/test-image', {
         method:'POST', headers:{ 'content-type':'application/json' },
-        body:JSON.stringify({ model, prompt:text }),
+        body:JSON.stringify({ provider, model, prompt:text }),
       });
       const body = await response.json().catch(() => ({}));
       setImageChat(items => items.map((item, index) => index === items.length - 1
@@ -80,15 +96,58 @@ export function AdminPage() {
     } finally { setTestingImage(false); }
   }
 
-  const savedTextName = settings
-    ? settings.textModel.startsWith('@cf/')
-      ? `Cloudflare · ${settings.textModel} · salvat`
-      : `NVIDIA · ${settings.textModel} · salvat`
-    : '';
-  const textModels = settings && models.text.some(model => model.id === settings.textModel)
-    ? models.text : settings ? [{ id:settings.textModel, name:savedTextName }, ...models.text] : models.text;
-  const imageModels = settings && models.image.some(model => model.id === settings.imageModel)
-    ? models.image : settings ? [{ id:settings.imageModel, name:`${settings.imageModel} · salvat` }, ...models.image] : models.image;
+  const availableTextModels = provider => models.text.filter(model => model.provider === provider);
+  const availableImageModels = provider => models.image.filter(model => model.provider === provider);
+  const textModels = availableTextModels(settings?.textProvider);
+  const imageModels = availableImageModels(settings?.imageProvider);
+  const testTextModels = availableTextModels(textTestProvider);
+  const testImageModels = availableImageModels(imageTestProvider);
+  const withSelected = (list, id) => id && !list.some(model => model.id === id)
+    ? [{ id, provider:'', name:`${id} · salvat` }, ...list] : list;
+
+  function chooseTextProvider(provider, test = false) {
+    const first = availableTextModels(provider)[0]?.id || '';
+    if (test) {
+      setTextTestProvider(provider); setTextTestModel(first); setTextChat([]);
+    } else {
+      setSettings({ ...settings, textProvider:provider, textModel:first });
+    }
+  }
+  function chooseImageProvider(provider, test = false) {
+    const first = availableImageModels(provider)[0]?.id || '';
+    if (test) {
+      setImageTestProvider(provider); setImageTestModel(first); setImageChat([]);
+    } else {
+      setSettings({ ...settings, imageProvider:provider, imageModel:first });
+    }
+  }
+
+  async function testText(event) {
+    event.preventDefault();
+    const text = textPrompt.trim();
+    if (!text || testingText || !textTestModel) return;
+    const messages = [...textChat, { role:'user', content:text }].slice(-12);
+    setTextPrompt('');
+    setTextChat(messages);
+    setTestingText(true);
+    try {
+      const response = await fetch('/api/admin/test-text', {
+        method:'POST', headers:{ 'content-type':'application/json' },
+        body:JSON.stringify({ provider:textTestProvider, model:textTestModel, messages }),
+      });
+      const body = await response.json().catch(() => ({}));
+      setTextChat(items => [...items, {
+        role:'assistant',
+        content:response.ok ? body.answer : (lang === 'en'
+          ? `Generation failed: ${body.error || 'provider_unavailable'}${body.providerStatus ? ` (HTTP ${body.providerStatus})` : ''}`
+          : `Generarea a eșuat: ${body.error || 'provider_unavailable'}${body.providerStatus ? ` (HTTP ${body.providerStatus})` : ''}`),
+      }]);
+    } catch {
+      setTextChat(items => [...items, {
+        role:'assistant', content:lang === 'en' ? 'Network error. Try again.' : 'Eroare de rețea. Încearcă din nou.',
+      }]);
+    } finally { setTestingText(false); }
+  }
 
   return (
     <main id="main" tabIndex="-1" class="wrap page admin-page">
@@ -100,20 +159,41 @@ export function AdminPage() {
       {!settings && !failed && <p role="status">{t.adminLoading}</p>}
       {settings && <form class="admin-settings" onSubmit={save}>
         <label>
+          <strong>{t.adminTextProvider}</strong>
+          <select value={settings.textProvider}
+            onChange={event => chooseTextProvider(event.currentTarget.value)}>
+            {TEXT_PROVIDERS.map(provider => <option value={provider.id} key={provider.id}>{provider.name}</option>)}
+          </select>
+        </label>
+        <label>
           <strong>{t.adminTextModel}</strong>
           <select value={settings.textModel}
             onChange={event => setSettings({ ...settings, textModel:event.currentTarget.value })}>
-            {textModels.map(model => <option value={model.id} key={model.id}>{model.name}</option>)}
+            {withSelected(textModels, settings.textModel).map(model =>
+              <option value={model.id} key={model.id}>{model.name}</option>)}
+          </select>
+        </label>
+        <label>
+          <strong>{t.adminImageProvider}</strong>
+          <select value={settings.imageProvider}
+            onChange={event => chooseImageProvider(event.currentTarget.value)}>
+            {IMAGE_PROVIDERS.map(provider => <option value={provider.id} key={provider.id}>{provider.name}</option>)}
           </select>
         </label>
         <label>
           <strong>{t.adminImageModel}</strong>
           <select value={settings.imageModel}
             onChange={event => setSettings({ ...settings, imageModel:event.currentTarget.value })}>
-            {imageModels.map(model => <option value={model.id} key={model.id}>{model.name}</option>)}
+            {withSelected(imageModels, settings.imageModel).map(model =>
+              <option value={model.id} key={model.id}>{model.name}</option>)}
           </select>
         </label>
         <p class="muted">{t.adminModelHint}</p>
+        <label class="admin-checkbox">
+          <input type="checkbox" checked={settings.showActivitiesEarly}
+            onChange={event => setSettings({ ...settings, showActivitiesEarly:event.currentTarget.checked })} />
+          <span><strong>{t.adminActivitiesEarly}</strong><small>{t.adminActivitiesEarlyHint}</small></span>
+        </label>
         <label>
           <strong>{t.adminComicRetries}</strong>
           <select value={settings.comicRetries}
@@ -149,22 +229,66 @@ export function AdminPage() {
           {message === 'saved' ? t.adminSaved : message === 'load-error' ? t.adminLoadError : t.adminSaveError}
         </p>}
       </form>}
+      {settings && <section class="admin-image-chat admin-text-chat" aria-labelledby="admin-text-chat-title">
+        <h2 id="admin-text-chat-title">{t.adminTextTestTitle}</h2>
+        <p class="muted">{t.adminTestWarning}</p>
+        <label>
+          <strong>{t.adminTextProvider}</strong>
+          <select value={textTestProvider} onChange={event => chooseTextProvider(event.currentTarget.value, true)}>
+            {TEXT_PROVIDERS.map(provider => <option value={provider.id} key={provider.id}>{provider.name}</option>)}
+          </select>
+        </label>
+        <label>
+          <strong>{t.adminTextModel}</strong>
+          <select value={textTestModel} onChange={event => {
+            setTextTestModel(event.currentTarget.value); setTextChat([]);
+          }}>
+            {withSelected(testTextModels, textTestModel).map(model =>
+              <option value={model.id} key={model.id}>{model.name}</option>)}
+          </select>
+        </label>
+        <div class="admin-text-chat-log" aria-live="polite">
+          {textChat.map((item, index) => <article class={`admin-text-chat-message ${item.role}`} key={index}>
+            <strong>{item.role === 'user' ? t.adminYou : t.adminModelReply}</strong>
+            <p>{item.content}</p>
+          </article>)}
+          {testingText && <p role="status">{t.adminTextWaiting}</p>}
+        </div>
+        <form class="admin-image-chat-form" onSubmit={testText}>
+          <label>
+            <strong>{t.adminTextPrompt}</strong>
+            <textarea value={textPrompt} maxLength={2000} rows={3}
+              placeholder={t.adminTextPlaceholder}
+              onInput={event => setTextPrompt(event.currentTarget.value)} />
+          </label>
+          <button type="submit" class="btn primary" disabled={testingText || !textPrompt.trim()}>
+            {testingText ? t.adminTextWaiting : t.adminTextSend}
+          </button>
+        </form>
+      </section>}
       {settings && <section class="admin-image-chat" aria-labelledby="admin-image-chat-title">
         <h2 id="admin-image-chat-title">{lang === 'en' ? 'Test image models' : 'Testează modelele de imagini'}</h2>
         <p class="muted">{lang === 'en'
           ? 'Each test makes a real provider request and may use paid credits. Prompts and test images are not saved.'
           : 'Fiecare test trimite o cerere reală la provider și poate consuma credit. Prompturile și imaginile de test nu se salvează.'}</p>
         <label>
-          <strong>{lang === 'en' ? 'Image model' : t.adminImageModel}</strong>
-          <select value={testModel || settings.imageModel}
-            onChange={event => setTestModel(event.currentTarget.value)}>
-            {imageModels.map(model => <option value={model.id} key={model.id}>{model.name}</option>)}
+          <strong>{t.adminImageProvider}</strong>
+          <select value={imageTestProvider} onChange={event => chooseImageProvider(event.currentTarget.value, true)}>
+            {IMAGE_PROVIDERS.map(provider => <option value={provider.id} key={provider.id}>{provider.name}</option>)}
+          </select>
+        </label>
+        <label>
+          <strong>{t.adminImageModel}</strong>
+          <select value={imageTestModel}
+            onChange={event => setImageTestModel(event.currentTarget.value)}>
+            {withSelected(testImageModels, imageTestModel).map(model =>
+              <option value={model.id} key={model.id}>{model.name}</option>)}
           </select>
         </label>
         <div class="admin-image-chat-log" aria-live="polite">
           {imageChat.map((item, index) => <article class="admin-image-chat-message" key={index}>
             <p><strong>{lang === 'en' ? 'Prompt' : 'Prompt'}:</strong> {item.prompt}</p>
-            <small>{imageModels.find(model => model.id === item.model)?.name || item.model}</small>
+            <small>{IMAGE_PROVIDERS.find(provider => provider.id === item.provider)?.name} · {item.model}</small>
             {item.pending && <p role="status">{lang === 'en' ? 'Generating…' : 'Se generează…'}</p>}
             {item.artwork && <img src={item.artwork} alt={lang === 'en' ? 'Generated test image' : 'Imagine generată pentru test'} />}
             {item.error && <p role="alert">
@@ -176,11 +300,11 @@ export function AdminPage() {
         <form class="admin-image-chat-form" onSubmit={testImage}>
           <label>
             <strong>{lang === 'en' ? 'Your prompt' : 'Promptul tău'}</strong>
-            <textarea value={prompt} maxLength={2000} rows={3}
+              <textarea value={imagePrompt} maxLength={2000} rows={3}
               placeholder={lang === 'en' ? 'Describe the image to generate…' : 'Descrie imaginea pe care vrei s-o generezi…'}
-              onInput={event => setPrompt(event.currentTarget.value)} />
+              onInput={event => setImagePrompt(event.currentTarget.value)} />
           </label>
-          <button type="submit" class="btn primary" disabled={testingImage || !prompt.trim()}>
+          <button type="submit" class="btn primary" disabled={testingImage || !imagePrompt.trim()}>
             {testingImage ? (lang === 'en' ? 'Generating…' : 'Se generează…')
               : (lang === 'en' ? 'Test image' : 'Testează imaginea')}
           </button>

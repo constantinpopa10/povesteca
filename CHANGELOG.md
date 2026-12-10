@@ -2,6 +2,13 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.63.0] - 2026-12-10
+
+### Added
+- Poți alege separat providerul și modelul pentru text și pentru generarea imaginilor; sunt disponibile modele Kimi, MiniMax și GLM, precum și modele text-to-image MiniMax și GLM.
+- În Administrare poți testa conversațional modelele text; conversațiile de test nu se salvează.
+- Butoanele pentru întrebări și benzi desenate apar după terminarea poveștii ascultate. O setare în Administrare le poate afișa și înainte de redare.
+
 ## [1.62.0] - 2026-12-10
 
 ### Added

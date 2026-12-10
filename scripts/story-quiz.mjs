@@ -17,11 +17,17 @@ export function validateQuiz(value) {
   return { questions, openQuestion:value.openQuestion.trim() };
 }
 export async function generateQuiz({
-  story, version, transcript, apiKey, cloudflareAccountId, cloudflareApiToken,
+  story, version, transcript, provider, apiKey, kimiApiKey, minimaxApiKey,
+  zaiApiKey, cloudflareAccountId, cloudflareApiToken,
   request = fetch, model = QUIZ_MODEL, timeoutSeconds, systemPrompt = DEFAULT_QUIZ_PROMPT,
 }) {
   if (!clean(transcript, 100000) || transcript.trim().length < 40) return { error:'insufficient_context' };
-  if (model.startsWith('@cf/') ? (!cloudflareAccountId || !cloudflareApiToken) : !apiKey)
+  provider ||= model.startsWith('@cf/') ? 'cloudflare' : 'nvidia';
+  const configured = provider === 'cloudflare' ? Boolean(cloudflareAccountId && cloudflareApiToken)
+    : provider === 'moonshot' ? Boolean(kimiApiKey)
+      : provider === 'minimax-coding-plan' ? Boolean(minimaxApiKey)
+        : provider === 'zai' ? Boolean(zaiApiKey) : Boolean(apiKey);
+  if (!configured)
     return { error:'not_configured' };
   const input = {
     title:story.title, author:story.author, transcript:transcript.trim(),
@@ -37,18 +43,19 @@ export async function generateQuiz({
     let providerRequest;
     try {
       providerRequest = await requestTextCompletion({
-        model, apiKey, cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds,
-        body:{
-          stream:false, temperature:0.1, max_tokens:1000,
-          ...(model.startsWith('@cf/') ? {} : { chat_template_kwargs:{ enable_thinking:false } }),
-          response_format:{ type:'json_object' }, messages,
+          provider, model, apiKey, kimiApiKey, minimaxApiKey, zaiApiKey,
+          cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds,
+          body:{
+            stream:false, temperature:0.1, max_tokens:1000,
+            ...(provider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:false } } : {}),
+            response_format:{ type:'json_object' }, messages,
         },
       });
     } catch (error) {
       return {
         error:['TimeoutError', 'AbortError'].includes(error.name) ? 'request_timeout' : 'provider_unavailable',
         diagnostic:{
-          stage:'quiz_generation', provider:model.startsWith('@cf/') ? 'Cloudflare' : 'NVIDIA',
+          stage:'quiz_generation', provider,
           model, timeoutSeconds, exception:error.name,
         },
       };

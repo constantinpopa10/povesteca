@@ -11,6 +11,7 @@ export const state = {
   ...DEFAULTS, ...saved,
   // not persisted
   ratings: {}, ratingsOk: null,
+  showActivitiesEarly:false,
   castAvailable: false,
   castDevices: [],
   news: false, // the "What's new" dialog is open, from the footer or the About page

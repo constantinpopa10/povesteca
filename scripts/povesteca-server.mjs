@@ -11,6 +11,7 @@ import { transcribeRecording } from './story-transcription.mjs';
 import { getYouTubeTranscript } from './youtube-captions.mjs';
 import { DEFAULT_AI_SETTINGS, loadAISettings, saveAISettings, validateAISettings } from './ai-settings.mjs';
 import { fetchAIModelCatalog } from './ai-model-catalog.mjs';
+import { requestTextCompletion } from './ai-text-provider.mjs';
 import { IMAGE_MODELS } from '../src/ai-models.js';
 
 const HOME = process.env.HOME || '/data/data/com.termux/files/home';
@@ -39,7 +40,7 @@ let aiModelCatalogUntil = 0;
 const quizPending = new Map(), quizRates = new Map();
 const transcriptionPending = new Map(), transcriptionRates = new Map();
 const comicPending = new Map(), comicRates = new Map();
-const imageTestRates = new Map();
+const imageTestRates = new Map(), textTestRates = new Map();
 let castSessions = {};
 let castDeviceCache = new Map();
 let castDeviceCacheAt = 0;
@@ -175,16 +176,22 @@ function ipKey(req) {
   const raw = req.socket.remoteAddress || 'unknown';
   return createHash('sha256').update(state.salt + ':' + raw).digest('hex');
 }
-function textModelConfigured(model) {
-  if (model.startsWith('@cf/'))
+function textModelConfigured(provider) {
+  if (provider === 'cloudflare')
     return Boolean(process.env.CLOUDFLARE_API_TOKEN && /^[a-f0-9]{32}$/i.test(process.env.CLOUDFLARE_ACCOUNT_ID || ''));
+  if (provider === 'moonshot') return Boolean(process.env.MOONSHOT_API_KEY);
+  if (provider === 'minimax-coding-plan') return Boolean(process.env.MINIMAX_API_KEY);
+  if (provider === 'zai') return Boolean(process.env.ZAI_API_KEY);
   return Boolean(process.env.NVIDIA_API_KEY);
 }
-function providerForModel(model) {
-  if (model?.startsWith('edenai:')) return 'EdenAI';
-  if (model?.startsWith('pollinations:')) return 'PollinationsAI';
-  if (model?.startsWith('@cf/')) return 'Cloudflare';
-  return 'NVIDIA';
+function providerForModel(model, provider) {
+  if (provider) return provider;
+  if (model?.startsWith('edenai:')) return 'edenai';
+  if (model?.startsWith('pollinations:')) return 'pollinations';
+  if (model?.startsWith('minimax:')) return 'minimax';
+  if (model?.startsWith('zai:')) return 'zai';
+  if (model?.startsWith('@cf/')) return 'cloudflare';
+  return 'nvidia';
 }
 function comicView(comic) {
   if (!comic || !comic.error || comic.diagnostic) return comic;
@@ -195,7 +202,7 @@ function comicView(comic) {
     ...comic,
     diagnostic:{
       stage:imageStage ? 'image_generation' : 'text_generation',
-      provider:providerForModel(model), model, error:comic.error,
+      provider:providerForModel(model, imageStage ? comic.imageProvider : comic.textProvider), model, error:comic.error,
       phase:comic.phase, attempt:comic.attempt, totalAttempts:comic.totalAttempts,
       reason:'Detailed logs were not recorded for this older job.',
     },
@@ -266,6 +273,9 @@ async function getAIModelCatalog() {
     aiModelCatalog = await fetchAIModelCatalog({
       accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
       cloudflareToken:process.env.CLOUDFLARE_API_TOKEN,
+      kimiApiKey:process.env.MOONSHOT_API_KEY,
+      minimaxApiKey:process.env.MINIMAX_API_KEY,
+      zaiApiKey:process.env.ZAI_API_KEY,
     });
     aiModelCatalogUntil = Date.now() + 60 * 60 * 1000;
   }
@@ -305,7 +315,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.62.0' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.63.0' });
   if (url.pathname === '/api/admin/ai-settings') {
     if (req.method === 'GET') return send(res, 200, { settings:aiSettings });
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
@@ -325,8 +335,66 @@ async function api(req, res, url) {
       return send(res, 500, { error:'settings_unavailable' });
     }
   }
+  if (url.pathname === '/api/app-settings' && req.method === 'GET') {
+    return send(res, 200, { showActivitiesEarly:aiSettings.showActivitiesEarly });
+  }
   if (url.pathname === '/api/admin/ai-models' && req.method === 'GET') {
     return send(res, 200, { models:await getAIModelCatalog() });
+  }
+  if (url.pathname === '/api/admin/test-text') {
+    if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'POST' });
+    const origin = req.headers.origin;
+    if ((origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`)
+        || !/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || ''))
+      return send(res, 403, { error:'origin' });
+    let body;
+    try { body = await requestBody(req); } catch { return send(res, 400, { error:'bad' }); }
+    if (typeof body?.provider !== 'string' || typeof body?.model !== 'string'
+        || !Array.isArray(body.messages) || !body.messages.length || body.messages.length > 12
+        || !body.messages.every(message => message && ['user','assistant'].includes(message.role)
+          && typeof message.content === 'string' && message.content.trim().length > 0
+          && message.content.length <= 2000)
+        || body.messages.at(-1)?.role !== 'user')
+      return send(res, 422, { error:'invalid_text_test' });
+    const catalog = await getAIModelCatalog();
+    if (!catalog.text.some(item => item.provider === body.provider && item.id === body.model))
+      return send(res, 422, { error:'invalid_text_model' });
+    if (!textModelConfigured(body.provider)) return send(res, 503, { error:'text_not_configured' });
+    const who = ipKey(req), now = Date.now();
+    const recent = (textTestRates.get(who) || []).filter(t => t > now - 60 * 60 * 1000);
+    if (recent.length >= 30) return send(res, 429, { error:'text_rate_limit' });
+    recent.push(now);
+    textTestRates.set(who, recent);
+    try {
+      const providerRequest = await requestTextCompletion({
+        provider:body.provider, model:body.model,
+        apiKey:process.env.NVIDIA_API_KEY, kimiApiKey:process.env.MOONSHOT_API_KEY,
+        minimaxApiKey:process.env.MINIMAX_API_KEY, zaiApiKey:process.env.ZAI_API_KEY,
+        cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
+        cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
+        timeoutSeconds:aiSettings.textTimeoutSeconds,
+        body:{
+          stream:false, max_tokens:2000,
+          messages:[{ role:'system', content:'You are a helpful assistant. Reply to the user in the language they use.' },
+            ...body.messages],
+        },
+      });
+      if (providerRequest.error) return send(res, 503, { error:providerRequest.error });
+      const response = providerRequest.response;
+      if (!response.ok) return send(res, 502, {
+        error:'text_provider_unavailable', providerStatus:response.status,
+      });
+      const data = await response.json();
+      const answer = data?.choices?.[0]?.message?.content;
+      if (typeof answer !== 'string' || !answer.trim())
+        return send(res, 502, { error:'invalid_text_response' });
+      return send(res, 200, { answer:answer.slice(0, 12000) });
+    } catch (error) {
+      console.error('Text model test failed:', error.name);
+      return send(res, 502, {
+        error:error.name === 'TimeoutError' || error.name === 'AbortError' ? 'request_timeout' : 'text_provider_unavailable',
+      });
+    }
   }
   if (url.pathname === '/api/admin/test-image') {
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'POST' });
@@ -340,8 +408,10 @@ async function api(req, res, url) {
         || body.prompt.trim().length < 3 || body.prompt.length > 2000)
       return send(res, 422, { error:'invalid_prompt' });
     const catalog = await getAIModelCatalog();
-    const listedModel = catalog.image.some(item => item.id === body.model)
-      || IMAGE_MODELS.some(item => item.id === body.model);
+    const provider = typeof body.provider === 'string' ? body.provider
+      : IMAGE_MODELS.find(item => item.id === body.model)?.provider;
+    const selectedModel = catalog.image.some(item => item.id === body.model && item.provider === provider);
+    const listedModel = selectedModel;
     if (!listedModel) return send(res, 422, { error:'invalid_image_model' });
     const who = ipKey(req), now = Date.now();
     const recent = (imageTestRates.get(who) || []).filter(t => t > now - 60 * 60 * 1000);
@@ -350,9 +420,10 @@ async function api(req, res, url) {
     imageTestRates.set(who, recent);
     const result = await generateComicImage({
       story:{ title:'Image model test' }, panel:{ scene:body.prompt.trim() }, prompt:body.prompt.trim(),
-      model:body.model, accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
+      model:body.model, provider, accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
       apiToken:process.env.CLOUDFLARE_API_TOKEN, edenApiKey:process.env.EDEN_AI,
-      pollinationsApiKey:process.env.POLLINATIONS_AI,
+      pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
+      zaiApiKey:process.env.ZAI_IMAGE_API_KEY,
     });
     if (!result.artwork) {
       const status = result.error === 'image_not_configured' ? 503
@@ -418,6 +489,7 @@ async function api(req, res, url) {
       const currentPromptHash = createHash('sha256').update(aiSettings.quizPrompt).digest('hex');
       const saved = Object.values(quizzes)
         .filter(item => item.versionId === version.id && item.model === aiSettings.textModel
+          && (item.provider || 'nvidia') === aiSettings.textProvider
           && (item.promptHash === currentPromptHash
             || (!item.promptHash && aiSettings.quizPrompt === DEFAULT_QUIZ_PROMPT)))
         .sort((a, b) => b.updatedAt - a.updatedAt)[0];
@@ -445,14 +517,16 @@ async function api(req, res, url) {
       return send(res, 500, { error:'transcript_storage_unavailable' });
     }
     const promptHash = createHash('sha256').update(aiSettings.quizPrompt).digest('hex');
-    const cacheKey = version.id + ':' + aiSettings.textModel + ':' + promptHash + ':'
+    const textCacheId = aiSettings.textProvider === 'nvidia' ? aiSettings.textModel
+      : aiSettings.textProvider + '@' + aiSettings.textModel;
+    const cacheKey = version.id + ':' + textCacheId + ':' + promptHash + ':'
       + createHash('sha256').update(body.transcript).digest('hex');
     if (quizzes[cacheKey]?.quiz) return send(res, 200, { quiz:quizzes[cacheKey].quiz });
     const legacyCacheKey = version.id + ':' + aiSettings.textModel + ':'
       + createHash('sha256').update(body.transcript).digest('hex');
     if (aiSettings.quizPrompt === DEFAULT_QUIZ_PROMPT && quizzes[legacyCacheKey]?.quiz)
       return send(res, 200, { quiz:quizzes[legacyCacheKey].quiz });
-    if (!textModelConfigured(aiSettings.textModel)) return send(res, 503, { error:'not_configured' });
+    if (!textModelConfigured(aiSettings.textProvider)) return send(res, 503, { error:'not_configured' });
     try {
       let pending = quizPending.get(cacheKey);
       if (!pending) {
@@ -461,7 +535,9 @@ async function api(req, res, url) {
         if (recent.length >= 10) return send(res, 429, { error:'rate_limit' });
         recent.push(now); quizRates.set(who, recent);
         pending = generateQuiz({
-          story, version, transcript:body.transcript, apiKey:process.env.NVIDIA_API_KEY,
+          story, version, transcript:body.transcript, provider:aiSettings.textProvider,
+          apiKey:process.env.NVIDIA_API_KEY, kimiApiKey:process.env.MOONSHOT_API_KEY,
+          minimaxApiKey:process.env.MINIMAX_API_KEY, zaiApiKey:process.env.ZAI_API_KEY,
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN, model:aiSettings.textModel,
           timeoutSeconds:aiSettings.textTimeoutSeconds, systemPrompt:aiSettings.quizPrompt,
@@ -472,10 +548,11 @@ async function api(req, res, url) {
       const result = await pending;
       if (!result.quiz) return send(res, result.error === 'insufficient_context' ? 422 : 502, result);
       for (const [key, item] of Object.entries(quizzes)) {
-        if (item.versionId === version.id && item.model === aiSettings.textModel) delete quizzes[key];
+        if (item.versionId === version.id && item.model === aiSettings.textModel
+            && (item.provider || 'nvidia') === aiSettings.textProvider) delete quizzes[key];
       }
       quizzes[cacheKey] = {
-        versionId:version.id, model:aiSettings.textModel, promptHash,
+        versionId:version.id, provider:aiSettings.textProvider, model:aiSettings.textModel, promptHash,
         quiz:result.quiz, updatedAt:Date.now(),
       };
       await persistQuizzes();
@@ -555,7 +632,9 @@ async function api(req, res, url) {
       };
       comic.sourceVersionId ||= version.id;
       comic.textModel = jobSettings.textModel;
+      comic.textProvider = jobSettings.textProvider;
       comic.imageModel = jobSettings.imageModel;
+      comic.imageProvider = jobSettings.imageProvider;
       if (regenerate) comic.logs = [];
       comic.diagnostic = null;
       comic.status = 'generating'; comic.error = null;
@@ -563,7 +642,9 @@ async function api(req, res, url) {
       await persistComics();
       if (regenerate || !comic.pages.length) {
         const result = await generateComic({
-          story, transcript:body.transcript, apiKey:process.env.NVIDIA_API_KEY,
+          story, transcript:body.transcript, provider:jobSettings.textProvider,
+          apiKey:process.env.NVIDIA_API_KEY, kimiApiKey:process.env.MOONSHOT_API_KEY,
+          minimaxApiKey:process.env.MINIMAX_API_KEY, zaiApiKey:process.env.ZAI_API_KEY,
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
           model:jobSettings.textModel, retries:jobSettings.comicRetries,
@@ -573,7 +654,7 @@ async function api(req, res, url) {
             comic.attempt = progress.attempt;
             comic.totalAttempts = progress.totalAttempts;
             appendComicLog(comic, {
-              stage:'text_generation', provider:providerForModel(jobSettings.textModel),
+              stage:'text_generation', provider:providerForModel(jobSettings.textModel, jobSettings.textProvider),
               model:jobSettings.textModel, phase:progress.phase,
               attempt:progress.attempt, totalAttempts:progress.totalAttempts,
             });
@@ -585,7 +666,7 @@ async function api(req, res, url) {
           comic.status = hadCompleteComic ? 'complete' : 'failed';
           comic.error = result.error; comic.updatedAt = Date.now();
           comic.diagnostic = result.diagnostic || {
-            stage:'text_generation', provider:providerForModel(jobSettings.textModel),
+            stage:'text_generation', provider:providerForModel(jobSettings.textModel, jobSettings.textProvider),
             model:jobSettings.textModel, error:result.error,
             phase:comic.phase, attempt:comic.attempt, totalAttempts:comic.totalAttempts,
           };
@@ -604,9 +685,10 @@ async function api(req, res, url) {
           const panel = page.panels[panelIndex];
           if (!panel.artwork) {
             const result = await generateComicImage({
-              story, panel, accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
+              story, panel, provider:jobSettings.imageProvider, accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
               apiToken:process.env.CLOUDFLARE_API_TOKEN, edenApiKey:process.env.EDEN_AI,
-              pollinationsApiKey:process.env.POLLINATIONS_AI, model:jobSettings.imageModel,
+              pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
+              zaiApiKey:process.env.ZAI_IMAGE_API_KEY, model:jobSettings.imageModel,
             });
             if (result.artwork) {
               panel.artwork = result.artwork;
@@ -616,7 +698,7 @@ async function api(req, res, url) {
             }
             comic.status = 'failed'; comic.error = result.error; comic.updatedAt = Date.now();
             comic.diagnostic = {
-              stage:'image_generation', provider:providerForModel(jobSettings.imageModel),
+              stage:'image_generation', provider:providerForModel(jobSettings.imageModel, jobSettings.imageProvider),
               model:jobSettings.imageModel, error:result.error,
               ...(result.httpStatus ? { httpStatus:result.httpStatus } : {}),
             };
@@ -635,7 +717,8 @@ async function api(req, res, url) {
         comic.status = 'failed'; comic.error = 'provider_unavailable'; comic.updatedAt = Date.now();
         comic.diagnostic = {
           stage:comic.phase === 'illustrating' ? 'image_generation' : 'text_generation',
-          provider:providerForModel(comic.phase === 'illustrating' ? comic.imageModel : comic.textModel),
+          provider:providerForModel(comic.phase === 'illustrating' ? comic.imageModel : comic.textModel,
+            comic.phase === 'illustrating' ? comic.imageProvider : comic.textProvider),
           model:comic.phase === 'illustrating' ? comic.imageModel : comic.textModel,
           error:'provider_unavailable', exception:e.name,
           message:String(e.message || '').replace(/Bearer\s+\S+/gi, 'Bearer [redacted]').slice(0, 240),

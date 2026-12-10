@@ -1,5 +1,21 @@
 // Fallback options shown if a provider's model catalog is temporarily unavailable.
 // The admin endpoint refreshes these lists from the providers' own catalogs.
+export const TEXT_PROVIDERS = Object.freeze([
+  { id:'nvidia', name:'NVIDIA' },
+  { id:'cloudflare', name:'Cloudflare Workers AI' },
+  { id:'moonshot', name:'Moonshot AI (Kimi)' },
+  { id:'minimax-coding-plan', name:'MiniMax Token Plan' },
+  { id:'zai', name:'Z.AI API' },
+]);
+
+export const IMAGE_PROVIDERS = Object.freeze([
+  { id:'cloudflare', name:'Cloudflare Workers AI' },
+  { id:'edenai', name:'EdenAI' },
+  { id:'pollinations', name:'Pollinations AI' },
+  { id:'minimax', name:'MiniMax' },
+  { id:'zai', name:'Z.AI' },
+]);
+
 export const TEXT_MODELS = Object.freeze([
   'bigcode/starcoder2-15b',
   'google/gemma-3-12b-it',
@@ -20,15 +36,37 @@ export const TEXT_MODELS = Object.freeze([
   'thinkingmachines/inkling-2-mini',
   'thinkingmachines/inkling-2-small',
   'z-ai/glm-5.3-flash',
-].map(id => ({ id, name:`NVIDIA · ${id}` })));
+].map(id => ({ id, provider:'nvidia', name:id })));
+export const CLOUDFLARE_TEXT_MODELS = Object.freeze([
+  '@cf/meta/llama-3.1-8b-instruct',
+  '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+  '@cf/qwen/qwen2.5-coder-32b-instruct',
+].map(id => ({ id, provider:'cloudflare', name:id })));
 
 export const IMAGE_MODELS = Object.freeze([
-  { id:'@cf/black-forest-labs/flux-1-schnell', name:'Cloudflare · FLUX.1 Schnell' },
-  { id:'@cf/black-forest-labs/flux-2-dev', name:'Cloudflare · FLUX.2 Dev' },
-  { id:'@cf/black-forest-labs/flux-2-klein-4b', name:'Cloudflare · FLUX.2 Klein 4B' },
-  { id:'@cf/black-forest-labs/flux-2-klein-9b', name:'Cloudflare · FLUX.2 Klein 9B' },
-  { id:'@cf/leonardo/lucid-origin', name:'Cloudflare · Leonardo Lucid Origin' },
-  { id:'@cf/leonardo/phoenix-1.0', name:'Cloudflare · Leonardo Phoenix 1.0' },
-  { id:'edenai:image/generation/stabilityai/sd3.5-large', name:'EdenAI · Stability AI SD 3.5 Large' },
-  { id:'pollinations:black-forest-labs/flux.1-schnell', name:'Pollinations AI · FLUX.1 Schnell' },
+  { id:'@cf/black-forest-labs/flux-1-schnell', provider:'cloudflare', name:'FLUX.1 Schnell' },
+  { id:'@cf/black-forest-labs/flux-2-dev', provider:'cloudflare', name:'FLUX.2 Dev' },
+  { id:'@cf/black-forest-labs/flux-2-klein-4b', provider:'cloudflare', name:'FLUX.2 Klein 4B' },
+  { id:'@cf/black-forest-labs/flux-2-klein-9b', provider:'cloudflare', name:'FLUX.2 Klein 9B' },
+  { id:'@cf/leonardo/lucid-origin', provider:'cloudflare', name:'Leonardo Lucid Origin' },
+  { id:'@cf/leonardo/phoenix-1.0', provider:'cloudflare', name:'Leonardo Phoenix 1.0' },
+  { id:'edenai:image/generation/stabilityai/sd3.5-large', provider:'edenai', name:'Stability AI SD 3.5 Large' },
+  { id:'pollinations:black-forest-labs/flux.1-schnell', provider:'pollinations', name:'FLUX.1 Schnell' },
+  { id:'minimax:MiniMax-H3-Image', provider:'minimax', name:'H3 Image' },
+  { id:'minimax:MiniMax-H3-Image-Highspeed', provider:'minimax', name:'H3 Image Highspeed' },
+  { id:'minimax:image-01', provider:'minimax', name:'Image-01 (legacy)' },
+  { id:'zai:glm-image', provider:'zai', name:'GLM-Image' },
+  { id:'zai:cogView-4-250304', provider:'zai', name:'CogView-4' },
 ]);
+
+export const KIMI_TEXT_MODELS = Object.freeze([
+  { id:'kimi-k2.5', provider:'moonshot', name:'Kimi K2.5' },
+  { id:'kimi-k2-turbo-preview', provider:'moonshot', name:'Kimi K2 Turbo' },
+]);
+export const MINIMAX_TEXT_MODELS = Object.freeze([
+  'MiniMax-M3', 'MiniMax-M3.1-Flash', 'MiniMax-M4',
+].map(id => ({ id, provider:'minimax-coding-plan', name:id })));
+export const ZAI_TEXT_MODELS = Object.freeze([
+  'glm-4.7', 'glm-5-turbo', 'glm-5.2', 'glm-5.2-highspeed',
+  'glm-5.3', 'glm-5.3-highspeed', 'glm-5.3-flash', 'glm-5.4',
+].map(id => ({ id, provider:'zai', name:id })));

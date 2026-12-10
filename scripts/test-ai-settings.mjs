@@ -13,7 +13,10 @@ try {
   assert.deepEqual(await loadAISettings(file), DEFAULT_AI_SETTINGS);
   const updated = {
     textModel:TEXT_MODELS[1].id,
+    textProvider:TEXT_MODELS[1].provider,
     imageModel:IMAGE_MODELS[1].id,
+    imageProvider:IMAGE_MODELS[1].provider,
+    showActivitiesEarly:false,
     comicRetries:4,
     textTimeoutSeconds:180,
     quizPrompt:'Custom question instructions',
@@ -23,22 +26,24 @@ try {
   assert.deepEqual(await saveAISettings(file, updated), updated);
   assert.deepEqual(await loadAISettings(file), updated);
   assert.deepEqual(Object.keys(JSON.parse(JSON.stringify(updated))).sort(), [
-    'comicPrompt', 'comicRetries', 'imageModel', 'quizPrompt', 'textModel',
+    'comicPrompt', 'comicRetries', 'imageModel', 'imageProvider', 'quizPrompt', 'showActivitiesEarly', 'textModel', 'textProvider',
     'textTimeoutSeconds',
   ]);
   assert.equal(validateAISettings({ ...updated, comicRetries:6 }), null);
+  assert.equal(validateAISettings({ ...updated, textModel:17 }), null);
   assert.equal(validateAISettings({ ...updated, textTimeoutSeconds:301 }), null);
   assert.equal(validateAISettings({ ...updated, quizPrompt:' ' }), null);
   assert.equal(validateAISettings({ ...updated, comicPrompt:'x'.repeat(8001) }), null);
+  assert.equal(validateAISettings({ ...updated, showActivitiesEarly:'yes' }), null);
   assert.equal(validateAISettings({
     textModel:TEXT_MODELS[1].id, imageModel:IMAGE_MODELS[1].id, comicRetries:4,
   }).quizPrompt, DEFAULT_AI_SETTINGS.quizPrompt, 'old settings migrate to default prompts');
   assert.equal(validateAISettings({ ...updated, imageModel:'@cf/../../external/model' }), null);
-  assert.ok(validateAISettings({ ...updated, imageModel:'edenai:image/generation/stabilityai/sd3.5-large' }));
-  assert.ok(validateAISettings({ ...updated, imageModel:'pollinations:black-forest-labs/flux.1-schnell' }));
-  assert.ok(validateAISettings({ ...updated, imageModel:'pollinations:community/sharktide/flux-2-pro:azure' }));
+  assert.ok(validateAISettings({ ...updated, imageProvider:'edenai', imageModel:'edenai:image/generation/stabilityai/sd3.5-large' }));
+  assert.ok(validateAISettings({ ...updated, imageProvider:'pollinations', imageModel:'pollinations:black-forest-labs/flux.1-schnell' }));
+  assert.ok(validateAISettings({ ...updated, imageProvider:'pollinations', imageModel:'pollinations:community/sharktide/flux-2-pro:azure' }));
   assert.equal(validateAISettings({ ...updated, imageModel:'pollinations:../../external' }), null);
-  assert.ok(validateAISettings({ ...updated, textModel:'@cf/meta/llama-3.1-8b-instruct' }));
+  assert.ok(validateAISettings({ ...updated, textProvider:'cloudflare', textModel:'@cf/meta/llama-3.1-8b-instruct' }));
   assert.equal(validateAISettings({ ...updated, textModel:'@cf/../../external' }), null);
   assert.equal(validateAISettings({ ...updated, textModel:'nvidia/../../external' }), null);
   console.log('AI settings: defaults, validation and persistent updates passed.');

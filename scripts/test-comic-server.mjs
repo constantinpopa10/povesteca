@@ -57,17 +57,22 @@ try {
   }
   assert.ok(ready, 'Isolated server did not start: ' + stderr);
   const health = await fetch(base + '/api/health');
-  assert.deepEqual(await health.json(), { ok:true, version:'1.62.0' });
+  assert.deepEqual(await health.json(), { ok:true, version:'1.63.0' });
   const defaultSettingsResponse = await fetch(base + '/api/admin/ai-settings');
   assert.equal(defaultSettingsResponse.status, 200);
   assert.deepEqual((await defaultSettingsResponse.json()).settings, {
     textModel:'nvidia/nemotron-3.5-bolt-e4b',
+    textProvider:'nvidia',
     imageModel:'@cf/black-forest-labs/flux-1-schnell',
+    imageProvider:'cloudflare',
+    showActivitiesEarly:false,
     comicRetries:3,
     textTimeoutSeconds:90,
     quizPrompt:DEFAULT_AI_SETTINGS.quizPrompt,
     comicPrompt:DEFAULT_AI_SETTINGS.comicPrompt,
   });
+  const publicSettings = await fetch(base + '/api/app-settings');
+  assert.deepEqual(await publicSettings.json(), { showActivitiesEarly:false });
   const invalidImageTest = await fetch(base + '/api/admin/test-image', {
     method:'POST', headers:{ 'content-type':'application/json' },
     body:JSON.stringify({ model:'https://example.test/anything', prompt:'test prompt' }),
@@ -82,7 +87,10 @@ try {
     'mock server reports missing credentials without calling an image provider');
   const customSettings = {
     textModel:TEXT_MODELS[1].id,
+    textProvider:TEXT_MODELS[1].provider,
     imageModel:IMAGE_MODELS[1].id,
+    imageProvider:IMAGE_MODELS[1].provider,
+    showActivitiesEarly:true,
     comicRetries:4,
     textTimeoutSeconds:180,
     quizPrompt:DEFAULT_AI_SETTINGS.quizPrompt,
