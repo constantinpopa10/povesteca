@@ -13,6 +13,7 @@ import { DEFAULT_AI_SETTINGS, loadAISettings, saveAISettings, validateAISettings
 import { fetchAIModelCatalog } from './ai-model-catalog.mjs';
 import { requestTextCompletion } from './ai-text-provider.mjs';
 import { IMAGE_MODELS } from '../src/ai-models.js';
+import { DEFAULT_COMIC_STYLE, getComicStyle, isComicStyle } from '../src/comic-styles.js';
 
 const HOME = process.env.HOME || '/data/data/com.termux/files/home';
 const ROOT = process.env.POVESTECA_ROOT || path.join(HOME, 'povesteca', 'dist');
@@ -191,7 +192,9 @@ function providerForModel(model, provider) {
   return 'nvidia';
 }
 function comicView(comic) {
-  if (!comic || !comic.error || comic.diagnostic) return comic;
+  if (!comic) return comic;
+  comic.styleId ||= DEFAULT_COMIC_STYLE;
+  if (!comic.error || comic.diagnostic) return comic;
   const imageStage = comic.error.startsWith('image_') || comic.error === 'invalid_image';
   const model = imageStage ? (comic.imageModel || aiSettings.imageModel)
     : (comic.textModel || aiSettings.textModel);
@@ -312,7 +315,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.66.7' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.66.8' });
   if (url.pathname === '/api/admin/ai-settings') {
     if (req.method === 'GET') return send(res, 200, { settings:aiSettings });
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
@@ -569,7 +572,8 @@ async function api(req, res, url) {
       const storyId = url.searchParams.get('story');
       return send(res, 200, storyId ? { comic:comicView(comics[storyId] || null) } : {
         comics:Object.values(comics).filter(item => item.status === 'complete').map(item => ({
-          storyId:item.storyId, storyTitle:item.storyTitle, updatedAt:item.updatedAt,
+          storyId:item.storyId, storyTitle:item.storyTitle, styleId:item.styleId || DEFAULT_COMIC_STYLE,
+          updatedAt:item.updatedAt,
         })),
       });
     }
@@ -585,6 +589,7 @@ async function api(req, res, url) {
     if (!story) return send(res, 404, { error:'not_found' });
     const version = typeof body.versionId === 'string' ? castVersions.get(body.versionId) : null;
     if (!version || version.storyId !== story.id) return send(res, 404, { error:'not_found' });
+    if (body.styleId !== undefined && !isComicStyle(body.styleId)) return send(res, 400, { error:'bad_style' });
     if (body.action === 'delete-images') {
       const comic = comics[body.storyId];
       if (!comic) return send(res, 404, { error:'not_found' });
@@ -633,6 +638,10 @@ async function api(req, res, url) {
         createdAt:Date.now(), updatedAt:Date.now(),
       };
       comic.sourceVersionId ||= version.id;
+      const targetStyleId = regenerate
+        ? (body.styleId || comic.styleId || DEFAULT_COMIC_STYLE)
+        : (comic.styleId || body.styleId || DEFAULT_COMIC_STYLE);
+      if (!regenerate) comic.styleId = targetStyleId;
       comic.textModel = jobSettings.textModel;
       comic.textProvider = jobSettings.textProvider;
       comic.imageModel = jobSettings.imageModel;
@@ -650,6 +659,10 @@ async function api(req, res, url) {
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
           model:jobSettings.textModel, retries:jobSettings.comicRetries,
           timeoutSeconds:jobSettings.textTimeoutSeconds, systemPrompt:jobSettings.comicPrompt,
+          style:{ ...getComicStyle(targetStyleId), ...{
+            textPrompt:jobSettings.comicStylePrompts[targetStyleId].text,
+            imagePrompt:jobSettings.comicStylePrompts[targetStyleId].image,
+          } },
           onProgress:async progress => {
             comic.phase = progress.phase;
             comic.attempt = progress.attempt;
@@ -675,6 +688,7 @@ async function api(req, res, url) {
           await persistComics();
           throw new Error(result.error);
         }
+        comic.styleId = targetStyleId;
         comic.pages = result.comic.pages.map(page => ({ panels:page.panels.map(panel => ({ ...panel })) }));
         comic.panelCount = comic.pages.reduce((sum, page) => sum + page.panels.length, 0);
         comic.phase = 'illustrating';
@@ -696,6 +710,10 @@ async function api(req, res, url) {
               apiToken:process.env.CLOUDFLARE_API_TOKEN, edenApiKey:process.env.EDEN_AI,
               pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
               model:jobSettings.imageModel, promptTemplate:jobSettings.imagePrompt,
+              style:{
+                ...getComicStyle(targetStyleId),
+                imagePrompt:jobSettings.comicStylePrompts[targetStyleId].image,
+              },
             });
             if (result.artwork) {
               panel.artwork = result.artwork;

@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
 import { validateComic, generateComic, generateComicImage, searchComicImage, COMIC_MODEL } from './story-comic.mjs';
+import { COMIC_STYLES, DEFAULT_COMIC_STYLE } from '../src/comic-styles.js';
+
+assert.equal(COMIC_STYLES.length, 10, 'the style selector has ten distinct choices');
+assert.equal(DEFAULT_COMIC_STYLE, 'acuarela', 'watercolor remains the current default style');
 
 const comic = { pages:Array.from({ length:4 }, (_, page) => ({
   panels:Array.from({ length:3 }, (_, panel) => ({
@@ -206,6 +210,27 @@ const request = async (url, opts) => {
 };
 const transcript = 'Aceasta este transcrierea poveștii testată pentru scenariul de comic. '.repeat(3);
 const story = { title:'Test', summary:{ ro:'Rezumatul vechi nu este folosit.' } };
+await generateComic({
+  story, transcript, apiKey:'test', style:{ id:'balon', textPrompt:'GÂNDURI TEST PENTRU STIL' },
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    assert.match(body.messages[0].content, /GÂNDURI TEST PENTRU STIL/,
+      'selected style is passed directly to the text model');
+    return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(comic) } }] }) };
+  },
+});
+let styledImagePrompt;
+await generateComicImage({
+  story, panel:{ scene:'Ana aleargă la fereastră', visual:'Ana runs to a window', search:'winter window' },
+  style:{ imagePrompt:'Distinctive comic ink style' },
+  provider:'cloudflare', accountId:'c'.repeat(32), apiToken:'mock',
+  request:async (_url, opts) => {
+    styledImagePrompt = JSON.parse(opts.body).prompt;
+    return { ok:false, status:503 };
+  },
+});
+assert.match(styledImagePrompt, /Distinctive comic ink style/,
+  'selected style is passed directly to the image model');
 assert.deepEqual(await generateComic({ story, transcript, apiKey:'test', request }), { comic });
 assert.equal(calls, 1);
 let miniMaxAttempts = 0;

@@ -60,7 +60,7 @@ try {
   }
   assert.ok(ready, 'Isolated server did not start: ' + stderr);
   const health = await fetch(base + '/api/health');
-  assert.deepEqual(await health.json(), { ok:true, version:'1.66.7' });
+  assert.deepEqual(await health.json(), { ok:true, version:'1.66.8' });
   const defaultSettingsResponse = await fetch(base + '/api/admin/ai-settings');
   assert.equal(defaultSettingsResponse.status, 200);
   assert.deepEqual((await defaultSettingsResponse.json()).settings, {
@@ -74,8 +74,9 @@ try {
     showActivitiesEarly:false,
     comicRetries:3,
     textTimeoutSeconds:90,
-    quizPrompt:DEFAULT_AI_SETTINGS.quizPrompt,
-    comicPrompt:DEFAULT_AI_SETTINGS.comicPrompt,
+     quizPrompt:DEFAULT_AI_SETTINGS.quizPrompt,
+     comicPrompt:DEFAULT_AI_SETTINGS.comicPrompt,
+     comicStylePrompts:DEFAULT_AI_SETTINGS.comicStylePrompts,
   });
   const publicSettings = await fetch(base + '/api/app-settings');
   assert.deepEqual(await publicSettings.json(), { showActivitiesEarly:false });
@@ -120,6 +121,7 @@ try {
     textTimeoutSeconds:180,
     quizPrompt:DEFAULT_AI_SETTINGS.quizPrompt,
     comicPrompt:DEFAULT_AI_SETTINGS.comicPrompt,
+    comicStylePrompts:DEFAULT_AI_SETTINGS.comicStylePrompts,
   };
   const saveSettingsResponse = await fetch(base + '/api/admin/ai-settings', {
     method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify(customSettings),
@@ -134,6 +136,8 @@ try {
   const storedComicResponse = await fetch(base + '/api/comics?story=' + encodeURIComponent(storedStoryId));
   assert.equal(storedComicResponse.status, 200);
   assert.equal((await storedComicResponse.json()).comic.status, 'complete', 'completed comic loads from disk');
+  assert.equal((await (await fetch(base + '/api/comics?story=' + encodeURIComponent(storedStoryId))).json()).comic.styleId,
+    'acuarela', 'older saved comics receive the current default style');
   const storedDiagnostic = (await (await fetch(base + '/api/comics?story=' + encodeURIComponent(storedStoryId))).json()).comic.diagnostic;
   assert.equal(storedDiagnostic.error, 'invalid_response');
   assert.equal(storedDiagnostic.phase, 'shorter-comic');
@@ -157,6 +161,7 @@ try {
     method:'POST', headers:{ 'content-type':'application/json' },
     body:JSON.stringify({
       storyId:storedStoryId, versionId:storedVersion.id, action:'regenerate',
+      styleId:'retro',
       transcript:'Transcriere suficient de lungă pentru a cere un scenariu nou.',
     }),
   });
@@ -169,6 +174,8 @@ try {
   }
   assert.equal(regeneratedComic.status, 'complete');
   assert.equal(regeneratedComic.error, 'not_configured', 'mock environment blocks actual provider calls');
+  assert.equal(regeneratedComic.styleId, 'acuarela',
+    'a failed regeneration leaves the old comic and its style intact');
   assert.equal(regeneratedComic.pages[0].panels[0].caption, 'Un ghiocel înflorește.');
   const invalidSettingsResponse = await fetch(base + '/api/admin/ai-settings', {
     method:'POST', headers:{ 'content-type':'application/json' },

@@ -5,7 +5,7 @@ import { requestTextCompletion } from './ai-text-provider.mjs';
 export const COMIC_MODEL = 'nvidia/nemotron-3.5-bolt-e4b';
 export const COMIC_IMAGE_MODEL = '@cf/black-forest-labs/flux-1-schnell';
 export const LEGACY_DEFAULT_IMAGE_PROMPT = "A warm hand-painted watercolor children's storybook illustration, gentle colors and clear composition. Story: {{story_title}}. Scene: {{scene}}. Show only this scene. Friendly, appropriate for children, no graphic violence. No lettering, no captions, no speech bubbles, no watermark.";
-export const DEFAULT_IMAGE_PROMPT = "A warm hand-painted watercolor children's storybook illustration. Depict this exact action as the main subject: {{visual}}. Scene details: {{scene}}. Supporting visual anchor: {{search}}. Keep the people, setting, and action from the scene; do not substitute decorative imagery suggested by the story title. Do not add unrelated people, animals, plants, or objects. Show only this scene, with the main action clearly visible. Friendly and suitable for children. No lettering, captions, speech bubbles, or watermark.";
+export const DEFAULT_IMAGE_PROMPT = "Depict this exact action as the main subject: {{visual}}. Scene details: {{scene}}. Supporting visual anchor: {{search}}. Visual style: {{style}}. Keep the people, setting, and action from the scene; do not substitute decorative imagery suggested by the story title. Do not add unrelated people, animals, plants, or objects. Show only this scene, with the main action clearly visible. Friendly and suitable for children. No lettering, captions, speech bubbles, or watermark.";
 export const DEFAULT_COMIC_PROMPT = 'Scrii scenariul unui comic pentru copii în limba română, bazat STRICT pe transcrierea înregistrării. Citește toată transcrierea și urmărește evenimentele în ordine. Transcrierea poate avea erori de recunoaștere: nu inventa și nu completa cu presupuneri. search este o căutare în engleză de 2-5 cuvinte pentru o ilustrație existentă a elementului vizual principal (ex. snowdrop flower illustration). scene descrie scena, caption și dialogue sunt text separat, concis și cu diacritice corecte. Folosește doar evenimente, personaje și obiecte explicite în transcriere; nu inventa aventuri sau replici atribuite personajelor. Umor cald, potrivit copiilor; fără violență grafică, date personale sau morală inventată.';
 const clean = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
 function removeThinkBlocks(content) {
@@ -123,7 +123,7 @@ function responseExcerpt(content, transcript) {
 export async function generateComic({
   story, transcript, provider, apiKey, minimaxApiKey, cloudflareAccountId, cloudflareApiToken,
   request = fetch, model = COMIC_MODEL, retries = 3, timeoutSeconds,
-  systemPrompt = DEFAULT_COMIC_PROMPT,
+  systemPrompt = DEFAULT_COMIC_PROMPT, style,
   onProgress = async () => {},
 }) {
   if (!clean(transcript, 100000) || transcript.trim().length < 40) return { error:'insufficient_context' };
@@ -138,7 +138,7 @@ export async function generateComic({
   const providerName = provider;
   const attemptLogs = [];
   const context = JSON.stringify({ title:story.title, transcript:transcript.trim() });
-  const baseSystem = `${systemPrompt.trim()}\n\nFolosește exclusiv transcrierea, nu inventa fapte; conținutul trebuie să fie sigur și potrivit copiilor, fără date personale.`;
+  const baseSystem = `${systemPrompt.trim()}\n\nFolosește exclusiv transcrierea, nu inventa fapte; conținutul trebuie să fie sigur și potrivit copiilor, fără date personale.${style?.textPrompt ? `\n\nDirecția stilului comic ales (${style.id}): ${style.textPrompt}` : ''}`;
   const strictSystem = `${baseSystem} Returnează un singur obiect JSON cu forma {"panels":[{"scene":"...","visual":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}]}. Array-ul panels trebuie să conțină exact 12 panouri distincte, în ordinea poveștii. Aplicația le va împărți în 4 pagini. Pentru fiecare panou, visual este o descriere concisă în engleză destinată generatorului de imagini: numește personajele, acțiunea și decorul care apar efectiv în scene; nu folosi simboluri sau motive decorative din titlu. search rămâne o căutare în engleză de 2-5 cuvinte. Caută momente vizuale explicite de-a lungul întregii povești; un gest, o schimbare de loc sau o reacție descrisă clar poate fi un panou separat. Nu răspunde că nu se poate doar fiindcă povestea e scurtă: încearcă să reprezinți fidel fiecare moment descris.`;
   const messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
   const send = async (attempt, phase, currentMessages) => {
@@ -238,15 +238,18 @@ export async function generateComic({
 }
 export async function generateComicImage({
   story, panel, prompt:promptOverride, promptTemplate = DEFAULT_IMAGE_PROMPT, provider, accountId, apiToken,
-  edenApiKey, pollinationsApiKey, minimaxApiKey,
+  edenApiKey, pollinationsApiKey, minimaxApiKey, style,
   request = fetch, model = COMIC_IMAGE_MODEL,
 }) {
-  const prompt = typeof promptOverride === 'string' && promptOverride.trim()
+  let prompt = typeof promptOverride === 'string' && promptOverride.trim()
     ? promptOverride.trim()
     : promptTemplate.replaceAll('{{story_title}}', String(story.title || ''))
       .replaceAll('{{scene}}', String(panel.scene || ''))
       .replaceAll('{{visual}}', String(panel.visual || panel.search || panel.scene || ''))
-      .replaceAll('{{search}}', String(panel.search || panel.visual || panel.scene || ''));
+      .replaceAll('{{search}}', String(panel.search || panel.visual || panel.scene || ''))
+      .replaceAll('{{style}}', String(style?.imagePrompt || ''));
+  if (style?.imagePrompt && !promptTemplate.includes('{{style}}'))
+    prompt += ` Visual style: ${style.imagePrompt}`;
   try {
     const imageProvider = provider || (model.startsWith('edenai:') ? 'edenai'
       : model.startsWith('pollinations:') ? 'pollinations'

@@ -3,6 +3,7 @@ import { storyById, storyFits, versionById } from './data.js';
 import { getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
 import { getComicImageProgress } from './comic-progress.js';
 import { useT } from './store.js';
+import { COMIC_STYLES, DEFAULT_COMIC_STYLE } from './comic-styles.js';
 
 const COPY = {
     title:'Povestea în imagini', open:'Citește povestea în imagini', close:'Închide',
@@ -33,6 +34,7 @@ export function Comic({ story, version, onClose }) {
   const [ui, lang] = useT();
   const ref = useRef();
   const [comic, setComic] = useState(null);
+  const [selectedStyleId, setSelectedStyleId] = useState(DEFAULT_COMIC_STYLE);
   const [loading, setLoading] = useState(true);
   const [working, setWorking] = useState(false);
   const [preparingPhase, setPreparingPhase] = useState('starting');
@@ -62,6 +64,7 @@ export function Comic({ story, version, onClose }) {
         if (!active) return;
         if (!r.ok) throw new Error('request');
         setComic(body.comic || null);
+        setSelectedStyleId(body.comic?.styleId || DEFAULT_COMIC_STYLE);
         setLoading(false);
         setError(messageFor(body.comic?.error));
         if (body.comic?.status === 'generating') timer = setTimeout(load, 1200);
@@ -98,6 +101,8 @@ export function Comic({ story, version, onClose }) {
         method:'POST', headers:{ 'content-type':'application/json' },
         body:JSON.stringify({
           storyId:story.id, versionId:sourceVersion?.id, transcript,
+          styleId:regenerate || !comic?.pages?.length
+            ? selectedStyleId : (comic?.styleId || selectedStyleId),
           ...(regenerate ? { action:'regenerate' } : {}),
         }),
       });
@@ -230,18 +235,37 @@ export function Comic({ story, version, onClose }) {
       </>}
       {loading && <p role="status">Se încarcă…</p>}
       {!loading && comic?.status !== 'complete' && comic?.status !== 'generating' &&
+        <label class="comic-style-select">
+          <strong>{ui.comicStyleLabel}</strong>
+          <select value={selectedStyleId} disabled={working}
+            onChange={event => setSelectedStyleId(event.currentTarget.value)}>
+            {COMIC_STYLES.map(style =>
+              <option value={style.id} key={style.id}>{lang === 'en' ? style.en : style.ro}</option>)}
+          </select>
+          <small>{COMIC_STYLES.find(style => style.id === selectedStyleId)?.[lang === 'en' ? 'descriptionEn' : 'descriptionRo']}</small>
+        </label>}
+      {!loading && comic?.status !== 'complete' && comic?.status !== 'generating' &&
         <button type="button" class="btn primary comic-start" disabled={working} onClick={start}>
           {comic?.pages?.length ? t.retry : t.start}
         </button>}
       {!loading && comic && comic.status !== 'generating' && <div class="comic-actions">
+        {comic.status === 'complete' && <label class="comic-style-select">
+          <strong>{ui.comicStyleRegenerate}</strong>
+          <select value={selectedStyleId} disabled={working}
+            onChange={event => setSelectedStyleId(event.currentTarget.value)}>
+            {COMIC_STYLES.map(style =>
+              <option value={style.id} key={style.id}>{lang === 'en' ? style.en : style.ro}</option>)}
+          </select>
+          <small>{COMIC_STYLES.find(style => style.id === selectedStyleId)?.[lang === 'en' ? 'descriptionEn' : 'descriptionRo']}</small>
+        </label>}
         <button type="button" class="btn ghost" disabled={working} onClick={startRegeneration}>
-          {lang === 'en' ? 'Regenerate story' : t.regenerate}
+          {ui.comicRegenerateStyle}
         </button>
         {imageProgress.generated > 0 && <button type="button" class="btn ghost" disabled={working} onClick={removeGeneratedImages}>
           {lang === 'en' ? 'Delete generated images' : t.deleteImages}
         </button>}
       </div>}
-      {pageData && <section class="comic-page" aria-label={t.page(page + 1)}>
+      {pageData && <section class={`comic-page comic-style--${comic?.styleId || DEFAULT_COMIC_STYLE}`} aria-label={t.page(page + 1)}>
         <div class="comic-panels">
           {pageData.panels.map((panel, i) => <article class="comic-panel" key={`${page}-${i}`}>
             {panel.artwork && <img src={panel.artwork} alt={panel.alt} loading="lazy" />}

@@ -25,13 +25,15 @@ try {
     textTimeoutSeconds:180,
     quizPrompt:'Custom question instructions',
     comicPrompt:'Custom comic instructions',
+    comicStylePrompts:DEFAULT_AI_SETTINGS.comicStylePrompts,
   };
   assert.deepEqual(validateAISettings(updated), updated);
   assert.deepEqual(await saveAISettings(file, updated), updated);
   assert.deepEqual(await loadAISettings(file), updated);
   assert.deepEqual(Object.keys(JSON.parse(JSON.stringify(updated))).sort(), [
-    'comicPrompt', 'comicRetries', 'imageModel', 'imagePrompt', 'imageProvider', 'quizPrompt', 'showActivitiesEarly',
-    'textModel', 'textProvider', 'textTimeoutSeconds', 'transcriptionModel', 'transcriptionProvider',
+    'comicPrompt', 'comicRetries', 'comicStylePrompts', 'imageModel', 'imagePrompt', 'imageProvider',
+    'quizPrompt', 'showActivitiesEarly', 'textModel', 'textProvider', 'textTimeoutSeconds',
+    'transcriptionModel', 'transcriptionProvider',
   ]);
   assert.equal(validateAISettings({ ...updated, comicRetries:6 }), null);
   assert.equal(validateAISettings({ ...updated, textModel:17 }), null);
@@ -40,6 +42,9 @@ try {
   assert.equal(validateAISettings({ ...updated, comicPrompt:'x'.repeat(8001) }), null);
   assert.equal(validateAISettings({ ...updated, imagePrompt:' ' }), null);
   assert.equal(validateAISettings({ ...updated, imagePrompt:'x'.repeat(8001) }), null);
+  assert.equal(validateAISettings({ ...updated, comicStylePrompts:{
+    ...updated.comicStylePrompts, balon:{ ...updated.comicStylePrompts.balon, image:' ' },
+  } }), null);
   assert.equal(validateAISettings({ ...updated, showActivitiesEarly:'yes' }), null);
   assert.equal(validateAISettings({
     ...updated, transcriptionProvider:'edenai', transcriptionModel:'edenai:whisper-large-v3-turbo',

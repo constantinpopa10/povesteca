@@ -2,6 +2,13 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.66.8] - 2026-12-10
+
+### Added
+- Poți alege unul dintre cele 10 stiluri de comic; fiecare schimbă indicațiile pentru text și ilustrații.
+- Stilul acuarelă păstrează aspectul actual, iar la regenerare poți alege alt stil.
+- În Administrare poți modifica indicațiile pentru text și imagini ale fiecărui stil.
+
 ## [1.66.7] - 2026-12-10
 
 ### Fixed

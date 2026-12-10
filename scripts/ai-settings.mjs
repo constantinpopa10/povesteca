@@ -5,6 +5,7 @@ import {
 } from './story-comic.mjs';
 import { DEFAULT_QUIZ_PROMPT, QUIZ_MODEL } from './story-quiz.mjs';
 import { DEFAULT_TEXT_TIMEOUT_SECONDS } from './ai-text-provider.mjs';
+import { COMIC_STYLES, DEFAULT_COMIC_STYLE_PROMPTS } from '../src/comic-styles.js';
 
 export const DEFAULT_AI_SETTINGS = Object.freeze({
   textModel:QUIZ_MODEL || COMIC_MODEL,
@@ -19,6 +20,7 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
   textTimeoutSeconds:DEFAULT_TEXT_TIMEOUT_SECONDS,
   quizPrompt:DEFAULT_QUIZ_PROMPT,
   comicPrompt:DEFAULT_COMIC_PROMPT,
+  comicStylePrompts:DEFAULT_COMIC_STYLE_PROMPTS,
 });
 
 const validTextModel = (provider, value) => typeof value === 'string' && ({
@@ -65,6 +67,16 @@ export function validateAISettings(value) {
   const textTimeoutSeconds = value?.textTimeoutSeconds ?? DEFAULT_TEXT_TIMEOUT_SECONDS;
   const quizPrompt = value?.quizPrompt ?? DEFAULT_QUIZ_PROMPT;
   const comicPrompt = value?.comicPrompt ?? DEFAULT_COMIC_PROMPT;
+  const comicStylePrompts = value?.comicStylePrompts ?? DEFAULT_COMIC_STYLE_PROMPTS;
+  const validComicStylePrompts = comicStylePrompts && typeof comicStylePrompts === 'object'
+    && !Array.isArray(comicStylePrompts)
+    && COMIC_STYLES.every(style => {
+      const prompts = comicStylePrompts[style.id];
+      return prompts && typeof prompts === 'object' && !Array.isArray(prompts)
+        && typeof prompts.text === 'string' && prompts.text.trim() && prompts.text.length <= 2000
+        && typeof prompts.image === 'string' && prompts.image.trim() && prompts.image.length <= 2000;
+    })
+    && Object.keys(comicStylePrompts).length === COMIC_STYLES.length;
   const showActivitiesEarly = value?.showActivitiesEarly ?? false;
   if (!value || !validTextModel(textProvider, textModel)
       || !validImageModel(imageProvider, imageModel)
@@ -74,6 +86,7 @@ export function validateAISettings(value) {
       || !Number.isInteger(textTimeoutSeconds) || textTimeoutSeconds < 15 || textTimeoutSeconds > 300
       || typeof quizPrompt !== 'string' || !quizPrompt.trim() || quizPrompt.length > 8000
       || typeof comicPrompt !== 'string' || !comicPrompt.trim() || comicPrompt.length > 8000
+      || !validComicStylePrompts
       || typeof showActivitiesEarly !== 'boolean')
     return null;
   return {
@@ -89,6 +102,7 @@ export function validateAISettings(value) {
     textTimeoutSeconds,
     quizPrompt,
     comicPrompt,
+    comicStylePrompts,
   };
 }
 

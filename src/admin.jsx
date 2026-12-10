@@ -4,6 +4,7 @@ import {
   IMAGE_MODELS, IMAGE_PROVIDERS, TEXT_MODELS, TEXT_PROVIDERS,
   TRANSCRIPTION_MODELS, TRANSCRIPTION_PROVIDERS,
 } from './ai-models.js';
+import { COMIC_STYLES, DEFAULT_COMIC_STYLE_PROMPTS } from './comic-styles.js';
 
 export function AdminPage() {
   const [t, lang] = useT();
@@ -32,7 +33,10 @@ export function AdminPage() {
       const body = await response.json().catch(() => ({}));
       if (!response.ok || !body.settings) throw new Error('settings');
       if (active) {
-        setSettings(body.settings);
+        setSettings({
+          ...body.settings,
+          comicStylePrompts:body.settings.comicStylePrompts || DEFAULT_COMIC_STYLE_PROMPTS,
+        });
         setTextTestProvider(body.settings.textProvider);
         setTextTestModel(body.settings.textModel);
         setImageTestProvider(body.settings.imageProvider);
@@ -253,6 +257,41 @@ export function AdminPage() {
           <textarea rows={7} maxLength={8000} value={settings.comicPrompt}
             onInput={event => setSettings({ ...settings, comicPrompt:event.currentTarget.value })} />
         </label>
+        <section class="admin-comic-styles" aria-labelledby="admin-comic-styles-title">
+          <h2 id="admin-comic-styles-title">{t.adminComicStyleTitle}</h2>
+          <p class="muted">{t.adminComicStyleHint}</p>
+          {COMIC_STYLES.map(style => {
+            const prompts = settings.comicStylePrompts?.[style.id]
+              || DEFAULT_COMIC_STYLE_PROMPTS[style.id];
+            return <details class="admin-comic-style" key={style.id}>
+              <summary>{lang === 'en' ? style.en : style.ro}{style.id === 'acuarela'
+              ? ` · ${t.comicStyleDefault}` : ''}</summary>
+              <p class="muted">{lang === 'en' ? style.descriptionEn : style.descriptionRo}</p>
+              <label>
+                <strong>{t.adminComicStyleText}</strong>
+                <textarea rows={4} maxLength={2000} value={prompts.text}
+                  onInput={event => setSettings({
+                    ...settings,
+                    comicStylePrompts:{
+                      ...settings.comicStylePrompts,
+                      [style.id]:{ ...prompts, text:event.currentTarget.value },
+                    },
+                  })} />
+              </label>
+              <label>
+                <strong>{t.adminComicStyleImage}</strong>
+                <textarea rows={4} maxLength={2000} value={prompts.image}
+                  onInput={event => setSettings({
+                    ...settings,
+                    comicStylePrompts:{
+                      ...settings.comicStylePrompts,
+                      [style.id]:{ ...prompts, image:event.currentTarget.value },
+                    },
+                  })} />
+              </label>
+            </details>;
+          })}
+        </section>
         <p class="muted">{lang === 'en'
           ? 'These prompts are sent to the selected text model. The output format and child-safety checks remain enforced by the app.'
           : 'Aceste prompturi sunt trimise modelului text selectat. Aplicația păstrează verificările de format și siguranță pentru copii.'}</p>
