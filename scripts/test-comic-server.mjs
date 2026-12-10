@@ -34,6 +34,8 @@ try {
     await wait(100);
   }
   assert.ok(ready, 'Isolated server did not start: ' + stderr);
+  const health = await fetch(base + '/api/health');
+  assert.deepEqual(await health.json(), { ok:true, version:'1.56.0' });
   const defaultSettingsResponse = await fetch(base + '/api/admin/ai-settings');
   assert.equal(defaultSettingsResponse.status, 200);
   assert.deepEqual((await defaultSettingsResponse.json()).settings, {
