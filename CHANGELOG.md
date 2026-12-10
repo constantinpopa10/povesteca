@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.66.2] - 2026-12-10
+
+### Added
+- Loguri de diagnostic pentru erorile pregătirii întrebărilor: răspunsul providerului, motivul respingerii și regulile de format încălcate.
+
 ## [1.66.1] - 2026-12-10
 
 ### Changed

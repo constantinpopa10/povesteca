@@ -312,7 +312,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.66.1' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.66.2' });
   if (url.pathname === '/api/admin/ai-settings') {
     if (req.method === 'GET') return send(res, 200, { settings:aiSettings });
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });

@@ -9,6 +9,8 @@ export function Quiz({ version, onClose }) {
   const [quiz, setQuiz] = useState(null);
   const [lookupDone, setLookupDone] = useState(false);
   const [error, setError] = useState('');
+  const [diagnostic, setDiagnostic] = useState(null);
+  const [logsOpen, setLogsOpen] = useState(false);
   const [working, setWorking] = useState(false);
   const [workingStatus, setWorkingStatus] = useState('');
   const [answers, setAnswers] = useState({});
@@ -26,7 +28,7 @@ export function Quiz({ version, onClose }) {
 
   async function prepare() {
     if (working) return;
-    setWorking(true); setError('');
+    setWorking(true); setError(''); setDiagnostic(null); setLogsOpen(false);
     let transcript = getTranscript(version.id)?.text || '';
     setWorkingStatus(transcript ? ui.quizUsingSavedTranscript : ui.quizCheckingTranscript);
     if (!transcript) {
@@ -34,6 +36,7 @@ export function Quiz({ version, onClose }) {
       transcript = result.transcript;
       if (!transcript) {
         setError(quizErrorMessage(result.error, lang, result.providerStatus, usesYouTubeCaptions(version)));
+        setDiagnostic(result.diagnostic || null);
         setWorking(false);
         setWorkingStatus('');
         return;
@@ -48,6 +51,7 @@ export function Quiz({ version, onClose }) {
       if (!r.ok || !body.quiz) {
         setError(quizErrorMessage(body.error, lang, body.providerStatus || body.diagnostic?.httpStatus,
           usesYouTubeCaptions(version)));
+        setDiagnostic(body.diagnostic || null);
         return;
       }
       setQuiz(body.quiz);
@@ -68,6 +72,15 @@ export function Quiz({ version, onClose }) {
       {!quiz && !lookupDone && <p role="status">Verificăm dacă întrebările sunt deja pregătite…</p>}
       {working && <p role="status">{workingStatus}</p>}
       {error && <p role="alert">{error}</p>}
+      {diagnostic && <>
+        <button type="button" class="btn ghost quiz-log-toggle" aria-expanded={logsOpen}
+          onClick={() => setLogsOpen(!logsOpen)}>
+          {logsOpen ? ui.quizHideLogs : ui.quizViewLogs}
+        </button>
+        {logsOpen && <pre class="quiz-logs" role="region" aria-label={ui.quizLogsLabel}>
+          {JSON.stringify(diagnostic, null, 2)}
+        </pre>}
+      </>}
       {quiz && <>
         {quiz.questions.map((q, i) => (
           <fieldset class="quiz-question" key={i}>

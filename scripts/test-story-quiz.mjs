@@ -79,10 +79,13 @@ const retry = async () => ({
 assert.deepEqual(await generateQuiz({ story, version, transcript, apiKey:'x', request:retry }), { quiz });
 assert.equal(retryCalls, 2);
 let invalidCalls = 0;
-assert.deepEqual(await generateQuiz({
+const invalidResult = await generateQuiz({
   story, version, transcript, apiKey:'x',
   request:async () => ({ ok:true, json:async () => ({ choices:[{ message:{ content:invalidCalls++ === 0 ? 'not json' : '{"questions":[]}' } }] }) }),
-}), { error:'invalid_response' });
+});
+assert.equal(invalidResult.error, 'invalid_response');
+assert.equal(invalidResult.diagnostic.attempts[0].reason, 'invalid_json');
+assert.equal(invalidResult.diagnostic.attempts[0].responseExcerpt, 'not json');
 assert.equal(invalidCalls, 2);
 const providerFailure = await generateQuiz({
   story, version, transcript, apiKey:'x',
@@ -90,5 +93,32 @@ const providerFailure = await generateQuiz({
 });
 assert.equal(providerFailure.error, 'provider_unavailable');
 assert.equal(providerFailure.providerStatus, 429);
-assert.equal(providerFailure.diagnostic.httpStatus, 429);
+assert.equal(providerFailure.diagnostic.attempts[0].httpStatus, 429);
+const wrongShape = JSON.stringify({
+  questions:[{ question:'De ce?', options:['A','B'], answer:0 }],
+  openQuestion:'Tu ce crezi?',
+});
+const invalidShape = await generateQuiz({
+  story, version, transcript, apiKey:'x',
+  request:async () => ({ ok:true, status:200, json:async () => ({
+    choices:[{ finish_reason:'stop', message:{ content:wrongShape } }],
+  }) }),
+});
+assert.equal(invalidShape.error, 'invalid_response');
+assert.equal(invalidShape.diagnostic.attempts.length, 2);
+assert.equal(invalidShape.diagnostic.attempts[0].validation.reason, 'wrong_question_count');
+assert.equal(invalidShape.diagnostic.attempts[0].validation.questionDetails[0].optionCount, 2);
+assert.equal(invalidShape.diagnostic.attempts[0].validation.questionDetails[0].reason, 'wrong_option_count');
+assert.equal(invalidShape.diagnostic.attempts[0].responseExcerpt, wrongShape);
+assert.ok(!JSON.stringify(invalidShape.diagnostic).includes(transcript),
+  'quiz diagnostics never contain the source transcript');
+const truncated = await generateQuiz({
+  story, version, transcript, apiKey:'x',
+  request:async () => ({ ok:true, status:200, json:async () => ({
+    choices:[{ finish_reason:'length', message:{ content:'{"questions":[' } }],
+  }) }),
+});
+assert.equal(truncated.error, 'invalid_response');
+assert.equal(truncated.diagnostic.attempts[0].reason, 'response_truncated');
+assert.equal(truncated.diagnostic.attempts[0].finishReason, 'length');
 console.log('story quiz: validation, provider payload and failure cases passed');
