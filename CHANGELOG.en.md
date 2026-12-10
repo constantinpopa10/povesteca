@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.66.4] - 2026-12-10
+
+### Fixed
+- Comic scripts use MiniMax's separated reasoning output; reasoning is disabled for MiniMax-M3, and `<think>` blocks are stripped before JSON parsing.
+
 ## [1.66.3] - 2026-12-10
 
 ### Fixed

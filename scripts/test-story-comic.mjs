@@ -180,6 +180,46 @@ const transcript = 'Aceasta este transcrierea poveștii testată pentru scenariu
 const story = { title:'Test', summary:{ ro:'Rezumatul vechi nu este folosit.' } };
 assert.deepEqual(await generateComic({ story, transcript, apiKey:'test', request }), { comic });
 assert.equal(calls, 1);
+let miniMaxAttempts = 0;
+const miniMaxComic = await generateComic({
+  story, transcript, provider:'minimax-coding-plan', minimaxApiKey:'test-minimax-key',
+  model:'MiniMax-M3',
+  request:async (url, opts) => {
+    assert.equal(url, 'https://api.minimax.io/v1/chat/completions');
+    assert.equal(opts.headers.authorization, 'Bearer test-minimax-key');
+    const body = JSON.parse(opts.body);
+    assert.deepEqual(body.thinking, { type:'disabled' });
+    assert.equal(body.reasoning_split, true);
+    miniMaxAttempts++;
+    return { ok:true, status:200, json:async () => ({ choices:[{
+      finish_reason:'stop',
+      message:{ content:`<think>private reasoning</think>\n${JSON.stringify(comic)}` },
+    }] }) };
+  },
+});
+assert.deepEqual(miniMaxComic, { comic });
+assert.equal(miniMaxAttempts, 1, 'MiniMax-M3 reasoning is disabled and any think block is stripped');
+let thinkTruncationCalls = 0;
+const retriedThinkTruncation = await generateComic({
+  story, transcript, provider:'minimax-coding-plan', minimaxApiKey:'test-minimax-key',
+  model:'MiniMax-M3.1-Flash', retries:0,
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    assert.equal(body.reasoning_split, true);
+    assert.equal(body.thinking, undefined, 'always-thinking MiniMax models are not sent an unsupported disable flag');
+    if (thinkTruncationCalls++ === 0)
+      return { ok:true, status:200, json:async () => ({ choices:[{
+        finish_reason:'length', message:{ content:'<think>unfinished private reasoning</think>{"pages":[' },
+      }] }) };
+    assert.ok(!JSON.stringify(body.messages).includes('<think>'),
+      'retry conversation does not include MiniMax thinking text');
+    return { ok:true, status:200, json:async () => ({ choices:[{
+      finish_reason:'stop', message:{ content:JSON.stringify(comic) },
+    }] }) };
+  },
+});
+assert.deepEqual(retriedThinkTruncation, { comic });
+assert.equal(thinkTruncationCalls, 2, 'truncated JSON is retried without the think block');
 let cloudflareTextBody;
 assert.deepEqual(await generateComic({
   story, transcript, cloudflareAccountId:'c'.repeat(32), cloudflareApiToken:'test-cloudflare-token',

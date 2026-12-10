@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.66.4] - 2026-12-10
+
+### Fixed
+- Scenariile de comic folosesc ieșire MiniMax separată de raționament; pentru MiniMax-M3 raționamentul este dezactivat, iar blocurile `<think>` sunt eliminate înainte de parsarea JSON-ului.
+
 ## [1.66.3] - 2026-12-10
 
 ### Fixed

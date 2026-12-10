@@ -7,6 +7,14 @@ export const COMIC_IMAGE_MODEL = '@cf/black-forest-labs/flux-1-schnell';
 export const DEFAULT_IMAGE_PROMPT = "A warm hand-painted watercolor children's storybook illustration, gentle colors and clear composition. Story: {{story_title}}. Scene: {{scene}}. Show only this scene. Friendly, appropriate for children, no graphic violence. No lettering, no captions, no speech bubbles, no watermark.";
 export const DEFAULT_COMIC_PROMPT = 'Scrii scenariul unui comic pentru copii în limba română, bazat STRICT pe transcrierea înregistrării. Citește toată transcrierea și urmărește evenimentele în ordine. Transcrierea poate avea erori de recunoaștere: nu inventa și nu completa cu presupuneri. search este o căutare în engleză de 2-5 cuvinte pentru o ilustrație existentă a elementului vizual principal (ex. snowdrop flower illustration). scene descrie scena, caption și dialogue sunt text separat, concis și cu diacritice corecte. Folosește doar evenimente, personaje și obiecte explicite în transcriere; nu inventa aventuri sau replici atribuite personajelor. Umor cald, potrivit copiilor; fără violență grafică, date personale sau morală inventată.';
 const clean = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
+function removeThinkBlocks(content) {
+  let removed = 0;
+  const cleaned = content.replace(/<think\b[^>]*>[\s\S]*?(?:<\/think\s*>|$)/gi, () => {
+    removed++;
+    return '';
+  }).replace(/<\/think\s*>/gi, '').trim();
+  return { content:cleaned, removed };
+}
 
 export function validateComic(value, { allowFewerPanels = false } = {}) {
   if (!value || !Array.isArray(value.pages) || value.pages.length !== 4) return null;
@@ -63,23 +71,30 @@ export async function generateComic({
         body:{
           stream:false, temperature:0.2, max_tokens:3500,
           ...(provider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:false } } : {}),
+          ...(provider === 'minimax-coding-plan' ? {
+            reasoning_split:true,
+            ...(model === 'MiniMax-M3' ? { thinking:{ type:'disabled' } } : {}),
+          } : {}),
           response_format:{ type:'json_object' }, messages:currentMessages,
         },
       });
       if (providerRequest.error) return { ...providerRequest, diagnostic:{ ...diagnostic, reason:providerRequest.error } };
       const response = providerRequest.response;
       diagnostic.httpStatus = response.status;
-      if (!response.ok) return { error:'provider_unavailable', diagnostic:{ ...diagnostic, reason:'http_error' } };
-      const data = await response.json();
-      const content = data.choices?.[0]?.message?.content || '';
-      diagnostic.finishReason = data.choices?.[0]?.finish_reason || 'missing';
-      diagnostic.responseCharacters = content.length;
-      if (diagnostic.finishReason === 'length')
-        return { retry:true, content, diagnostic:{ ...diagnostic, reason:'response_truncated' } };
-      let parsed;
-      try { parsed = JSON.parse(content); } catch { parsed = null; }
-      diagnostic.jsonParsed = parsed !== null;
-      return { parsed, content, diagnostic };
+       if (!response.ok) return { error:'provider_unavailable', diagnostic:{ ...diagnostic, reason:'http_error' } };
+       const data = await response.json();
+       const choice = data && typeof data === 'object' ? data.choices?.[0] : null;
+       const rawContent = typeof choice?.message?.content === 'string' ? choice.message.content : '';
+       const { content, removed:thinkBlocksRemoved } = removeThinkBlocks(rawContent);
+       diagnostic.finishReason = typeof choice?.finish_reason === 'string' ? choice.finish_reason : 'missing';
+       diagnostic.responseCharacters = rawContent.length;
+       diagnostic.thinkBlocksRemoved = thinkBlocksRemoved;
+       let parsed;
+       try { parsed = JSON.parse(content); } catch { parsed = null; }
+       diagnostic.jsonParsed = parsed !== null;
+       if (diagnostic.finishReason === 'length' && !parsed)
+         diagnostic.reason = 'response_truncated';
+       return { parsed, content, diagnostic };
     } catch (error) {
       return {
         error:'provider_unavailable',
