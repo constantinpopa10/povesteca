@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
+import { useT } from './store.js';
 
 export function Quiz({ version, onClose }) {
+  const [, lang] = useT();
   const ref = useRef();
   const [quiz, setQuiz] = useState(null);
   const [lookupDone, setLookupDone] = useState(false);
@@ -28,6 +30,9 @@ export function Quiz({ version, onClose }) {
     if (code === 'transcription_not_configured') return 'Transcrierea nu este configurată pe server.';
     if (code === 'transcription_rate_limit' || code === 'rate_limit') return 'Ai cerut prea multe transcrieri. Încearcă mai târziu.';
     if (code === 'transcription_provider_unavailable') return 'Nu am putut transcrie înregistrarea. Încearcă mai târziu.';
+    if (code === 'request_timeout') return lang === 'en'
+      ? 'The model did not respond within the configured time. Increase the limit in Admin and try again.'
+      : 'Modelul nu a răspuns în timpul maxim configurat. Poți mări timpul din Administrare și reîncerca.';
     if (code === 'insufficient_context') return 'Transcrierea nu oferă destule informații pentru întrebări sigure.';
     return 'Nu am putut pregăti întrebările. Încearcă mai târziu.';
   }

@@ -2,6 +2,7 @@ import { requestTextCompletion } from './ai-text-provider.mjs';
 
 // The provider only receives catalogue metadata, never a child's answers.
 export const QUIZ_MODEL = 'nvidia/nemotron-3.5-bolt-e4b';
+export const DEFAULT_QUIZ_PROMPT = 'Creezi întrebări în limba română pentru copii, folosind exclusiv faptele explicite din transcrierea înregistrării. Transcrierea poate conține greșeli de recunoaștere: nu completa cu presupuneri și nu folosi rezumate sau alte versiuni. Dacă nu poți formula trei întrebări factuale distincte cu câte un singur răspuns cert, returnează exact {"unavailable":true}. Nu cere date personale și nu formula conținut nepotrivit vârstei. Returnează JSON cu exact forma {"questions":[{"question":"...","options":["...","...","..."],"answer":0}],"openQuestion":"..."}. Sunt exact trei întrebări factuale, fiecare cu trei variante distincte și un singur răspuns corect; answer este indicele corect de la 0 la 2. A patra întrebare, openQuestion, este deschisă și invită copilul să-și imagineze sau să-și exprime o părere, de exemplu „Tu ce ai fi făcut?”, fără răspuns corect unic. Nu transforma întrebarea deschisă în întrebare cu variante. Scrie clar și corect gramatical.';
 const clean = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
 
 export function validateQuiz(value) {
@@ -17,7 +18,7 @@ export function validateQuiz(value) {
 }
 export async function generateQuiz({
   story, version, transcript, apiKey, cloudflareAccountId, cloudflareApiToken,
-  request = fetch, model = QUIZ_MODEL,
+  request = fetch, model = QUIZ_MODEL, timeoutSeconds, systemPrompt = DEFAULT_QUIZ_PROMPT,
 }) {
   if (!clean(transcript, 100000) || transcript.trim().length < 40) return { error:'insufficient_context' };
   if (model.startsWith('@cf/') ? (!cloudflareAccountId || !cloudflareApiToken) : !apiKey)
@@ -26,21 +27,32 @@ export async function generateQuiz({
     title:story.title, author:story.author, transcript:transcript.trim(),
     recording:version.title, age:version.age || null,
   };
-  const system = 'Creezi întrebări în limba română pentru copii, folosind exclusiv faptele explicite din transcrierea înregistrării. Transcrierea poate conține greșeli de recunoaștere: nu completa cu presupuneri și nu folosi rezumate sau alte versiuni. Dacă nu poți formula trei întrebări factuale distincte cu câte un singur răspuns cert, returnează exact {"unavailable":true}. Nu cere date personale și nu formula conținut nepotrivit vârstei. Returnează JSON cu exact forma {"questions":[{"question":"...","options":["...","...","..."],"answer":0}],"openQuestion":"..."}. Sunt exact trei întrebări factuale, fiecare cu trei variante distincte și un singur răspuns corect; answer este indicele corect de la 0 la 2. A patra întrebare, openQuestion, este deschisă și invită copilul să-și imagineze sau să-și exprime o părere, de exemplu „Tu ce ai fi făcut?”, fără răspuns corect unic. Nu transforma întrebarea deschisă în întrebare cu variante. Scrie clar și corect gramatical.';
+  const system = `${systemPrompt.trim()}\n\nFolosește doar faptele din transcriere, nu cere date personale și păstrează conținutul sigur și potrivit copiilor.`;
   let messages = [
     { role:'system', content:system },
     { role:'user', content:JSON.stringify(input) },
   ];
   // Ask once more when the model breaks the required shape; never show an invalid result.
   for (let attempt = 0; attempt < 2; attempt++) {
-    const providerRequest = await requestTextCompletion({
-      model, apiKey, cloudflareAccountId, cloudflareApiToken, request,
-      body:{
-        stream:false, temperature:0.1, max_tokens:1000,
-        ...(model.startsWith('@cf/') ? {} : { chat_template_kwargs:{ enable_thinking:false } }),
-        response_format:{ type:'json_object' }, messages,
-      },
-    });
+    let providerRequest;
+    try {
+      providerRequest = await requestTextCompletion({
+        model, apiKey, cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds,
+        body:{
+          stream:false, temperature:0.1, max_tokens:1000,
+          ...(model.startsWith('@cf/') ? {} : { chat_template_kwargs:{ enable_thinking:false } }),
+          response_format:{ type:'json_object' }, messages,
+        },
+      });
+    } catch (error) {
+      return {
+        error:['TimeoutError', 'AbortError'].includes(error.name) ? 'request_timeout' : 'provider_unavailable',
+        diagnostic:{
+          stage:'quiz_generation', provider:model.startsWith('@cf/') ? 'Cloudflare' : 'NVIDIA',
+          model, timeoutSeconds, exception:error.name,
+        },
+      };
+    }
     if (providerRequest.error) return providerRequest;
     const response = providerRequest.response;
     if (!response.ok) return { error:'provider_unavailable' };

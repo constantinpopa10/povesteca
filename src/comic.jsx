@@ -19,6 +19,7 @@ const COPY = {
     confirmRegenerate:'Se vor face apeluri noi către modelele AI pentru poveste și imagini, care pot costa. Continui?',
     confirmDeleteImages:'Ștergi definitiv de pe server toate imaginile generate pentru această poveste? Textul și panourile vor rămâne.',
     deleteImagesError:'Nu am putut șterge imaginile. Încearcă din nou.',
+    viewLogs:'Vezi logurile reale', hideLogs:'Ascunde logurile',
     transcribing:'Transcriem înregistrarea…',
     sourceUnavailable:'Nu am putut accesa audio-ul acestei înregistrări pentru transcriere. Înregistrările disponibile doar pe YouTube nu se transcriu automat.',
     audioTooLarge:'Fișierul audio este prea mare pentru transcrierea automată.',
@@ -34,6 +35,7 @@ export function Comic({ story, version, onClose }) {
   const [loading, setLoading] = useState(true);
   const [working, setWorking] = useState(false);
   const [error, setError] = useState('');
+  const [logsOpen, setLogsOpen] = useState(false);
   const [page, setPage] = useState(0);
   const sourceVersion = version || versionById.get(comic?.sourceVersionId) || null;
   const youtubeCaptions = usesYouTubeCaptions(sourceVersion);
@@ -147,7 +149,7 @@ export function Comic({ story, version, onClose }) {
         if (!active) return;
         setComic(body.comic || null);
         if (body.comic?.status === 'generating') timer = setTimeout(poll, 1200);
-        else if (body.comic?.status === 'failed') {
+        else if (body.comic?.error) {
           setError(messageFor(body.comic.error));
         }
       } catch { if (active) timer = setTimeout(poll, 2000); }
@@ -192,6 +194,16 @@ export function Comic({ story, version, onClose }) {
         {comicProgress}
       </p>}
       {error && <p role="alert">{error}</p>}
+      {error && comic?.diagnostic && <>
+        <button type="button" class="btn ghost comic-log-toggle" aria-expanded={logsOpen}
+          onClick={() => setLogsOpen(!logsOpen)}>
+          {lang === 'en' ? (logsOpen ? 'Hide technical logs' : 'Show technical logs')
+            : (logsOpen ? t.hideLogs : t.viewLogs)}
+        </button>
+        {logsOpen && <pre class="comic-logs" role="region" aria-label={lang === 'en' ? 'Comic generation logs' : 'Loguri de generare comic'}>
+          {JSON.stringify({ diagnostic:comic.diagnostic, events:comic.logs || [] }, null, 2)}
+        </pre>}
+      </>}
       {loading && <p role="status">Se încarcă…</p>}
       {!loading && comic?.status !== 'complete' && comic?.status !== 'generating' &&
         <button type="button" class="btn primary comic-start" disabled={working} onClick={start}>

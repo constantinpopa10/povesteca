@@ -1,12 +1,16 @@
 import { dirname } from 'node:path';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
-import { COMIC_IMAGE_MODEL, COMIC_MODEL } from './story-comic.mjs';
-import { QUIZ_MODEL } from './story-quiz.mjs';
+import { COMIC_IMAGE_MODEL, COMIC_MODEL, DEFAULT_COMIC_PROMPT } from './story-comic.mjs';
+import { DEFAULT_QUIZ_PROMPT, QUIZ_MODEL } from './story-quiz.mjs';
+import { DEFAULT_TEXT_TIMEOUT_SECONDS } from './ai-text-provider.mjs';
 
 export const DEFAULT_AI_SETTINGS = Object.freeze({
   textModel:QUIZ_MODEL || COMIC_MODEL,
   imageModel:COMIC_IMAGE_MODEL,
   comicRetries:3,
+  textTimeoutSeconds:DEFAULT_TEXT_TIMEOUT_SECONDS,
+  quizPrompt:DEFAULT_QUIZ_PROMPT,
+  comicPrompt:DEFAULT_COMIC_PROMPT,
 });
 
 const validTextModel = value => typeof value === 'string'
@@ -22,13 +26,22 @@ const validImageModel = value => typeof value === 'string'
   );
 
 export function validateAISettings(value) {
+  const textTimeoutSeconds = value?.textTimeoutSeconds ?? DEFAULT_TEXT_TIMEOUT_SECONDS;
+  const quizPrompt = value?.quizPrompt ?? DEFAULT_QUIZ_PROMPT;
+  const comicPrompt = value?.comicPrompt ?? DEFAULT_COMIC_PROMPT;
   if (!value || !validTextModel(value.textModel) || !validImageModel(value.imageModel)
-      || !Number.isInteger(value.comicRetries) || value.comicRetries < 0 || value.comicRetries > 5)
+      || !Number.isInteger(value.comicRetries) || value.comicRetries < 0 || value.comicRetries > 5
+      || !Number.isInteger(textTimeoutSeconds) || textTimeoutSeconds < 15 || textTimeoutSeconds > 300
+      || typeof quizPrompt !== 'string' || !quizPrompt.trim() || quizPrompt.length > 8000
+      || typeof comicPrompt !== 'string' || !comicPrompt.trim() || comicPrompt.length > 8000)
     return null;
   return {
     textModel:value.textModel,
     imageModel:value.imageModel,
     comicRetries:value.comicRetries,
+    textTimeoutSeconds,
+    quizPrompt,
+    comicPrompt,
   };
 }
 

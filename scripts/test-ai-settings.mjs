@@ -15,14 +15,24 @@ try {
     textModel:TEXT_MODELS[1].id,
     imageModel:IMAGE_MODELS[1].id,
     comicRetries:4,
+    textTimeoutSeconds:180,
+    quizPrompt:'Custom question instructions',
+    comicPrompt:'Custom comic instructions',
   };
   assert.deepEqual(validateAISettings(updated), updated);
   assert.deepEqual(await saveAISettings(file, updated), updated);
   assert.deepEqual(await loadAISettings(file), updated);
   assert.deepEqual(Object.keys(JSON.parse(JSON.stringify(updated))).sort(), [
-    'comicRetries', 'imageModel', 'textModel',
+    'comicPrompt', 'comicRetries', 'imageModel', 'quizPrompt', 'textModel',
+    'textTimeoutSeconds',
   ]);
   assert.equal(validateAISettings({ ...updated, comicRetries:6 }), null);
+  assert.equal(validateAISettings({ ...updated, textTimeoutSeconds:301 }), null);
+  assert.equal(validateAISettings({ ...updated, quizPrompt:' ' }), null);
+  assert.equal(validateAISettings({ ...updated, comicPrompt:'x'.repeat(8001) }), null);
+  assert.equal(validateAISettings({
+    textModel:TEXT_MODELS[1].id, imageModel:IMAGE_MODELS[1].id, comicRetries:4,
+  }).quizPrompt, DEFAULT_AI_SETTINGS.quizPrompt, 'old settings migrate to default prompts');
   assert.equal(validateAISettings({ ...updated, imageModel:'@cf/../../external/model' }), null);
   assert.ok(validateAISettings({ ...updated, imageModel:'edenai:image/generation/stabilityai/sd3.5-large' }));
   assert.ok(validateAISettings({ ...updated, imageModel:'pollinations:black-forest-labs/flux.1-schnell' }));

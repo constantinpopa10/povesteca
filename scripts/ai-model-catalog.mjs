@@ -32,7 +32,8 @@ function normalizeCloudflareModels(data) {
     const id = model?.name;
     if (!validCloudflareId(id) || model?.task?.name !== 'Text-to-Image' || model?.deprecated === true) return [];
     const fallback = IMAGE_MODELS.find(item => item.id === id);
-    const name = modelName(id) === id ? fallback?.name || id : modelName(id);
+    const display = modelName(id) === id ? fallback?.name || id : modelName(id);
+    const name = display.startsWith('Cloudflare ·') ? display : `Cloudflare · ${display}`;
     return [{ id, name }];
   }).sort((a, b) => a.name.localeCompare(b.name));
 }

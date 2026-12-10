@@ -5,7 +5,7 @@ import {
   storiesByAuthor, authorsOf, collectionOf, peopleByVersion, catalogFilters, loadBrowse, norm, compareRo, cover, storyCover, portrait, linkUrl, linkLabel, duplicateMap, search, applyFilters, sortVersions, shuffle, randomStoryRank, bestVersion, FILTER_KEYS, DURATIONS, splitNames, REPO, personInfo, storyLinks, personUrl, rolesIn,
 } from './data.js';
 import { label, ENUMS, fmtDur, fmtTime } from './i18n.js';
-import { useStore, useT, set, state, navigate, toggleIn, voteBlock, vote } from './store.js';
+import { useStore, useT, set, state, navigate, toggleIn, voteBlock, vote, dismissContinue } from './store.js';
 import { play, toggle, savedOffset, surprise } from './player.jsx';
 import { Icon, Cover, PlayButton, FavButton, Rating, Traits, VersionCard, StoryCard, Pick } from './ui.jsx';
 import { Comic, SavedComics } from './comic.jsx';
@@ -49,7 +49,8 @@ export function Home() {
   useEffect(() => title(''), []);
   if (!versions.length) return <main id="main" tabindex="-1" class="wrap page"><p class="empty">{t.empty}</p></main>;
 
-  const cont = s.history.map((h) => versionById.get(h.id)).filter((v) => v && fits(v) && savedOffset(v, s.pos[v.id]) > 10).slice(0, 10);
+  const cont = s.history.map((h) => versionById.get(h.id))
+    .filter((v) => v && !s.continueHidden.includes(v.id) && fits(v) && savedOffset(v, s.pos[v.id]) > 10).slice(0, 10);
   const R = s.ratings;
   const picks = homePicks();
   const rows = [
@@ -81,7 +82,9 @@ export function Home() {
       <div class="wrap shelves">
         {rows.filter(([, list]) => list.length).map(([k, list, more]) => (
           <Shelf id={'sec-' + k} heading={t.sec[k]} more={more}>
-            {list.map((v) => <VersionCard v={v} progress={k === 'continue' ? Math.min(1, savedOffset(v, s.pos[v.id]) / v.duration) : null} />)}
+            {list.map((v) => <VersionCard v={v}
+              progress={k === 'continue' ? Math.min(1, savedOffset(v, s.pos[v.id]) / v.duration) : null}
+              onDismiss={k === 'continue' ? () => dismissContinue(v.id) : null} />)}
           </Shelf>
         ))}
         <Shelf id="sec-discover" heading={t.sec.discover}

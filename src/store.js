@@ -3,7 +3,7 @@ import { DICT } from './i18n.js';
 
 // Personal settings remain local; the LAN server may share the library and progress.
 const KEY = 'povesteca:v1';
-const DEFAULTS = { lang: 'ro', theme: 'clasic', favStories: [], favVersions: [], favPeople: [], favSources: [], favCols: [], history: [], pos: {}, votes: {}, lastVoteAt: 0, rate: 1, volume: 100, muted: false, maxAge: 10, ageAsked: false, savedPlayer: null, playerClosed: false };
+const DEFAULTS = { lang: 'ro', theme: 'clasic', favStories: [], favVersions: [], favPeople: [], favSources: [], favCols: [], history: [], continueHidden: [], pos: {}, votes: {}, lastVoteAt: 0, rate: 1, volume: 100, muted: false, maxAge: 10, ageAsked: false, savedPlayer: null, playerClosed: false };
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
 
@@ -19,6 +19,7 @@ export const state = {
   filtersReady: false, // the sorted filter lists have arrived (loadBrowse in data.js)
   player: { id: null, status: 'idle', time: 0, duration: 0, sleepAt: 0, sleepEnd: false, night: false, link: 0 },
 };
+if (!Array.isArray(state.continueHidden)) state.continueHidden = [];
 // the oldest age shown, 3 to 10; 10 shows everything (every story is for 10 or younger). 0 was "every age" before 1.32.5
 if (!(state.maxAge >= 3 && state.maxAge <= 10)) state.maxAge = 10;
 if (!(typeof state.volume === 'number' && Number.isFinite(state.volume) && state.volume >= 0 && state.volume <= 100)) state.volume = 100;
@@ -53,6 +54,11 @@ function recordSharedChanges(patch) {
     else for (const item of patch.history) if (!state.history.some(old => old.id === item.id && old.at === item.at))
       enqueue({ type:'history', id:item.id, at:opTime() });
   }
+  if (Array.isArray(patch.continueHidden)) {
+    const old = new Set(state.continueHidden || []), next = new Set(patch.continueHidden);
+    for (const id of next) if (!old.has(id)) enqueue({ type:'continue', id, value:true, at:opTime() });
+    for (const id of old) if (!next.has(id)) enqueue({ type:'continue', id, value:false, at:opTime() });
+  }
 }
 async function syncShared() {
   if (syncing || sharedDisabled) return;
@@ -83,6 +89,8 @@ async function syncShared() {
       .filter(([, entry]) => entry.value).sort((a, b) => b[1].at - a[1].at).map(([id]) => id);
     patch.pos = Object.fromEntries(Object.entries(remote.positions || {}).filter(([, entry]) => entry.value != null).map(([id, entry]) => [id, entry.value]));
     patch.history = remote.history || [];
+    patch.continueHidden = Object.entries(remote.continueHidden || {})
+      .filter(([, entry]) => entry.hidden).map(([id]) => id);
     applyingShared = true;
     try { set(patch); } finally { applyingShared = false; }
   } catch { /* keep the local copy and retry later */ }
@@ -132,7 +140,14 @@ export const toggleIn = (key, id) =>
   set({ [key]: state[key].includes(id) ? state[key].filter((x) => x !== id) : [id, ...state[key]] });
 
 export function addHistory(id) {
-  set({ history: [{ id, at: Date.now() }, ...state.history.filter((h) => h.id !== id)].slice(0, 40) });
+  set({
+    history: [{ id, at: Date.now() }, ...state.history.filter((h) => h.id !== id)].slice(0, 40),
+    continueHidden:state.continueHidden.filter(hiddenId => hiddenId !== id),
+  });
+}
+
+export function dismissContinue(id) {
+  if (!state.continueHidden.includes(id)) set({ continueHidden:[...state.continueHidden, id] });
 }
 
 // --- router: plain history API, internal links are normal <a href="/...">

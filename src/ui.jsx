@@ -182,7 +182,7 @@ export function Traits({ v }) {
   );
 }
 
-export function VersionCard({ v, progress, badge }) {
+export function VersionCard({ v, progress, badge, onDismiss }) {
   const [t, lang] = useT();
   const s = storyById.get(v.storyId);
   return (
@@ -198,6 +198,8 @@ export function VersionCard({ v, progress, badge }) {
           {progress != null && <div class="progress" role="presentation"><i style={{ width: `${Math.min(100, progress * 100)}%` }} /></div>}
         </div>
       </a>
+      {onDismiss && <button type="button" class="card-dismiss" aria-label={t.removeA(s.title)}
+        title={t.removeA(s.title)} onClick={() => onDismiss(v.id)}>×</button>}
       <PlayButton v={v} cls="card-play" />
     </article>
   );

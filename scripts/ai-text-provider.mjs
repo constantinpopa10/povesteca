@@ -1,7 +1,9 @@
 const NVIDIA_ENDPOINT = 'https://integrate.api.nvidia.com/v1/chat/completions';
+export const DEFAULT_TEXT_TIMEOUT_SECONDS = 90;
 
 export async function requestTextCompletion({
   model, apiKey, cloudflareAccountId, cloudflareApiToken, request = fetch, body,
+  timeoutSeconds = DEFAULT_TEXT_TIMEOUT_SECONDS,
 }) {
   if (model.startsWith('@cf/')) {
     if (!cloudflareAccountId || !/^[a-f0-9]{32}$/i.test(cloudflareAccountId)
@@ -10,7 +12,7 @@ export async function requestTextCompletion({
     const response = await request(endpoint, {
       method:'POST',
       headers:{ 'content-type':'application/json', authorization:`Bearer ${cloudflareApiToken}` },
-      signal:AbortSignal.timeout(45000),
+      signal:AbortSignal.timeout(timeoutSeconds * 1000),
       body:JSON.stringify({ ...body, model }),
     });
     return { response };
@@ -19,7 +21,7 @@ export async function requestTextCompletion({
   const response = await request(NVIDIA_ENDPOINT, {
     method:'POST',
     headers:{ 'content-type':'application/json', authorization:`Bearer ${apiKey}` },
-    signal:AbortSignal.timeout(45000),
+    signal:AbortSignal.timeout(timeoutSeconds * 1000),
     body:JSON.stringify({ ...body, model }),
   });
   return { response };

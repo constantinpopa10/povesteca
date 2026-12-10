@@ -2,6 +2,21 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.62.0] - 2026-12-10
+
+### Added
+- În Administrare poți configura timpul maxim pentru generarea textului și poți modifica separat prompturile pentru întrebări și scenariul comic-ului.
+
+## [1.61.0] - 2026-12-10
+### Added
+- Poți testa în administrare modelele de imagini cu prompt propriu; rezultatele testelor nu se salvează.
+- Poți scoate individual o înregistrare din „Continuă să asculți”; ascultarea ei din nou o readuce în listă.
+
+## [1.60.0] - 2026-12-10
+
+### Added
+- În fereastra comic-ului, poți deschide logurile tehnice ale generării: etapa, providerul, modelul, codul și încercările, fără chei sau transcriere.
+
 ## [1.59.0] - 2026-12-10
 
 ### Added

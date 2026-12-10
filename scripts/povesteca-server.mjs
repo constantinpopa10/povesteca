@@ -5,12 +5,13 @@ import { createHash, randomBytes } from 'node:crypto';
 import { pipeline } from 'node:stream';
 import { createGzip } from 'node:zlib';
 import { execFile } from 'node:child_process';
-import { generateQuiz } from './story-quiz.mjs';
-import { generateComic, generateComicImage } from './story-comic.mjs';
+import { DEFAULT_QUIZ_PROMPT, generateQuiz } from './story-quiz.mjs';
+import { DEFAULT_COMIC_PROMPT, generateComic, generateComicImage } from './story-comic.mjs';
 import { transcribeRecording } from './story-transcription.mjs';
 import { getYouTubeTranscript } from './youtube-captions.mjs';
 import { DEFAULT_AI_SETTINGS, loadAISettings, saveAISettings, validateAISettings } from './ai-settings.mjs';
 import { fetchAIModelCatalog } from './ai-model-catalog.mjs';
+import { IMAGE_MODELS } from '../src/ai-models.js';
 
 const HOME = process.env.HOME || '/data/data/com.termux/files/home';
 const ROOT = process.env.POVESTECA_ROOT || path.join(HOME, 'povesteca', 'dist');
@@ -38,6 +39,7 @@ let aiModelCatalogUntil = 0;
 const quizPending = new Map(), quizRates = new Map();
 const transcriptionPending = new Map(), transcriptionRates = new Map();
 const comicPending = new Map(), comicRates = new Map();
+const imageTestRates = new Map();
 let castSessions = {};
 let castDeviceCache = new Map();
 let castDeviceCacheAt = 0;
@@ -45,7 +47,7 @@ let castScanPending = null;
 let writeQueue = Promise.resolve();
 let castWriteQueue = Promise.resolve();
 const sharedKeys = ['favStories', 'favVersions', 'favPeople', 'favSources', 'favCols'];
-let shared = { favorites: {}, history: [], positions: {} };
+let shared = { favorites: {}, history: [], positions: {}, continueHidden:{} };
 let comics = {};
 let quizzes = {};
 let transcripts = {};
@@ -66,7 +68,14 @@ async function loadState() {
   catch (e) { console.error('Quiz catalogue unavailable:', e.message); }
   try { castSessions = JSON.parse(await fs.readFile(CAST_FILE, 'utf8')); }
   catch (e) { if (e.code !== 'ENOENT') console.error('Cast sessions unreadable:', e.message); }
-  try { shared = JSON.parse(await fs.readFile(SHARED_FILE, 'utf8')); }
+  try {
+    const savedShared = JSON.parse(await fs.readFile(SHARED_FILE, 'utf8'));
+    shared = {
+      favorites:{}, history:[], positions:{}, continueHidden:{},
+      ...savedShared,
+      continueHidden:savedShared.continueHidden || {},
+    };
+  }
   catch (e) { if (e.code !== 'ENOENT') throw e; }
   try { comics = JSON.parse(await fs.readFile(COMICS_FILE, 'utf8')); }
   catch (e) { if (e.code !== 'ENOENT') console.error('Comics data unreadable:', e.message); }
@@ -171,6 +180,32 @@ function textModelConfigured(model) {
     return Boolean(process.env.CLOUDFLARE_API_TOKEN && /^[a-f0-9]{32}$/i.test(process.env.CLOUDFLARE_ACCOUNT_ID || ''));
   return Boolean(process.env.NVIDIA_API_KEY);
 }
+function providerForModel(model) {
+  if (model?.startsWith('edenai:')) return 'EdenAI';
+  if (model?.startsWith('pollinations:')) return 'PollinationsAI';
+  if (model?.startsWith('@cf/')) return 'Cloudflare';
+  return 'NVIDIA';
+}
+function comicView(comic) {
+  if (!comic || !comic.error || comic.diagnostic) return comic;
+  const imageStage = comic.error.startsWith('image_') || comic.error === 'invalid_image';
+  const model = imageStage ? (comic.imageModel || aiSettings.imageModel)
+    : (comic.textModel || aiSettings.textModel);
+  return {
+    ...comic,
+    diagnostic:{
+      stage:imageStage ? 'image_generation' : 'text_generation',
+      provider:providerForModel(model), model, error:comic.error,
+      phase:comic.phase, attempt:comic.attempt, totalAttempts:comic.totalAttempts,
+      reason:'Detailed logs were not recorded for this older job.',
+    },
+  };
+}
+function appendComicLog(comic, event) {
+  comic.logs ||= [];
+  comic.logs.push({ at:Date.now(), ...event });
+  if (comic.logs.length > 80) comic.logs.splice(0, comic.logs.length - 80);
+}
 function send(res, status, data, extra = {}) {
   res.writeHead(status, { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store', 'x-content-type-options':'nosniff', ...extra });
   res.end(JSON.stringify(data));
@@ -226,6 +261,16 @@ function mediaUrl(link) {
   if (link.type === 'audio' && typeof link.url === 'string') return link.url;
   return null;
 }
+async function getAIModelCatalog() {
+  if (!aiModelCatalog || aiModelCatalogUntil <= Date.now()) {
+    aiModelCatalog = await fetchAIModelCatalog({
+      accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
+      cloudflareToken:process.env.CLOUDFLARE_API_TOKEN,
+    });
+    aiModelCatalogUntil = Date.now() + 60 * 60 * 1000;
+  }
+  return aiModelCatalog;
+}
 function matchCastContent(contentId) {
   if (typeof contentId !== 'string') return null;
   for (const version of castVersions.values()) {
@@ -260,7 +305,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.59.0' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.62.0' });
   if (url.pathname === '/api/admin/ai-settings') {
     if (req.method === 'GET') return send(res, 200, { settings:aiSettings });
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
@@ -281,14 +326,43 @@ async function api(req, res, url) {
     }
   }
   if (url.pathname === '/api/admin/ai-models' && req.method === 'GET') {
-    if (!aiModelCatalog || aiModelCatalogUntil <= Date.now()) {
-      aiModelCatalog = await fetchAIModelCatalog({
-        accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
-        cloudflareToken:process.env.CLOUDFLARE_API_TOKEN,
+    return send(res, 200, { models:await getAIModelCatalog() });
+  }
+  if (url.pathname === '/api/admin/test-image') {
+    if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'POST' });
+    const origin = req.headers.origin;
+    if ((origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`)
+        || !/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || ''))
+      return send(res, 403, { error:'origin' });
+    let body;
+    try { body = await requestBody(req); } catch { return send(res, 400, { error:'bad' }); }
+    if (typeof body?.model !== 'string' || typeof body?.prompt !== 'string'
+        || body.prompt.trim().length < 3 || body.prompt.length > 2000)
+      return send(res, 422, { error:'invalid_prompt' });
+    const catalog = await getAIModelCatalog();
+    const listedModel = catalog.image.some(item => item.id === body.model)
+      || IMAGE_MODELS.some(item => item.id === body.model);
+    if (!listedModel) return send(res, 422, { error:'invalid_image_model' });
+    const who = ipKey(req), now = Date.now();
+    const recent = (imageTestRates.get(who) || []).filter(t => t > now - 60 * 60 * 1000);
+    if (recent.length >= 10) return send(res, 429, { error:'image_rate_limit' });
+    recent.push(now);
+    imageTestRates.set(who, recent);
+    const result = await generateComicImage({
+      story:{ title:'Image model test' }, panel:{ scene:body.prompt.trim() }, prompt:body.prompt.trim(),
+      model:body.model, accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
+      apiToken:process.env.CLOUDFLARE_API_TOKEN, edenApiKey:process.env.EDEN_AI,
+      pollinationsApiKey:process.env.POLLINATIONS_AI,
+    });
+    if (!result.artwork) {
+      const status = result.error === 'image_not_configured' ? 503
+        : result.error === 'image_rate_limit' ? 429 : 502;
+      return send(res, status, {
+        error:result.error || 'image_provider_unavailable',
+        ...(result.httpStatus ? { providerStatus:result.httpStatus } : {}),
       });
-      aiModelCatalogUntil = Date.now() + 60 * 60 * 1000;
     }
-    return send(res, 200, { models:aiModelCatalog });
+    return send(res, 200, { artwork:result.artwork });
   }
   if (url.pathname === '/api/transcribe') {
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'POST' });
@@ -341,8 +415,11 @@ async function api(req, res, url) {
       const versionId = url.searchParams.get('versionId');
       const version = typeof versionId === 'string' ? castVersions.get(versionId) : null;
       if (!version) return send(res, 404, { error:'not_found' });
+      const currentPromptHash = createHash('sha256').update(aiSettings.quizPrompt).digest('hex');
       const saved = Object.values(quizzes)
-        .filter(item => item.versionId === version.id && item.model === aiSettings.textModel)
+        .filter(item => item.versionId === version.id && item.model === aiSettings.textModel
+          && (item.promptHash === currentPromptHash
+            || (!item.promptHash && aiSettings.quizPrompt === DEFAULT_QUIZ_PROMPT)))
         .sort((a, b) => b.updatedAt - a.updatedAt)[0];
       return send(res, 200, { quiz:saved?.quiz || null });
     }
@@ -367,9 +444,14 @@ async function api(req, res, url) {
       console.error('Could not save transcript:', error.message);
       return send(res, 500, { error:'transcript_storage_unavailable' });
     }
-    const cacheKey = version.id + ':' + aiSettings.textModel + ':'
+    const promptHash = createHash('sha256').update(aiSettings.quizPrompt).digest('hex');
+    const cacheKey = version.id + ':' + aiSettings.textModel + ':' + promptHash + ':'
       + createHash('sha256').update(body.transcript).digest('hex');
     if (quizzes[cacheKey]?.quiz) return send(res, 200, { quiz:quizzes[cacheKey].quiz });
+    const legacyCacheKey = version.id + ':' + aiSettings.textModel + ':'
+      + createHash('sha256').update(body.transcript).digest('hex');
+    if (aiSettings.quizPrompt === DEFAULT_QUIZ_PROMPT && quizzes[legacyCacheKey]?.quiz)
+      return send(res, 200, { quiz:quizzes[legacyCacheKey].quiz });
     if (!textModelConfigured(aiSettings.textModel)) return send(res, 503, { error:'not_configured' });
     try {
       let pending = quizPending.get(cacheKey);
@@ -382,6 +464,7 @@ async function api(req, res, url) {
           story, version, transcript:body.transcript, apiKey:process.env.NVIDIA_API_KEY,
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN, model:aiSettings.textModel,
+          timeoutSeconds:aiSettings.textTimeoutSeconds, systemPrompt:aiSettings.quizPrompt,
         });
         quizPending.set(cacheKey, pending);
         pending.finally(() => quizPending.delete(cacheKey)).catch(() => {});
@@ -392,7 +475,8 @@ async function api(req, res, url) {
         if (item.versionId === version.id && item.model === aiSettings.textModel) delete quizzes[key];
       }
       quizzes[cacheKey] = {
-        versionId:version.id, model:aiSettings.textModel, quiz:result.quiz, updatedAt:Date.now(),
+        versionId:version.id, model:aiSettings.textModel, promptHash,
+        quiz:result.quiz, updatedAt:Date.now(),
       };
       await persistQuizzes();
       return send(res, 200, { quiz:result.quiz });
@@ -404,7 +488,7 @@ async function api(req, res, url) {
   if (url.pathname === '/api/comics') {
     if (req.method === 'GET') {
       const storyId = url.searchParams.get('story');
-      return send(res, 200, storyId ? { comic:comics[storyId] || null } : {
+      return send(res, 200, storyId ? { comic:comicView(comics[storyId] || null) } : {
         comics:Object.values(comics).filter(item => item.status === 'complete').map(item => ({
           storyId:item.storyId, storyTitle:item.storyTitle, updatedAt:item.updatedAt,
         })),
@@ -450,7 +534,7 @@ async function api(req, res, url) {
       }
     }
     const existing = comics[body.storyId];
-    if (existing?.status === 'complete' && !regenerate) return send(res, 200, { comic:existing });
+    if (existing?.status === 'complete' && !regenerate) return send(res, 200, { comic:comicView(existing) });
     if (regenerate && existing?.status === 'generating') return send(res, 409, { error:'comic_generating' });
     if (!existing?.pages?.length && (typeof body.transcript !== 'string'
         || body.transcript.length < 40 || body.transcript.length > 100000))
@@ -470,6 +554,10 @@ async function api(req, res, url) {
         createdAt:Date.now(), updatedAt:Date.now(),
       };
       comic.sourceVersionId ||= version.id;
+      comic.textModel = jobSettings.textModel;
+      comic.imageModel = jobSettings.imageModel;
+      if (regenerate) comic.logs = [];
+      comic.diagnostic = null;
       comic.status = 'generating'; comic.error = null;
       comics[body.storyId] = comic;
       await persistComics();
@@ -479,10 +567,16 @@ async function api(req, res, url) {
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
           model:jobSettings.textModel, retries:jobSettings.comicRetries,
+          timeoutSeconds:jobSettings.textTimeoutSeconds, systemPrompt:jobSettings.comicPrompt,
           onProgress:async progress => {
             comic.phase = progress.phase;
             comic.attempt = progress.attempt;
             comic.totalAttempts = progress.totalAttempts;
+            appendComicLog(comic, {
+              stage:'text_generation', provider:providerForModel(jobSettings.textModel),
+              model:jobSettings.textModel, phase:progress.phase,
+              attempt:progress.attempt, totalAttempts:progress.totalAttempts,
+            });
             comic.updatedAt = Date.now();
             await persistComics();
           },
@@ -490,6 +584,12 @@ async function api(req, res, url) {
         if (!result.comic) {
           comic.status = hadCompleteComic ? 'complete' : 'failed';
           comic.error = result.error; comic.updatedAt = Date.now();
+          comic.diagnostic = result.diagnostic || {
+            stage:'text_generation', provider:providerForModel(jobSettings.textModel),
+            model:jobSettings.textModel, error:result.error,
+            phase:comic.phase, attempt:comic.attempt, totalAttempts:comic.totalAttempts,
+          };
+          appendComicLog(comic, { event:'failed', ...comic.diagnostic });
           await persistComics();
           throw new Error(result.error);
         }
@@ -515,6 +615,12 @@ async function api(req, res, url) {
               continue;
             }
             comic.status = 'failed'; comic.error = result.error; comic.updatedAt = Date.now();
+            comic.diagnostic = {
+              stage:'image_generation', provider:providerForModel(jobSettings.imageModel),
+              model:jobSettings.imageModel, error:result.error,
+              ...(result.httpStatus ? { httpStatus:result.httpStatus } : {}),
+            };
+            appendComicLog(comic, { event:'failed', ...comic.diagnostic });
             await persistComics();
             throw new Error(result.error);
           }
@@ -527,6 +633,14 @@ async function api(req, res, url) {
       const comic = comics[body.storyId];
       if (comic && comic.status === 'generating') {
         comic.status = 'failed'; comic.error = 'provider_unavailable'; comic.updatedAt = Date.now();
+        comic.diagnostic = {
+          stage:comic.phase === 'illustrating' ? 'image_generation' : 'text_generation',
+          provider:providerForModel(comic.phase === 'illustrating' ? comic.imageModel : comic.textModel),
+          model:comic.phase === 'illustrating' ? comic.imageModel : comic.textModel,
+          error:'provider_unavailable', exception:e.name,
+          message:String(e.message || '').replace(/Bearer\s+\S+/gi, 'Bearer [redacted]').slice(0, 240),
+        };
+        appendComicLog(comic, { event:'failed', ...comic.diagnostic });
         try { await persistComics(); } catch {}
       }
       throw e;
@@ -544,8 +658,9 @@ async function api(req, res, url) {
     if (!Array.isArray(body.ops) || body.ops.length > 500) return send(res, 400, { error:'bad' });
     for (const op of body.ops) {
       if (!op || typeof op.id !== 'string' || op.id.length > 300 || !Number.isFinite(op.at) || op.at <= 0
-          || !['favorite', 'position', 'history', 'clearHistory'].includes(op.type)
+          || !['favorite', 'position', 'history', 'continue', 'clearHistory'].includes(op.type)
           || (op.type === 'favorite' && (!sharedKeys.includes(op.key) || typeof op.value !== 'boolean'))
+          || (op.type === 'continue' && typeof op.value !== 'boolean')
           || (op.type === 'position' && !(op.value === null || (Number.isFinite(op.value) && op.value >= 0 && op.value <= 43200)))) {
         return send(res, 400, { error:'bad' });
       }
@@ -561,6 +676,12 @@ async function api(req, res, url) {
         if (op.at > (shared.clearedAt || 0) && (!existing || existing.at < op.at))
           shared.history = [{ id:op.id, at:op.at }, ...shared.history.filter(item => item.id !== op.id)]
             .sort((a, b) => b.at - a.at).slice(0, 40);
+        const hidden = shared.continueHidden[op.id];
+        if (!hidden || hidden.at < op.at) shared.continueHidden[op.id] = { hidden:false, at:op.at };
+      } else if (op.type === 'continue') {
+        const existing = shared.continueHidden[op.id];
+        if (!existing || existing.at < op.at)
+          shared.continueHidden[op.id] = { hidden:op.value, at:op.at };
       } else {
         shared.clearedAt = Math.max(shared.clearedAt || 0, op.at);
         shared.history = shared.history.filter(item => item.at > shared.clearedAt);

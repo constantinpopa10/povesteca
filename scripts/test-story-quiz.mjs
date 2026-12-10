@@ -30,6 +30,19 @@ const request = async (url, opts) => {
 };
 assert.deepEqual(await generateQuiz({ story, version, transcript, apiKey:'secret-test-key', request }), { quiz });
 assert.equal(calls, 1);
+let timeoutSignal;
+const timedOut = await generateQuiz({
+  story, version, transcript, apiKey:'x', timeoutSeconds:180,
+  request:async (_url, options) => {
+    timeoutSignal = options.signal;
+    const error = new Error('timed out');
+    error.name = 'TimeoutError';
+    throw error;
+  },
+});
+assert.equal(timedOut.error, 'request_timeout');
+assert.equal(timedOut.diagnostic.timeoutSeconds, 180);
+assert.ok(timeoutSignal instanceof AbortSignal);
 let selectedModel = '';
 assert.deepEqual(await generateQuiz({
   story, version, transcript, apiKey:'test',

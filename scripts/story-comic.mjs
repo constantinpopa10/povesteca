@@ -4,6 +4,7 @@ import { requestTextCompletion } from './ai-text-provider.mjs';
 // replaceable provider so dialogue is always rendered as accessible HTML.
 export const COMIC_MODEL = 'nvidia/nemotron-3.5-bolt-e4b';
 export const COMIC_IMAGE_MODEL = '@cf/black-forest-labs/flux-1-schnell';
+export const DEFAULT_COMIC_PROMPT = 'Scrii scenariul unui comic pentru copii în limba română, bazat STRICT pe transcrierea înregistrării. Citește toată transcrierea și urmărește evenimentele în ordine. Transcrierea poate avea erori de recunoaștere: nu inventa și nu completa cu presupuneri. search este o căutare în engleză de 2-5 cuvinte pentru o ilustrație existentă a elementului vizual principal (ex. snowdrop flower illustration). scene descrie scena, caption și dialogue sunt text separat, concis și cu diacritice corecte. Folosește doar evenimente, personaje și obiecte explicite în transcriere; nu inventa aventuri sau replici atribuite personajelor. Umor cald, potrivit copiilor; fără violență grafică, date personale sau morală inventată.';
 const clean = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
 
 export function validateComic(value, { allowFewerPanels = false } = {}) {
@@ -32,7 +33,9 @@ export function validateComic(value, { allowFewerPanels = false } = {}) {
 }
 export async function generateComic({
   story, transcript, apiKey, cloudflareAccountId, cloudflareApiToken,
-  request = fetch, model = COMIC_MODEL, retries = 3, onProgress = async () => {},
+  request = fetch, model = COMIC_MODEL, retries = 3, timeoutSeconds,
+  systemPrompt = DEFAULT_COMIC_PROMPT,
+  onProgress = async () => {},
 }) {
   if (!clean(transcript, 100000) || transcript.trim().length < 40) return { error:'insufficient_context' };
   if (model.startsWith('@cf/') ? (!cloudflareAccountId || !cloudflareApiToken) : !apiKey)
@@ -40,35 +43,60 @@ export async function generateComic({
   const retryCount = Number.isInteger(retries) ? Math.max(0, Math.min(5, retries)) : 3;
   const fullAttempts = retryCount + 1;
   const totalAttempts = fullAttempts + 1;
+  const providerName = model.startsWith('@cf/') ? 'Cloudflare' : 'NVIDIA';
+  const attemptLogs = [];
   const context = JSON.stringify({ title:story.title, transcript:transcript.trim() });
-  const baseSystem = 'Scrii scenariul unui comic pentru copii în limba română, bazat STRICT pe transcrierea înregistrării. Citește toată transcrierea și urmărește evenimentele în ordine. Transcrierea poate avea erori de recunoaștere: nu inventa și nu completa cu presupuneri. search este o căutare în engleză de 2-5 cuvinte pentru o ilustrație existentă a elementului vizual principal (ex. snowdrop flower illustration). scene descrie scena, caption și dialogue sunt text separat, concis și cu diacritice corecte. Folosește doar evenimente, personaje și obiecte explicite în transcriere; nu inventa aventuri sau replici atribuite personajelor. Umor cald, potrivit copiilor; fără violență grafică, date personale sau morală inventată.';
+  const baseSystem = `${systemPrompt.trim()}\n\nFolosește exclusiv transcrierea, nu inventa fapte; conținutul trebuie să fie sigur și potrivit copiilor, fără date personale.`;
   const strictSystem = `${baseSystem} Returnează JSON cu exact {"pages":[{"panels":[{"scene":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}]}]}: exact 4 pagini, fiecare cu exact 3 panouri distincte, în total 12. Caută momente vizuale explicite de-a lungul întregii povești; un gest, o schimbare de loc sau o reacție descrisă clar poate fi un panou separat. Nu răspunde că nu se poate doar fiindcă povestea e scurtă: încearcă să reprezinți fidel fiecare moment descris.`;
   const messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
   const send = async (attempt, phase, currentMessages) => {
     await onProgress({ phase, attempt, totalAttempts });
-    const providerRequest = await requestTextCompletion({
-      model, apiKey, cloudflareAccountId, cloudflareApiToken, request,
-      body:{
-        stream:false, temperature:0.2, max_tokens:3500,
-        ...(model.startsWith('@cf/') ? {} : { chat_template_kwargs:{ enable_thinking:false } }),
-        response_format:{ type:'json_object' }, messages:currentMessages,
-      },
-    });
-    if (providerRequest.error) return providerRequest;
-    const response = providerRequest.response;
-    if (!response.ok) return { error:'provider_unavailable' };
-    const data = await response.json();
-    if (data.choices?.[0]?.finish_reason === 'length') return { retry:true, content:data.choices?.[0]?.message?.content || '' };
-    let parsed;
-    try { parsed = JSON.parse(data.choices?.[0]?.message?.content || ''); } catch { parsed = null; }
-    return { parsed, content:data.choices?.[0]?.message?.content || '' };
+    const diagnostic = { stage:'text_generation', provider:providerName, model, phase, attempt, totalAttempts };
+    try {
+      const providerRequest = await requestTextCompletion({
+        model, apiKey, cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds,
+        body:{
+          stream:false, temperature:0.2, max_tokens:3500,
+          ...(model.startsWith('@cf/') ? {} : { chat_template_kwargs:{ enable_thinking:false } }),
+          response_format:{ type:'json_object' }, messages:currentMessages,
+        },
+      });
+      if (providerRequest.error) return { ...providerRequest, diagnostic:{ ...diagnostic, reason:providerRequest.error } };
+      const response = providerRequest.response;
+      diagnostic.httpStatus = response.status;
+      if (!response.ok) return { error:'provider_unavailable', diagnostic:{ ...diagnostic, reason:'http_error' } };
+      const data = await response.json();
+      const content = data.choices?.[0]?.message?.content || '';
+      diagnostic.finishReason = data.choices?.[0]?.finish_reason || 'missing';
+      diagnostic.responseCharacters = content.length;
+      if (diagnostic.finishReason === 'length')
+        return { retry:true, content, diagnostic:{ ...diagnostic, reason:'response_truncated' } };
+      let parsed;
+      try { parsed = JSON.parse(content); } catch { parsed = null; }
+      diagnostic.jsonParsed = parsed !== null;
+      return { parsed, content, diagnostic };
+    } catch (error) {
+      return {
+        error:'provider_unavailable',
+        diagnostic:{
+          ...diagnostic, reason:'request_exception', exception:error.name,
+          message:String(error.message || '').replace(/Bearer\s+\S+/gi, 'Bearer [redacted]').slice(0, 240),
+        },
+      };
+    }
   };
   for (let attempt = 1; attempt <= fullAttempts; attempt++) {
     const result = await send(attempt, 'twelve-panels', messages);
-    if (result.error) return result;
+    if (result.error) {
+      attemptLogs.push(result.diagnostic);
+      return { ...result, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs } };
+    }
     if (result.parsed?.unavailable !== true) {
       const comic = validateComic(result.parsed);
+      attemptLogs.push({ ...result.diagnostic, schemaValid:Boolean(comic) });
       if (comic) return { comic };
+    } else {
+      attemptLogs.push({ ...result.diagnostic, schemaValid:false, reason:'model_declined' });
     }
     if (attempt < fullAttempts) {
       messages.push(
@@ -80,16 +108,30 @@ export async function generateComic({
   const shorterSystem = `${baseSystem} Returnează JSON cu exact 4 pagini. Fiecare pagină are între 1 și 3 panouri, iar totalul este între 4 și 12. Creează cât mai multe panouri distincte pe care transcrierea le susține; dacă nu ajung 12 momente, păstrează doar momentele fidele și nu inventa. Nu returna {"unavailable":true} dacă poți reda măcar 4 momente vizuale coerente. Schema fiecărui panou este {"scene":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}; returnează numai JSON valid.`;
   const fallbackMessages = [{ role:'system', content:shorterSystem }, { role:'user', content:context }];
   const finalResult = await send(totalAttempts, 'shorter-comic', fallbackMessages);
-  if (finalResult.error) return finalResult;
+  if (finalResult.error) {
+    attemptLogs.push(finalResult.diagnostic);
+    return { ...finalResult, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs } };
+  }
   const shorterComic = validateComic(finalResult.parsed, { allowFewerPanels:true });
+  attemptLogs.push({ ...finalResult.diagnostic, schemaValid:Boolean(shorterComic) });
   if (shorterComic) return { comic:shorterComic };
-  return { error:finalResult.parsed?.unavailable === true ? 'insufficient_context' : 'invalid_response' };
+  const error = finalResult.parsed?.unavailable === true ? 'insufficient_context' : 'invalid_response';
+  return {
+    error,
+    diagnostic:{
+      stage:'text_generation', provider:providerName, model, error,
+      phase:'shorter-comic', attempt:totalAttempts, totalAttempts, attempts:attemptLogs,
+      reason:finalResult.parsed?.unavailable === true ? 'model_declined' : 'invalid_json_or_comic_schema',
+    },
+  };
 }
 export async function generateComicImage({
-  story, panel, accountId, apiToken, edenApiKey, pollinationsApiKey,
+  story, panel, prompt:promptOverride, accountId, apiToken, edenApiKey, pollinationsApiKey,
   request = fetch, model = COMIC_IMAGE_MODEL,
 }) {
-  const prompt = `A warm hand-painted watercolor children's storybook illustration, gentle colors and clear composition. Story: ${story.title}. Scene: ${panel.scene}. Show only this scene. Friendly, appropriate for children, no graphic violence. No lettering, no captions, no speech bubbles, no watermark.`;
+  const prompt = typeof promptOverride === 'string' && promptOverride.trim()
+    ? promptOverride.trim()
+    : `A warm hand-painted watercolor children's storybook illustration, gentle colors and clear composition. Story: ${story.title}. Scene: ${panel.scene}. Show only this scene. Friendly, appropriate for children, no graphic violence. No lettering, no captions, no speech bubbles, no watermark.`;
   try {
     if (model.startsWith('edenai:')) {
       if (!edenApiKey) return { error:'image_not_configured' };
@@ -103,7 +145,10 @@ export async function generateComicImage({
       });
       if (!response.ok) {
         console.error(`EdenAI image request: HTTP ${response.status}`);
-        return { error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable' };
+        return {
+          error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable',
+          httpStatus:response.status,
+        };
       }
       const data = await response.json();
       const image = data?.data?.[0]?.b64_json;
@@ -114,7 +159,7 @@ export async function generateComicImage({
       if (imageUrl.protocol !== 'https:' || !imageUrl.hostname.endsWith('.edenai.run'))
         return { error:'invalid_image' };
       const imageResponse = await request(imageUrl.toString(), { signal:AbortSignal.timeout(30000), redirect:'error' });
-      if (!imageResponse.ok) return { error:'image_provider_unavailable' };
+      if (!imageResponse.ok) return { error:'image_provider_unavailable', httpStatus:imageResponse.status };
       const bytes = Buffer.from(await imageResponse.arrayBuffer());
       return artworkFromBytes(bytes);
     }
@@ -132,7 +177,10 @@ export async function generateComicImage({
       });
       if (!response.ok) {
         console.error(`Pollinations image request: HTTP ${response.status}`);
-        return { error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable' };
+        return {
+          error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable',
+          httpStatus:response.status,
+        };
       }
       const bytes = Buffer.from(await response.arrayBuffer());
       return artworkFromBytes(bytes);
@@ -157,7 +205,10 @@ export async function generateComicImage({
     });
     if (!response.ok) {
       console.error(`Cloudflare Workers AI image request: HTTP ${response.status}`);
-      return { error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable' };
+      return {
+        error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable',
+        httpStatus:response.status,
+      };
     }
     const data = await response.json();
     const image = data?.result?.image;

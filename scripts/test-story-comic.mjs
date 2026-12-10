@@ -186,5 +186,19 @@ assert.deepEqual(progress.map(item => [item.phase, item.attempt]), [
   ['twelve-panels', 1], ['twelve-panels', 2], ['twelve-panels', 3], ['shorter-comic', 4],
 ]);
 assert.equal(validateComic(shorterComic), null, 'shorter panels are accepted only in the fallback path');
+let badResponseCalls = 0;
+const badResponse = await generateComic({
+  story, transcript, apiKey:'test', retries:0,
+  request:async () => {
+    badResponseCalls++;
+    return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:'not JSON' } }] }) };
+  },
+});
+assert.equal(badResponse.error, 'invalid_response');
+assert.equal(badResponse.diagnostic.attempts.length, 2);
+assert.equal(badResponse.diagnostic.attempts[1].phase, 'shorter-comic');
+assert.equal(badResponse.diagnostic.attempts[1].jsonParsed, false);
+assert.equal(badResponse.diagnostic.attempts[1].responseCharacters, 8);
+assert.equal(badResponseCalls, 2);
 
 console.log('Comic tests passed (mocked text response; no provider request).');

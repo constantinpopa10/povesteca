@@ -2,6 +2,22 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.62.0] - 2026-12-10
+
+### Added
+- Admin can configure the maximum text-generation wait and separately edit the prompts for questions and comic scripts.
+
+## [1.61.0] - 2026-12-10
+
+### Added
+- Test image models in Admin with your own prompt; test results are not saved.
+- Remove an individual recording from “Continue listening”; playing it again restores it to the list.
+
+## [1.60.0] - 2026-12-10
+
+### Added
+- Open technical generation logs in the comic dialog: stage, provider, model, error code and attempts, without keys or transcript text.
+
 ## [1.59.0] - 2026-12-10
 
 ### Added

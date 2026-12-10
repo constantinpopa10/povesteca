@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { IMAGE_MODELS, TEXT_MODELS } from '../src/ai-models.js';
+import { DEFAULT_AI_SETTINGS } from './ai-settings.mjs';
 import { copyFile, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -24,7 +25,7 @@ else await writeFile(path.join(dir, 'comics.json'), JSON.stringify(liveText ? {}
   [storyId]:comic,
   [storedStoryId]:{
     storyId:storedStoryId, storyTitle:'Comic persistent', sourceVersionId:storedVersion.id,
-    status:'complete', phase:'complete', updatedAt:Date.now(),
+    status:'complete', error:'invalid_response', phase:'shorter-comic', attempt:5, totalAttempts:5, updatedAt:Date.now(),
     pages:[{ panels:[{ ...panel(), artwork:'data:image/jpeg;base64,/9j/AAAA' }] }],
   },
 }));
@@ -56,18 +57,36 @@ try {
   }
   assert.ok(ready, 'Isolated server did not start: ' + stderr);
   const health = await fetch(base + '/api/health');
-  assert.deepEqual(await health.json(), { ok:true, version:'1.59.0' });
+  assert.deepEqual(await health.json(), { ok:true, version:'1.62.0' });
   const defaultSettingsResponse = await fetch(base + '/api/admin/ai-settings');
   assert.equal(defaultSettingsResponse.status, 200);
   assert.deepEqual((await defaultSettingsResponse.json()).settings, {
     textModel:'nvidia/nemotron-3.5-bolt-e4b',
     imageModel:'@cf/black-forest-labs/flux-1-schnell',
     comicRetries:3,
+    textTimeoutSeconds:90,
+    quizPrompt:DEFAULT_AI_SETTINGS.quizPrompt,
+    comicPrompt:DEFAULT_AI_SETTINGS.comicPrompt,
   });
+  const invalidImageTest = await fetch(base + '/api/admin/test-image', {
+    method:'POST', headers:{ 'content-type':'application/json' },
+    body:JSON.stringify({ model:'https://example.test/anything', prompt:'test prompt' }),
+  });
+  assert.equal(invalidImageTest.status, 422, 'image test only accepts listed model IDs');
+  const unconfiguredImageTest = await fetch(base + '/api/admin/test-image', {
+    method:'POST', headers:{ 'content-type':'application/json' },
+    body:JSON.stringify({ model:IMAGE_MODELS[0].id, prompt:'A test image prompt' }),
+  });
+  assert.equal(unconfiguredImageTest.status, 503);
+  assert.equal((await unconfiguredImageTest.json()).error, 'image_not_configured',
+    'mock server reports missing credentials without calling an image provider');
   const customSettings = {
     textModel:TEXT_MODELS[1].id,
     imageModel:IMAGE_MODELS[1].id,
     comicRetries:4,
+    textTimeoutSeconds:180,
+    quizPrompt:DEFAULT_AI_SETTINGS.quizPrompt,
+    comicPrompt:DEFAULT_AI_SETTINGS.comicPrompt,
   };
   const saveSettingsResponse = await fetch(base + '/api/admin/ai-settings', {
     method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify(customSettings),
@@ -82,6 +101,11 @@ try {
   const storedComicResponse = await fetch(base + '/api/comics?story=' + encodeURIComponent(storedStoryId));
   assert.equal(storedComicResponse.status, 200);
   assert.equal((await storedComicResponse.json()).comic.status, 'complete', 'completed comic loads from disk');
+  const storedDiagnostic = (await (await fetch(base + '/api/comics?story=' + encodeURIComponent(storedStoryId))).json()).comic.diagnostic;
+  assert.equal(storedDiagnostic.error, 'invalid_response');
+  assert.equal(storedDiagnostic.phase, 'shorter-comic');
+  assert.equal(storedDiagnostic.attempt, 5);
+  assert.equal(storedDiagnostic.model, TEXT_MODELS[1].id);
   const reuseComicResponse = await fetch(base + '/api/comics', {
     method:'POST', headers:{ 'content-type':'application/json' },
     body:JSON.stringify({ storyId:storedStoryId, versionId:storedVersion.id }),
@@ -118,6 +142,26 @@ try {
     body:JSON.stringify({ ...customSettings, comicRetries:99 }),
   });
   assert.equal(invalidSettingsResponse.status, 422);
+  const hideContinue = await fetch(base + '/api/shared', {
+    method:'POST', headers:{ 'content-type':'application/json' },
+    body:JSON.stringify({ ops:[{ type:'continue', id:versionId, value:true, at:Date.now() }] }),
+  });
+  assert.equal(hideContinue.status, 200);
+  assert.equal((await hideContinue.json()).continueHidden[versionId].hidden, true);
+  const replayContinue = await fetch(base + '/api/shared', {
+    method:'POST', headers:{ 'content-type':'application/json' },
+    body:JSON.stringify({ ops:[{ type:'history', id:versionId, at:Date.now() + 1 }] }),
+  });
+  assert.equal(replayContinue.status, 200);
+  assert.equal((await replayContinue.json()).continueHidden[versionId].hidden, false,
+    'playing a dismissed recording puts it back into Continue listening');
+  const hideAgain = await fetch(base + '/api/shared', {
+    method:'POST', headers:{ 'content-type':'application/json' },
+    body:JSON.stringify({ ops:[{ type:'continue', id:versionId, value:true, at:Date.now() + 2 }] }),
+  });
+  assert.equal(hideAgain.status, 200);
+  const sharedAfterHide = (await hideAgain.json()).continueHidden[versionId];
+  assert.equal(sharedAfterHide.hidden, true, 'dismissal persists on the shared server');
   const transcription = await fetch(base + '/api/transcribe', {
     method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ versionId }),
   });
