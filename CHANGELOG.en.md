@@ -2,6 +2,12 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.66.7] - 2026-12-10
+
+### Fixed
+- The default illustration prompt prioritizes the specific scene and its English visual description rather than the story title.
+- Comic scripts now provide a visual description per panel, and dialogue repeating the caption is no longer shown twice.
+
 ## [1.66.6] - 2026-12-10
 
 ### Changed

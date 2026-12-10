@@ -2,6 +2,12 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.66.7] - 2026-12-10
+
+### Fixed
+- Promptul implicit al ilustrațiilor prioritizează scena concretă și descrierea vizuală în engleză, nu titlul poveștii.
+- Scenariile cer o descriere vizuală per panou, iar replicile care repetă caption-ul nu se mai afișează de două ori.
+
 ## [1.66.6] - 2026-12-10
 
 ### Changed

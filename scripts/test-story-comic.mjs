@@ -4,12 +4,20 @@ import { validateComic, generateComic, generateComicImage, searchComicImage, COM
 const comic = { pages:Array.from({ length:4 }, (_, page) => ({
   panels:Array.from({ length:3 }, (_, panel) => ({
     scene:`Scena ${page}-${panel}`, alt:`Descriere ${page}-${panel}`,
-    caption:'Se petrece ceva.', dialogue:['Ce surpriză!'], search:'flower illustration',
+    visual:'A child sees a small flower.', caption:'Se petrece ceva.',
+    dialogue:['Ce surpriză!'], search:'flower illustration',
   })),
 })) };
 assert.deepEqual(validateComic(comic), comic);
 assert.equal(validateComic({ pages:comic.pages.slice(0, 3) }), null);
 assert.equal(validateComic({ pages:comic.pages.map(p => ({ panels:p.panels.slice(0, 2) })) }), null);
+const repeatedCaption = validateComic({ pages:comic.pages.map((page, pageIndex) => ({
+  panels:page.panels.map((panel, panelIndex) => pageIndex === 0 && panelIndex === 0 ? {
+    ...panel, caption:'Era noapte. Iepurașul era fricos.', dialogue:['Iepurașul era fricos.'],
+  } : panel),
+})) });
+assert.deepEqual(repeatedCaption.pages[0].panels[0].dialogue, [],
+  'dialogue repeated inside the caption is omitted instead of shown twice');
 const modelTenPages = {
   pages:Array.from({ length:10 }, (_, page) => ({
     panels:Array.from({ length:2 }, (_, panel) => ({
@@ -126,6 +134,12 @@ assert.deepEqual(await generateComicImage({
     pollinationsUrl = new URL(url);
     assert.equal(opts.headers.authorization, 'Bearer test-pollinations-key');
     assert.equal(opts.headers.accept, 'image/*');
+    const prompt = decodeURIComponent(new URL(url).pathname.split('/image/')[1]);
+    assert.match(prompt, /A child sees a small flower/);
+    assert.match(prompt, /Scene details: Scena 0-0/);
+    assert.match(prompt, /Supporting visual anchor: flower illustration/);
+    assert.doesNotMatch(prompt, /Story: Test/,
+      'the story title is not allowed to override the scene in the default image prompt');
     return { ok:true, arrayBuffer:async () => pollinationsBytes };
   },
 }), { artwork:`data:image/jpeg;base64,${pollinationsBytes.toString('base64')}` });
@@ -314,6 +328,6 @@ assert.deepEqual(invalidSchema.diagnostic.attempts[0].validation.panelIssues, [
   { page:1, panel:3, reason:'invalid_caption' },
 ]);
 assert.ok(invalidSchema.diagnostic.attempts[0].responseExcerpt.startsWith('{"pages":'));
-assert.equal(invalidSchema.diagnostic.attempts[0].responseTruncated, false);
+assert.equal(invalidSchema.diagnostic.attempts[0].responseTruncated, true);
 
 console.log('Comic tests passed (mocked text response; no provider request).');

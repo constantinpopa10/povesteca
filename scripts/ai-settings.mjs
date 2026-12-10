@@ -1,7 +1,7 @@
 import { dirname } from 'node:path';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import {
-  COMIC_IMAGE_MODEL, COMIC_MODEL, DEFAULT_COMIC_PROMPT, DEFAULT_IMAGE_PROMPT,
+  COMIC_IMAGE_MODEL, COMIC_MODEL, DEFAULT_COMIC_PROMPT, DEFAULT_IMAGE_PROMPT, LEGACY_DEFAULT_IMAGE_PROMPT,
 } from './story-comic.mjs';
 import { DEFAULT_QUIZ_PROMPT, QUIZ_MODEL } from './story-quiz.mjs';
 import { DEFAULT_TEXT_TIMEOUT_SECONDS } from './ai-text-provider.mjs';
@@ -42,7 +42,8 @@ const validTranscriptionModel = (provider, value) => typeof value === 'string' &
 export function validateAISettings(value) {
   let textModel = typeof value?.textModel === 'string' ? value.textModel : '';
   let imageModel = typeof value?.imageModel === 'string' ? value.imageModel : '';
-  const imagePrompt = value?.imagePrompt ?? DEFAULT_IMAGE_PROMPT;
+  const imagePrompt = value?.imagePrompt === LEGACY_DEFAULT_IMAGE_PROMPT
+    ? DEFAULT_IMAGE_PROMPT : value?.imagePrompt ?? DEFAULT_IMAGE_PROMPT;
   let textProvider = value?.textProvider ?? (textModel.startsWith('@cf/') ? 'cloudflare' : 'nvidia');
   let imageProvider = value?.imageProvider ?? (imageModel.startsWith('edenai:') ? 'edenai'
     : imageModel.startsWith('pollinations:') ? 'pollinations'

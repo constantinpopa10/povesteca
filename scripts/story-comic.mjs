@@ -4,7 +4,8 @@ import { requestTextCompletion } from './ai-text-provider.mjs';
 // replaceable provider so dialogue is always rendered as accessible HTML.
 export const COMIC_MODEL = 'nvidia/nemotron-3.5-bolt-e4b';
 export const COMIC_IMAGE_MODEL = '@cf/black-forest-labs/flux-1-schnell';
-export const DEFAULT_IMAGE_PROMPT = "A warm hand-painted watercolor children's storybook illustration, gentle colors and clear composition. Story: {{story_title}}. Scene: {{scene}}. Show only this scene. Friendly, appropriate for children, no graphic violence. No lettering, no captions, no speech bubbles, no watermark.";
+export const LEGACY_DEFAULT_IMAGE_PROMPT = "A warm hand-painted watercolor children's storybook illustration, gentle colors and clear composition. Story: {{story_title}}. Scene: {{scene}}. Show only this scene. Friendly, appropriate for children, no graphic violence. No lettering, no captions, no speech bubbles, no watermark.";
+export const DEFAULT_IMAGE_PROMPT = "A warm hand-painted watercolor children's storybook illustration. Depict this exact action as the main subject: {{visual}}. Scene details: {{scene}}. Supporting visual anchor: {{search}}. Keep the people, setting, and action from the scene; do not substitute decorative imagery suggested by the story title. Do not add unrelated people, animals, plants, or objects. Show only this scene, with the main action clearly visible. Friendly and suitable for children. No lettering, captions, speech bubbles, or watermark.";
 export const DEFAULT_COMIC_PROMPT = 'Scrii scenariul unui comic pentru copii în limba română, bazat STRICT pe transcrierea înregistrării. Citește toată transcrierea și urmărește evenimentele în ordine. Transcrierea poate avea erori de recunoaștere: nu inventa și nu completa cu presupuneri. search este o căutare în engleză de 2-5 cuvinte pentru o ilustrație existentă a elementului vizual principal (ex. snowdrop flower illustration). scene descrie scena, caption și dialogue sunt text separat, concis și cu diacritice corecte. Folosește doar evenimente, personaje și obiecte explicite în transcriere; nu inventa aventuri sau replici atribuite personajelor. Umor cald, potrivit copiilor; fără violență grafică, date personale sau morală inventată.';
 const clean = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
 function removeThinkBlocks(content) {
@@ -79,8 +80,18 @@ function inspectComic(value, { allowFewerPanels = false } = {}) {
     }
     normalizedPanels.push({
       scene:panel.scene.trim(), alt:clean(panel.alt, 240) ? panel.alt.trim() : panel.scene.trim(), caption:panel.caption.trim(),
-      dialogue:(panel.dialogue || []).map(line => line.trim()),
+      dialogue:(panel.dialogue || []).map(line => line.trim())
+        .filter((line, index, lines) => {
+          const normalize = text => text.toLocaleLowerCase('ro')
+            .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+          const normalized = normalize(line);
+          const normalizedCaption = normalize(panel.caption);
+          return normalized.length < 12
+            || (!normalizedCaption.includes(normalized)
+              && lines.findIndex(other => normalize(other) === normalized) === index);
+        }),
       search:clean(panel.search, 120) ? panel.search.trim() : panel.scene.trim(),
+      ...(clean(panel.visual, 400) ? { visual:panel.visual.trim() } : {}),
     });
   }
   if (failureReason) return { comic:null, validation:{ ...validation, reason:failureReason } };
@@ -128,7 +139,7 @@ export async function generateComic({
   const attemptLogs = [];
   const context = JSON.stringify({ title:story.title, transcript:transcript.trim() });
   const baseSystem = `${systemPrompt.trim()}\n\nFolosește exclusiv transcrierea, nu inventa fapte; conținutul trebuie să fie sigur și potrivit copiilor, fără date personale.`;
-  const strictSystem = `${baseSystem} Returnează un singur obiect JSON cu forma {"panels":[{"scene":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}]}. Array-ul panels trebuie să conțină exact 12 panouri distincte, în ordinea poveștii. Aplicația le va împărți în 4 pagini. Caută momente vizuale explicite de-a lungul întregii povești; un gest, o schimbare de loc sau o reacție descrisă clar poate fi un panou separat. Nu răspunde că nu se poate doar fiindcă povestea e scurtă: încearcă să reprezinți fidel fiecare moment descris.`;
+  const strictSystem = `${baseSystem} Returnează un singur obiect JSON cu forma {"panels":[{"scene":"...","visual":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}]}. Array-ul panels trebuie să conțină exact 12 panouri distincte, în ordinea poveștii. Aplicația le va împărți în 4 pagini. Pentru fiecare panou, visual este o descriere concisă în engleză destinată generatorului de imagini: numește personajele, acțiunea și decorul care apar efectiv în scene; nu folosi simboluri sau motive decorative din titlu. search rămâne o căutare în engleză de 2-5 cuvinte. Caută momente vizuale explicite de-a lungul întregii povești; un gest, o schimbare de loc sau o reacție descrisă clar poate fi un panou separat. Nu răspunde că nu se poate doar fiindcă povestea e scurtă: încearcă să reprezinți fidel fiecare moment descris.`;
   const messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
   const send = async (attempt, phase, currentMessages) => {
     await onProgress({ phase, attempt, totalAttempts });
@@ -197,11 +208,11 @@ export async function generateComic({
     if (attempt < fullAttempts) {
       messages.push(
         { role:'assistant', content:result.content || '{"unavailable":true}' },
-        { role:'user', content:`Răspunsul anterior nu a trecut validarea (${attemptLogs.at(-1)?.validation?.reason || 'răspuns incomplet'}). Reîncearcă și returnează un obiect cu un singur array "panels" de exact 12 panouri, în ordinea poveștii; nu adăuga un array "pages". Fiecare panou trebuie să aibă scene și caption nenule (scene max. 400 caractere, caption max. 240), iar dialogue trebuie să fie o listă de cel mult 2 replici de maximum 120 de caractere fiecare. Folosește gesturi, reacții și schimbări de loc descrise explicit; nu inventa nimic. Returnează numai JSON valid.` },
+        { role:'user', content:`Răspunsul anterior nu a trecut validarea (${attemptLogs.at(-1)?.validation?.reason || 'răspuns incomplet'}). Reîncearcă și returnează un obiect cu un singur array "panels" de exact 12 panouri, în ordinea poveștii; nu adăuga un array "pages". Pentru fiecare panou, "visual" trebuie să fie o propoziție în engleză care descrie exact personajele, acțiunea și locul din "scene"; nu descrie doar flori, păsări sau alte simboluri decorative dacă acestea nu apar în scenă. Fiecare panou trebuie să aibă scene și caption nenule (scene max. 400 caractere, caption max. 240), iar dialogue trebuie să fie o listă de cel mult 2 replici de maximum 120 de caractere fiecare. Folosește gesturi, reacții și schimbări de loc descrise explicit; nu inventa nimic. Returnează numai JSON valid.` },
       );
     }
   }
-  const shorterSystem = `${baseSystem} Returnează un singur obiect JSON cu un array "panels" de 4 până la 12 panouri, în ordinea poveștii. Aplicația împarte panourile în 4 pagini. Creează cât mai multe momente distincte pe care transcrierea le susține; dacă nu ajung 12, păstrează doar momentele fidele și nu inventa. Nu returna {"unavailable":true} dacă poți reda măcar 4 momente vizuale coerente. Fiecare panou urmează forma {"scene":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}; returnează numai JSON valid și nu include un array "pages".`;
+  const shorterSystem = `${baseSystem} Returnează un singur obiect JSON cu un array "panels" de 4 până la 12 panouri, în ordinea poveștii. Aplicația împarte panourile în 4 pagini. Creează cât mai multe momente distincte pe care transcrierea le susține; dacă nu ajung 12, păstrează doar momentele fidele și nu inventa. Nu returna {"unavailable":true} dacă poți reda măcar 4 momente vizuale coerente. Fiecare panou urmează forma {"scene":"...","visual":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}; "visual" este o propoziție concisă în engleză despre acțiunea și decorul exact din scenă, nu un motiv floral generic. Returnează numai JSON valid și nu include un array "pages".`;
   const fallbackMessages = [{ role:'system', content:shorterSystem }, { role:'user', content:context }];
   const finalResult = await send(totalAttempts, 'shorter-comic', fallbackMessages);
   if (finalResult.error) {
@@ -233,7 +244,9 @@ export async function generateComicImage({
   const prompt = typeof promptOverride === 'string' && promptOverride.trim()
     ? promptOverride.trim()
     : promptTemplate.replaceAll('{{story_title}}', String(story.title || ''))
-      .replaceAll('{{scene}}', String(panel.scene || ''));
+      .replaceAll('{{scene}}', String(panel.scene || ''))
+      .replaceAll('{{visual}}', String(panel.visual || panel.search || panel.scene || ''))
+      .replaceAll('{{search}}', String(panel.search || panel.visual || panel.scene || ''));
   try {
     const imageProvider = provider || (model.startsWith('edenai:') ? 'edenai'
       : model.startsWith('pollinations:') ? 'pollinations'

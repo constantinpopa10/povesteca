@@ -5,6 +5,7 @@ import path from 'node:path';
 import {
   DEFAULT_AI_SETTINGS, loadAISettings, saveAISettings, validateAISettings,
 } from './ai-settings.mjs';
+import { LEGACY_DEFAULT_IMAGE_PROMPT } from './story-comic.mjs';
 import { IMAGE_MODELS, TEXT_MODELS } from '../src/ai-models.js';
 
 const dir = await mkdtemp(path.join(os.tmpdir(), 'povesteca-ai-settings-'));
@@ -57,6 +58,8 @@ try {
     textModel:TEXT_MODELS[1].id, imageModel:IMAGE_MODELS[1].id, comicRetries:4,
   }).quizPrompt, DEFAULT_AI_SETTINGS.quizPrompt, 'old settings migrate to default prompts');
   assert.equal(validateAISettings({ ...updated, imageModel:'@cf/../../external/model' }), null);
+  assert.equal(validateAISettings({ ...updated, imagePrompt:LEGACY_DEFAULT_IMAGE_PROMPT }).imagePrompt,
+    DEFAULT_AI_SETTINGS.imagePrompt, 'the built-in old image prompt migrates to the scene-focused prompt');
   assert.ok(validateAISettings({ ...updated, imageProvider:'edenai', imageModel:'edenai:image/generation/stabilityai/sd3.5-large' }));
   assert.ok(validateAISettings({ ...updated, imageProvider:'pollinations', imageModel:'pollinations:black-forest-labs/flux.1-schnell' }));
   assert.ok(validateAISettings({ ...updated, imageProvider:'pollinations', imageModel:'pollinations:community/sharktide/flux-2-pro:azure' }));
