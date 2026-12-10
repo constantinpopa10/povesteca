@@ -1,17 +1,14 @@
 import {
-  CLOUDFLARE_TEXT_MODELS, IMAGE_MODELS, KIMI_CODE_TEXT_MODELS, KIMI_TEXT_MODELS,
-  MINIMAX_TEXT_MODELS, TEXT_MODELS, ZAI_CODING_TEXT_MODELS, ZAI_TEXT_MODELS,
+  CLOUDFLARE_TEXT_MODELS, IMAGE_MODELS, MINIMAX_TEXT_MODELS, TEXT_MODELS,
+  TRANSCRIPTION_MODELS,
 } from '../src/ai-models.js';
 
 const NVIDIA_MODELS_URL = 'https://integrate.api.nvidia.com/v1/models';
 const CLOUDFLARE_MODELS_URL = 'https://api.cloudflare.com/client/v4/accounts';
 const EDENAI_MODELS_URL = 'https://api.edenai.run/v3/images/models?view=models';
+const EDENAI_TRANSCRIPTION_MODELS_URL = 'https://api.edenai.run/v3/audio/transcriptions/models?view=models';
 const POLLINATIONS_MODELS_URL = 'https://gen.pollinations.ai/image/models';
-const KIMI_MODELS_URL = 'https://api.moonshot.ai/v1/models';
-const KIMI_CODE_MODELS_URL = 'https://api.kimi.ai/coding/v1/models';
 const MINIMAX_MODELS_URL = 'https://api.minimax.io/v1/models';
-const ZAI_MODELS_URL = 'https://api.z.ai/api/paas/v4/models';
-const ZAI_CODING_MODELS_URL = 'https://api.z.ai/api/coding/paas/v4/models';
 const NON_CHAT_MODEL = /(?:gliner|embed|nemoguard|safety-guard|content-safety|synthetic-video-detector|nvclip|pplx-decider)/i;
 const validNvidiaId = value => typeof value === 'string'
   && /^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i.test(value);
@@ -27,7 +24,7 @@ function normalizeNvidiaModels(data) {
   if (!Array.isArray(data)) return [];
   return data.flatMap(model => {
     const id = model?.id;
-    if (!validNvidiaId(id) || NON_CHAT_MODEL.test(id)) return [];
+    if (!validNvidiaId(id) || NON_CHAT_MODEL.test(id) || /^(?:moonshotai\/|z-ai\/)/i.test(id)) return [];
     if (Array.isArray(model.supported_endpoints)
         && !model.supported_endpoints.includes('/v1/chat/completions')) return [];
     return [{ id, provider:'nvidia', name:`NVIDIA · ${modelName(id)}` }];
@@ -152,6 +149,29 @@ export async function fetchCloudflareTextModels({
   }
 }
 
+export async function fetchCloudflareTranscriptionModels({
+  accountId, apiToken, request = fetch,
+} = {}) {
+  const fallback = TRANSCRIPTION_MODELS.filter(model => model.provider === 'cloudflare');
+  if (!accountId || !apiToken) return fallback;
+  try {
+    const url = new URL(`${CLOUDFLARE_MODELS_URL}/${encodeURIComponent(accountId)}/ai/models/search`);
+    url.search = new URLSearchParams({ task:'Automatic Speech Recognition', per_page:'100' });
+    const data = await getJson(request, url.toString(), {
+      headers:{ authorization:`Bearer ${apiToken}`, accept:'application/json' },
+    });
+    if (!data.success || !Array.isArray(data.result)) throw new Error('Invalid Cloudflare transcription catalog');
+    const models = data.result.flatMap(model => {
+      const id = model?.name || model?.id;
+      if (typeof id !== 'string' || !/^@cf\/[a-z0-9][a-z0-9._/-]*$/i.test(id)) return [];
+      return [{ id, provider:'cloudflare', name:id }];
+    });
+    return models.length ? models : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 function normalizeOpenAIModelList(data, provider, fallbacks) {
   const rows = Array.isArray(data) ? data : Array.isArray(data?.data) ? data.data
     : Array.isArray(data?.models) ? data.models : [];
@@ -175,38 +195,10 @@ async function fetchOpenAIModelList({ url, apiKey, provider, fallbacks, request 
   }
 }
 
-export async function fetchKimiTextModels({ apiKey, request = fetch } = {}) {
-  return fetchOpenAIModelList({
-    url:KIMI_MODELS_URL, apiKey, provider:'moonshot',
-    fallbacks:KIMI_TEXT_MODELS, request,
-  });
-}
-
-export async function fetchKimiCodeTextModels({ apiKey, request = fetch } = {}) {
-  return fetchOpenAIModelList({
-    url:KIMI_CODE_MODELS_URL, apiKey, provider:'kimi-code-plan-global',
-    fallbacks:KIMI_CODE_TEXT_MODELS, request,
-  });
-}
-
 export async function fetchMiniMaxTextModels({ apiKey, request = fetch } = {}) {
   return fetchOpenAIModelList({
     url:MINIMAX_MODELS_URL, apiKey, provider:'minimax-coding-plan',
     fallbacks:MINIMAX_TEXT_MODELS, request,
-  });
-}
-
-export async function fetchZAITextModels({ apiKey, request = fetch } = {}) {
-  return fetchOpenAIModelList({
-    url:ZAI_MODELS_URL, apiKey, provider:'zai',
-    fallbacks:ZAI_TEXT_MODELS, request,
-  });
-}
-
-export async function fetchZAICodingPlanTextModels({ apiKey, request = fetch } = {}) {
-  return fetchOpenAIModelList({
-    url:ZAI_CODING_MODELS_URL, apiKey, provider:'zai-coding-plan',
-    fallbacks:ZAI_CODING_TEXT_MODELS, request,
   });
 }
 
@@ -217,6 +209,49 @@ export async function fetchEdenAIImageModels({ request = fetch } = {}) {
     return models.length ? models : IMAGE_MODELS.filter(model => model.id.startsWith('edenai:'));
   } catch {
     return IMAGE_MODELS.filter(model => model.id.startsWith('edenai:'));
+  }
+}
+
+export async function fetchEdenAITranscriptionModels({ apiKey, request = fetch } = {}) {
+  const fallback = TRANSCRIPTION_MODELS.filter(model => model.provider === 'edenai');
+  if (!apiKey) return fallback;
+  try {
+    const data = await getJson(request, EDENAI_TRANSCRIPTION_MODELS_URL, {
+      headers:{ authorization:`Bearer ${apiKey}`, accept:'application/json' },
+    });
+    const rows = Array.isArray(data?.data) ? data.data : [];
+    const models = rows.flatMap(row => {
+      const id = typeof row?.id === 'string' ? row.id : '';
+      if (!/^[a-z0-9][a-z0-9._/-]{0,150}$/i.test(id)) return [];
+      return [{ id:`edenai:${id}`, provider:'edenai', name:row.name || id }];
+    });
+    return models.length ? models : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export async function fetchPollinationsTranscriptionModels({ apiKey, request = fetch } = {}) {
+  const fallback = TRANSCRIPTION_MODELS.filter(model => model.provider === 'pollinations');
+  try {
+    const data = await getJson(request, 'https://gen.pollinations.ai/audio/models', {
+      headers:{
+        accept:'application/json',
+        ...(apiKey ? { authorization:`Bearer ${apiKey}` } : {}),
+      },
+    });
+    const rows = Array.isArray(data) ? data : Array.isArray(data?.models) ? data.models : [];
+    const models = rows.flatMap(row => {
+      const id = row?.id || row?.name;
+      const endpoints = row?.supported_endpoints || row?.endpoints || [];
+      if (typeof id !== 'string' || !Array.isArray(endpoints)
+          || !endpoints.some(endpoint => String(endpoint).includes('/v1/audio/transcriptions'))) return [];
+      if (!/^[a-z0-9][a-z0-9._:/-]{1,200}$/i.test(id)) return [];
+      return [{ id:`pollinations:${id}`, provider:'pollinations', name:row.title || row.name || id }];
+    });
+    return models.length ? models : fallback;
+  } catch {
+    return fallback;
   }
 }
 
@@ -231,26 +266,25 @@ export async function fetchPollinationsImageModels({ request = fetch } = {}) {
 }
 
 export async function fetchAIModelCatalog({
-  accountId, cloudflareToken, kimiApiKey, kimiCodeApiKey, minimaxApiKey,
-  zaiApiKey, zaiCodingApiKey, request = fetch,
+  accountId, cloudflareToken, minimaxApiKey, edenApiKey, pollinationsApiKey, request = fetch,
 } = {}) {
   const [nvidiaText, cloudflareText, cloudflareImage, edenai, pollinations,
-    kimiText, kimiCodeText, minimaxText, zaiText, zaiCodingText] = await Promise.all([
+    minimaxText, cloudflareTranscription, edenaiTranscription, pollinationsTranscription] = await Promise.all([
     fetchNvidiaTextModels({ request }),
     fetchCloudflareTextModels({ accountId, apiToken:cloudflareToken, request }),
     fetchCloudflareImageModels({ accountId, apiToken:cloudflareToken, request }),
     fetchEdenAIImageModels({ request }),
     fetchPollinationsImageModels({ request }),
-    fetchKimiTextModels({ apiKey:kimiApiKey, request }),
-    fetchKimiCodeTextModels({ apiKey:kimiCodeApiKey, request }),
     fetchMiniMaxTextModels({ apiKey:minimaxApiKey, request }),
-    fetchZAITextModels({ apiKey:zaiApiKey, request }),
-    fetchZAICodingPlanTextModels({ apiKey:zaiCodingApiKey, request }),
+    fetchCloudflareTranscriptionModels({ accountId, apiToken:cloudflareToken, request }),
+    fetchEdenAITranscriptionModels({ apiKey:edenApiKey, request }),
+    fetchPollinationsTranscriptionModels({ apiKey:pollinationsApiKey, request }),
   ]);
   return {
-    text:[...nvidiaText, ...cloudflareText, ...kimiText, ...kimiCodeText,
-      ...minimaxText, ...zaiText, ...zaiCodingText],
+    text:[...nvidiaText, ...cloudflareText, ...minimaxText],
     image:[...cloudflareImage, ...edenai, ...pollinations,
-      ...IMAGE_MODELS.filter(model => ['minimax', 'zai'].includes(model.provider))],
+      ...IMAGE_MODELS.filter(model => model.provider === 'minimax')],
+    transcription:[...cloudflareTranscription, ...edenaiTranscription, ...pollinationsTranscription,
+      ...TRANSCRIPTION_MODELS.filter(model => model.provider === 'minimax')],
   };
 }

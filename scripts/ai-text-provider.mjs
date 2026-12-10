@@ -1,15 +1,11 @@
 const TEXT_ENDPOINTS = Object.freeze({
   nvidia:'https://integrate.api.nvidia.com/v1/chat/completions',
-  moonshot:'https://api.moonshot.ai/v1/chat/completions',
-  'kimi-code-plan-global':'https://api.kimi.ai/coding/v1/chat/completions',
   'minimax-coding-plan':'https://api.minimax.io/v1/chat/completions',
-  zai:'https://api.z.ai/api/paas/v4/chat/completions',
-  'zai-coding-plan':'https://api.z.ai/api/coding/paas/v4/chat/completions',
 });
 export const DEFAULT_TEXT_TIMEOUT_SECONDS = 90;
 
 export async function requestTextCompletion({
-  provider, model, apiKey, kimiApiKey, kimiCodeApiKey, minimaxApiKey, zaiApiKey, zaiCodingApiKey,
+  provider, model, apiKey, minimaxApiKey,
   cloudflareAccountId, cloudflareApiToken, request = fetch, body,
   timeoutSeconds = DEFAULT_TEXT_TIMEOUT_SECONDS,
 }) {
@@ -26,11 +22,7 @@ export async function requestTextCompletion({
     });
     return { response };
   }
-  const key = resolvedProvider === 'moonshot' ? kimiApiKey
-    : resolvedProvider === 'kimi-code-plan-global' ? kimiCodeApiKey
-      : resolvedProvider === 'minimax-coding-plan' ? minimaxApiKey
-        : resolvedProvider === 'zai' ? zaiApiKey
-          : resolvedProvider === 'zai-coding-plan' ? zaiCodingApiKey : apiKey;
+  const key = resolvedProvider === 'minimax-coding-plan' ? minimaxApiKey : apiKey;
   const endpoint = TEXT_ENDPOINTS[resolvedProvider];
   if (!endpoint) return { error:'invalid_text_provider' };
   if (!key) return { error:'not_configured' };

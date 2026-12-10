@@ -5,6 +5,7 @@ import {
 
 const nvidiaModels = [
   { id:'moonshotai/kimi-k3.1-pro' },
+  { id:'z-ai/glm-5.3-flash' },
   { id:'nvidia/nemotron-3.5-bolt-e4b' },
   { id:'nvidia/ising-calibration-1.5-31b', supported_endpoints:['/v1/chat/completions'] },
   { id:'nvidia/nv-embedqa-mistral-7b-v2' },
@@ -29,8 +30,12 @@ const pollinationsModels = [
   { name:'google/gemini-3.1-flash-image', title:'Gemini Flash Image', category:'image', input_modalities:['text'], output_modalities:['image'], supported_endpoints:['/image/{prompt}'] },
   { name:'google/veo-3', title:'Veo 3', category:'video', input_modalities:['text'], output_modalities:['video'], supported_endpoints:['/video/{prompt}'] },
   { name:'openai/gpt-5.4-nano', title:'GPT 5.4 Nano', category:'text', input_modalities:['text'], output_modalities:['text'], supported_endpoints:['/text/{prompt}'] },
+  { name:'openai/whisper-large-v3', title:'Whisper Large v3', category:'audio', supported_endpoints:['/v1/audio/transcriptions'] },
+  { name:'elevenlabs/scribe-v2', title:'Scribe v2', category:'audio', supported_endpoints:['/v1/audio/transcriptions'] },
 ];
-let nvidiaCalls = 0, cloudflareImageCalls = 0, cloudflareTextCalls = 0, edenCalls = 0, pollinationsCalls = 0;
+let nvidiaCalls = 0, cloudflareImageCalls = 0, cloudflareTextCalls = 0;
+let cloudflareTranscriptionCalls = 0, edenCalls = 0, edenTranscriptionCalls = 0;
+let pollinationsCalls = 0, pollinationsTranscriptionCalls = 0;
 const request = async (url, options) => {
   if (url === 'https://integrate.api.nvidia.com/v1/models') {
     nvidiaCalls++;
@@ -42,8 +47,21 @@ const request = async (url, options) => {
     assert.equal(options.headers.authorization, undefined, 'model discovery never sends the generation key');
     return { ok:true, json:async () => ({ data:edenModels }) };
   }
+  if (url === 'https://api.edenai.run/v3/audio/transcriptions/models?view=models') {
+    edenTranscriptionCalls++;
+    assert.equal(options.headers.authorization, 'Bearer eden-test-key');
+    return { ok:true, json:async () => ({ data:[
+      { id:'whisper-large-v3-turbo', name:'Whisper Large v3 Turbo' },
+      { id:'voxtral-mini-latest', name:'Voxtral Mini' },
+    ] }) };
+  }
   if (url === 'https://gen.pollinations.ai/image/models') {
     pollinationsCalls++;
+    return { ok:true, json:async () => pollinationsModels };
+  }
+  if (url === 'https://gen.pollinations.ai/audio/models') {
+    pollinationsTranscriptionCalls++;
+    assert.equal(options.headers.authorization, 'Bearer pollinations-test-key');
     return { ok:true, json:async () => pollinationsModels };
   }
   const parsed = new URL(url);
@@ -51,6 +69,7 @@ const request = async (url, options) => {
   assert.equal(parsed.searchParams.has('include_deprecated'), false);
   assert.equal(options.headers.authorization, 'Bearer test-token');
   if (parsed.searchParams.get('task') === 'Text Generation') cloudflareTextCalls++;
+  else if (parsed.searchParams.get('task') === 'Automatic Speech Recognition') cloudflareTranscriptionCalls++;
   else {
     cloudflareImageCalls++;
     assert.equal(parsed.searchParams.get('task'), 'Text-to-Image');
@@ -59,14 +78,13 @@ const request = async (url, options) => {
 };
 
 const catalog = await fetchAIModelCatalog({
-  accountId:'account123', cloudflareToken:'test-token', request,
+  accountId:'account123', cloudflareToken:'test-token', edenApiKey:'eden-test-key',
+  pollinationsApiKey:'pollinations-test-key', request,
 });
-assert.ok(catalog.text.some(model => model.id === 'moonshotai/kimi-k3.1-pro'));
+assert.ok(!catalog.text.some(model => /kimi|glm/i.test(model.id)));
 assert.ok(catalog.text.some(model => model.id === 'nvidia/ising-calibration-1.5-31b'));
 assert.ok(catalog.text.some(model => model.id === '@cf/meta/llama-3.1-8b-instruct'
   && model.name === 'Cloudflare · @cf/meta/llama-3.1-8b-instruct'));
-assert.ok(catalog.text.some(model => model.id === 'moonshotai/kimi-k3.1-pro'
-  && model.name.startsWith('NVIDIA · ')));
 assert.ok(!catalog.text.some(model => model.id.endsWith('-old')));
 assert.ok(!catalog.text.some(model => /embed|gliner|decider/i.test(model.id)));
 assert.ok(catalog.image.some(model => model.id === '@cf/black-forest-labs/flux-2-dev'));
@@ -78,18 +96,25 @@ assert.ok(!catalog.image.some(model => model.id.includes('gemini-pro')));
 assert.ok(catalog.image.some(model => model.id === 'pollinations:black-forest-labs/flux.2-klein-4b'));
 assert.ok(catalog.image.some(model => model.id === 'pollinations:community/sharktide/flux-2-pro:azure'));
 assert.ok(!catalog.image.some(model => /veo|gpt-5/i.test(model.id)));
-assert.ok(catalog.text.some(model => model.provider === 'kimi-code-plan-global' && model.id === 'k3'));
-assert.ok(catalog.text.some(model => model.provider === 'zai-coding-plan' && model.id === 'glm-5.4'));
+assert.ok(catalog.transcription.some(model => model.id === '@cf/openai/whisper-large-v3-turbo'));
+assert.ok(catalog.transcription.some(model => model.id === 'edenai:whisper-large-v3-turbo'));
+assert.ok(catalog.transcription.some(model => model.id === 'edenai:voxtral-mini-latest'));
+assert.ok(catalog.transcription.some(model => model.id === 'pollinations:openai/whisper-large-v3'));
+assert.ok(catalog.transcription.some(model => model.id === 'pollinations:elevenlabs/scribe-v2'));
+assert.ok(catalog.transcription.some(model => model.id === 'minimax:asr-1.0'));
 assert.equal(nvidiaCalls, 1);
 assert.equal(cloudflareImageCalls, 1);
 assert.equal(cloudflareTextCalls, 1);
+assert.equal(cloudflareTranscriptionCalls, 1);
 assert.equal(edenCalls, 1);
+assert.equal(edenTranscriptionCalls, 1);
 assert.equal(pollinationsCalls, 1);
+assert.equal(pollinationsTranscriptionCalls, 1);
 
 const fallbackNvidia = await fetchNvidiaTextModels({
   request:async () => { throw new Error('offline'); },
 });
-assert.ok(fallbackNvidia.some(model => model.id === 'moonshotai/kimi-k3.1-pro'));
+assert.ok(!fallbackNvidia.some(model => /kimi|glm/i.test(model.id)));
 const fallbackCloudflare = await fetchCloudflareImageModels({
   accountId:'account123', apiToken:'test-token', request:async () => { throw new Error('offline'); },
 });

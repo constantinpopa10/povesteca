@@ -155,26 +155,16 @@ assert.deepEqual(await generateComicImage({
 }), { artwork:`data:image/png;base64,${minimaxPngBytes.toString('base64')}` });
 assert.equal(minimaxH3Payload.model, 'MiniMax-H3-Image');
 assert.equal(minimaxH3Payload.response_format, 'url');
-const zaiPngBytes = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00]);
-let zaiImageBody;
-assert.deepEqual(await generateComicImage({
-  story:{ title:'Test' }, panel:comic.pages[0].panels[0], model:'zai:glm-image', zaiApiKey:'mock-zai-key',
+let customImagePrompt;
+await generateComicImage({
+  story:{ title:'Titlu' }, panel:{ scene:'O scenă' },
+  promptTemplate:'{{story_title}} — {{scene}}', accountId:'a'.repeat(32), apiToken:'mock',
   request:async (url, opts) => {
-    if (url === 'https://api.z.ai/api/paas/v4/images/generations') {
-      assert.equal(opts.headers.authorization, 'Bearer mock-zai-key');
-      zaiImageBody = JSON.parse(opts.body);
-      return { ok:true, json:async () => ({ data:[{ url:'https://cdn.z.ai/mock.png' }] }) };
-    }
-    assert.equal(url, 'https://cdn.z.ai/mock.png');
-    assert.equal(opts.redirect, 'error');
-    return { ok:true, arrayBuffer:async () => zaiPngBytes };
+    customImagePrompt = JSON.parse(opts.body).prompt;
+    return { ok:false, status:503 };
   },
-}), { artwork:`data:image/png;base64,${zaiPngBytes.toString('base64')}` });
-assert.equal(zaiImageBody.model, 'glm-image');
-assert.deepEqual(await generateComicImage({
-  story:{ title:'Test' }, panel:comic.pages[0].panels[0], model:'zai:glm-image',
-}), { error:'image_not_configured' });
-
+});
+assert.equal(customImagePrompt, 'Titlu — O scenă');
 let calls = 0;
 const request = async (url, opts) => {
   calls++;

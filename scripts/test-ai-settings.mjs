@@ -16,6 +16,9 @@ try {
     textProvider:TEXT_MODELS[1].provider,
     imageModel:IMAGE_MODELS[1].id,
     imageProvider:IMAGE_MODELS[1].provider,
+    imagePrompt:DEFAULT_AI_SETTINGS.imagePrompt,
+    transcriptionModel:DEFAULT_AI_SETTINGS.transcriptionModel,
+    transcriptionProvider:DEFAULT_AI_SETTINGS.transcriptionProvider,
     showActivitiesEarly:false,
     comicRetries:4,
     textTimeoutSeconds:180,
@@ -26,15 +29,30 @@ try {
   assert.deepEqual(await saveAISettings(file, updated), updated);
   assert.deepEqual(await loadAISettings(file), updated);
   assert.deepEqual(Object.keys(JSON.parse(JSON.stringify(updated))).sort(), [
-    'comicPrompt', 'comicRetries', 'imageModel', 'imageProvider', 'quizPrompt', 'showActivitiesEarly', 'textModel', 'textProvider',
-    'textTimeoutSeconds',
+    'comicPrompt', 'comicRetries', 'imageModel', 'imagePrompt', 'imageProvider', 'quizPrompt', 'showActivitiesEarly',
+    'textModel', 'textProvider', 'textTimeoutSeconds', 'transcriptionModel', 'transcriptionProvider',
   ]);
   assert.equal(validateAISettings({ ...updated, comicRetries:6 }), null);
   assert.equal(validateAISettings({ ...updated, textModel:17 }), null);
   assert.equal(validateAISettings({ ...updated, textTimeoutSeconds:301 }), null);
   assert.equal(validateAISettings({ ...updated, quizPrompt:' ' }), null);
   assert.equal(validateAISettings({ ...updated, comicPrompt:'x'.repeat(8001) }), null);
+  assert.equal(validateAISettings({ ...updated, imagePrompt:' ' }), null);
+  assert.equal(validateAISettings({ ...updated, imagePrompt:'x'.repeat(8001) }), null);
   assert.equal(validateAISettings({ ...updated, showActivitiesEarly:'yes' }), null);
+  assert.equal(validateAISettings({
+    ...updated, transcriptionProvider:'edenai', transcriptionModel:'edenai:whisper-large-v3-turbo',
+  }).transcriptionModel, 'edenai:whisper-large-v3-turbo');
+  assert.equal(validateAISettings({
+    ...updated, transcriptionProvider:'moonshot', transcriptionModel:'whisper',
+  }), null);
+  assert.ok(validateAISettings({
+    ...updated, transcriptionProvider:'pollinations',
+    transcriptionModel:'pollinations:openai/whisper-large-v3',
+  }));
+  assert.ok(validateAISettings({
+    ...updated, transcriptionProvider:'minimax', transcriptionModel:'minimax:asr-1.0',
+  }));
   assert.equal(validateAISettings({
     textModel:TEXT_MODELS[1].id, imageModel:IMAGE_MODELS[1].id, comicRetries:4,
   }).quizPrompt, DEFAULT_AI_SETTINGS.quizPrompt, 'old settings migrate to default prompts');
@@ -46,6 +64,14 @@ try {
   assert.ok(validateAISettings({ ...updated, textProvider:'cloudflare', textModel:'@cf/meta/llama-3.1-8b-instruct' }));
   assert.equal(validateAISettings({ ...updated, textModel:'@cf/../../external' }), null);
   assert.equal(validateAISettings({ ...updated, textModel:'nvidia/../../external' }), null);
+  const migrated = validateAISettings({
+    ...updated,
+    textProvider:'kimi-code-plan-global', textModel:'kimi-for-coding',
+    imageProvider:'zai', imageModel:'zai:glm-image',
+  });
+  assert.equal(migrated.textProvider, DEFAULT_AI_SETTINGS.textProvider);
+  assert.equal(migrated.imageProvider, DEFAULT_AI_SETTINGS.imageProvider);
+  assert.equal(migrated.imagePrompt, updated.imagePrompt, 'migration preserves the custom image prompt');
   console.log('AI settings: defaults, validation and persistent updates passed.');
 } finally {
   await rm(dir, { recursive:true, force:true });

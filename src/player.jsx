@@ -5,7 +5,6 @@ import { state, set, setPlayer, useStore, useT, addHistory, navigate } from './s
 import { Icon, Cover, Pick } from './ui.jsx';
 import { Quiz } from './quiz.jsx';
 import { Comic } from './comic.jsx';
-import { getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
 
 /*
  * Two engines, one set of controls:
@@ -841,43 +840,12 @@ export function Dock() {
   const p = s.player;
   const [quizOpen, setQuizOpen] = useState(false);
   const [comicOpen, setComicOpen] = useState(false);
-  const [transcribing, setTranscribing] = useState(false);
-  const [transcriptionNotice, setTranscriptionNotice] = useState('');
   const v = versionById.get(p.id);
   const story = v && storyById.get(v.storyId);
   const comicEligible = Boolean(story) && (p.status === 'ended' || s.showActivitiesEarly);
   const link = v?.links[p.link];
   const hasVideo = !p.castDevice && link?.type === 'youtube' && p.status !== 'error';
   const mirrorName = link && v.links.length > 1 ? linkLabel(link, sourceById.get(v.sourceId), v.links) : null;
-  async function transcribeForActivities() {
-    if (!v || transcribing) return;
-    const youtubeCaptions = usesYouTubeCaptions(v);
-    if (getTranscript(v.id)) {
-      setTranscriptionNotice(youtubeCaptions
-        ? 'Subtitrările sunt pregătite pentru întrebări și benzi desenate.'
-        : 'Transcriere pregătită pentru întrebări și benzi desenate.');
-      return;
-    }
-    setTranscribing(true);
-    setTranscriptionNotice(youtubeCaptions
-      ? 'Căutăm subtitrările românești ale clipului YouTube…'
-      : 'Trimitem înregistrarea la Cloudflare pentru transcriere…');
-    const result = await transcribeVersion(v.id);
-    setTranscribing(false);
-    setTranscriptionNotice(result.transcript
-      ? youtubeCaptions
-        ? 'Subtitrările sunt pregătite pentru întrebări și benzi desenate.'
-        : 'Transcriere pregătită pentru întrebări și benzi desenate.'
-      : result.error === 'transcription_source_unavailable'
-        ? youtubeCaptions
-          ? 'Nu am găsit subtitrări românești disponibile pentru acest clip YouTube.'
-          : 'Nu am putut accesa audio-ul acestei înregistrări pentru transcriere.'
-        : result.error === 'transcription_audio_too_large'
-          ? 'Fișierul audio este prea mare pentru transcrierea automată.'
-        : result.error === 'transcription_not_configured'
-          ? 'Transcrierea nu este configurată pe server.'
-          : 'Nu am putut transcrie înregistrarea. Încearcă mai târziu.');
-  }
   useEffect(pinDock); // its height changes when it opens, closes or shows a video
   const castIp = p.castDevice?.ip || null;
   useEffect(() => {
@@ -959,15 +927,6 @@ export function Dock() {
             )
             : <div class="dock-main"><Controls /><Progress /></div>}
             <div class="dock-side">
-            {!p.castDevice && ['playing', 'paused'].includes(p.status) && <button type="button" class="dock-switch dock-transcribe"
-              disabled={transcribing} onClick={transcribeForActivities}>
-              {transcribing ? 'Pregătim…' : usesYouTubeCaptions(v) ? 'Folosește subtitrările YouTube' : 'Transcrie audio cu Cloudflare'}
-            </button>}
-            {transcriptionNotice && <small class="dock-transcription-status" role="status">
-              <span>{transcriptionNotice}</span>
-              <button type="button" class="dock-transcription-dismiss" aria-label={t.dismissTranscriptNotice}
-                title={t.dismissTranscriptNotice} onClick={() => setTranscriptionNotice('')}>×</button>
-            </small>}
             {(p.status === 'ended' || s.showActivitiesEarly) && <button type="button" class="dock-switch cast-button" onClick={() => setQuizOpen(true)}>Întrebări despre poveste</button>}
             {comicEligible && <button type="button" class="btn ghost small cast-button comic-launch" onClick={() => setComicOpen(true)}>Citește povestea în imagini</button>}
             {v.links.length > 1 && p.status !== 'error' && !p.castDevice && (

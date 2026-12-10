@@ -2,6 +2,13 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.65.0] - 2026-12-10
+
+### Added
+- Setări Admin pentru providerul și modelul de transcriere audio: Whisper/ASR prin Cloudflare, EdenAI, Pollinations și MiniMax.
+- Promptul pentru ilustrațiile comic-urilor poate fi configurat în Administrare.
+- Eliminat suportul pentru modelele și providerii Kimi/Moonshot și Z.AI/GLM din aplicație.
+
 ## [1.64.0] - 2026-12-10
 
 ### Added

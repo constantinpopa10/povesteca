@@ -2,12 +2,15 @@ import { useEffect, useState } from 'preact/hooks';
 import { set, useT } from './store.js';
 import {
   IMAGE_MODELS, IMAGE_PROVIDERS, TEXT_MODELS, TEXT_PROVIDERS,
+  TRANSCRIPTION_MODELS, TRANSCRIPTION_PROVIDERS,
 } from './ai-models.js';
 
 export function AdminPage() {
   const [t, lang] = useT();
   const [settings, setSettings] = useState(null);
-  const [models, setModels] = useState({ text:TEXT_MODELS, image:IMAGE_MODELS });
+  const [models, setModels] = useState({
+    text:TEXT_MODELS, image:IMAGE_MODELS, transcription:TRANSCRIPTION_MODELS,
+  });
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [failed, setFailed] = useState(false);
@@ -100,6 +103,8 @@ export function AdminPage() {
   const availableImageModels = provider => models.image.filter(model => model.provider === provider);
   const textModels = availableTextModels(settings?.textProvider);
   const imageModels = availableImageModels(settings?.imageProvider);
+  const transcriptionModels = models.transcription.filter(model =>
+    model.provider === settings?.transcriptionProvider);
   const testTextModels = availableTextModels(textTestProvider);
   const testImageModels = availableImageModels(imageTestProvider);
   const withSelected = (list, id) => id && !list.some(model => model.id === id)
@@ -120,6 +125,10 @@ export function AdminPage() {
     } else {
       setSettings({ ...settings, imageProvider:provider, imageModel:first });
     }
+  }
+  function chooseTranscriptionProvider(provider) {
+    const first = models.transcription.find(model => model.provider === provider)?.id || '';
+    setSettings({ ...settings, transcriptionProvider:provider, transcriptionModel:first });
   }
 
   async function testText(event) {
@@ -188,6 +197,29 @@ export function AdminPage() {
               <option value={model.id} key={model.id}>{model.name}</option>)}
           </select>
         </label>
+        <label>
+          <strong>{t.adminImagePrompt}</strong>
+          <textarea rows={7} maxLength={8000} value={settings.imagePrompt}
+            onInput={event => setSettings({ ...settings, imagePrompt:event.currentTarget.value })} />
+        </label>
+        <p class="muted">{t.adminImagePromptHint}</p>
+        <label>
+          <strong>{t.adminTranscriptionProvider}</strong>
+          <select value={settings.transcriptionProvider}
+            onChange={event => chooseTranscriptionProvider(event.currentTarget.value)}>
+            {TRANSCRIPTION_PROVIDERS.map(provider =>
+              <option value={provider.id} key={provider.id}>{provider.name}</option>)}
+          </select>
+        </label>
+        <label>
+          <strong>{t.adminTranscriptionModel}</strong>
+          <select value={settings.transcriptionModel}
+            onChange={event => setSettings({ ...settings, transcriptionModel:event.currentTarget.value })}>
+            {withSelected(transcriptionModels, settings.transcriptionModel).map(model =>
+              <option value={model.id} key={model.id}>{model.name}</option>)}
+          </select>
+        </label>
+        <p class="muted">{t.adminTranscriptionHint}</p>
         <p class="muted">{t.adminModelHint}</p>
         <label class="admin-checkbox">
           <input type="checkbox" checked={settings.showActivitiesEarly}

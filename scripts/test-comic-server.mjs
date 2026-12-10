@@ -43,7 +43,7 @@ await writeFile(path.join(dir, 'transcripts.json'), JSON.stringify({
 const port = 19120 + Math.floor(Math.random() * 500);
 const env = {
   ...process.env, NVIDIA_API_KEY:liveText ? process.env.NVIDIA_API_KEY : '',
-  KIMI_CODE_API_KEY:'', ZAI_CODING_PLAN_API_KEY:'', CLOUDFLARE_API_TOKEN:'', CLOUDFLARE_ACCOUNT_ID:'',
+  CLOUDFLARE_API_TOKEN:'', CLOUDFLARE_ACCOUNT_ID:'',
   POVESTECA_PORT:String(port), POVESTECA_DATA_DIR:dir,
   POVESTECA_ROOT:path.resolve('dist'), POVESTECA_CATALOG:path.resolve('catalog/versions.json'),
   POVESTECA_STORIES:path.resolve('catalog/stories.json') };
@@ -60,7 +60,7 @@ try {
   }
   assert.ok(ready, 'Isolated server did not start: ' + stderr);
   const health = await fetch(base + '/api/health');
-  assert.deepEqual(await health.json(), { ok:true, version:'1.64.0' });
+  assert.deepEqual(await health.json(), { ok:true, version:'1.65.0' });
   const defaultSettingsResponse = await fetch(base + '/api/admin/ai-settings');
   assert.equal(defaultSettingsResponse.status, 200);
   assert.deepEqual((await defaultSettingsResponse.json()).settings, {
@@ -68,6 +68,9 @@ try {
     textProvider:'nvidia',
     imageModel:'@cf/black-forest-labs/flux-1-schnell',
     imageProvider:'cloudflare',
+    imagePrompt:DEFAULT_AI_SETTINGS.imagePrompt,
+    transcriptionModel:'@cf/openai/whisper-large-v3-turbo',
+    transcriptionProvider:'cloudflare',
     showActivitiesEarly:false,
     comicRetries:3,
     textTimeoutSeconds:90,
@@ -93,6 +96,9 @@ try {
     textProvider:TEXT_MODELS[1].provider,
     imageModel:IMAGE_MODELS[1].id,
     imageProvider:IMAGE_MODELS[1].provider,
+    imagePrompt:DEFAULT_AI_SETTINGS.imagePrompt,
+    transcriptionModel:DEFAULT_AI_SETTINGS.transcriptionModel,
+    transcriptionProvider:DEFAULT_AI_SETTINGS.transcriptionProvider,
     showActivitiesEarly:true,
     comicRetries:4,
     textTimeoutSeconds:180,

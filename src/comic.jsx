@@ -5,7 +5,7 @@ import { useT } from './store.js';
 
 const COPY = {
     title:'Povestea în imagini', open:'Citește povestea în imagini', close:'Închide',
-    intro:'La cerere, audio-ul este trimis la Cloudflare pentru transcriere, apoi textul la NVIDIA pentru scenariul comic-ului. Transcrierea se salvează pe server și este disponibilă pe celelalte dispozitive.',
+    intro:'La cerere, înregistrarea este transcrisă cu providerul selectat în Administrare. Textul este apoi trimis modelului ales pentru scenariul comic-ului. Transcrierea se salvează pe server și este disponibilă pe celelalte dispozitive.',
     start:'Pregătește comic', working:'Pregătim pagina', retry:'Reia panourile lipsă',
     unavailable:'Transcrierea nu oferă destule momente pentru un comic fidel.',
     error:'Nu am putut pregăti povestea în imagini. Încearcă mai târziu.',
@@ -23,6 +23,7 @@ const COPY = {
     transcribing:'Transcriem înregistrarea…',
     sourceUnavailable:'Nu am putut accesa audio-ul acestei înregistrări pentru transcriere. Înregistrările disponibile doar pe YouTube nu se transcriu automat.',
     audioTooLarge:'Fișierul audio este prea mare pentru transcrierea automată.',
+    audioTooLong:'Înregistrarea depășește durata maximă acceptată de modelul de transcriere selectat.',
     transcriptionNotConfigured:'Transcrierea nu este configurată pe server.',
     transcriptionUnavailable:'Nu am putut transcrie înregistrarea. Încearcă mai târziu.',
     rateLimit:'Ai cerut prea multe transcrieri. Încearcă mai târziu.',
@@ -42,7 +43,7 @@ export function Comic({ story, version, onClose }) {
   const t = {
     ...COPY,
     intro:youtubeCaptions
-      ? 'Folosim subtitrările românești ale clipului YouTube și trimitem textul la NVIDIA pentru scenariul comic-ului. Transcrierea se salvează pe server și este disponibilă pe celelalte dispozitive.'
+      ? 'Folosim subtitrările românești disponibile ale clipului YouTube, apoi textul este trimis modelului ales pentru scenariul comic-ului. Transcrierea se salvează pe server și este disponibilă pe celelalte dispozitive.'
       : COPY.intro,
     sourceUnavailable:youtubeCaptions
       ? 'Nu am găsit subtitrări românești disponibile pentru acest clip YouTube.'
@@ -134,6 +135,7 @@ export function Comic({ story, version, onClose }) {
   function transcriptionMessage(code) {
     if (code === 'transcription_source_unavailable') return t.sourceUnavailable;
     if (code === 'transcription_audio_too_large') return t.audioTooLarge;
+    if (code === 'transcription_audio_too_long') return t.audioTooLong;
     if (code === 'transcription_not_configured') return t.transcriptionNotConfigured;
     if (code === 'transcription_rate_limit' || code === 'rate_limit') return t.rateLimit;
     return t.transcriptionUnavailable;

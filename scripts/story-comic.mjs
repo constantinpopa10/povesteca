@@ -4,6 +4,7 @@ import { requestTextCompletion } from './ai-text-provider.mjs';
 // replaceable provider so dialogue is always rendered as accessible HTML.
 export const COMIC_MODEL = 'nvidia/nemotron-3.5-bolt-e4b';
 export const COMIC_IMAGE_MODEL = '@cf/black-forest-labs/flux-1-schnell';
+export const DEFAULT_IMAGE_PROMPT = "A warm hand-painted watercolor children's storybook illustration, gentle colors and clear composition. Story: {{story_title}}. Scene: {{scene}}. Show only this scene. Friendly, appropriate for children, no graphic violence. No lettering, no captions, no speech bubbles, no watermark.";
 export const DEFAULT_COMIC_PROMPT = 'Scrii scenariul unui comic pentru copii în limba română, bazat STRICT pe transcrierea înregistrării. Citește toată transcrierea și urmărește evenimentele în ordine. Transcrierea poate avea erori de recunoaștere: nu inventa și nu completa cu presupuneri. search este o căutare în engleză de 2-5 cuvinte pentru o ilustrație existentă a elementului vizual principal (ex. snowdrop flower illustration). scene descrie scena, caption și dialogue sunt text separat, concis și cu diacritice corecte. Folosește doar evenimente, personaje și obiecte explicite în transcriere; nu inventa aventuri sau replici atribuite personajelor. Umor cald, potrivit copiilor; fără violență grafică, date personale sau morală inventată.';
 const clean = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
 
@@ -32,8 +33,7 @@ export function validateComic(value, { allowFewerPanels = false } = {}) {
   return { pages };
 }
 export async function generateComic({
-  story, transcript, provider, apiKey, kimiApiKey, kimiCodeApiKey, minimaxApiKey,
-  zaiApiKey, zaiCodingApiKey, cloudflareAccountId, cloudflareApiToken,
+  story, transcript, provider, apiKey, minimaxApiKey, cloudflareAccountId, cloudflareApiToken,
   request = fetch, model = COMIC_MODEL, retries = 3, timeoutSeconds,
   systemPrompt = DEFAULT_COMIC_PROMPT,
   onProgress = async () => {},
@@ -41,11 +41,7 @@ export async function generateComic({
   if (!clean(transcript, 100000) || transcript.trim().length < 40) return { error:'insufficient_context' };
   provider ||= model.startsWith('@cf/') ? 'cloudflare' : 'nvidia';
   const configured = provider === 'cloudflare' ? Boolean(cloudflareAccountId && cloudflareApiToken)
-    : provider === 'moonshot' ? Boolean(kimiApiKey)
-      : provider === 'kimi-code-plan-global' ? Boolean(kimiCodeApiKey)
-        : provider === 'minimax-coding-plan' ? Boolean(minimaxApiKey)
-          : provider === 'zai' ? Boolean(zaiApiKey)
-            : provider === 'zai-coding-plan' ? Boolean(zaiCodingApiKey) : Boolean(apiKey);
+    : provider === 'minimax-coding-plan' ? Boolean(minimaxApiKey) : Boolean(apiKey);
   if (!configured)
     return { error:'not_configured' };
   const retryCount = Number.isInteger(retries) ? Math.max(0, Math.min(5, retries)) : 3;
@@ -62,7 +58,7 @@ export async function generateComic({
     const diagnostic = { stage:'text_generation', provider:providerName, model, phase, attempt, totalAttempts };
     try {
       const providerRequest = await requestTextCompletion({
-        provider, model, apiKey, kimiApiKey, kimiCodeApiKey, minimaxApiKey, zaiApiKey, zaiCodingApiKey,
+        provider, model, apiKey, minimaxApiKey,
         cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds,
         body:{
           stream:false, temperature:0.2, max_tokens:3500,
@@ -135,18 +131,18 @@ export async function generateComic({
   };
 }
 export async function generateComicImage({
-  story, panel, prompt:promptOverride, provider, accountId, apiToken,
-  edenApiKey, pollinationsApiKey, minimaxApiKey, zaiApiKey,
+  story, panel, prompt:promptOverride, promptTemplate = DEFAULT_IMAGE_PROMPT, provider, accountId, apiToken,
+  edenApiKey, pollinationsApiKey, minimaxApiKey,
   request = fetch, model = COMIC_IMAGE_MODEL,
 }) {
   const prompt = typeof promptOverride === 'string' && promptOverride.trim()
     ? promptOverride.trim()
-    : `A warm hand-painted watercolor children's storybook illustration, gentle colors and clear composition. Story: ${story.title}. Scene: ${panel.scene}. Show only this scene. Friendly, appropriate for children, no graphic violence. No lettering, no captions, no speech bubbles, no watermark.`;
+    : promptTemplate.replaceAll('{{story_title}}', String(story.title || ''))
+      .replaceAll('{{scene}}', String(panel.scene || ''));
   try {
     const imageProvider = provider || (model.startsWith('edenai:') ? 'edenai'
       : model.startsWith('pollinations:') ? 'pollinations'
-        : model.startsWith('minimax:') ? 'minimax'
-          : model.startsWith('zai:') ? 'zai' : 'cloudflare');
+        : model.startsWith('minimax:') ? 'minimax' : 'cloudflare');
     if (imageProvider === 'edenai') {
       if (!edenApiKey) return { error:'image_not_configured' };
       const response = await request('https://api.edenai.run/v3/images/generations', {
@@ -249,34 +245,6 @@ export async function generateComicImage({
         return { error:'image_provider_unavailable' };
       const image = data?.data?.image_base64?.[0];
       return typeof image === 'string' ? artworkFromBase64(image) : { error:'invalid_image' };
-    }
-
-    if (imageProvider === 'zai') {
-      if (!zaiApiKey) return { error:'image_not_configured' };
-      const response = await request('https://api.z.ai/api/paas/v4/images/generations', {
-        method:'POST',
-        headers:{ authorization:`Bearer ${zaiApiKey}`, 'content-type':'application/json', accept:'application/json' },
-        body:JSON.stringify({
-          model:model.replace(/^zai:/, ''), prompt:prompt.slice(0, 4000), size:'1024x1024',
-        }),
-        signal:AbortSignal.timeout(120000),
-      });
-      if (!response.ok) return {
-        error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable',
-        httpStatus:response.status,
-      };
-      const data = await response.json();
-      const remote = data?.data?.[0]?.url;
-      if (typeof remote !== 'string') return { error:'invalid_image' };
-      const imageUrl = new URL(remote);
-      const allowedHost = ['z.ai', 'bigmodel.cn', 'chatglm.cn']
-        .some(host => imageUrl.hostname === host || imageUrl.hostname.endsWith(`.${host}`));
-      if (imageUrl.protocol !== 'https:' || !allowedHost) return { error:'invalid_image' };
-      const imageResponse = await request(imageUrl.toString(), {
-        signal:AbortSignal.timeout(30000), redirect:'error',
-      });
-      if (!imageResponse.ok) return { error:'image_provider_unavailable', httpStatus:imageResponse.status };
-      return artworkFromBytes(Buffer.from(await imageResponse.arrayBuffer()));
     }
 
     if (!apiToken || !/^[a-f0-9]{32}$/i.test(accountId || '')) return { error:'image_not_configured' };

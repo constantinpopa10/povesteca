@@ -27,6 +27,7 @@ export function Quiz({ version, onClose }) {
       ? 'Nu am găsit subtitrări românești disponibile pentru acest clip YouTube.'
       : 'Nu am putut accesa audio-ul acestei înregistrări pentru transcriere.';
     if (code === 'transcription_audio_too_large') return 'Fișierul audio este prea mare pentru transcrierea automată.';
+    if (code === 'transcription_audio_too_long') return 'Înregistrarea depășește durata maximă acceptată de modelul de transcriere selectat.';
     if (code === 'transcription_not_configured') return 'Transcrierea nu este configurată pe server.';
     if (code === 'transcription_rate_limit' || code === 'rate_limit') return 'Ai cerut prea multe transcrieri. Încearcă mai târziu.';
     if (code === 'transcription_provider_unavailable') return 'Nu am putut transcrie înregistrarea. Încearcă mai târziu.';
@@ -69,8 +70,8 @@ export function Quiz({ version, onClose }) {
         <button type="button" class="btn ghost" onClick={onClose}>Închide</button>
       </div>
       <p class="quiz-disclaimer">{usesYouTubeCaptions(version)
-        ? 'Folosim subtitrările românești ale clipului YouTube și trimitem textul la NVIDIA pentru întrebări. Nu salvăm subtitrările pe disc; răspunsurile rămân pe dispozitiv.'
-        : 'La cerere, audio-ul este trimis la Cloudflare pentru transcriere, apoi textul la NVIDIA pentru întrebări. Răspunsurile rămân pe dispozitiv.'}</p>
+        ? 'Folosim subtitrările românești disponibile ale clipului YouTube, apoi textul este trimis modelului ales pentru întrebări. Răspunsurile rămân pe dispozitiv.'
+        : 'La cerere, înregistrarea este transcrisă cu providerul selectat în Administrare. Textul este apoi trimis modelului ales pentru întrebări. Răspunsurile rămân pe dispozitiv.'}</p>
       {!quiz && !working && lookupDone && <button type="button" class="btn primary" onClick={prepare}>Transcrie și pregătește întrebările</button>}
       {!quiz && !lookupDone && <p role="status">Verificăm dacă întrebările sunt deja pregătite…</p>}
       {working && <p role="status">Transcriem înregistrarea și pregătim întrebările…</p>}

@@ -1,5 +1,12 @@
-export const TRANSCRIPTION_MODEL = '@cf/openai/whisper-large-v3-turbo';
+import { TRANSCRIPTION_MODELS } from '../src/ai-models.js';
+
+export const TRANSCRIPTION_MODEL = TRANSCRIPTION_MODELS[0].id;
 const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
+const CLOUDFLARE_TRANSCRIPTION_URL = accountId =>
+  `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/`;
+const EDENAI_TRANSCRIPTION_URL = 'https://api.edenai.run/v3/audio/transcriptions';
+const POLLINATIONS_TRANSCRIPTION_URL = 'https://gen.pollinations.ai/v1/audio/transcriptions';
+const MINIMAX_TRANSCRIPTION_URL = 'https://api.minimax.io/v1/speech_to_text';
 const clean = (value, max) => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
 
 function audioSources(version) {
@@ -71,10 +78,63 @@ function clipTranscript(result, source) {
   return '';
 }
 
-export async function transcribeRecording({ version, accountId, apiToken, request = fetch }) {
+async function requestTranscription({
+  provider, model, audio, accountId, apiToken, edenApiKey, pollinationsApiKey, minimaxApiKey, request,
+}) {
+  if (provider === 'edenai' || provider === 'pollinations' || provider === 'minimax') {
+    const apiKey = provider === 'edenai' ? edenApiKey
+      : provider === 'pollinations' ? pollinationsApiKey : minimaxApiKey;
+    if (!apiKey) return { error:'transcription_not_configured' };
+    const form = new FormData();
+    const modelId = model.replace(/^(?:edenai|pollinations|minimax):/, '');
+    form.append('model', modelId);
+    if (provider !== 'minimax') form.append('language', 'ro');
+    if (provider !== 'minimax' || modelId === 'asr-1.0') form.append('response_format', 'verbose_json');
+    form.append('file', new Blob([audio], { type:'audio/mpeg' }), 'recording.mp3');
+    const endpoint = provider === 'edenai' ? EDENAI_TRANSCRIPTION_URL
+      : provider === 'pollinations' ? POLLINATIONS_TRANSCRIPTION_URL : MINIMAX_TRANSCRIPTION_URL;
+    const response = await request(endpoint, {
+      method:'POST',
+      headers:{ authorization:`Bearer ${apiKey}`, accept:'application/json' },
+      body:form,
+      signal:AbortSignal.timeout(120000),
+    });
+    if (!response.ok) {
+      console.error(`EdenAI transcription request: HTTP ${response.status}`);
+      return { error:response.status === 429 ? 'transcription_rate_limit' : 'transcription_provider_unavailable' };
+    }
+    const data = await response.json();
+    return data;
+  }
+  if (!accountId || !/^[a-f0-9]{32}$/i.test(accountId || '') || !apiToken)
+    return { error:'transcription_not_configured' };
+  const response = await request(`${CLOUDFLARE_TRANSCRIPTION_URL(accountId)}${encodeURIComponent(model)}`, {
+    method:'POST',
+    headers:{ authorization:`Bearer ${apiToken}`, 'content-type':'application/json', accept:'application/json' },
+    body:JSON.stringify({ audio:audio.toString('base64'), language:'ro', task:'transcribe', vad_filter:true }),
+    signal:AbortSignal.timeout(120000),
+  });
+  if (!response.ok) {
+    console.error(`Cloudflare Workers AI transcription request: HTTP ${response.status}`);
+    return { error:response.status === 429 ? 'transcription_rate_limit' : 'transcription_provider_unavailable' };
+  }
+  const data = await response.json();
+  return data?.success ? data.result : { error:'transcription_invalid_response' };
+}
+
+export async function transcribeRecording({
+  version, provider = 'cloudflare', model = TRANSCRIPTION_MODEL, accountId, apiToken,
+  edenApiKey, pollinationsApiKey, minimaxApiKey, request = fetch,
+}) {
   const sources = audioSources(version);
   if (!sources.length) return { error:'transcription_source_unavailable' };
-  if (!apiToken || !/^[a-f0-9]{32}$/i.test(accountId || '')) return { error:'transcription_not_configured' };
+  const configured = provider === 'edenai' ? Boolean(edenApiKey)
+    : provider === 'pollinations' ? Boolean(pollinationsApiKey)
+      : provider === 'minimax' ? Boolean(minimaxApiKey)
+        : provider === 'cloudflare' ? Boolean(apiToken && /^[a-f0-9]{32}$/i.test(accountId || '')) : false;
+  if (!configured) return { error:'transcription_not_configured' };
+  if (provider === 'minimax' && Number.isFinite(version.duration) && version.duration > 500)
+    return { error:'transcription_audio_too_long' };
   try {
     let audio, usedSource, sourceError;
     for (const source of sources) {
@@ -96,20 +156,12 @@ export async function transcribeRecording({ version, accountId, apiToken, reques
     }
     if (!audio) return { error:sourceError || 'transcription_source_unavailable' };
 
-    const endpoint = `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${TRANSCRIPTION_MODEL}`;
-    const response = await request(endpoint, {
-      method:'POST',
-      headers:{ authorization:`Bearer ${apiToken}`, 'content-type':'application/json', accept:'application/json' },
-      body:JSON.stringify({ audio:audio.toString('base64'), language:'ro', task:'transcribe', vad_filter:true }),
-      signal:AbortSignal.timeout(120000),
+    const result = await requestTranscription({
+      provider, model, audio, accountId, apiToken, edenApiKey, pollinationsApiKey, minimaxApiKey, request,
     });
-    if (!response.ok) {
-      console.error(`Cloudflare Workers AI transcription request: HTTP ${response.status}`);
-      return { error:response.status === 429 ? 'transcription_rate_limit' : 'transcription_provider_unavailable' };
-    }
-    const data = await response.json();
-    const transcript = data?.result && usedSource ? clipTranscript(data.result, usedSource) : data?.result?.text;
-    if (!data.success || !clean(transcript, 100000)) return { error:'transcription_invalid_response' };
+    if (result?.error) return result;
+    const transcript = usedSource ? clipTranscript(result, usedSource) : result?.text;
+    if (!clean(transcript, 100000)) return { error:'transcription_invalid_response' };
     return { transcript:transcript.trim() };
   } catch (error) {
     console.error('Story transcription failed:', error.name);

@@ -1,6 +1,8 @@
 import { dirname } from 'node:path';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
-import { COMIC_IMAGE_MODEL, COMIC_MODEL, DEFAULT_COMIC_PROMPT } from './story-comic.mjs';
+import {
+  COMIC_IMAGE_MODEL, COMIC_MODEL, DEFAULT_COMIC_PROMPT, DEFAULT_IMAGE_PROMPT,
+} from './story-comic.mjs';
 import { DEFAULT_QUIZ_PROMPT, QUIZ_MODEL } from './story-quiz.mjs';
 import { DEFAULT_TEXT_TIMEOUT_SECONDS } from './ai-text-provider.mjs';
 
@@ -9,6 +11,9 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
   textProvider:'nvidia',
   imageModel:COMIC_IMAGE_MODEL,
   imageProvider:'cloudflare',
+  imagePrompt:DEFAULT_IMAGE_PROMPT,
+  transcriptionModel:'@cf/openai/whisper-large-v3-turbo',
+  transcriptionProvider:'cloudflare',
   showActivitiesEarly:false,
   comicRetries:3,
   textTimeoutSeconds:DEFAULT_TEXT_TIMEOUT_SECONDS,
@@ -19,34 +24,51 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
 const validTextModel = (provider, value) => typeof value === 'string' && ({
   nvidia:/^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i,
   cloudflare:/^@cf\/[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i,
-  moonshot:/^[a-z0-9][a-z0-9._-]{0,120}$/i,
-  'kimi-code-plan-global':/^[a-z0-9][a-z0-9._-]{0,120}$/i,
   'minimax-coding-plan':/^[a-z0-9][a-z0-9._-]{0,120}$/i,
-  zai:/^[a-z0-9][a-z0-9._-]{0,120}$/i,
-  'zai-coding-plan':/^[a-z0-9][a-z0-9._-]{0,120}$/i,
 }[provider]?.test(value) || false);
 const validImageModel = (provider, value) => typeof value === 'string' && ({
   cloudflare:/^@cf\/[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i,
   edenai:/^edenai:image\/generation\/[a-z0-9][a-z0-9 ._/-]{1,250}$/i,
   pollinations:/^pollinations:[a-z0-9][a-z0-9._:/-]{1,200}$/i,
   minimax:/^minimax:(?:MiniMax-H3-Image(?:-Highspeed)?|image-01)$/i,
-  zai:/^zai:(?:glm-image|cogView-4-250304)$/i,
+}[provider]?.test(value) || false);
+const validTranscriptionModel = (provider, value) => typeof value === 'string' && ({
+  cloudflare:/^@cf\/[a-z0-9][a-z0-9._/-]*$/i,
+  edenai:/^edenai:[a-z0-9][a-z0-9._/-]{0,150}$/i,
+  pollinations:/^pollinations:[a-z0-9][a-z0-9._:/-]{1,200}$/i,
+  minimax:/^minimax:asr-1\.0$/i,
 }[provider]?.test(value) || false);
 
 export function validateAISettings(value) {
-  const textModel = typeof value?.textModel === 'string' ? value.textModel : '';
-  const imageModel = typeof value?.imageModel === 'string' ? value.imageModel : '';
-  const textProvider = value?.textProvider ?? (textModel.startsWith('@cf/') ? 'cloudflare' : 'nvidia');
-  const imageProvider = value?.imageProvider ?? (imageModel.startsWith('edenai:') ? 'edenai'
+  let textModel = typeof value?.textModel === 'string' ? value.textModel : '';
+  let imageModel = typeof value?.imageModel === 'string' ? value.imageModel : '';
+  const imagePrompt = value?.imagePrompt ?? DEFAULT_IMAGE_PROMPT;
+  let textProvider = value?.textProvider ?? (textModel.startsWith('@cf/') ? 'cloudflare' : 'nvidia');
+  let imageProvider = value?.imageProvider ?? (imageModel.startsWith('edenai:') ? 'edenai'
     : imageModel.startsWith('pollinations:') ? 'pollinations'
-      : imageModel.startsWith('minimax:') ? 'minimax'
-        : imageModel.startsWith('zai:') ? 'zai' : 'cloudflare');
+      : imageModel.startsWith('minimax:') ? 'minimax' : 'cloudflare');
+  if (!['nvidia', 'cloudflare', 'minimax-coding-plan'].includes(textProvider)
+      && /^[a-z0-9][a-z0-9-]{0,80}$/i.test(textProvider || '')
+      && typeof textModel === 'string' && /^[a-z0-9][a-z0-9._/-]{1,250}$/i.test(textModel)) {
+    textProvider = DEFAULT_AI_SETTINGS.textProvider;
+    textModel = DEFAULT_AI_SETTINGS.textModel;
+  }
+  if (!['cloudflare', 'edenai', 'pollinations', 'minimax'].includes(imageProvider)
+      && /^[a-z0-9][a-z0-9-]{0,80}$/i.test(imageProvider || '')
+      && typeof imageModel === 'string' && /^[a-z0-9][a-z0-9._:/-]{1,250}$/i.test(imageModel)) {
+    imageProvider = DEFAULT_AI_SETTINGS.imageProvider;
+    imageModel = DEFAULT_AI_SETTINGS.imageModel;
+  }
+  const transcriptionModel = value?.transcriptionModel ?? '@cf/openai/whisper-large-v3-turbo';
+  const transcriptionProvider = value?.transcriptionProvider ?? 'cloudflare';
   const textTimeoutSeconds = value?.textTimeoutSeconds ?? DEFAULT_TEXT_TIMEOUT_SECONDS;
   const quizPrompt = value?.quizPrompt ?? DEFAULT_QUIZ_PROMPT;
   const comicPrompt = value?.comicPrompt ?? DEFAULT_COMIC_PROMPT;
   const showActivitiesEarly = value?.showActivitiesEarly ?? false;
-  if (!value || !validTextModel(textProvider, value.textModel)
-      || !validImageModel(imageProvider, value.imageModel)
+  if (!value || !validTextModel(textProvider, textModel)
+      || !validImageModel(imageProvider, imageModel)
+      || typeof imagePrompt !== 'string' || !imagePrompt.trim() || imagePrompt.length > 8000
+      || !validTranscriptionModel(transcriptionProvider, transcriptionModel)
       || !Number.isInteger(value.comicRetries) || value.comicRetries < 0 || value.comicRetries > 5
       || !Number.isInteger(textTimeoutSeconds) || textTimeoutSeconds < 15 || textTimeoutSeconds > 300
       || typeof quizPrompt !== 'string' || !quizPrompt.trim() || quizPrompt.length > 8000
@@ -54,10 +76,13 @@ export function validateAISettings(value) {
       || typeof showActivitiesEarly !== 'boolean')
     return null;
   return {
-    textModel:value.textModel,
+    textModel,
     textProvider,
-    imageModel:value.imageModel,
+    imageModel,
     imageProvider,
+    imagePrompt,
+    transcriptionModel,
+    transcriptionProvider,
     showActivitiesEarly,
     comicRetries:value.comicRetries,
     textTimeoutSeconds,

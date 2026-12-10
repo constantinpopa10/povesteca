@@ -179,11 +179,7 @@ function ipKey(req) {
 function textModelConfigured(provider) {
   if (provider === 'cloudflare')
     return Boolean(process.env.CLOUDFLARE_API_TOKEN && /^[a-f0-9]{32}$/i.test(process.env.CLOUDFLARE_ACCOUNT_ID || ''));
-  if (provider === 'moonshot') return Boolean(process.env.MOONSHOT_API_KEY);
-  if (provider === 'kimi-code-plan-global') return Boolean(process.env.KIMI_CODE_API_KEY);
   if (provider === 'minimax-coding-plan') return Boolean(process.env.MINIMAX_API_KEY);
-  if (provider === 'zai') return Boolean(process.env.ZAI_API_KEY);
-  if (provider === 'zai-coding-plan') return Boolean(process.env.ZAI_CODING_PLAN_API_KEY);
   return Boolean(process.env.NVIDIA_API_KEY);
 }
 function providerForModel(model, provider) {
@@ -191,7 +187,6 @@ function providerForModel(model, provider) {
   if (model?.startsWith('edenai:')) return 'edenai';
   if (model?.startsWith('pollinations:')) return 'pollinations';
   if (model?.startsWith('minimax:')) return 'minimax';
-  if (model?.startsWith('zai:')) return 'zai';
   if (model?.startsWith('@cf/')) return 'cloudflare';
   return 'nvidia';
 }
@@ -275,11 +270,9 @@ async function getAIModelCatalog() {
     aiModelCatalog = await fetchAIModelCatalog({
       accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
       cloudflareToken:process.env.CLOUDFLARE_API_TOKEN,
-      kimiApiKey:process.env.MOONSHOT_API_KEY,
-      kimiCodeApiKey:process.env.KIMI_CODE_API_KEY,
       minimaxApiKey:process.env.MINIMAX_API_KEY,
-      zaiApiKey:process.env.ZAI_API_KEY,
-      zaiCodingApiKey:process.env.ZAI_CODING_PLAN_API_KEY,
+      edenApiKey:process.env.EDEN_AI,
+      pollinationsApiKey:process.env.POLLINATIONS_AI,
     });
     aiModelCatalogUntil = Date.now() + 60 * 60 * 1000;
   }
@@ -319,7 +312,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.64.0' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.65.0' });
   if (url.pathname === '/api/admin/ai-settings') {
     if (req.method === 'GET') return send(res, 200, { settings:aiSettings });
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
@@ -372,10 +365,7 @@ async function api(req, res, url) {
     try {
       const providerRequest = await requestTextCompletion({
         provider:body.provider, model:body.model,
-        apiKey:process.env.NVIDIA_API_KEY, kimiApiKey:process.env.MOONSHOT_API_KEY,
-        kimiCodeApiKey:process.env.KIMI_CODE_API_KEY,
-        minimaxApiKey:process.env.MINIMAX_API_KEY, zaiApiKey:process.env.ZAI_API_KEY,
-        zaiCodingApiKey:process.env.ZAI_CODING_PLAN_API_KEY,
+        apiKey:process.env.NVIDIA_API_KEY, minimaxApiKey:process.env.MINIMAX_API_KEY,
         cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
         cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
         timeoutSeconds:aiSettings.textTimeoutSeconds,
@@ -429,7 +419,6 @@ async function api(req, res, url) {
       model:body.model, provider, accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
       apiToken:process.env.CLOUDFLARE_API_TOKEN, edenApiKey:process.env.EDEN_AI,
       pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
-      zaiApiKey:process.env.ZAI_IMAGE_API_KEY,
     });
     if (!result.artwork) {
       const status = result.error === 'image_not_configured' ? 503
@@ -464,7 +453,10 @@ async function api(req, res, url) {
       recent.push(now); transcriptionRates.set(who, recent);
       pending = !usesYouTubeCaptions
         ? transcribeRecording({
-          version, accountId:process.env.CLOUDFLARE_ACCOUNT_ID, apiToken:process.env.CLOUDFLARE_API_TOKEN,
+          version, provider:aiSettings.transcriptionProvider, model:aiSettings.transcriptionModel,
+          accountId:process.env.CLOUDFLARE_ACCOUNT_ID, apiToken:process.env.CLOUDFLARE_API_TOKEN,
+          edenApiKey:process.env.EDEN_AI,
+          pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
         })
         : getYouTubeTranscript({ version });
       transcriptionPending.set(version.id, pending);
@@ -474,8 +466,13 @@ async function api(req, res, url) {
       const result = await pending;
       if (!result.transcript) return send(res, result.error === 'transcription_source_unavailable' ? 422
         : result.error === 'transcription_not_configured' ? 503
-          : result.error === 'transcription_rate_limit' ? 429 : 502, result);
-      const response = { ...result, source:usesYouTubeCaptions ? 'youtube-captions' : 'cloudflare-whisper' };
+          : result.error === 'transcription_rate_limit' ? 429
+            : result.error === 'transcription_audio_too_large' || result.error === 'transcription_audio_too_long' ? 413
+              : 502, result);
+      const transcriptionSource = aiSettings.transcriptionProvider === 'edenai'
+        ? aiSettings.transcriptionModel.replace(/^edenai:/, '') : aiSettings.transcriptionModel;
+      const response = { ...result, source:usesYouTubeCaptions ? 'youtube-captions'
+        : `${aiSettings.transcriptionProvider}:${transcriptionSource}` };
       try { await saveTranscript(version, response.transcript, response.source); }
       catch (error) {
         console.error('Could not save transcript:', error.message);
@@ -542,10 +539,7 @@ async function api(req, res, url) {
         recent.push(now); quizRates.set(who, recent);
         pending = generateQuiz({
           story, version, transcript:body.transcript, provider:aiSettings.textProvider,
-          apiKey:process.env.NVIDIA_API_KEY, kimiApiKey:process.env.MOONSHOT_API_KEY,
-          kimiCodeApiKey:process.env.KIMI_CODE_API_KEY,
-          minimaxApiKey:process.env.MINIMAX_API_KEY, zaiApiKey:process.env.ZAI_API_KEY,
-          zaiCodingApiKey:process.env.ZAI_CODING_PLAN_API_KEY,
+          apiKey:process.env.NVIDIA_API_KEY, minimaxApiKey:process.env.MINIMAX_API_KEY,
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN, model:aiSettings.textModel,
           timeoutSeconds:aiSettings.textTimeoutSeconds, systemPrompt:aiSettings.quizPrompt,
@@ -651,10 +645,7 @@ async function api(req, res, url) {
       if (regenerate || !comic.pages.length) {
         const result = await generateComic({
           story, transcript:body.transcript, provider:jobSettings.textProvider,
-          apiKey:process.env.NVIDIA_API_KEY, kimiApiKey:process.env.MOONSHOT_API_KEY,
-          kimiCodeApiKey:process.env.KIMI_CODE_API_KEY,
-          minimaxApiKey:process.env.MINIMAX_API_KEY, zaiApiKey:process.env.ZAI_API_KEY,
-          zaiCodingApiKey:process.env.ZAI_CODING_PLAN_API_KEY,
+          apiKey:process.env.NVIDIA_API_KEY, minimaxApiKey:process.env.MINIMAX_API_KEY,
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
           model:jobSettings.textModel, retries:jobSettings.comicRetries,
@@ -698,7 +689,7 @@ async function api(req, res, url) {
               story, panel, provider:jobSettings.imageProvider, accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
               apiToken:process.env.CLOUDFLARE_API_TOKEN, edenApiKey:process.env.EDEN_AI,
               pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
-              zaiApiKey:process.env.ZAI_IMAGE_API_KEY, model:jobSettings.imageModel,
+              model:jobSettings.imageModel, promptTemplate:jobSettings.imagePrompt,
             });
             if (result.artwork) {
               panel.artwork = result.artwork;
