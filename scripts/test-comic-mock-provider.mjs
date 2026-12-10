@@ -4,8 +4,8 @@ globalThis.fetch = async (url, options) => {
   const target = String(url);
   if (target === 'https://integrate.api.nvidia.com/v1/chat/completions') {
     const comic = { pages:Array.from({ length:4 }, (_, page) => ({
-      panels:Array.from({ length:3 }, (_, panel) => ({
-        scene:`Un moment din poveste, ${page * 3 + panel + 1}.`,
+      panels:Array.from({ length:4 }, (_, panel) => ({
+        scene:`Un moment din poveste, ${page * 4 + panel + 1}.`,
         alt:'Ilustrație de test.', caption:'Un moment din poveste.', dialogue:[],
       })),
     })) };

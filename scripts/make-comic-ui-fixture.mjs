@@ -11,7 +11,7 @@ const panel = {
 };
 const comic = {
   storyId:'trandafirii', storyTitle:'Trandafirii', status:'complete',
-  pages:Array.from({ length:4 }, () => ({ panels:Array.from({ length:3 }, () => ({ ...panel })) })),
+  pages:Array.from({ length:4 }, () => ({ panels:Array.from({ length:4 }, () => ({ ...panel })) })),
   createdAt:Date.now(), updatedAt:Date.now(),
 };
 await writeFile(path.join(dir, 'comics.json'), JSON.stringify({ trandafirii:comic }));

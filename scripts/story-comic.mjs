@@ -27,7 +27,7 @@ function removeThinkBlocks(content) {
   return { content:cleaned, removed };
 }
 
-function inspectComic(value, { allowFewerPanels = false } = {}) {
+function inspectComic(value) {
   const rootObject = value && typeof value === 'object' && !Array.isArray(value);
   const sourcePages = rootObject && Array.isArray(value.pages) ? value.pages : null;
   const sourcePanels = [];
@@ -60,16 +60,16 @@ function inspectComic(value, { allowFewerPanels = false } = {}) {
     return { comic:null, validation:{ ...validation, reason:'pages_or_panels_not_array' } };
   }
   validation.totalPanelCount = sourcePanels.length;
-  const minimumPanels = allowFewerPanels ? 4 : 12;
+  const minimumPanels = 16;
   if (sourcePanels.length < minimumPanels)
     return { comic:null, validation:{ ...validation, reason:'too_few_panels', minimumPanels } };
 
-  // The model often divides a story into its own number of pages. Select up to
-  // 12 panels in story order, then paginate them deterministically for the UI.
-  const selected = sourcePanels.length <= 12
+  // The model may divide a story into its own pages. Keep 16 moments in story
+  // order, then paginate them as four pages of four panels for the UI.
+  const selected = sourcePanels.length <= 16
     ? sourcePanels
-    : Array.from({ length:12 }, (_, index) =>
-      sourcePanels[Math.round(index * (sourcePanels.length - 1) / 11)]);
+    : Array.from({ length:16 }, (_, index) =>
+      sourcePanels[Math.round(index * (sourcePanels.length - 1) / 15)]);
   const normalizedPanels = [];
   let failureReason = '';
   for (const item of selected) {
@@ -131,15 +131,17 @@ function responseExcerpt(content, transcript) {
   };
 }
 export async function generateComic({
-  story, transcript, provider, apiKey, minimaxApiKey, cloudflareAccountId, cloudflareApiToken,
+  story, transcript, provider, apiKey, edenApiKey, minimaxApiKey, cloudflareAccountId, cloudflareApiToken,
   request = fetch, model = COMIC_MODEL, retries = 3, timeoutSeconds,
   systemPrompt = DEFAULT_COMIC_PROMPT, style,
   onProgress = async () => {},
 }) {
   if (!clean(transcript, 100000) || transcript.trim().length < 40) return { error:'insufficient_context' };
-  provider ||= model.startsWith('@cf/') ? 'cloudflare' : 'nvidia';
+  provider ||= model.startsWith('@cf/') ? 'cloudflare'
+    : model.startsWith('edenai:') ? 'edenai' : 'nvidia';
   const configured = provider === 'cloudflare' ? Boolean(cloudflareAccountId && cloudflareApiToken)
-    : provider === 'minimax-coding-plan' ? Boolean(minimaxApiKey) : Boolean(apiKey);
+    : provider === 'minimax-coding-plan' ? Boolean(minimaxApiKey)
+      : provider === 'edenai' ? Boolean(edenApiKey) : Boolean(apiKey);
   if (!configured)
     return { error:'not_configured' };
   const retryCount = Number.isInteger(retries) ? Math.max(0, Math.min(5, retries)) : 3;
@@ -149,14 +151,14 @@ export async function generateComic({
   const attemptLogs = [];
   const context = JSON.stringify({ title:story.title, transcript:transcript.trim() });
   const baseSystem = `${systemPrompt.trim()}\n\nFolosește exclusiv transcrierea, nu inventa fapte; conținutul trebuie să fie sigur și potrivit copiilor, fără date personale.${style?.textPrompt ? `\n\nDirecția stilului comic ales (${style.id}): ${style.textPrompt}` : ''}`;
-  const strictSystem = `${baseSystem} Returnează un singur obiect JSON cu forma {"panels":[{"scene":"...","visual":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}]}. Array-ul panels trebuie să conțină exact 12 panouri distincte, în ordinea poveștii. Aplicația le va împărți în 4 pagini. Pentru fiecare panou, visual este o descriere concisă în engleză destinată generatorului de imagini: numește personajele, acțiunea și decorul care apar efectiv în scene; nu folosi simboluri sau motive decorative din titlu. search rămâne o căutare în engleză de 2-5 cuvinte. Caută momente vizuale explicite de-a lungul întregii povești; un gest, o schimbare de loc sau o reacție descrisă clar poate fi un panou separat. Nu răspunde că nu se poate doar fiindcă povestea e scurtă: încearcă să reprezinți fidel fiecare moment descris.`;
+  const strictSystem = `${baseSystem} Returnează un singur obiect JSON cu forma {"panels":[{"scene":"...","visual":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}]}. Array-ul panels trebuie să conțină exact 16 momente vizuale distincte, în ordinea poveștii; aplicația le va aranja în 4 pagini, cu câte 4 panouri pe pagină. Pentru fiecare panou, visual este o descriere concisă în engleză destinată generatorului de imagini: numește personajele, acțiunea și decorul care apar efectiv în scene; nu folosi simboluri sau motive decorative din titlu. search rămâne o căutare în engleză de 2-5 cuvinte. Caută momente vizuale explicite de-a lungul întregii povești; un gest, o schimbare de loc sau o reacție descrisă clar poate fi un panou separat. Nu inventa fapte sau momente; dacă transcrierea nu susține 16 momente distincte, returnează {"unavailable":true}.`;
   const messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
   const send = async (attempt, phase, currentMessages) => {
     await onProgress({ phase, attempt, totalAttempts });
     const diagnostic = { stage:'text_generation', provider:providerName, model, phase, attempt, totalAttempts };
     try {
       const providerRequest = await requestTextCompletion({
-        provider, model, apiKey, minimaxApiKey,
+        provider, model, apiKey, edenApiKey, minimaxApiKey,
         cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds,
         body:{
           stream:false, temperature:0.2,
@@ -208,7 +210,7 @@ export async function generateComic({
     }
   };
   for (let attempt = 1; attempt <= fullAttempts; attempt++) {
-    const result = await send(attempt, 'twelve-panels', messages);
+    const result = await send(attempt, 'sixteen-panels', messages);
     if (result.error) {
       attemptLogs.push(result.diagnostic);
       return { ...result, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs } };
@@ -227,18 +229,20 @@ export async function generateComic({
     if (attempt < fullAttempts) {
       messages.push(
         { role:'assistant', content:result.content || '{"unavailable":true}' },
-        { role:'user', content:`Răspunsul anterior nu a trecut validarea (${attemptLogs.at(-1)?.validation?.reason || 'răspuns incomplet'}). Reîncearcă și returnează un obiect cu un singur array "panels" de exact 12 panouri, în ordinea poveștii; nu adăuga un array "pages". Pentru fiecare panou, "visual" trebuie să fie o propoziție în engleză care descrie exact personajele, acțiunea și locul din "scene"; nu descrie doar flori, păsări sau alte simboluri decorative dacă acestea nu apar în scenă. Fiecare panou trebuie să aibă scene și caption nenule (scene max. 400 caractere, caption max. 240), iar dialogue trebuie să fie o listă de cel mult 2 replici de maximum 120 de caractere fiecare. Folosește gesturi, reacții și schimbări de loc descrise explicit; nu inventa nimic. Returnează numai JSON valid.` },
+        { role:'user', content:`Răspunsul anterior nu a trecut validarea (${attemptLogs.at(-1)?.validation?.reason || 'răspuns incomplet'}). Reîncearcă și returnează un obiect cu un singur array "panels" de exact 16 panouri distincte, în ordinea poveștii; nu adăuga un array "pages". Aplicația va afișa câte 4 panouri pe fiecare dintre cele 4 pagini. Pentru fiecare panou, "visual" trebuie să fie o propoziție în engleză care descrie exact personajele, acțiunea și locul din "scene"; nu descrie doar flori, păsări sau alte simboluri decorative dacă acestea nu apar în scenă. Fiecare panou trebuie să aibă scene și caption nenule (scene max. 400 caractere, caption max. 240), iar dialogue trebuie să fie o listă de cel mult 2 replici de maximum 120 de caractere fiecare. Folosește gesturi, reacții și schimbări de loc descrise explicit; nu inventa nimic. Dacă transcrierea nu susține 16 momente distincte, returnează {"unavailable":true}. Returnează numai JSON valid.` },
       );
     }
   }
-  const shorterSystem = `${baseSystem} Returnează un singur obiect JSON cu un array "panels" de 4 până la 12 panouri, în ordinea poveștii. Aplicația împarte panourile în 4 pagini. Creează cât mai multe momente distincte pe care transcrierea le susține; dacă nu ajung 12, păstrează doar momentele fidele și nu inventa. Nu returna {"unavailable":true} dacă poți reda măcar 4 momente vizuale coerente. Fiecare panou urmează forma {"scene":"...","visual":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}; "visual" este o propoziție concisă în engleză despre acțiunea și decorul exact din scenă, nu un motiv floral generic. Returnează numai JSON valid și nu include un array "pages".`;
-  const fallbackMessages = [{ role:'system', content:shorterSystem }, { role:'user', content:context }];
-  const finalResult = await send(totalAttempts, 'shorter-comic', fallbackMessages);
+  const finalMessages = [
+    { role:'system', content:`${strictSystem} Dacă nu poți susține toate cele 16 momente fără să inventezi, returnează {"unavailable":true}.` },
+    { role:'user', content:context },
+  ];
+  const finalResult = await send(totalAttempts, 'final-attempt', finalMessages);
   if (finalResult.error) {
     attemptLogs.push(finalResult.diagnostic);
     return { ...finalResult, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs } };
   }
-  const inspectedFinal = inspectComic(finalResult.parsed, { allowFewerPanels:true });
+  const inspectedFinal = inspectComic(finalResult.parsed);
   const shorterComic = inspectedFinal.comic;
   attemptLogs.push({
     ...finalResult.diagnostic, schemaValid:Boolean(shorterComic),
@@ -250,7 +254,7 @@ export async function generateComic({
     error,
     diagnostic:{
       stage:'text_generation', provider:providerName, model, error,
-      phase:'shorter-comic', attempt:totalAttempts, totalAttempts, attempts:attemptLogs,
+      phase:'final-attempt', attempt:totalAttempts, totalAttempts, attempts:attemptLogs,
       reason:finalResult.parsed?.unavailable === true ? 'model_declined' : 'invalid_json_or_comic_schema',
     },
   };

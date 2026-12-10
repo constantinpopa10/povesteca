@@ -13,9 +13,9 @@ const panel = {
   caption:'Copilul și pasărea văd un ghiocel.', dialogue:[],
   artwork:'data:image/jpeg;base64,' + sample.toString('base64'),
 };
-const panels = Array.from({ length:12 }, () => ({ ...panel }));
-delete panels[11].artwork;
-const pages = Array.from({ length:4 }, (_, i) => ({ panels:panels.slice(i * 3, i * 3 + 3) }));
+const panels = Array.from({ length:16 }, () => ({ ...panel }));
+delete panels[15].artwork;
+const pages = Array.from({ length:4 }, (_, i) => ({ panels:panels.slice(i * 4, i * 4 + 4) }));
 await writeFile(path.join(dir, 'comics.json'), JSON.stringify({
   trandafirii:{ storyId:'trandafirii', storyTitle:'Trandafirii', status:'failed', pages },
 }));
@@ -45,7 +45,7 @@ try {
     await wait(1000);
   }
   assert.equal(result.status, 'complete', JSON.stringify({ status:result.status, error:result.error, stderr }));
-  assert.ok(result.pages[3].panels[2].artwork.startsWith('data:image/jpeg;base64,'));
+  assert.ok(result.pages[3].panels[3].artwork.startsWith('data:image/jpeg;base64,'));
   const saved = JSON.parse(await readFile(path.join(dir, 'comics.json'), 'utf8'));
   assert.equal(saved.trandafirii.status, 'complete');
   assert.equal((await (await fetch(base + '/api/comics')).json()).comics.length, 1);

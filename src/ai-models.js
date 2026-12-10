@@ -3,6 +3,7 @@
 export const TEXT_PROVIDERS = Object.freeze([
   { id:'nvidia', name:'NVIDIA' },
   { id:'cloudflare', name:'Cloudflare Workers AI' },
+  { id:'edenai', name:'EdenAI' },
   { id:'minimax-coding-plan', name:'MiniMax Token Plan' },
 ]);
 

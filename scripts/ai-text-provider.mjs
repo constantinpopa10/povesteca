@@ -1,15 +1,17 @@
 const TEXT_ENDPOINTS = Object.freeze({
   nvidia:'https://integrate.api.nvidia.com/v1/chat/completions',
+  edenai:'https://api.edenai.run/v3/chat/completions',
   'minimax-coding-plan':'https://api.minimax.io/v1/chat/completions',
 });
 export const DEFAULT_TEXT_TIMEOUT_SECONDS = 90;
 
 export async function requestTextCompletion({
-  provider, model, apiKey, minimaxApiKey,
+  provider, model, apiKey, edenApiKey, minimaxApiKey,
   cloudflareAccountId, cloudflareApiToken, request = fetch, body,
   timeoutSeconds = DEFAULT_TEXT_TIMEOUT_SECONDS,
 }) {
-  const resolvedProvider = provider || (model.startsWith('@cf/') ? 'cloudflare' : 'nvidia');
+  const resolvedProvider = provider || (model.startsWith('@cf/') ? 'cloudflare'
+    : model.startsWith('edenai:') ? 'edenai' : 'nvidia');
   if (resolvedProvider === 'cloudflare') {
     if (!cloudflareAccountId || !/^[a-f0-9]{32}$/i.test(cloudflareAccountId)
         || !cloudflareApiToken) return { error:'not_configured' };
@@ -22,15 +24,18 @@ export async function requestTextCompletion({
     });
     return { response };
   }
-  const key = resolvedProvider === 'minimax-coding-plan' ? minimaxApiKey : apiKey;
+  const key = resolvedProvider === 'minimax-coding-plan' ? minimaxApiKey
+    : resolvedProvider === 'edenai' ? edenApiKey : apiKey;
   const endpoint = TEXT_ENDPOINTS[resolvedProvider];
   if (!endpoint) return { error:'invalid_text_provider' };
   if (!key) return { error:'not_configured' };
+  const providerModel = resolvedProvider === 'edenai' && model.startsWith('edenai:')
+    ? model.slice('edenai:'.length) : model;
   const response = await request(endpoint, {
     method:'POST',
     headers:{ 'content-type':'application/json', authorization:`Bearer ${key}` },
     signal:AbortSignal.timeout(timeoutSeconds * 1000),
-    body:JSON.stringify({ ...body, model }),
+    body:JSON.stringify({ ...body, model:providerModel }),
   });
   return { response };
 }

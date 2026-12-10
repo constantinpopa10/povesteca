@@ -180,6 +180,7 @@ function ipKey(req) {
 function textModelConfigured(provider) {
   if (provider === 'cloudflare')
     return Boolean(process.env.CLOUDFLARE_API_TOKEN && /^[a-f0-9]{32}$/i.test(process.env.CLOUDFLARE_ACCOUNT_ID || ''));
+  if (provider === 'edenai') return Boolean(process.env.EDEN_AI);
   if (provider === 'minimax-coding-plan') return Boolean(process.env.MINIMAX_API_KEY);
   return Boolean(process.env.NVIDIA_API_KEY);
 }
@@ -315,7 +316,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.67.0' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.68.0' });
   if (url.pathname === '/api/admin/ai-settings') {
     if (req.method === 'GET') return send(res, 200, { settings:aiSettings });
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
@@ -368,7 +369,8 @@ async function api(req, res, url) {
     try {
       const providerRequest = await requestTextCompletion({
         provider:body.provider, model:body.model,
-        apiKey:process.env.NVIDIA_API_KEY, minimaxApiKey:process.env.MINIMAX_API_KEY,
+        apiKey:process.env.NVIDIA_API_KEY, edenApiKey:process.env.EDEN_AI,
+        minimaxApiKey:process.env.MINIMAX_API_KEY,
         cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
         cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
         timeoutSeconds:aiSettings.textTimeoutSeconds,
@@ -542,7 +544,8 @@ async function api(req, res, url) {
         recent.push(now); quizRates.set(who, recent);
         pending = generateQuiz({
           story, version, transcript:body.transcript, provider:aiSettings.textProvider,
-          apiKey:process.env.NVIDIA_API_KEY, minimaxApiKey:process.env.MINIMAX_API_KEY,
+          apiKey:process.env.NVIDIA_API_KEY, edenApiKey:process.env.EDEN_AI,
+          minimaxApiKey:process.env.MINIMAX_API_KEY,
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN, model:aiSettings.textModel,
           timeoutSeconds:aiSettings.textTimeoutSeconds, systemPrompt:aiSettings.quizPrompt,
@@ -654,7 +657,8 @@ async function api(req, res, url) {
       if (regenerate || !comic.pages.length) {
         const result = await generateComic({
           story, transcript:body.transcript, provider:jobSettings.textProvider,
-          apiKey:process.env.NVIDIA_API_KEY, minimaxApiKey:process.env.MINIMAX_API_KEY,
+          apiKey:process.env.NVIDIA_API_KEY, edenApiKey:process.env.EDEN_AI,
+          minimaxApiKey:process.env.MINIMAX_API_KEY,
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
           model:jobSettings.textModel, retries:jobSettings.comicRetries,

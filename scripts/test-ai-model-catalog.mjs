@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {
-  fetchAIModelCatalog, fetchCloudflareImageModels, fetchEdenAIUniversalImageModels,
-  fetchNvidiaTextModels,
+  fetchAIModelCatalog, fetchCloudflareImageModels, fetchEdenAITextModels,
+  fetchEdenAIUniversalImageModels, fetchNvidiaTextModels,
 } from './ai-model-catalog.mjs';
 
 const nvidiaModels = [
@@ -36,6 +36,30 @@ const edenUniversalModels = [
   },
   { model:'image/object_detection/amazon' },
 ];
+const edenTextModels = [
+  {
+    id:'ovhcloud/Olala-v1.0-mini-7A1B', owned_by:'ovhcloud', model_name:'Olala-v1.0-mini-7A1B',
+    pricing:{ input_cost_per_token:0, output_cost_per_token:0 },
+    capabilities:{ input_modalities:['text'], output_modalities:['text'] },
+  },
+  {
+    id:'cohere/command-a-translate-08-2025', owned_by:'cohere',
+    pricing:{ input_cost_per_token:0, output_cost_per_token:0 },
+    capabilities:{ input_modalities:['text'], output_modalities:['text'] },
+  },
+  {
+    id:'openai/gpt-paid', pricing:{ input_cost_per_token:0.000001, output_cost_per_token:0 },
+    capabilities:{ input_modalities:['text'], output_modalities:['text'] },
+  },
+  {
+    id:'openai/gpt-paid-output', pricing:{ input_cost_per_token:0, output_cost_per_token:0.000001 },
+    capabilities:{ input_modalities:['text'], output_modalities:['text'] },
+  },
+  {
+    id:'openai/image-only', pricing:{ input_cost_per_token:0, output_cost_per_token:0 },
+    capabilities:{ input_modalities:['image'], output_modalities:['text'] },
+  },
+];
 const pollinationsModels = [
   { name:'black-forest-labs/flux.2-klein-4b', title:'FLUX.2 Klein 4B', category:'image', input_modalities:['text'], output_modalities:['image'], supported_endpoints:['/image/{prompt}'] },
   { name:'community/sharktide/flux-2-pro:azure', title:'FLUX.2 Pro Azure', category:'image', input_modalities:['text'], output_modalities:['image'], supported_endpoints:['/image/{prompt}'] },
@@ -45,7 +69,7 @@ const pollinationsModels = [
   { name:'openai/whisper-large-v3', title:'Whisper Large v3', category:'audio', supported_endpoints:['/v1/audio/transcriptions'] },
   { name:'elevenlabs/scribe-v2', title:'Scribe v2', category:'audio', supported_endpoints:['/v1/audio/transcriptions'] },
 ];
-let nvidiaCalls = 0, cloudflareImageCalls = 0, cloudflareTextCalls = 0;
+let nvidiaCalls = 0, cloudflareImageCalls = 0, cloudflareTextCalls = 0, edenTextCalls = 0;
 let cloudflareTranscriptionCalls = 0, edenCalls = 0, edenTranscriptionCalls = 0;
 let pollinationsCalls = 0, pollinationsTranscriptionCalls = 0;
 const request = async (url, options) => {
@@ -58,6 +82,11 @@ const request = async (url, options) => {
     edenCalls++;
     assert.equal(options.headers.authorization, undefined, 'model discovery never sends the generation key');
     return { ok:true, json:async () => ({ data:edenModels }) };
+  }
+  if (url === 'https://api.edenai.run/v3/models?view=endpoints&input_modalities=text&output_modalities=text&max_input_price=0&max_output_price=0') {
+    edenTextCalls++;
+    assert.equal(options.headers.authorization, undefined, 'EdenAI text-model discovery is public');
+    return { ok:true, json:async () => ({ object:'list', data:edenTextModels }) };
   }
   if (url === 'https://api.edenai.run/v3/info/image/generation') {
     assert.equal(options.headers.accept, 'application/json');
@@ -101,6 +130,12 @@ assert.ok(!catalog.text.some(model => /kimi|glm/i.test(model.id)));
 assert.ok(catalog.text.some(model => model.id === 'nvidia/ising-calibration-1.5-31b'));
 assert.ok(catalog.text.some(model => model.id === '@cf/meta/llama-3.1-8b-instruct'
   && model.name === 'Cloudflare · @cf/meta/llama-3.1-8b-instruct'));
+assert.ok(catalog.text.some(model => model.id === 'edenai:ovhcloud/Olala-v1.0-mini-7A1B'
+  && model.name === 'OVHcloud · Olala-v1.0-mini-7A1B' && model.isFree === true));
+assert.ok(catalog.text.some(model => model.id === 'edenai:cohere/command-a-translate-08-2025'
+  && model.isFree === true));
+assert.ok(!catalog.text.some(model => model.id.includes('gpt-paid') || model.id.includes('image-only')),
+  'only EdenAI chat endpoints with both input and output priced at zero are selectable');
 assert.ok(!catalog.text.some(model => model.id.endsWith('-old')));
 assert.ok(!catalog.text.some(model => /embed|gliner|decider/i.test(model.id)));
 assert.ok(catalog.image.some(model => model.id === '@cf/black-forest-labs/flux-2-dev'));
@@ -126,6 +161,7 @@ assert.ok(catalog.transcription.some(model => model.id === 'minimax:asr-1.0'));
 assert.equal(nvidiaCalls, 1);
 assert.equal(cloudflareImageCalls, 1);
 assert.equal(cloudflareTextCalls, 1);
+assert.equal(edenTextCalls, 1);
 assert.equal(cloudflareTranscriptionCalls, 1);
 assert.equal(edenCalls, 1);
 assert.equal(edenTranscriptionCalls, 1);
@@ -137,6 +173,9 @@ const fallbackEdenUniversal = await fetchEdenAIUniversalImageModels({
 assert.ok(fallbackEdenUniversal.some(model => model.id
   === 'edenai-universal:image/generation/ovhcloud/stable-diffusion-xl-base-v10' && model.isFree),
 'the advertised free Universal AI model remains selectable when EdenAI model discovery is unavailable');
+assert.deepEqual(await fetchEdenAITextModels({
+  request:async () => { throw new Error('offline'); },
+}), [], 'do not show models with unverified pricing if the EdenAI catalog is unavailable');
 
 const fallbackNvidia = await fetchNvidiaTextModels({
   request:async () => { throw new Error('offline'); },

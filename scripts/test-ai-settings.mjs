@@ -72,6 +72,11 @@ try {
   assert.ok(validateAISettings({ ...updated, imageProvider:'pollinations', imageModel:'pollinations:community/sharktide/flux-2-pro:azure' }));
   assert.equal(validateAISettings({ ...updated, imageModel:'pollinations:../../external' }), null);
   assert.ok(validateAISettings({ ...updated, textProvider:'cloudflare', textModel:'@cf/meta/llama-3.1-8b-instruct' }));
+  assert.ok(validateAISettings({ ...updated, textProvider:'edenai',
+    textModel:'edenai:ovhcloud/Olala-v1.0-mini-7A1B' }));
+  assert.equal(validateAISettings({
+    ...updated, textProvider:'edenai', textModel:'edenai:../../external/model',
+  }), null);
   assert.equal(validateAISettings({ ...updated, textModel:'@cf/../../external' }), null);
   assert.equal(validateAISettings({ ...updated, textModel:'nvidia/../../external' }), null);
   const migrated = validateAISettings({

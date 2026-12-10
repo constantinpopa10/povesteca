@@ -21,7 +21,7 @@ assert.deepEqual(getComicImageProgress({
 assert.equal(getComicImageProgress({
   currentImage:99, pages:[{ panels:[{}, {}] }],
 }).currentImage, 2, 'active image index cannot exceed the actual panel count');
-assert.deepEqual(getComicImageProgress({ phase:'twelve-panels', pages:[] }), {
+assert.deepEqual(getComicImageProgress({ phase:'sixteen-panels', pages:[] }), {
   generated:0, total:0, remaining:0, currentImage:null,
 });
 console.log('comic progress: generated, remaining and active panel counts passed');

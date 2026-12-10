@@ -26,6 +26,7 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
 const validTextModel = (provider, value) => typeof value === 'string' && ({
   nvidia:/^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i,
   cloudflare:/^@cf\/[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i,
+  edenai:/^edenai:[a-z0-9][a-z0-9._-]{0,80}\/[a-z0-9@][a-z0-9@._:/-]{0,250}$/i,
   'minimax-coding-plan':/^[a-z0-9][a-z0-9._-]{0,120}$/i,
 }[provider]?.test(value) || false);
 const validImageModel = (provider, value) => typeof value === 'string' && ({
@@ -46,11 +47,12 @@ export function validateAISettings(value) {
   let imageModel = typeof value?.imageModel === 'string' ? value.imageModel : '';
   const imagePrompt = value?.imagePrompt === LEGACY_DEFAULT_IMAGE_PROMPT
     ? DEFAULT_IMAGE_PROMPT : value?.imagePrompt ?? DEFAULT_IMAGE_PROMPT;
-  let textProvider = value?.textProvider ?? (textModel.startsWith('@cf/') ? 'cloudflare' : 'nvidia');
+  let textProvider = value?.textProvider ?? (textModel.startsWith('@cf/') ? 'cloudflare'
+    : textModel.startsWith('edenai:') ? 'edenai' : 'nvidia');
   let imageProvider = value?.imageProvider ?? (imageModel.startsWith('edenai') ? 'edenai'
     : imageModel.startsWith('pollinations:') ? 'pollinations'
       : imageModel.startsWith('minimax:') ? 'minimax' : 'cloudflare');
-  if (!['nvidia', 'cloudflare', 'minimax-coding-plan'].includes(textProvider)
+  if (!['nvidia', 'cloudflare', 'edenai', 'minimax-coding-plan'].includes(textProvider)
       && /^[a-z0-9][a-z0-9-]{0,80}$/i.test(textProvider || '')
       && typeof textModel === 'string' && /^[a-z0-9][a-z0-9._/-]{1,250}$/i.test(textModel)) {
     textProvider = DEFAULT_AI_SETTINGS.textProvider;

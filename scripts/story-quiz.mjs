@@ -79,13 +79,15 @@ function removeThinkBlocks(content) {
   return { content:cleaned, removed };
 }
 export async function generateQuiz({
-  story, version, transcript, provider, apiKey, minimaxApiKey, cloudflareAccountId, cloudflareApiToken,
+  story, version, transcript, provider, apiKey, edenApiKey, minimaxApiKey, cloudflareAccountId, cloudflareApiToken,
   request = fetch, model = QUIZ_MODEL, timeoutSeconds, systemPrompt = DEFAULT_QUIZ_PROMPT,
 }) {
   if (!clean(transcript, 100000) || transcript.trim().length < 40) return { error:'insufficient_context' };
-  provider ||= model.startsWith('@cf/') ? 'cloudflare' : 'nvidia';
+  provider ||= model.startsWith('@cf/') ? 'cloudflare'
+    : model.startsWith('edenai:') ? 'edenai' : 'nvidia';
   const configured = provider === 'cloudflare' ? Boolean(cloudflareAccountId && cloudflareApiToken)
-    : provider === 'minimax-coding-plan' ? Boolean(minimaxApiKey) : Boolean(apiKey);
+    : provider === 'minimax-coding-plan' ? Boolean(minimaxApiKey)
+      : provider === 'edenai' ? Boolean(edenApiKey) : Boolean(apiKey);
   if (!configured)
     return { error:'not_configured' };
   const input = {
@@ -104,7 +106,7 @@ export async function generateQuiz({
     let providerRequest;
     try {
       providerRequest = await requestTextCompletion({
-          provider, model, apiKey, minimaxApiKey,
+          provider, model, apiKey, edenApiKey, minimaxApiKey,
           cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds,
           body:{
             stream:false, temperature:0.1, max_tokens:1000,

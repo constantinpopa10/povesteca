@@ -6,7 +6,7 @@ assert.equal(COMIC_STYLES.length, 10, 'the style selector has ten distinct choic
 assert.equal(DEFAULT_COMIC_STYLE, 'acuarela', 'watercolor remains the current default style');
 
 const comic = { pages:Array.from({ length:4 }, (_, page) => ({
-  panels:Array.from({ length:3 }, (_, panel) => ({
+  panels:Array.from({ length:4 }, (_, panel) => ({
     scene:`Scena ${page}-${panel}`, alt:`Descriere ${page}-${panel}`,
     visual:'A child sees a small flower.', caption:'Se petrece ceva.',
     dialogue:['Ce surpriză!'], search:'flower illustration',
@@ -15,6 +15,9 @@ const comic = { pages:Array.from({ length:4 }, (_, page) => ({
 assert.deepEqual(validateComic(comic), comic);
 assert.equal(validateComic({ pages:comic.pages.slice(0, 3) }), null);
 assert.equal(validateComic({ pages:comic.pages.map(p => ({ panels:p.panels.slice(0, 2) })) }), null);
+assert.equal(validateComic({
+  pages:comic.pages.map((page, index) => ({ panels:index === 3 ? page.panels.slice(0, 3) : page.panels })),
+}), null, 'a comic with fewer than 16 panels is rejected');
 const repeatedCaption = validateComic({ pages:comic.pages.map((page, pageIndex) => ({
   panels:page.panels.map((panel, panelIndex) => pageIndex === 0 && panelIndex === 0 ? {
     ...panel, caption:'Era noapte. Iepurașul era fricos.', dialogue:['Iepurașul era fricos.'],
@@ -31,10 +34,10 @@ const modelTenPages = {
 };
 const normalizedTenPages = validateComic(modelTenPages);
 assert.equal(normalizedTenPages.pages.length, 4, 'the UI always receives four normalized pages');
-assert.deepEqual(normalizedTenPages.pages.map(page => page.panels.length), [3, 3, 3, 3]);
-assert.equal(normalizedTenPages.pages.flatMap(page => page.panels).length, 12);
+assert.deepEqual(normalizedTenPages.pages.map(page => page.panels.length), [4, 4, 4, 4]);
+assert.equal(normalizedTenPages.pages.flatMap(page => page.panels).length, 16);
 assert.equal(normalizedTenPages.pages[0].panels[0].scene, 'Momentul 0-0');
-assert.equal(normalizedTenPages.pages[3].panels[2].scene, 'Momentul 9-1',
+assert.equal(normalizedTenPages.pages[3].panels[3].scene, 'Momentul 9-1',
   'normalization keeps representative panels from the entire story in order');
 let imageCalls = 0;
 const imageRequest = async (url, opts) => {
@@ -329,15 +332,27 @@ assert.deepEqual(await generateComic({
     return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(comic) } }] }) };
   },
 }), { comic });
+let edenTextModel = '';
+assert.deepEqual(await generateComic({
+  story, transcript, provider:'edenai',
+  model:'edenai:ovhcloud/Olala-v1.0-mini-7A1B', edenApiKey:'mock-eden-key',
+  request:async (url, opts) => {
+    assert.equal(url, 'https://api.edenai.run/v3/chat/completions');
+    assert.equal(opts.headers.authorization, 'Bearer mock-eden-key');
+    edenTextModel = JSON.parse(opts.body).model;
+    return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(comic) } }] }) };
+  },
+}), { comic });
+assert.equal(edenTextModel, 'ovhcloud/Olala-v1.0-mini-7A1B');
 assert.deepEqual(await generateComic({
   story, transcript, model:'@cf/meta/llama-3.1-8b-instruct',
 }), { error:'not_configured' });
 assert.deepEqual(await generateComic({ story, transcript:'Prea scurt.', apiKey:'test', request }), { error:'insufficient_context' });
 assert.equal(calls, 1);
 
-const shorterComic = {
-  pages:[2, 1, 2, 1].map((count, page) => ({
-    panels:Array.from({ length:count }, (_, panel) => ({
+const fallbackComic = {
+  pages:Array.from({ length:4 }, (_, page) => ({
+    panels:Array.from({ length:4 }, (_, panel) => ({
       scene:`Scena mai scurtă ${page}-${panel}`, caption:'Un moment din poveste.',
       dialogue:[], search:'tulip flower',
     })),
@@ -352,16 +367,30 @@ const retried = await generateComic({
     const body = JSON.parse(opts.body);
     assert.equal(body.model, 'nvidia/test-model');
     retryCalls++;
-    const content = retryCalls <= 3 ? '{"unavailable":true}' : JSON.stringify(shorterComic);
+    const content = retryCalls <= 3 ? '{"unavailable":true}' : JSON.stringify(fallbackComic);
     return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content } }] }) };
   },
 });
-assert.equal(retryCalls, 4, 'initial attempt, configured retries, then one shorter-comic attempt');
-assert.equal(retried.comic.pages.flatMap(page => page.panels).length, 6);
+assert.equal(retryCalls, 4, 'initial attempt, configured retries, then one final 16-panel attempt');
+assert.equal(retried.comic.pages.flatMap(page => page.panels).length, 16);
 assert.deepEqual(progress.map(item => [item.phase, item.attempt]), [
-  ['twelve-panels', 1], ['twelve-panels', 2], ['twelve-panels', 3], ['shorter-comic', 4],
+  ['sixteen-panels', 1], ['sixteen-panels', 2], ['sixteen-panels', 3], ['final-attempt', 4],
 ]);
-assert.equal(validateComic(shorterComic), null, 'shorter panels are accepted only in the fallback path');
+assert.deepEqual(retried.comic.pages.map(page => page.panels.length), [4, 4, 4, 4]);
+assert.ok(validateComic(fallbackComic));
+let unavailableAttempts = 0;
+const unavailableComic = await generateComic({
+  story, transcript, apiKey:'test', retries:0,
+  request:async () => {
+    unavailableAttempts++;
+    return { ok:true, json:async () => ({
+      choices:[{ finish_reason:'stop', message:{ content:'{"unavailable":true}' } }],
+    }) };
+  },
+});
+assert.equal(unavailableComic.error, 'insufficient_context',
+  'the final attempt reports insufficient context rather than returning a comic with fewer than 16 panels');
+assert.equal(unavailableAttempts, 2);
 let badResponseCalls = 0;
 const badResponse = await generateComic({
   story, transcript, apiKey:'test', retries:0,
@@ -372,7 +401,7 @@ const badResponse = await generateComic({
 });
 assert.equal(badResponse.error, 'invalid_response');
 assert.equal(badResponse.diagnostic.attempts.length, 2);
-assert.equal(badResponse.diagnostic.attempts[1].phase, 'shorter-comic');
+assert.equal(badResponse.diagnostic.attempts[1].phase, 'final-attempt');
 assert.equal(badResponse.diagnostic.attempts[1].jsonParsed, false);
 assert.equal(badResponse.diagnostic.attempts[1].responseCharacters, 8);
 assert.equal(badResponse.diagnostic.attempts[1].responseExcerpt, 'not JSON');

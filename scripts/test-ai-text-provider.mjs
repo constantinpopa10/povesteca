@@ -33,4 +33,26 @@ const cloudflare = await requestTextCompletion({
   },
 });
 assert.equal(cloudflare.response.ok, true);
+
+let edenPayload;
+const eden = await requestTextCompletion({
+  provider:'edenai',
+  model:'edenai:ovhcloud/Olala-v1.0-mini-7A1B',
+  edenApiKey:'mock-eden-key',
+  body,
+  request:async (url, options) => {
+    assert.equal(url, 'https://api.edenai.run/v3/chat/completions');
+    assert.equal(options.headers.authorization, 'Bearer mock-eden-key');
+    edenPayload = JSON.parse(options.body);
+    return { ok:true };
+  },
+});
+assert.equal(eden.response.ok, true);
+assert.equal(edenPayload.model, 'ovhcloud/Olala-v1.0-mini-7A1B',
+  'EdenAI receives the provider-pinned endpoint id without the app-only prefix');
+assert.deepEqual(edenPayload.messages, body.messages);
+assert.equal(JSON.stringify(edenPayload).includes('mock-eden-key'), false);
+assert.deepEqual(await requestTextCompletion({
+  provider:'edenai', model:'edenai:ovhcloud/Olala-v1.0-mini-7A1B', body,
+}), { error:'not_configured' });
 console.log('Text provider routing: endpoints, model payloads and auth passed (mocked; no provider calls).');

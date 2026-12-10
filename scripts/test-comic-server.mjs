@@ -18,7 +18,7 @@ assert.ok(versionId, `No recording found for test story ${storyId}`);
 const storedVersion = catalogVersions.find(item => item.storyId !== storyId);
 assert.ok(storedVersion, 'Need a second recording for persistence tests');
 const storedStoryId = storedVersion.storyId;
-const comic = { storyId, storyTitle:'Poveste de test', status:'failed', pages:Array.from({ length:4 }, () => ({ panels:Array.from({ length:3 }, panel) })) };
+const comic = { storyId, storyTitle:'Poveste de test', status:'failed', pages:Array.from({ length:4 }, () => ({ panels:Array.from({ length:4 }, panel) })) };
 comic.pages[0].panels[0].artwork = 'data:image/jpeg;base64,/9j/AAAA';
 if (resumeFile) await copyFile(resumeFile, path.join(dir, 'comics.json'));
 else await writeFile(path.join(dir, 'comics.json'), JSON.stringify(liveText ? {} : {
@@ -60,7 +60,7 @@ try {
   }
   assert.ok(ready, 'Isolated server did not start: ' + stderr);
   const health = await fetch(base + '/api/health');
-  assert.deepEqual(await health.json(), { ok:true, version:'1.67.0' });
+  assert.deepEqual(await health.json(), { ok:true, version:'1.68.0' });
   const defaultSettingsResponse = await fetch(base + '/api/admin/ai-settings');
   assert.equal(defaultSettingsResponse.status, 200);
   assert.deepEqual((await defaultSettingsResponse.json()).settings, {

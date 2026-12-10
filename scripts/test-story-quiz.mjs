@@ -30,6 +30,23 @@ const request = async (url, opts) => {
 };
 assert.deepEqual(await generateQuiz({ story, version, transcript, apiKey:'secret-test-key', request }), { quiz });
 assert.equal(calls, 1);
+let edenQuizModel = '';
+assert.deepEqual(await generateQuiz({
+  story, version, transcript, provider:'edenai',
+  model:'edenai:ovhcloud/Olala-v1.0-mini-7A1B', edenApiKey:'mock-eden-key',
+  request:async (url, options) => {
+    assert.equal(url, 'https://api.edenai.run/v3/chat/completions');
+    assert.equal(options.headers.authorization, 'Bearer mock-eden-key');
+    edenQuizModel = JSON.parse(options.body).model;
+    return { ok:true, json:async () => ({ choices:[{ message:{ content:JSON.stringify(quiz) } }] }) };
+  },
+}), { quiz });
+assert.equal(edenQuizModel, 'ovhcloud/Olala-v1.0-mini-7A1B');
+assert.deepEqual(await generateQuiz({
+  story, version, transcript, provider:'edenai',
+  model:'edenai:ovhcloud/Olala-v1.0-mini-7A1B',
+  request:async () => { throw new Error('must not make a provider request without its key'); },
+}), { error:'not_configured' });
 let timeoutSignal;
 const timedOut = await generateQuiz({
   story, version, transcript, apiKey:'x', timeoutSeconds:180,

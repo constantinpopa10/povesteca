@@ -111,6 +111,8 @@ export function AdminPage() {
     model.provider === settings?.transcriptionProvider);
   const testTextModels = availableTextModels(textTestProvider);
   const testImageModels = availableImageModels(imageTestProvider);
+  const textModelName = model => `${model.name}${model.isFree
+    ? (lang === 'en' ? ' · Free' : ' · Gratuit') : ''}`;
   const imageModelName = model => `${model.name}${model.isFree
     ? (lang === 'en' ? ' · Free' : ' · Gratuit') : ''}`;
   const withSelected = (list, id) => id && !list.some(model => model.id === id)
@@ -186,7 +188,7 @@ export function AdminPage() {
           <select value={settings.textModel}
             onChange={event => setSettings({ ...settings, textModel:event.currentTarget.value })}>
             {withSelected(textModels, settings.textModel).map(model =>
-              <option value={model.id} key={model.id}>{model.name}</option>)}
+              <option value={model.id} key={model.id}>{textModelName(model)}</option>)}
           </select>
         </label>
         <label>
@@ -318,7 +320,7 @@ export function AdminPage() {
             setTextTestModel(event.currentTarget.value); setTextChat([]);
           }}>
             {withSelected(testTextModels, textTestModel).map(model =>
-              <option value={model.id} key={model.id}>{model.name}</option>)}
+              <option value={model.id} key={model.id}>{textModelName(model)}</option>)}
           </select>
         </label>
         <div class="admin-text-chat-log" aria-live="polite">

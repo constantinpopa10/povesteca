@@ -2,6 +2,12 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.68.0] - 2026-12-11
+
+### Added
+- Poți alege EdenAI pentru text și modele cu intrare și ieșire gratuite.
+- Comicul are 16 panouri, câte 4 pe pagină.
+
 ## [1.67.0] - 2026-12-10
 
 ### Added
