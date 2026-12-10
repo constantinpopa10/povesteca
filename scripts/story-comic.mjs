@@ -32,8 +32,8 @@ export function validateComic(value, { allowFewerPanels = false } = {}) {
   return { pages };
 }
 export async function generateComic({
-  story, transcript, provider, apiKey, kimiApiKey, minimaxApiKey,
-  zaiApiKey, cloudflareAccountId, cloudflareApiToken,
+  story, transcript, provider, apiKey, kimiApiKey, kimiCodeApiKey, minimaxApiKey,
+  zaiApiKey, zaiCodingApiKey, cloudflareAccountId, cloudflareApiToken,
   request = fetch, model = COMIC_MODEL, retries = 3, timeoutSeconds,
   systemPrompt = DEFAULT_COMIC_PROMPT,
   onProgress = async () => {},
@@ -42,8 +42,10 @@ export async function generateComic({
   provider ||= model.startsWith('@cf/') ? 'cloudflare' : 'nvidia';
   const configured = provider === 'cloudflare' ? Boolean(cloudflareAccountId && cloudflareApiToken)
     : provider === 'moonshot' ? Boolean(kimiApiKey)
-      : provider === 'minimax-coding-plan' ? Boolean(minimaxApiKey)
-        : provider === 'zai' ? Boolean(zaiApiKey) : Boolean(apiKey);
+      : provider === 'kimi-code-plan-global' ? Boolean(kimiCodeApiKey)
+        : provider === 'minimax-coding-plan' ? Boolean(minimaxApiKey)
+          : provider === 'zai' ? Boolean(zaiApiKey)
+            : provider === 'zai-coding-plan' ? Boolean(zaiCodingApiKey) : Boolean(apiKey);
   if (!configured)
     return { error:'not_configured' };
   const retryCount = Number.isInteger(retries) ? Math.max(0, Math.min(5, retries)) : 3;
@@ -60,7 +62,7 @@ export async function generateComic({
     const diagnostic = { stage:'text_generation', provider:providerName, model, phase, attempt, totalAttempts };
     try {
       const providerRequest = await requestTextCompletion({
-        provider, model, apiKey, kimiApiKey, minimaxApiKey, zaiApiKey,
+        provider, model, apiKey, kimiApiKey, kimiCodeApiKey, minimaxApiKey, zaiApiKey, zaiCodingApiKey,
         cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds,
         body:{
           stream:false, temperature:0.2, max_tokens:3500,

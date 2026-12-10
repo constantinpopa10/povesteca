@@ -1,5 +1,6 @@
 import {
-  CLOUDFLARE_TEXT_MODELS, IMAGE_MODELS, KIMI_TEXT_MODELS, MINIMAX_TEXT_MODELS, TEXT_MODELS, ZAI_TEXT_MODELS,
+  CLOUDFLARE_TEXT_MODELS, IMAGE_MODELS, KIMI_CODE_TEXT_MODELS, KIMI_TEXT_MODELS,
+  MINIMAX_TEXT_MODELS, TEXT_MODELS, ZAI_CODING_TEXT_MODELS, ZAI_TEXT_MODELS,
 } from '../src/ai-models.js';
 
 const NVIDIA_MODELS_URL = 'https://integrate.api.nvidia.com/v1/models';
@@ -7,8 +8,10 @@ const CLOUDFLARE_MODELS_URL = 'https://api.cloudflare.com/client/v4/accounts';
 const EDENAI_MODELS_URL = 'https://api.edenai.run/v3/images/models?view=models';
 const POLLINATIONS_MODELS_URL = 'https://gen.pollinations.ai/image/models';
 const KIMI_MODELS_URL = 'https://api.moonshot.ai/v1/models';
+const KIMI_CODE_MODELS_URL = 'https://api.kimi.ai/coding/v1/models';
 const MINIMAX_MODELS_URL = 'https://api.minimax.io/v1/models';
 const ZAI_MODELS_URL = 'https://api.z.ai/api/paas/v4/models';
+const ZAI_CODING_MODELS_URL = 'https://api.z.ai/api/coding/paas/v4/models';
 const NON_CHAT_MODEL = /(?:gliner|embed|nemoguard|safety-guard|content-safety|synthetic-video-detector|nvclip|pplx-decider)/i;
 const validNvidiaId = value => typeof value === 'string'
   && /^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i.test(value);
@@ -179,6 +182,13 @@ export async function fetchKimiTextModels({ apiKey, request = fetch } = {}) {
   });
 }
 
+export async function fetchKimiCodeTextModels({ apiKey, request = fetch } = {}) {
+  return fetchOpenAIModelList({
+    url:KIMI_CODE_MODELS_URL, apiKey, provider:'kimi-code-plan-global',
+    fallbacks:KIMI_CODE_TEXT_MODELS, request,
+  });
+}
+
 export async function fetchMiniMaxTextModels({ apiKey, request = fetch } = {}) {
   return fetchOpenAIModelList({
     url:MINIMAX_MODELS_URL, apiKey, provider:'minimax-coding-plan',
@@ -190,6 +200,13 @@ export async function fetchZAITextModels({ apiKey, request = fetch } = {}) {
   return fetchOpenAIModelList({
     url:ZAI_MODELS_URL, apiKey, provider:'zai',
     fallbacks:ZAI_TEXT_MODELS, request,
+  });
+}
+
+export async function fetchZAICodingPlanTextModels({ apiKey, request = fetch } = {}) {
+  return fetchOpenAIModelList({
+    url:ZAI_CODING_MODELS_URL, apiKey, provider:'zai-coding-plan',
+    fallbacks:ZAI_CODING_TEXT_MODELS, request,
   });
 }
 
@@ -214,21 +231,25 @@ export async function fetchPollinationsImageModels({ request = fetch } = {}) {
 }
 
 export async function fetchAIModelCatalog({
-  accountId, cloudflareToken, kimiApiKey, minimaxApiKey, zaiApiKey, request = fetch,
+  accountId, cloudflareToken, kimiApiKey, kimiCodeApiKey, minimaxApiKey,
+  zaiApiKey, zaiCodingApiKey, request = fetch,
 } = {}) {
   const [nvidiaText, cloudflareText, cloudflareImage, edenai, pollinations,
-    kimiText, minimaxText, zaiText] = await Promise.all([
+    kimiText, kimiCodeText, minimaxText, zaiText, zaiCodingText] = await Promise.all([
     fetchNvidiaTextModels({ request }),
     fetchCloudflareTextModels({ accountId, apiToken:cloudflareToken, request }),
     fetchCloudflareImageModels({ accountId, apiToken:cloudflareToken, request }),
     fetchEdenAIImageModels({ request }),
     fetchPollinationsImageModels({ request }),
     fetchKimiTextModels({ apiKey:kimiApiKey, request }),
+    fetchKimiCodeTextModels({ apiKey:kimiCodeApiKey, request }),
     fetchMiniMaxTextModels({ apiKey:minimaxApiKey, request }),
     fetchZAITextModels({ apiKey:zaiApiKey, request }),
+    fetchZAICodingPlanTextModels({ apiKey:zaiCodingApiKey, request }),
   ]);
   return {
-    text:[...nvidiaText, ...cloudflareText, ...kimiText, ...minimaxText, ...zaiText],
+    text:[...nvidiaText, ...cloudflareText, ...kimiText, ...kimiCodeText,
+      ...minimaxText, ...zaiText, ...zaiCodingText],
     image:[...cloudflareImage, ...edenai, ...pollinations,
       ...IMAGE_MODELS.filter(model => ['minimax', 'zai'].includes(model.provider))],
   };

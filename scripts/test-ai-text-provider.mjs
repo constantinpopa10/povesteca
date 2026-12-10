@@ -4,15 +4,19 @@ import { requestTextCompletion } from './ai-text-provider.mjs';
 const body = { messages:[{ role:'user', content:'Salut!' }], max_tokens:900, stream:false };
 for (const [provider, model, key, expectedUrl] of [
   ['moonshot', 'kimi-k2.5', 'mock-moonshot', 'https://api.moonshot.ai/v1/chat/completions'],
+  ['kimi-code-plan-global', 'k3', 'mock-kimi-code', 'https://api.kimi.ai/coding/v1/chat/completions'],
   ['minimax-coding-plan', 'MiniMax-M4', 'mock-minimax', 'https://api.minimax.io/v1/chat/completions'],
   ['zai', 'glm-5.4', 'mock-zai', 'https://api.z.ai/api/paas/v4/chat/completions'],
+  ['zai-coding-plan', 'glm-5.4', 'mock-zai-coding', 'https://api.z.ai/api/coding/paas/v4/chat/completions'],
 ]) {
   let payload;
   const result = await requestTextCompletion({
     provider, model,
     kimiApiKey:provider === 'moonshot' ? key : undefined,
+    kimiCodeApiKey:provider === 'kimi-code-plan-global' ? key : undefined,
     minimaxApiKey:provider === 'minimax-coding-plan' ? key : undefined,
     zaiApiKey:provider === 'zai' ? key : undefined,
+    zaiCodingApiKey:provider === 'zai-coding-plan' ? key : undefined,
     body, request:async (url, options) => {
       assert.equal(url, expectedUrl);
       assert.equal(options.headers.authorization, `Bearer ${key}`);

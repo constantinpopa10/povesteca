@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.64.0] - 2026-12-10
+
+### Added
+- Poți folosi și modelele Kimi Code Plan și GLM Coding Plan pentru întrebări, benzi desenate și testarea textului.
+
 ## [1.63.0] - 2026-12-10
 
 ### Added

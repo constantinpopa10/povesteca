@@ -41,7 +41,10 @@ await writeFile(path.join(dir, 'transcripts.json'), JSON.stringify({
   [storedVersion.id]:savedTranscript,
 }));
 const port = 19120 + Math.floor(Math.random() * 500);
-const env = { ...process.env, NVIDIA_API_KEY:liveText ? process.env.NVIDIA_API_KEY : '', CLOUDFLARE_API_TOKEN:'', CLOUDFLARE_ACCOUNT_ID:'', POVESTECA_PORT:String(port), POVESTECA_DATA_DIR:dir,
+const env = {
+  ...process.env, NVIDIA_API_KEY:liveText ? process.env.NVIDIA_API_KEY : '',
+  KIMI_CODE_API_KEY:'', ZAI_CODING_PLAN_API_KEY:'', CLOUDFLARE_API_TOKEN:'', CLOUDFLARE_ACCOUNT_ID:'',
+  POVESTECA_PORT:String(port), POVESTECA_DATA_DIR:dir,
   POVESTECA_ROOT:path.resolve('dist'), POVESTECA_CATALOG:path.resolve('catalog/versions.json'),
   POVESTECA_STORIES:path.resolve('catalog/stories.json') };
 const server = spawn(process.execPath, ['scripts/povesteca-server.mjs'], { env, stdio:['ignore','pipe','pipe'] });
@@ -57,7 +60,7 @@ try {
   }
   assert.ok(ready, 'Isolated server did not start: ' + stderr);
   const health = await fetch(base + '/api/health');
-  assert.deepEqual(await health.json(), { ok:true, version:'1.63.0' });
+  assert.deepEqual(await health.json(), { ok:true, version:'1.64.0' });
   const defaultSettingsResponse = await fetch(base + '/api/admin/ai-settings');
   assert.equal(defaultSettingsResponse.status, 200);
   assert.deepEqual((await defaultSettingsResponse.json()).settings, {

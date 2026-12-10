@@ -4,8 +4,10 @@ export const TEXT_PROVIDERS = Object.freeze([
   { id:'nvidia', name:'NVIDIA' },
   { id:'cloudflare', name:'Cloudflare Workers AI' },
   { id:'moonshot', name:'Moonshot AI (Kimi)' },
+  { id:'kimi-code-plan-global', name:'Kimi Code Plan' },
   { id:'minimax-coding-plan', name:'MiniMax Token Plan' },
   { id:'zai', name:'Z.AI API' },
+  { id:'zai-coding-plan', name:'GLM Coding Plan' },
 ]);
 
 export const IMAGE_PROVIDERS = Object.freeze([
@@ -63,6 +65,14 @@ export const KIMI_TEXT_MODELS = Object.freeze([
   { id:'kimi-k2.5', provider:'moonshot', name:'Kimi K2.5' },
   { id:'kimi-k2-turbo-preview', provider:'moonshot', name:'Kimi K2 Turbo' },
 ]);
+export const KIMI_CODE_TEXT_MODELS = Object.freeze([
+  { id:'kimi-for-coding', provider:'kimi-code-plan-global', name:'Kimi Code · latest' },
+  { id:'kimi-for-coding-highspeed', provider:'kimi-code-plan-global', name:'Kimi Code Highspeed' },
+  { id:'k3', provider:'kimi-code-plan-global', name:'K3' },
+  { id:'k3-256k', provider:'kimi-code-plan-global', name:'K3 · 256K' },
+  { id:'k3.1-pro', provider:'kimi-code-plan-global', name:'K3.1 Pro' },
+  { id:'k3.1-pro-highspeed', provider:'kimi-code-plan-global', name:'K3.1 Pro Highspeed' },
+]);
 export const MINIMAX_TEXT_MODELS = Object.freeze([
   'MiniMax-M3', 'MiniMax-M3.1-Flash', 'MiniMax-M4',
 ].map(id => ({ id, provider:'minimax-coding-plan', name:id })));
@@ -70,3 +80,7 @@ export const ZAI_TEXT_MODELS = Object.freeze([
   'glm-4.7', 'glm-5-turbo', 'glm-5.2', 'glm-5.2-highspeed',
   'glm-5.3', 'glm-5.3-highspeed', 'glm-5.3-flash', 'glm-5.4',
 ].map(id => ({ id, provider:'zai', name:id })));
+export const ZAI_CODING_TEXT_MODELS = Object.freeze([
+  'glm-4.7', 'glm-5-turbo', 'glm-5.2', 'glm-5.2-highspeed',
+  'glm-5.3', 'glm-5.3-highspeed', 'glm-5.3-flash', 'glm-5.4',
+].map(id => ({ id, provider:'zai-coding-plan', name:id })));

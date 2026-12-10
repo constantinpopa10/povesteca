@@ -17,16 +17,18 @@ export function validateQuiz(value) {
   return { questions, openQuestion:value.openQuestion.trim() };
 }
 export async function generateQuiz({
-  story, version, transcript, provider, apiKey, kimiApiKey, minimaxApiKey,
-  zaiApiKey, cloudflareAccountId, cloudflareApiToken,
+  story, version, transcript, provider, apiKey, kimiApiKey, kimiCodeApiKey, minimaxApiKey,
+  zaiApiKey, zaiCodingApiKey, cloudflareAccountId, cloudflareApiToken,
   request = fetch, model = QUIZ_MODEL, timeoutSeconds, systemPrompt = DEFAULT_QUIZ_PROMPT,
 }) {
   if (!clean(transcript, 100000) || transcript.trim().length < 40) return { error:'insufficient_context' };
   provider ||= model.startsWith('@cf/') ? 'cloudflare' : 'nvidia';
   const configured = provider === 'cloudflare' ? Boolean(cloudflareAccountId && cloudflareApiToken)
     : provider === 'moonshot' ? Boolean(kimiApiKey)
-      : provider === 'minimax-coding-plan' ? Boolean(minimaxApiKey)
-        : provider === 'zai' ? Boolean(zaiApiKey) : Boolean(apiKey);
+      : provider === 'kimi-code-plan-global' ? Boolean(kimiCodeApiKey)
+        : provider === 'minimax-coding-plan' ? Boolean(minimaxApiKey)
+          : provider === 'zai' ? Boolean(zaiApiKey)
+            : provider === 'zai-coding-plan' ? Boolean(zaiCodingApiKey) : Boolean(apiKey);
   if (!configured)
     return { error:'not_configured' };
   const input = {
@@ -43,7 +45,7 @@ export async function generateQuiz({
     let providerRequest;
     try {
       providerRequest = await requestTextCompletion({
-          provider, model, apiKey, kimiApiKey, minimaxApiKey, zaiApiKey,
+          provider, model, apiKey, kimiApiKey, kimiCodeApiKey, minimaxApiKey, zaiApiKey, zaiCodingApiKey,
           cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds,
           body:{
             stream:false, temperature:0.1, max_tokens:1000,

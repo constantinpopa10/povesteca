@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.64.0] - 2026-12-10
+
+### Added
+- Kimi Code Plan and GLM Coding Plan models can now be used for questions, comics and text-model tests.
+
 ## [1.63.0] - 2026-12-10
 
 ### Added

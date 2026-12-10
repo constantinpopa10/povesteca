@@ -78,6 +78,8 @@ assert.ok(!catalog.image.some(model => model.id.includes('gemini-pro')));
 assert.ok(catalog.image.some(model => model.id === 'pollinations:black-forest-labs/flux.2-klein-4b'));
 assert.ok(catalog.image.some(model => model.id === 'pollinations:community/sharktide/flux-2-pro:azure'));
 assert.ok(!catalog.image.some(model => /veo|gpt-5/i.test(model.id)));
+assert.ok(catalog.text.some(model => model.provider === 'kimi-code-plan-global' && model.id === 'k3'));
+assert.ok(catalog.text.some(model => model.provider === 'zai-coding-plan' && model.id === 'glm-5.4'));
 assert.equal(nvidiaCalls, 1);
 assert.equal(cloudflareImageCalls, 1);
 assert.equal(cloudflareTextCalls, 1);

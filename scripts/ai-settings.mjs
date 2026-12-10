@@ -20,8 +20,10 @@ const validTextModel = (provider, value) => typeof value === 'string' && ({
   nvidia:/^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i,
   cloudflare:/^@cf\/[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i,
   moonshot:/^[a-z0-9][a-z0-9._-]{0,120}$/i,
+  'kimi-code-plan-global':/^[a-z0-9][a-z0-9._-]{0,120}$/i,
   'minimax-coding-plan':/^[a-z0-9][a-z0-9._-]{0,120}$/i,
   zai:/^[a-z0-9][a-z0-9._-]{0,120}$/i,
+  'zai-coding-plan':/^[a-z0-9][a-z0-9._-]{0,120}$/i,
 }[provider]?.test(value) || false);
 const validImageModel = (provider, value) => typeof value === 'string' && ({
   cloudflare:/^@cf\/[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i,
