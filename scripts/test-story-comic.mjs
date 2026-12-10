@@ -188,6 +188,8 @@ const miniMaxComic = await generateComic({
     assert.equal(url, 'https://api.minimax.io/v1/chat/completions');
     assert.equal(opts.headers.authorization, 'Bearer test-minimax-key');
     const body = JSON.parse(opts.body);
+    assert.equal(body.max_completion_tokens, 6000);
+    assert.equal(body.max_tokens, undefined);
     assert.deepEqual(body.thinking, { type:'disabled' });
     assert.equal(body.reasoning_split, true);
     miniMaxAttempts++;
@@ -279,6 +281,22 @@ assert.equal(badResponse.diagnostic.attempts.length, 2);
 assert.equal(badResponse.diagnostic.attempts[1].phase, 'shorter-comic');
 assert.equal(badResponse.diagnostic.attempts[1].jsonParsed, false);
 assert.equal(badResponse.diagnostic.attempts[1].responseCharacters, 8);
+assert.equal(badResponse.diagnostic.attempts[1].responseExcerpt, 'not JSON');
 assert.equal(badResponseCalls, 2);
+const wrongPanels = { pages:comic.pages.map(page => ({ panels:[...page.panels, page.panels[0]] })) };
+const invalidSchema = await generateComic({
+  story, transcript, provider:'minimax-coding-plan', minimaxApiKey:'test-minimax-key',
+  model:'MiniMax-M3', retries:0,
+  request:async () => ({ ok:true, status:200, json:async () => ({ choices:[{
+    finish_reason:'stop',
+    message:{ content:`<think>private reasoning</think>${JSON.stringify(wrongPanels)}` },
+  }] }) }),
+});
+assert.equal(invalidSchema.error, 'invalid_response');
+assert.equal(invalidSchema.diagnostic.attempts[0].thinkBlocksRemoved, 1);
+assert.equal(invalidSchema.diagnostic.attempts[0].validation.reason, 'wrong_panel_count');
+assert.deepEqual(invalidSchema.diagnostic.attempts[0].validation.pageDetails.map(page => page.panelCount), [4, 4, 4, 4]);
+assert.ok(invalidSchema.diagnostic.attempts[0].responseExcerpt.startsWith('{"pages":'));
+assert.equal(invalidSchema.diagnostic.attempts[0].responseTruncated, true);
 
 console.log('Comic tests passed (mocked text response; no provider request).');

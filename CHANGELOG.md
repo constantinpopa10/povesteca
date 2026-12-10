@@ -2,6 +2,12 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.66.5] - 2026-12-10
+
+### Changed
+- Diagnosticul comic-urilor arată motivul exact pentru care JSON-ul a picat validarea, cu un extras limitat din răspuns.
+- MiniMax primește o limită de ieșire mai mare prin parametrul actual `max_completion_tokens`.
+
 ## [1.66.4] - 2026-12-10
 
 ### Fixed

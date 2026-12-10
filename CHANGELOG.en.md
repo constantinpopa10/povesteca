@@ -2,6 +2,12 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.66.5] - 2026-12-10
+
+### Changed
+- Comic diagnostics now show why JSON failed validation, with a limited response excerpt.
+- MiniMax receives a higher output limit using the current `max_completion_tokens` parameter.
+
 ## [1.66.4] - 2026-12-10
 
 ### Fixed

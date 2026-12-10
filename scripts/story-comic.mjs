@@ -16,29 +16,84 @@ function removeThinkBlocks(content) {
   return { content:cleaned, removed };
 }
 
-export function validateComic(value, { allowFewerPanels = false } = {}) {
-  if (!value || !Array.isArray(value.pages) || value.pages.length !== 4) return null;
-  const pages = [];
+function inspectComic(value, { allowFewerPanels = false } = {}) {
+  const rootObject = value && typeof value === 'object' && !Array.isArray(value);
+  const pages = rootObject && Array.isArray(value.pages) ? value.pages : null;
+  const validation = {
+    rootType:Array.isArray(value) ? 'array' : value === null ? 'null' : typeof value,
+    rootKeys:rootObject ? Object.keys(value).slice(0, 20) : [],
+    pageCount:pages?.length ?? null,
+    totalPanelCount:0,
+    pageDetails:[],
+    panelIssues:[],
+  };
+  if (!rootObject) return { comic:null, validation:{ ...validation, reason:'root_not_object' } };
+  if (!pages) return { comic:null, validation:{ ...validation, reason:'pages_not_array' } };
+  if (pages.length !== 4)
+    return { comic:null, validation:{ ...validation, reason:'wrong_page_count' } };
+
+  const normalizedPages = [];
   let totalPanels = 0;
-  for (const page of value.pages) {
-    if (!page || !Array.isArray(page.panels)
-        || (allowFewerPanels ? page.panels.length < 1 || page.panels.length > 3 : page.panels.length !== 3)) return null;
+  let failureReason = '';
+  for (const [pageIndex, page] of value.pages.entries()) {
+    let pageReason = '';
+    if (!page || !Array.isArray(page.panels)) pageReason = 'panels_not_array';
+    else if (allowFewerPanels ? page.panels.length < 1 || page.panels.length > 3
+      : page.panels.length !== 3) pageReason = 'wrong_panel_count';
+    validation.pageDetails.push({
+      index:pageIndex + 1,
+      panelCount:Array.isArray(page?.panels) ? page.panels.length : null,
+      ...(pageReason ? { reason:pageReason } : {}),
+    });
+    if (pageReason) {
+      failureReason ||= pageReason;
+      continue;
+    }
     totalPanels += page.panels.length;
+  }
+  validation.totalPanelCount = totalPanels;
+  if (allowFewerPanels && totalPanels < 4) failureReason ||= 'too_few_total_panels';
+  if (failureReason) return { comic:null, validation:{ ...validation, reason:failureReason } };
+
+  for (const [pageIndex, page] of value.pages.entries()) {
     const panels = [];
-    for (const panel of page.panels) {
-      if (!panel || !clean(panel.scene, 400) || !clean(panel.caption, 240)
-          || (panel.dialogue !== undefined && (!Array.isArray(panel.dialogue) || panel.dialogue.length > 2
-          || !panel.dialogue.every(line => clean(line, 120))))) return null;
+    for (const [panelIndex, panel] of page.panels.entries()) {
+      let reason = '';
+      if (!panel || typeof panel !== 'object' || Array.isArray(panel)) reason = 'panel_not_object';
+      else if (!clean(panel.scene, 400)) reason = 'invalid_scene';
+      else if (!clean(panel.caption, 240)) reason = 'invalid_caption';
+      else if (panel.dialogue !== undefined && !Array.isArray(panel.dialogue)) reason = 'dialogue_not_array';
+      else if (Array.isArray(panel.dialogue) && panel.dialogue.length > 2) reason = 'too_many_dialogue_lines';
+      else if (Array.isArray(panel.dialogue) && !panel.dialogue.every(line => clean(line, 120)))
+        reason = 'invalid_dialogue_line';
+      if (reason) {
+        failureReason ||= reason;
+        if (validation.panelIssues.length < 24)
+          validation.panelIssues.push({ page:pageIndex + 1, panel:panelIndex + 1, reason });
+        continue;
+      }
       panels.push({
         scene:panel.scene.trim(), alt:clean(panel.alt, 240) ? panel.alt.trim() : panel.scene.trim(), caption:panel.caption.trim(),
         dialogue:(panel.dialogue || []).map(line => line.trim()),
         search:clean(panel.search, 120) ? panel.search.trim() : panel.scene.trim(),
       });
     }
-    pages.push({ panels });
+    normalizedPages.push({ panels });
   }
-  if (allowFewerPanels && totalPanels < 4) return null;
-  return { pages };
+  if (failureReason) return { comic:null, validation:{ ...validation, reason:failureReason } };
+  return { comic:{ pages:normalizedPages }, validation:{ ...validation, reason:'valid' } };
+}
+export function validateComic(value, options) {
+  return inspectComic(value, options).comic;
+}
+function responseExcerpt(content, transcript) {
+  const redacted = typeof content === 'string'
+    ? content.split(transcript).join('[transcript omitted]') : '';
+  const max = 1800;
+  return {
+    responseExcerpt:redacted.length <= max ? redacted : `${redacted.slice(0, 900)}\n[…]\n${redacted.slice(-900)}`,
+    responseTruncated:redacted.length > max,
+  };
 }
 export async function generateComic({
   story, transcript, provider, apiKey, minimaxApiKey, cloudflareAccountId, cloudflareApiToken,
@@ -69,7 +124,8 @@ export async function generateComic({
         provider, model, apiKey, minimaxApiKey,
         cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds,
         body:{
-          stream:false, temperature:0.2, max_tokens:3500,
+          stream:false, temperature:0.2,
+          ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:6000 } : { max_tokens:3500 }),
           ...(provider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:false } } : {}),
           ...(provider === 'minimax-coding-plan' ? {
             reasoning_split:true,
@@ -81,20 +137,22 @@ export async function generateComic({
       if (providerRequest.error) return { ...providerRequest, diagnostic:{ ...diagnostic, reason:providerRequest.error } };
       const response = providerRequest.response;
       diagnostic.httpStatus = response.status;
-       if (!response.ok) return { error:'provider_unavailable', diagnostic:{ ...diagnostic, reason:'http_error' } };
-       const data = await response.json();
-       const choice = data && typeof data === 'object' ? data.choices?.[0] : null;
-       const rawContent = typeof choice?.message?.content === 'string' ? choice.message.content : '';
-       const { content, removed:thinkBlocksRemoved } = removeThinkBlocks(rawContent);
-       diagnostic.finishReason = typeof choice?.finish_reason === 'string' ? choice.finish_reason : 'missing';
-       diagnostic.responseCharacters = rawContent.length;
-       diagnostic.thinkBlocksRemoved = thinkBlocksRemoved;
-       let parsed;
-       try { parsed = JSON.parse(content); } catch { parsed = null; }
-       diagnostic.jsonParsed = parsed !== null;
-       if (diagnostic.finishReason === 'length' && !parsed)
-         diagnostic.reason = 'response_truncated';
-       return { parsed, content, diagnostic };
+      if (!response.ok) return { error:'provider_unavailable', diagnostic:{ ...diagnostic, reason:'http_error' } };
+      const data = await response.json();
+      const choice = data && typeof data === 'object' ? data.choices?.[0] : null;
+      const rawContent = typeof choice?.message?.content === 'string' ? choice.message.content : '';
+      const { content, removed:thinkBlocksRemoved } = removeThinkBlocks(rawContent);
+      diagnostic.finishReason = typeof choice?.finish_reason === 'string' ? choice.finish_reason : 'missing';
+      diagnostic.responseCharacters = rawContent.length;
+      diagnostic.thinkBlocksRemoved = thinkBlocksRemoved;
+      let parsed;
+      try { parsed = JSON.parse(content); } catch { parsed = null; }
+      diagnostic.jsonParsed = parsed !== null;
+      if (diagnostic.finishReason === 'length' && !parsed) {
+        diagnostic.reason = 'response_truncated';
+        Object.assign(diagnostic, responseExcerpt(content, transcript));
+      } else if (!parsed) Object.assign(diagnostic, responseExcerpt(content, transcript));
+      return { parsed, content, diagnostic };
     } catch (error) {
       return {
         error:'provider_unavailable',
@@ -112,8 +170,12 @@ export async function generateComic({
       return { ...result, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs } };
     }
     if (result.parsed?.unavailable !== true) {
-      const comic = validateComic(result.parsed);
-      attemptLogs.push({ ...result.diagnostic, schemaValid:Boolean(comic) });
+      const inspected = inspectComic(result.parsed);
+      const comic = inspected.comic;
+      attemptLogs.push({
+        ...result.diagnostic, schemaValid:Boolean(comic),
+        ...(!comic ? { validation:inspected.validation, ...responseExcerpt(result.content, transcript) } : {}),
+      });
       if (comic) return { comic };
     } else {
       attemptLogs.push({ ...result.diagnostic, schemaValid:false, reason:'model_declined' });
@@ -121,7 +183,7 @@ export async function generateComic({
     if (attempt < fullAttempts) {
       messages.push(
         { role:'assistant', content:result.content || '{"unavailable":true}' },
-        { role:'user', content:'Reîncearcă pentru că transcrierea are scene și evenimente de urmărit. Citește din nou tot textul și construiește exact 12 panouri, câte 3 pe fiecare dintre cele 4 pagini. Folosește gesturi, reacții și schimbări de loc descrise explicit pentru a reda fidel firul poveștii; nu inventa nimic. Returnează numai JSON în schema cerută.' },
+        { role:'user', content:`Răspunsul anterior nu a trecut validarea (${attemptLogs.at(-1)?.validation?.reason || 'răspuns incomplet'}). Reîncearcă pentru că transcrierea are scene și evenimente de urmărit. Citește din nou tot textul și construiește exact 12 panouri, câte 3 pe fiecare dintre cele 4 pagini. Fiecare panou trebuie să aibă scene și caption nenule (scene max. 400 caractere, caption max. 240), iar dialogue trebuie să fie o listă de cel mult 2 replici de maximum 120 de caractere fiecare. Folosește gesturi, reacții și schimbări de loc descrise explicit; nu inventa nimic. Returnează numai JSON valid în schema cerută.` },
       );
     }
   }
@@ -132,8 +194,12 @@ export async function generateComic({
     attemptLogs.push(finalResult.diagnostic);
     return { ...finalResult, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs } };
   }
-  const shorterComic = validateComic(finalResult.parsed, { allowFewerPanels:true });
-  attemptLogs.push({ ...finalResult.diagnostic, schemaValid:Boolean(shorterComic) });
+  const inspectedFinal = inspectComic(finalResult.parsed, { allowFewerPanels:true });
+  const shorterComic = inspectedFinal.comic;
+  attemptLogs.push({
+    ...finalResult.diagnostic, schemaValid:Boolean(shorterComic),
+    ...(!shorterComic ? { validation:inspectedFinal.validation, ...responseExcerpt(finalResult.content, transcript) } : {}),
+  });
   if (shorterComic) return { comic:shorterComic };
   const error = finalResult.parsed?.unavailable === true ? 'insufficient_context' : 'invalid_response';
   return {
