@@ -70,6 +70,14 @@ function excerpt(content, transcript) {
     responseCharacters:content?.length || 0,
   };
 }
+function removeThinkBlocks(content) {
+  let removed = 0;
+  const cleaned = content.replace(/<think\b[^>]*>[\s\S]*?(?:<\/think\s*>|$)/gi, () => {
+    removed++;
+    return '';
+  }).replace(/<\/think\s*>/gi, '').trim();
+  return { content:cleaned, removed };
+}
 export async function generateQuiz({
   story, version, transcript, provider, apiKey, minimaxApiKey, cloudflareAccountId, cloudflareApiToken,
   request = fetch, model = QUIZ_MODEL, timeoutSeconds, systemPrompt = DEFAULT_QUIZ_PROMPT,
@@ -135,29 +143,16 @@ export async function generateQuiz({
       return { error:'invalid_response', diagnostic:{ stage:'quiz_generation', provider, model, attempts } };
     }
     const choice = data && typeof data === 'object' ? data.choices?.[0] : null;
-    const content = typeof choice?.message?.content === 'string' ? choice.message.content : '';
+    const rawContent = typeof choice?.message?.content === 'string' ? choice.message.content : '';
+    const { content, removed:thinkBlocksRemoved } = removeThinkBlocks(rawContent);
     const finishReason = typeof choice?.finish_reason === 'string' ? choice.finish_reason : 'missing';
     const output = excerpt(content, transcript);
-    if (finishReason === 'length') {
-      attempts.push({
-        attempt:attemptNumber, httpStatus:response.status, finishReason, reason:'response_truncated', ...output,
-      });
-      if (attempt === 0) {
-        messages = [
-          ...messages,
-          { role:'assistant', content },
-          { role:'user', content:'Răspunsul anterior a fost tăiat. Returnează JSON complet: exact 3 întrebări factuale cu 3 opțiuni distincte fiecare și answer între 0 și 2, plus openQuestion. Folosește doar faptele din transcriere.' },
-        ];
-        continue;
-      }
-      return { error:'invalid_response', diagnostic:{ stage:'quiz_generation', provider, model, attempts } };
-    }
     let parsed;
     try { parsed = JSON.parse(content); } catch { parsed = null; }
     if (parsed?.unavailable === true) {
       attempts.push({
         attempt:attemptNumber, httpStatus:response.status, finishReason, reason:'model_declined',
-        jsonParsed:true, ...output,
+        jsonParsed:true, thinkBlocksRemoved, ...output,
       });
       return { error:'insufficient_context', diagnostic:{ stage:'quiz_generation', provider, model, attempts } };
     }
@@ -165,14 +160,17 @@ export async function generateQuiz({
     if (inspected.quiz) return { quiz:inspected.quiz };
     attempts.push({
       attempt:attemptNumber, httpStatus:response.status, finishReason,
-      reason:parsed ? 'invalid_quiz_shape' : 'invalid_json',
+      reason:finishReason === 'length' ? 'response_truncated' : parsed ? 'invalid_quiz_shape' : 'invalid_json',
+      thinkBlocksRemoved,
       jsonParsed:Boolean(parsed), validation:inspected.validation, ...output,
     });
     if (attempt === 0) {
       messages = [
         ...messages,
         { role:'assistant', content },
-         { role:'user', content:'Răspunsul anterior nu respectă schema. Corectează-l: exact 3 întrebări factuale cu 3 opțiuni fiecare și answer între 0 și 2, plus o a patra întrebare deschisă fără variante. Folosește doar faptele din transcriere. Returnează JSON valid.' },
+        { role:'user', content:finishReason === 'length'
+          ? 'Răspunsul anterior a fost tăiat. Returnează JSON complet: exact 3 întrebări factuale cu 3 opțiuni distincte fiecare și answer între 0 și 2, plus openQuestion. Folosește doar faptele din transcriere.'
+          : 'Răspunsul anterior nu respectă schema. Corectează-l: exact 3 întrebări factuale cu 3 opțiuni fiecare și answer între 0 și 2, plus o a patra întrebare deschisă fără variante. Folosește doar faptele din transcriere. Returnează JSON valid.' },
       ];
     }
   }

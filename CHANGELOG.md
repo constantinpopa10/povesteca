@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.66.3] - 2026-12-10
+
+### Fixed
+- Generatorul de întrebări ignoră blocurile `<think>` returnate de modelele MiniMax înainte să parseze JSON-ul.
+
 ## [1.66.2] - 2026-12-10
 
 ### Added

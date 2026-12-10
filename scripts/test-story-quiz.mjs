@@ -53,6 +53,32 @@ assert.deepEqual(await generateQuiz({
   },
 }), { quiz });
 assert.equal(selectedModel, 'nvidia/configured-text-model');
+const miniMaxWrappedOutput = await generateQuiz({
+  story, version, transcript, provider:'minimax-coding-plan', minimaxApiKey:'test-minimax-key',
+  model:'MiniMax-M3',
+  request:async (url, options) => {
+    assert.equal(url, 'https://api.minimax.io/v1/chat/completions');
+    assert.equal(options.headers.authorization, 'Bearer test-minimax-key');
+    return { ok:true, status:200, json:async () => ({ choices:[{
+      finish_reason:'stop',
+      message:{ content:`<think>private reasoning that is not quiz JSON</think>\n${JSON.stringify(quiz)}` },
+    }] }) };
+  },
+});
+assert.deepEqual(miniMaxWrappedOutput, { quiz });
+let unclosedThinkCalls = 0;
+const unclosedThinkOutput = await generateQuiz({
+  story, version, transcript, provider:'minimax-coding-plan', minimaxApiKey:'test-minimax-key',
+  model:'MiniMax-M3',
+  request:async () => ({
+    ok:true, status:200,
+    json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:
+      unclosedThinkCalls++ === 0 ? `<think>unfinished reasoning ${JSON.stringify(quiz)}` : JSON.stringify(quiz),
+    } }] }),
+  }),
+});
+assert.deepEqual(unclosedThinkOutput, { quiz });
+assert.equal(unclosedThinkCalls, 2, 'an unclosed think block is discarded and retried without its contents');
 let cloudflareTextModel;
 assert.deepEqual(await generateQuiz({
   story, version, transcript, cloudflareAccountId:'c'.repeat(32), cloudflareApiToken:'test-cloudflare-token',
@@ -99,9 +125,10 @@ const wrongShape = JSON.stringify({
   openQuestion:'Tu ce crezi?',
 });
 const invalidShape = await generateQuiz({
-  story, version, transcript, apiKey:'x',
+  story, version, transcript, provider:'minimax-coding-plan', minimaxApiKey:'test-minimax-key',
+  model:'MiniMax-M3',
   request:async () => ({ ok:true, status:200, json:async () => ({
-    choices:[{ finish_reason:'stop', message:{ content:wrongShape } }],
+    choices:[{ finish_reason:'stop', message:{ content:`<think>private reasoning</think>\n${wrongShape}` } }],
   }) }),
 });
 assert.equal(invalidShape.error, 'invalid_response');
@@ -109,6 +136,7 @@ assert.equal(invalidShape.diagnostic.attempts.length, 2);
 assert.equal(invalidShape.diagnostic.attempts[0].validation.reason, 'wrong_question_count');
 assert.equal(invalidShape.diagnostic.attempts[0].validation.questionDetails[0].optionCount, 2);
 assert.equal(invalidShape.diagnostic.attempts[0].validation.questionDetails[0].reason, 'wrong_option_count');
+assert.equal(invalidShape.diagnostic.attempts[0].thinkBlocksRemoved, 1);
 assert.equal(invalidShape.diagnostic.attempts[0].responseExcerpt, wrongShape);
 assert.ok(!JSON.stringify(invalidShape.diagnostic).includes(transcript),
   'quiz diagnostics never contain the source transcript');
