@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.58.0] - 2026-12-10
+
+### Added
+- Poți alege modele text-to-image din EdenAI și PollinationsAI, pe lângă Cloudflare.
+
 ## [1.57.0] - 2026-12-10
 
 ### Added

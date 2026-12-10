@@ -73,6 +73,57 @@ assert.deepEqual(await generateComicImage({
   story:{ title:'Test' }, panel:comic.pages[0].panels[0], accountId:'bad', apiToken:'test-token', request:cloudflareRequest,
 }), { error:'image_not_configured' });
 assert.equal(cloudflareCalls, 1);
+const edenImageModel = 'edenai:image/generation/stabilityai/sd3.5-large';
+let edenPayload;
+assert.deepEqual(await generateComicImage({
+  story:{ title:'Test' }, panel:comic.pages[0].panels[0], model:edenImageModel, edenApiKey:'test-eden-key',
+  request:async (url, opts) => {
+    assert.equal(url, 'https://api.edenai.run/v3/images/generations');
+    assert.equal(opts.headers.authorization, 'Bearer test-eden-key');
+    edenPayload = JSON.parse(opts.body);
+    return { ok:true, json:async () => ({ data:[{ b64_json:jpeg }] }) };
+  },
+}), { artwork:`data:image/jpeg;base64,${jpeg}` });
+assert.deepEqual(edenPayload, {
+  model:'image/generation/stabilityai/sd3.5-large',
+  prompt:edenPayload.prompt, size:'1024x1024', n:1,
+});
+assert.match(edenPayload.prompt, /Scena 0-0/);
+const edenPngBytes = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00]);
+let edenUrlFetched = false;
+assert.deepEqual(await generateComicImage({
+  story:{ title:'Test' }, panel:comic.pages[0].panels[0], model:edenImageModel, edenApiKey:'test-eden-key',
+  request:async (url, opts) => {
+    if (url === 'https://api.edenai.run/v3/images/generations')
+      return { ok:true, json:async () => ({ data:[{ url:'https://media.edenai.run/generated/test.png' }] }) };
+    edenUrlFetched = true;
+    assert.equal(url, 'https://media.edenai.run/generated/test.png');
+    assert.equal(opts.redirect, 'error');
+    return { ok:true, arrayBuffer:async () => edenPngBytes };
+  },
+}), { artwork:`data:image/png;base64,${edenPngBytes.toString('base64')}` });
+assert.equal(edenUrlFetched, true);
+let pollinationsUrl;
+const pollinationsBytes = Buffer.from([0xff, 0xd8, 0xff, 0x00]);
+assert.deepEqual(await generateComicImage({
+  story:{ title:'Test' }, panel:comic.pages[0].panels[0],
+  model:'pollinations:black-forest-labs/flux.1-schnell', pollinationsApiKey:'test-pollinations-key',
+  request:async (url, opts) => {
+    pollinationsUrl = new URL(url);
+    assert.equal(opts.headers.authorization, 'Bearer test-pollinations-key');
+    assert.equal(opts.headers.accept, 'image/*');
+    return { ok:true, arrayBuffer:async () => pollinationsBytes };
+  },
+}), { artwork:`data:image/jpeg;base64,${pollinationsBytes.toString('base64')}` });
+assert.equal(pollinationsUrl.hostname, 'gen.pollinations.ai');
+assert.equal(pollinationsUrl.searchParams.get('model'), 'black-forest-labs/flux.1-schnell');
+assert.equal(pollinationsUrl.searchParams.get('private'), 'true');
+assert.deepEqual(await generateComicImage({
+  story:{ title:'Test' }, panel:comic.pages[0].panels[0], model:edenImageModel,
+}), { error:'image_not_configured' });
+assert.deepEqual(await generateComicImage({
+  story:{ title:'Test' }, panel:comic.pages[0].panels[0], model:'pollinations:black-forest-labs/flux.1-schnell',
+}), { error:'image_not_configured' });
 
 let calls = 0;
 const request = async (url, opts) => {

@@ -226,7 +226,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.57.0' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.58.0' });
   if (url.pathname === '/api/admin/ai-settings') {
     if (req.method === 'GET') return send(res, 200, { settings:aiSettings });
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
@@ -429,7 +429,8 @@ async function api(req, res, url) {
           if (!panel.artwork) {
             const result = await generateComicImage({
               story, panel, accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
-              apiToken:process.env.CLOUDFLARE_API_TOKEN, model:jobSettings.imageModel,
+              apiToken:process.env.CLOUDFLARE_API_TOKEN, edenApiKey:process.env.EDEN_AI,
+              pollinationsApiKey:process.env.POLLINATIONS_AI, model:jobSettings.imageModel,
             });
             if (result.artwork) {
               panel.artwork = result.artwork;

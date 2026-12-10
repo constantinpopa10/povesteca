@@ -82,10 +82,58 @@ export async function generateComic({
   return { error:finalResult.parsed?.unavailable === true ? 'insufficient_context' : 'invalid_response' };
 }
 
-export async function generateComicImage({ story, panel, accountId, apiToken, request = fetch, model = COMIC_IMAGE_MODEL }) {
-  if (!apiToken || !/^[a-f0-9]{32}$/i.test(accountId || '')) return { error:'image_not_configured' };
+export async function generateComicImage({
+  story, panel, accountId, apiToken, edenApiKey, pollinationsApiKey,
+  request = fetch, model = COMIC_IMAGE_MODEL,
+}) {
   const prompt = `A warm hand-painted watercolor children's storybook illustration, gentle colors and clear composition. Story: ${story.title}. Scene: ${panel.scene}. Show only this scene. Friendly, appropriate for children, no graphic violence. No lettering, no captions, no speech bubbles, no watermark.`;
   try {
+    if (model.startsWith('edenai:')) {
+      if (!edenApiKey) return { error:'image_not_configured' };
+      const response = await request('https://api.edenai.run/v3/images/generations', {
+        method:'POST',
+        headers:{ authorization:`Bearer ${edenApiKey}`, 'content-type':'application/json', accept:'application/json' },
+        body:JSON.stringify({ model:model.slice('edenai:'.length), prompt, size:'1024x1024', n:1 }),
+        signal:AbortSignal.timeout(120000),
+      });
+      if (!response.ok) {
+        console.error(`EdenAI image request: HTTP ${response.status}`);
+        return { error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable' };
+      }
+      const data = await response.json();
+      const image = data?.data?.[0]?.b64_json;
+      if (typeof image === 'string') return artworkFromBase64(image);
+      const remote = data?.data?.[0]?.url;
+      if (typeof remote !== 'string') return { error:'invalid_image' };
+      const imageUrl = new URL(remote);
+      if (imageUrl.protocol !== 'https:' || !imageUrl.hostname.endsWith('.edenai.run'))
+        return { error:'invalid_image' };
+      const imageResponse = await request(imageUrl.toString(), { signal:AbortSignal.timeout(30000), redirect:'error' });
+      if (!imageResponse.ok) return { error:'image_provider_unavailable' };
+      const bytes = Buffer.from(await imageResponse.arrayBuffer());
+      return artworkFromBytes(bytes);
+    }
+
+    if (model.startsWith('pollinations:')) {
+      if (!pollinationsApiKey) return { error:'image_not_configured' };
+      const url = new URL(`https://gen.pollinations.ai/image/${encodeURIComponent(prompt)}`);
+      url.search = new URLSearchParams({
+        model:model.slice('pollinations:'.length), width:'1024', height:'1024',
+        safe:'true', nologo:'true', private:'true',
+      });
+      const response = await request(url.toString(), {
+        headers:{ authorization:`Bearer ${pollinationsApiKey}`, accept:'image/*' },
+        signal:AbortSignal.timeout(120000),
+      });
+      if (!response.ok) {
+        console.error(`Pollinations image request: HTTP ${response.status}`);
+        return { error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable' };
+      }
+      const bytes = Buffer.from(await response.arrayBuffer());
+      return artworkFromBytes(bytes);
+    }
+
+    if (!apiToken || !/^[a-f0-9]{32}$/i.test(accountId || '')) return { error:'image_not_configured' };
     const url = `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${model}`;
     const multipart = model.startsWith('@cf/black-forest-labs/flux-2-');
     let body;
@@ -110,16 +158,32 @@ export async function generateComicImage({ story, panel, accountId, apiToken, re
     const image = data?.result?.image;
     if (!data.success || typeof image !== 'string' || image.length > 8_000_000
         || !/^[A-Za-z0-9+/]+={0,2}$/.test(image)) return { error:'invalid_image' };
-    const bytes = Buffer.from(image, 'base64');
-    const mime = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff ? 'image/jpeg'
-      : bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) ? 'image/png'
-        : bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP' ? 'image/webp' : null;
-    if (!mime) return { error:'invalid_image' };
-    return { artwork:`data:${mime};base64,${image}` };
+    return artworkFromBytes(Buffer.from(image, 'base64'));
   } catch (e) {
-    console.error('Cloudflare Workers AI image request failed:', e.name);
+    console.error('Image provider request failed:', e.name);
     return { error:'image_provider_unavailable' };
   }
+}
+
+function artworkFromBase64(image) {
+  if (image.length > 8_000_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(image)) return { error:'invalid_image' };
+  return artworkFromBytes(Buffer.from(image, 'base64'));
+}
+
+function artworkFromBytes(bytes) {
+  if (!bytes.length || bytes.length > 6_000_000) return { error:'invalid_image' };
+  const mime = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff ? 'image/jpeg'
+    : bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) ? 'image/png'
+      : bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP' ? 'image/webp'
+        : safeSvg(bytes) ? 'image/svg+xml' : null;
+  if (!mime) return { error:'invalid_image' };
+  return { artwork:`data:${mime};base64,${bytes.toString('base64')}` };
+}
+
+function safeSvg(bytes) {
+  const text = bytes.toString('utf8').trimStart();
+  const svg = text.match(/<svg(?:\s|>)[\s\S]*<\/svg\s*>/i)?.[0];
+  return Boolean(svg && !/<!doctype|<!entity|<script\b|<foreignObject\b|\bon[a-z]+\s*=|(?:href|src)\s*=\s*["']\s*(?!#)[^"']+/i.test(svg));
 }
 
 export async function searchComicImage({ panel, used = [], request = fetch }) {

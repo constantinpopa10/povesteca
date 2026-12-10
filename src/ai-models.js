@@ -29,4 +29,6 @@ export const IMAGE_MODELS = Object.freeze([
   { id:'@cf/black-forest-labs/flux-2-klein-9b', name:'FLUX.2 Klein 9B' },
   { id:'@cf/leonardo/lucid-origin', name:'Leonardo Lucid Origin' },
   { id:'@cf/leonardo/phoenix-1.0', name:'Leonardo Phoenix 1.0' },
+  { id:'edenai:image/generation/stabilityai/sd3.5-large', name:'EdenAI · Stability AI SD 3.5 Large' },
+  { id:'pollinations:black-forest-labs/flux.1-schnell', name:'Pollinations AI · FLUX.1 Schnell' },
 ]);

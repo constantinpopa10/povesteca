@@ -12,7 +12,11 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
 const validTextModel = value => typeof value === 'string'
   && /^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i.test(value);
 const validImageModel = value => typeof value === 'string'
-  && /^@cf\/[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i.test(value);
+  && (
+    /^@cf\/[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i.test(value)
+    || /^edenai:image\/generation\/[a-z0-9][a-z0-9 ._/-]{1,250}$/i.test(value)
+    || /^pollinations:[a-z0-9][a-z0-9._:/-]{1,200}$/i.test(value)
+  );
 
 export function validateAISettings(value) {
   if (!value || !validTextModel(value.textModel) || !validImageModel(value.imageModel)

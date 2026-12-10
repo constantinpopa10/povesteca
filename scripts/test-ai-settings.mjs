@@ -24,6 +24,10 @@ try {
   ]);
   assert.equal(validateAISettings({ ...updated, comicRetries:6 }), null);
   assert.equal(validateAISettings({ ...updated, imageModel:'@cf/../../external/model' }), null);
+  assert.ok(validateAISettings({ ...updated, imageModel:'edenai:image/generation/stabilityai/sd3.5-large' }));
+  assert.ok(validateAISettings({ ...updated, imageModel:'pollinations:black-forest-labs/flux.1-schnell' }));
+  assert.ok(validateAISettings({ ...updated, imageModel:'pollinations:community/sharktide/flux-2-pro:azure' }));
+  assert.equal(validateAISettings({ ...updated, imageModel:'pollinations:../../external' }), null);
   assert.equal(validateAISettings({ ...updated, textModel:'nvidia/../../external' }), null);
   console.log('AI settings: defaults, validation and persistent updates passed.');
 } finally {

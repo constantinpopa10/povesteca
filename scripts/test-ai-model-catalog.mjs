@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import { fetchAIModelCatalog, fetchCloudflareImageModels, fetchNvidiaTextModels } from './ai-model-catalog.mjs';
+import {
+  fetchAIModelCatalog, fetchCloudflareImageModels, fetchNvidiaTextModels,
+} from './ai-model-catalog.mjs';
 
 const nvidiaModels = [
   { id:'moonshotai/kimi-k3.1-pro' },
@@ -15,12 +17,32 @@ const cloudflareModels = [
   { name:'@cf/lykon/dreamshaper-8-lcm', task:{ name:'Text-to-Image' }, deprecated:true },
   { name:'@cf/openai/whisper-large-v3-turbo', task:{ name:'Automatic Speech Recognition' }, deprecated:false },
 ];
-let nvidiaCalls = 0, cloudflareCalls = 0;
+const edenModels = [
+  { id:'sd3.5-large', mode:'image_generation', endpoints:[{ id:'stabilityai/sd3.5-large', owned_by:'stabilityai', model_name:'sd3.5-large' }] },
+  { id:'gemini-pro', mode:'chat', endpoints:[{ id:'google/gemini-pro' }] },
+];
+const pollinationsModels = [
+  { name:'black-forest-labs/flux.2-klein-4b', title:'FLUX.2 Klein 4B', category:'image', input_modalities:['text'], output_modalities:['image'], supported_endpoints:['/image/{prompt}'] },
+  { name:'community/sharktide/flux-2-pro:azure', title:'FLUX.2 Pro Azure', category:'image', input_modalities:['text'], output_modalities:['image'], supported_endpoints:['/image/{prompt}'] },
+  { name:'google/gemini-3.1-flash-image', title:'Gemini Flash Image', category:'image', input_modalities:['text'], output_modalities:['image'], supported_endpoints:['/image/{prompt}'] },
+  { name:'google/veo-3', title:'Veo 3', category:'video', input_modalities:['text'], output_modalities:['video'], supported_endpoints:['/video/{prompt}'] },
+  { name:'openai/gpt-5.4-nano', title:'GPT 5.4 Nano', category:'text', input_modalities:['text'], output_modalities:['text'], supported_endpoints:['/text/{prompt}'] },
+];
+let nvidiaCalls = 0, cloudflareCalls = 0, edenCalls = 0, pollinationsCalls = 0;
 const request = async (url, options) => {
   if (url === 'https://integrate.api.nvidia.com/v1/models') {
     nvidiaCalls++;
     assert.equal(options.headers.accept, 'application/json');
     return { ok:true, json:async () => ({ data:nvidiaModels }) };
+  }
+  if (url === 'https://api.edenai.run/v3/images/models?view=models') {
+    edenCalls++;
+    assert.equal(options.headers.authorization, undefined, 'model discovery never sends the generation key');
+    return { ok:true, json:async () => ({ data:edenModels }) };
+  }
+  if (url === 'https://gen.pollinations.ai/image/models') {
+    pollinationsCalls++;
+    return { ok:true, json:async () => pollinationsModels };
   }
   const parsed = new URL(url);
   cloudflareCalls++;
@@ -41,8 +63,15 @@ assert.ok(catalog.image.some(model => model.id === '@cf/black-forest-labs/flux-2
 assert.ok(catalog.image.some(model => model.id === '@cf/black-forest-labs/flux-2-klein-4b'));
 assert.ok(!catalog.image.some(model => model.id === '@cf/lykon/dreamshaper-8-lcm'));
 assert.ok(!catalog.image.some(model => /whisper/i.test(model.id)));
+assert.ok(catalog.image.some(model => model.id === 'edenai:image/generation/stabilityai/sd3.5-large'));
+assert.ok(!catalog.image.some(model => model.id.includes('gemini-pro')));
+assert.ok(catalog.image.some(model => model.id === 'pollinations:black-forest-labs/flux.2-klein-4b'));
+assert.ok(catalog.image.some(model => model.id === 'pollinations:community/sharktide/flux-2-pro:azure'));
+assert.ok(!catalog.image.some(model => /veo|gpt-5/i.test(model.id)));
 assert.equal(nvidiaCalls, 1);
 assert.equal(cloudflareCalls, 1);
+assert.equal(edenCalls, 1);
+assert.equal(pollinationsCalls, 1);
 
 const fallbackNvidia = await fetchNvidiaTextModels({
   request:async () => { throw new Error('offline'); },

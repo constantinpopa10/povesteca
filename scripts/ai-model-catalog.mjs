@@ -2,6 +2,8 @@ import { IMAGE_MODELS, TEXT_MODELS } from '../src/ai-models.js';
 
 const NVIDIA_MODELS_URL = 'https://integrate.api.nvidia.com/v1/models';
 const CLOUDFLARE_MODELS_URL = 'https://api.cloudflare.com/client/v4/accounts';
+const EDENAI_MODELS_URL = 'https://api.edenai.run/v3/images/models?view=models';
+const POLLINATIONS_MODELS_URL = 'https://gen.pollinations.ai/image/models';
 const NON_CHAT_MODEL = /(?:gliner|embed|nemoguard|safety-guard|content-safety|synthetic-video-detector|nvclip|pplx-decider)/i;
 const validNvidiaId = value => typeof value === 'string'
   && /^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i.test(value);
@@ -32,6 +34,35 @@ function normalizeCloudflareModels(data) {
     const fallback = IMAGE_MODELS.find(item => item.id === id);
     const name = modelName(id) === id ? fallback?.name || id : modelName(id);
     return [{ id, name }];
+  }).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function normalizeEdenAIModels(data) {
+  if (!Array.isArray(data)) return [];
+  const models = new Map();
+  for (const model of data) {
+    if (model?.mode !== 'image_generation' || !Array.isArray(model.endpoints)) continue;
+    if (model.retirement_date && Date.parse(model.retirement_date) <= Date.now()) continue;
+    for (const endpoint of model.endpoints) {
+      const id = endpoint?.id;
+      if (typeof id !== 'string' || !/^[a-z0-9][a-z0-9._/-]{1,250}$/i.test(id)) continue;
+      const provider = endpoint.owned_by || id.split('/')[0];
+      const label = `EdenAI · ${provider} / ${endpoint.model_name || id.split('/').slice(1).join('/')}`;
+      models.set(id, { id:`edenai:image/generation/${id}`, name:label });
+    }
+  }
+  return [...models.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function normalizePollinationsModels(data) {
+  if (!Array.isArray(data)) return [];
+  return data.flatMap(model => {
+    const id = model?.name;
+    if (model?.category !== 'image' || typeof id !== 'string'
+        || !/^[a-z0-9][a-z0-9._:/-]{1,200}$/i.test(id)
+        || !model.input_modalities?.includes('text') || !model.output_modalities?.includes('image')
+        || !model.supported_endpoints?.includes('/image/{prompt}')) return [];
+    return [{ id:`pollinations:${id}`, name:`Pollinations AI · ${model.title || id}` }];
   }).sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -77,10 +108,32 @@ export async function fetchCloudflareImageModels({
   }
 }
 
+export async function fetchEdenAIImageModels({ request = fetch } = {}) {
+  try {
+    const response = await getJson(request, EDENAI_MODELS_URL, { headers:{ accept:'application/json' } });
+    const models = normalizeEdenAIModels(response.data);
+    return models.length ? models : IMAGE_MODELS.filter(model => model.id.startsWith('edenai:'));
+  } catch {
+    return IMAGE_MODELS.filter(model => model.id.startsWith('edenai:'));
+  }
+}
+
+export async function fetchPollinationsImageModels({ request = fetch } = {}) {
+  try {
+    const data = await getJson(request, POLLINATIONS_MODELS_URL, { headers:{ accept:'application/json' } });
+    const models = normalizePollinationsModels(data);
+    return models.length ? models : IMAGE_MODELS.filter(model => model.id.startsWith('pollinations:'));
+  } catch {
+    return IMAGE_MODELS.filter(model => model.id.startsWith('pollinations:'));
+  }
+}
+
 export async function fetchAIModelCatalog({ accountId, cloudflareToken, request = fetch } = {}) {
-  const [text, image] = await Promise.all([
+  const [text, cloudflare, edenai, pollinations] = await Promise.all([
     fetchNvidiaTextModels({ request }),
     fetchCloudflareImageModels({ accountId, apiToken:cloudflareToken, request }),
+    fetchEdenAIImageModels({ request }),
+    fetchPollinationsImageModels({ request }),
   ]);
-  return { text, image };
+  return { text, image:[...cloudflare, ...edenai, ...pollinations] };
 }

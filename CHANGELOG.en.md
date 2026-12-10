@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.58.0] - 2026-12-10
+
+### Added
+- Choose text-to-image models from EdenAI and PollinationsAI, alongside Cloudflare.
+
 ## [1.57.0] - 2026-12-10
 
 ### Added
