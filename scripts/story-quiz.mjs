@@ -59,7 +59,10 @@ export async function generateQuiz({
     }
     if (providerRequest.error) return providerRequest;
     const response = providerRequest.response;
-    if (!response.ok) return { error:'provider_unavailable' };
+    if (!response.ok) return {
+      error:'provider_unavailable', providerStatus:response.status,
+      diagnostic:{ stage:'quiz_generation', provider, model, httpStatus:response.status },
+    };
     const data = await response.json();
     if (data.choices?.[0]?.finish_reason === 'length') return { error:'invalid_response' };
     let parsed;

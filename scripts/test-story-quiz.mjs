@@ -84,4 +84,11 @@ assert.deepEqual(await generateQuiz({
   request:async () => ({ ok:true, json:async () => ({ choices:[{ message:{ content:invalidCalls++ === 0 ? 'not json' : '{"questions":[]}' } }] }) }),
 }), { error:'invalid_response' });
 assert.equal(invalidCalls, 2);
+const providerFailure = await generateQuiz({
+  story, version, transcript, apiKey:'x',
+  request:async () => ({ ok:false, status:429 }),
+});
+assert.equal(providerFailure.error, 'provider_unavailable');
+assert.equal(providerFailure.providerStatus, 429);
+assert.equal(providerFailure.diagnostic.httpStatus, 429);
 console.log('story quiz: validation, provider payload and failure cases passed');

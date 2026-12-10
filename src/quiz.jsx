@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
+import { quizErrorMessage } from './quiz-errors.js';
 import { useT } from './store.js';
 
 export function Quiz({ version, onClose }) {
-  const [, lang] = useT();
+  const [ui, lang] = useT();
   const ref = useRef();
   const [quiz, setQuiz] = useState(null);
   const [lookupDone, setLookupDone] = useState(false);
   const [error, setError] = useState('');
   const [working, setWorking] = useState(false);
+  const [workingStatus, setWorkingStatus] = useState('');
   const [answers, setAnswers] = useState({});
   useEffect(() => {
     const dialog = ref.current;
@@ -22,32 +24,18 @@ export function Quiz({ version, onClose }) {
     return () => { active = false; dialog?.close(); };
   }, []);
 
-  function messageFor(code) {
-    if (code === 'transcription_source_unavailable') return usesYouTubeCaptions(version)
-      ? 'Nu am găsit subtitrări românești disponibile pentru acest clip YouTube.'
-      : 'Nu am putut accesa audio-ul acestei înregistrări pentru transcriere.';
-    if (code === 'transcription_audio_too_large') return 'Fișierul audio este prea mare pentru transcrierea automată.';
-    if (code === 'transcription_audio_too_long') return 'Înregistrarea depășește durata maximă acceptată de modelul de transcriere selectat.';
-    if (code === 'transcription_not_configured') return 'Transcrierea nu este configurată pe server.';
-    if (code === 'transcription_rate_limit' || code === 'rate_limit') return 'Ai cerut prea multe transcrieri. Încearcă mai târziu.';
-    if (code === 'transcription_provider_unavailable') return 'Nu am putut transcrie înregistrarea. Încearcă mai târziu.';
-    if (code === 'request_timeout') return lang === 'en'
-      ? 'The model did not respond within the configured time. Increase the limit in Admin and try again.'
-      : 'Modelul nu a răspuns în timpul maxim configurat. Poți mări timpul din Administrare și reîncerca.';
-    if (code === 'insufficient_context') return 'Transcrierea nu oferă destule informații pentru întrebări sigure.';
-    return 'Nu am putut pregăti întrebările. Încearcă mai târziu.';
-  }
-
   async function prepare() {
     if (working) return;
     setWorking(true); setError('');
     let transcript = getTranscript(version.id)?.text || '';
+    setWorkingStatus(transcript ? ui.quizUsingSavedTranscript : ui.quizCheckingTranscript);
     if (!transcript) {
       const result = await transcribeVersion(version.id);
       transcript = result.transcript;
       if (!transcript) {
-        setError(messageFor(result.error));
+        setError(quizErrorMessage(result.error, lang, result.providerStatus, usesYouTubeCaptions(version)));
         setWorking(false);
+        setWorkingStatus('');
         return;
       }
     }
@@ -57,10 +45,14 @@ export function Quiz({ version, onClose }) {
         body:JSON.stringify({ versionId:version.id, transcript }),
       });
       const body = await r.json().catch(() => ({}));
-      if (!r.ok || !body.quiz) { setError(messageFor(body.error)); return; }
+      if (!r.ok || !body.quiz) {
+        setError(quizErrorMessage(body.error, lang, body.providerStatus || body.diagnostic?.httpStatus,
+          usesYouTubeCaptions(version)));
+        return;
+      }
       setQuiz(body.quiz);
-    } catch { setError(messageFor('request_failed')); }
-    finally { setWorking(false); }
+    } catch { setError(quizErrorMessage('request_failed', lang)); }
+    finally { setWorking(false); setWorkingStatus(''); }
   }
 
   return (
@@ -70,11 +62,11 @@ export function Quiz({ version, onClose }) {
         <button type="button" class="btn ghost" onClick={onClose}>Închide</button>
       </div>
       <p class="quiz-disclaimer">{usesYouTubeCaptions(version)
-        ? 'Folosim subtitrările românești disponibile ale clipului YouTube, apoi textul este trimis modelului ales pentru întrebări. Răspunsurile rămân pe dispozitiv.'
-        : 'La cerere, înregistrarea este transcrisă cu providerul selectat în Administrare. Textul este apoi trimis modelului ales pentru întrebări. Răspunsurile rămân pe dispozitiv.'}</p>
-      {!quiz && !working && lookupDone && <button type="button" class="btn primary" onClick={prepare}>Transcrie și pregătește întrebările</button>}
+        ? ui.quizYoutubeTranscriptHint
+        : ui.quizTranscriptReuseHint}</p>
+      {!quiz && !working && lookupDone && <button type="button" class="btn primary" onClick={prepare}>{ui.quizPrepare}</button>}
       {!quiz && !lookupDone && <p role="status">Verificăm dacă întrebările sunt deja pregătite…</p>}
-      {working && <p role="status">Transcriem înregistrarea și pregătim întrebările…</p>}
+      {working && <p role="status">{workingStatus}</p>}
       {error && <p role="alert">{error}</p>}
       {quiz && <>
         {quiz.questions.map((q, i) => (

@@ -60,7 +60,7 @@ try {
   }
   assert.ok(ready, 'Isolated server did not start: ' + stderr);
   const health = await fetch(base + '/api/health');
-  assert.deepEqual(await health.json(), { ok:true, version:'1.66.0' });
+  assert.deepEqual(await health.json(), { ok:true, version:'1.66.1' });
   const defaultSettingsResponse = await fetch(base + '/api/admin/ai-settings');
   assert.equal(defaultSettingsResponse.status, 200);
   assert.deepEqual((await defaultSettingsResponse.json()).settings, {
@@ -79,6 +79,22 @@ try {
   });
   const publicSettings = await fetch(base + '/api/app-settings');
   assert.deepEqual(await publicSettings.json(), { showActivitiesEarly:false });
+  const reusedTranscriptResponse = await fetch(base + '/api/transcribe', {
+    method:'POST', headers:{ 'content-type':'application/json' },
+    body:JSON.stringify({ versionId:storedVersion.id }),
+  });
+  assert.equal(reusedTranscriptResponse.status, 200);
+  const reusedTranscript = await reusedTranscriptResponse.json();
+  assert.equal(reusedTranscript.transcript, savedTranscript.transcript,
+    'a transcript saved on the server is returned without calling a transcription provider');
+  assert.equal(reusedTranscript.source, savedTranscript.source);
+  const unavailableQuizResponse = await fetch(base + '/api/quiz', {
+    method:'POST', headers:{ 'content-type':'application/json' },
+    body:JSON.stringify({ versionId:storedVersion.id, transcript:reusedTranscript.transcript }),
+  });
+  assert.equal(unavailableQuizResponse.status, 503);
+  assert.equal((await unavailableQuizResponse.json()).error, 'not_configured',
+    'quiz preparation reports missing text configuration after reusing the saved transcript');
   const invalidImageTest = await fetch(base + '/api/admin/test-image', {
     method:'POST', headers:{ 'content-type':'application/json' },
     body:JSON.stringify({ model:'https://example.test/anything', prompt:'test prompt' }),

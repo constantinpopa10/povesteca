@@ -21,6 +21,8 @@ assert.deepEqual(first, { transcript:'Text transcris.' });
 assert.deepEqual(duplicate, first);
 assert.equal(calls, 1, 'simultaneous requests share one transcription');
 assert.equal(getTranscript('recording-1').text, 'Text transcris.');
+assert.deepEqual(await transcribeVersion('recording-1'), first);
+assert.equal(calls, 1, 'a cached transcript is reused without another request');
 clearTranscript('recording-1');
 assert.equal(getTranscript('recording-1'), null);
 

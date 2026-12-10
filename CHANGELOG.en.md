@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.66.1] - 2026-12-10
+
+### Changed
+- Question preparation reuses the saved transcript and explains text-provider errors more clearly.
+
 ## [1.66.0] - 2026-12-10
 
 ### Changed
