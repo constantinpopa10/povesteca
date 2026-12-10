@@ -1,0 +1,49 @@
+import { DICT } from './i18n.js';
+
+const PROVIDERS = {
+  'minimax-coding-plan':'MiniMax',
+  nvidia:'NVIDIA',
+  cloudflare:'Cloudflare Workers AI',
+  pollinations:'Pollinations AI',
+  edenai:'EdenAI',
+  minimax:'MiniMax',
+};
+
+function retryHint(seconds, t) {
+  return Number.isInteger(seconds) && seconds > 0
+    ? t.comicErrorRetryAfter(seconds) : '';
+}
+
+export function comicErrorMessage(code, lang = 'ro', diagnostic = {}, translations = DICT[lang] || DICT.ro) {
+  if (code === 'not_configured') return translations.comicErrorNoTextConfig;
+  if (code === 'image_not_configured') return translations.comicErrorNoImageConfig;
+  if (code === 'rate_limit') return translations.comicErrorAppRateLimit;
+  const attempts = Array.isArray(diagnostic.attempts) ? diagnostic.attempts : [];
+  const latestAttempt = [...attempts].reverse().find(attempt => attempt
+    && (attempt.httpStatus || attempt.exception || attempt.retryAfterSeconds)) || {};
+  const details = { ...latestAttempt, ...diagnostic };
+  const provider = PROVIDERS[diagnostic.provider] || diagnostic.provider || '';
+  const model = diagnostic.model || '';
+  const rawStatus = details.httpStatus ?? details.providerStatus;
+  const status = Number(rawStatus);
+  const retry = retryHint(details.retryAfterSeconds, translations);
+  const isImage = code === 'image_rate_limit' || code === 'image_provider_unavailable';
+  if (!['provider_unavailable', 'image_rate_limit', 'image_provider_unavailable'].includes(code))
+    return '';
+  if (status === 429 || code === 'image_rate_limit')
+    return isImage
+      ? translations.comicErrorImageRateLimit(provider, model, retry)
+      : translations.comicErrorRateLimit(provider, model, retry);
+  if (status === 402) return translations.comicErrorBilling(provider, model);
+  if (status === 401) return translations.comicErrorAuthentication(provider, model);
+  if (status === 403) return translations.comicErrorAccess(provider, model);
+  if (status === 408 || status === 504 || details.exception === 'TimeoutError')
+    return translations.comicErrorTimeout(provider, model);
+  if (status >= 500 && status <= 599)
+    return translations.comicErrorTemporary(provider, model, status);
+  if ([400, 404, 422].includes(status))
+    return translations.comicErrorRejected(provider, model, status);
+  if (details.exception === 'TypeError')
+    return translations.comicErrorConnection(provider, model);
+  return translations.comicErrorUnknown(provider, model, Number.isInteger(status) ? status : null);
+}

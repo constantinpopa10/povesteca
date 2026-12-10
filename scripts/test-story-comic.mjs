@@ -210,6 +210,29 @@ const request = async (url, opts) => {
 };
 const transcript = 'Aceasta este transcrierea poveștii testată pentru scenariul de comic. '.repeat(3);
 const story = { title:'Test', summary:{ ro:'Rezumatul vechi nu este folosit.' } };
+const rateLimited = await generateComic({
+  story, transcript, provider:'minimax-coding-plan', minimaxApiKey:'test-minimax-key',
+  model:'MiniMax-M3',
+  request:async () => ({
+    ok:false, status:429,
+    headers:new Headers({ 'retry-after':'90' }),
+  }),
+});
+assert.equal(rateLimited.error, 'provider_unavailable');
+assert.equal(rateLimited.diagnostic.attempts[0].httpStatus, 429);
+assert.equal(rateLimited.diagnostic.attempts[0].retryAfterSeconds, 90,
+  'provider retry instructions are retained for the user-facing message');
+const imageRateLimited = await generateComicImage({
+  story, panel:{ scene:'Scena de probă', search:'storybook' },
+  provider:'pollinations', pollinationsApiKey:'test-image-key', model:'pollinations:flux',
+  request:async () => ({
+    ok:false, status:429,
+    headers:new Headers({ 'retry-after':'45' }),
+  }),
+});
+assert.deepEqual(imageRateLimited, {
+  error:'image_rate_limit', httpStatus:429, retryAfterSeconds:45,
+});
 await generateComic({
   story, transcript, apiKey:'test', style:{ id:'balon', textPrompt:'GÂNDURI TEST PENTRU STIL' },
   request:async (_url, opts) => {

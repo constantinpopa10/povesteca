@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.66.10] - 2026-12-10
+
+### Fixed
+- Comic generation errors now explain the issue and suggest what to do next.
+
 ## [1.66.9] - 2026-12-10
 
 ### Changed

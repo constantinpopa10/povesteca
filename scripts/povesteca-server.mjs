@@ -727,6 +727,7 @@ async function api(req, res, url) {
               stage:'image_generation', provider:providerForModel(jobSettings.imageModel, jobSettings.imageProvider),
               model:jobSettings.imageModel, error:result.error,
               ...(result.httpStatus ? { httpStatus:result.httpStatus } : {}),
+              ...(result.retryAfterSeconds ? { retryAfterSeconds:result.retryAfterSeconds } : {}),
             };
             appendComicLog(comic, { event:'failed', ...comic.diagnostic });
             await persistComics();

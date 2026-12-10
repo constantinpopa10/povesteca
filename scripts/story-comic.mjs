@@ -8,6 +8,16 @@ export const LEGACY_DEFAULT_IMAGE_PROMPT = "A warm hand-painted watercolor child
 export const DEFAULT_IMAGE_PROMPT = "Depict this exact action as the main subject: {{visual}}. Scene details: {{scene}}. Supporting visual anchor: {{search}}. Visual style: {{style}}. Keep the people, setting, and action from the scene; do not substitute decorative imagery suggested by the story title. Do not add unrelated people, animals, plants, or objects. Show only this scene, with the main action clearly visible. Friendly and suitable for children. No lettering, captions, speech bubbles, or watermark.";
 export const DEFAULT_COMIC_PROMPT = 'Scrii scenariul unui comic pentru copii în limba română, bazat STRICT pe transcrierea înregistrării. Citește toată transcrierea și urmărește evenimentele în ordine. Transcrierea poate avea erori de recunoaștere: nu inventa și nu completa cu presupuneri. search este o căutare în engleză de 2-5 cuvinte pentru o ilustrație existentă a elementului vizual principal (ex. snowdrop flower illustration). scene descrie scena, caption și dialogue sunt text separat, concis și cu diacritice corecte. Folosește doar evenimente, personaje și obiecte explicite în transcriere; nu inventa aventuri sau replici atribuite personajelor. Umor cald, potrivit copiilor; fără violență grafică, date personale sau morală inventată.';
 const clean = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
+function retryAfterSeconds(response) {
+  const header = response.headers?.get?.('retry-after');
+  if (!header) return null;
+  const numeric = Number(header);
+  const at = Number.isNaN(numeric) ? Date.parse(header) : NaN;
+  const seconds = Number.isNaN(numeric)
+    ? Number.isFinite(at) ? Math.max(0, Math.ceil((at - Date.now()) / 1000)) : null
+    : numeric;
+  return Number.isFinite(seconds) && seconds > 0 ? seconds : null;
+}
 function removeThinkBlocks(content) {
   let removed = 0;
   const cleaned = content.replace(/<think\b[^>]*>[\s\S]*?(?:<\/think\s*>|$)/gi, () => {
@@ -162,7 +172,16 @@ export async function generateComic({
       if (providerRequest.error) return { ...providerRequest, diagnostic:{ ...diagnostic, reason:providerRequest.error } };
       const response = providerRequest.response;
       diagnostic.httpStatus = response.status;
-      if (!response.ok) return { error:'provider_unavailable', diagnostic:{ ...diagnostic, reason:'http_error' } };
+      if (!response.ok) {
+        const retryAfter = retryAfterSeconds(response);
+        return {
+          error:'provider_unavailable',
+          diagnostic:{
+            ...diagnostic, reason:'http_error',
+            ...(retryAfter ? { retryAfterSeconds:retryAfter } : {}),
+          },
+        };
+      }
       const data = await response.json();
       const choice = data && typeof data === 'object' ? data.choices?.[0] : null;
       const rawContent = typeof choice?.message?.content === 'string' ? choice.message.content : '';
@@ -269,6 +288,7 @@ export async function generateComicImage({
         return {
           error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable',
           httpStatus:response.status,
+          ...(retryAfterSeconds(response) ? { retryAfterSeconds:retryAfterSeconds(response) } : {}),
         };
       }
       const data = await response.json();
@@ -301,6 +321,7 @@ export async function generateComicImage({
         return {
           error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable',
           httpStatus:response.status,
+          ...(retryAfterSeconds(response) ? { retryAfterSeconds:retryAfterSeconds(response) } : {}),
         };
       }
       const bytes = Buffer.from(await response.arrayBuffer());
@@ -323,6 +344,7 @@ export async function generateComicImage({
         if (!response.ok) return {
           error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable',
           httpStatus:response.status,
+          ...(retryAfterSeconds(response) ? { retryAfterSeconds:retryAfterSeconds(response) } : {}),
         };
         const data = await response.json();
         const item = data?.data?.[0];
@@ -350,6 +372,7 @@ export async function generateComicImage({
       if (!response.ok) return {
         error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable',
         httpStatus:response.status,
+        ...(retryAfterSeconds(response) ? { retryAfterSeconds:retryAfterSeconds(response) } : {}),
       };
       const data = await response.json();
       if (data?.base_resp?.status_code && data.base_resp.status_code !== 0)
@@ -380,6 +403,7 @@ export async function generateComicImage({
       return {
         error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable',
         httpStatus:response.status,
+        ...(retryAfterSeconds(response) ? { retryAfterSeconds:retryAfterSeconds(response) } : {}),
       };
     }
     const data = await response.json();

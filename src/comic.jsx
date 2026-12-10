@@ -4,6 +4,7 @@ import { getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcr
 import { getComicImageProgress } from './comic-progress.js';
 import { useT } from './store.js';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE } from './comic-styles.js';
+import { comicErrorMessage } from './comic-errors.js';
 
 const COPY = {
     title:'Povestea în imagini', open:'Citește povestea în imagini', close:'Închide',
@@ -66,7 +67,7 @@ export function Comic({ story, version, onClose }) {
         setComic(body.comic || null);
         setSelectedStyleId(body.comic?.styleId || DEFAULT_COMIC_STYLE);
         setLoading(false);
-        setError(messageFor(body.comic?.error));
+        setError(messageFor(body.comic?.error, body.comic?.diagnostic));
         if (body.comic?.status === 'generating') timer = setTimeout(load, 1200);
       } catch { if (active) { setLoading(false); setError(t.error); } }
     };
@@ -109,8 +110,8 @@ export function Comic({ story, version, onClose }) {
       const body = await r.json().catch(() => ({}));
       if (!r.ok && r.status !== 202) {
         setError(body.error === 'insufficient_context' ? t.unavailable
-          : body.error === 'not_configured' ? t.unavailableKey
-            : body.error === 'transcription_required' ? t.sourceUnavailable : t.error);
+            : body.error === 'transcription_required' ? t.sourceUnavailable
+            : messageFor(body.error, body.diagnostic) || t.error);
         return;
       }
       setComic(body.comic || { status:'generating', pages:[] });
@@ -164,7 +165,7 @@ export function Comic({ story, version, onClose }) {
         setComic(body.comic || null);
         if (body.comic?.status === 'generating') timer = setTimeout(poll, 1200);
         else if (body.comic?.error) {
-          setError(messageFor(body.comic.error));
+          setError(messageFor(body.comic.error, body.comic.diagnostic));
         }
       } catch { if (active) timer = setTimeout(poll, 2000); }
     };
@@ -188,14 +189,13 @@ export function Comic({ story, version, onClose }) {
   const comicProgressDetail = isIllustrating
     ? ui.comicImageCount(imageProgress.generated, imageProgress.total, imageProgress.remaining)
     : ui.comicTextAttemptsDone(completedTextAttempts, textAttempts);
-  function messageFor(code) {
+  function messageFor(code, diagnostic = {}) {
+    const providerMessage = comicErrorMessage(code, lang, diagnostic, ui);
+    if (providerMessage) return providerMessage;
     if (code === 'insufficient_context') return t.unavailable;
-    if (code === 'not_configured') return t.unavailableKey;
     if (code === 'invalid_response') return lang === 'en'
       ? 'The text model did not return a valid comic script after several attempts. The transcript is saved; try again later.'
       : t.invalidResponse;
-    if (code === 'image_not_configured') return 'Generarea imaginilor nu este configurată pe server.';
-    if (code === 'image_rate_limit') return 'S-a atins limita de imagini. Încearcă mai târziu.';
     if (code === 'image_search_unavailable') return t.searchUnavailable;
     if (code === 'image_review_required') return 'Am găsit o imagine, dar trebuie verificată înainte să poată fi arătată copiilor.';
     if (code === 'image_not_found') return 'Nu am găsit o imagine reutilizabilă pentru un panou. Poți încerca din nou mai târziu.';

@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.66.10] - 2026-12-10
+
+### Fixed
+- Mesajele de eroare la generarea comic-urilor explică limita întâlnită și ce poți face mai departe.
+
 ## [1.66.9] - 2026-12-10
 
 ### Changed
