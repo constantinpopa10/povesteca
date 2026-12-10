@@ -737,6 +737,9 @@ body:has(.night) .dock-bar { display: none; }
 .comic-head h2, .comic-head p { margin: 0 0 .35rem; }
 .comic-note { color: var(--muted); font-size: .9rem; }
 .comic-progress { font-weight: 800; }
+.comic-progress p { margin: .45rem 0; }
+.comic-progress-bar { display: block; width: 100%; height: .9rem; accent-color: var(--primary); }
+.comic-progress-detail { color: var(--muted); font-size: .9rem; font-weight: 600; }
 .comic-start { min-height: 44px; }
 .comic-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .6rem; }
 .comic-actions .btn { min-height: 42px; }

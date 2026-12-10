@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.66.0] - 2026-12-10
+
+### Changed
+- The “Story in pictures” progress bar shows completed script requests and the actual number of generated and remaining images.
+
 ## [1.65.0] - 2026-12-10
 
 ### Added

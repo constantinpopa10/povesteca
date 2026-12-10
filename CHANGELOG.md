@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.66.0] - 2026-12-10
+
+### Changed
+- Bara pentru „Povestea în imagini” arată cererile de scenariu încheiate și numărul real de imagini generate și rămase.
+
 ## [1.65.0] - 2026-12-10
 
 ### Added

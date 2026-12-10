@@ -312,7 +312,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.65.0' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.66.0' });
   if (url.pathname === '/api/admin/ai-settings') {
     if (req.method === 'GET') return send(res, 200, { settings:aiSettings });
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
@@ -678,13 +678,19 @@ async function api(req, res, url) {
         comic.pages = result.comic.pages.map(page => ({ panels:page.panels.map(panel => ({ ...panel })) }));
         comic.panelCount = comic.pages.reduce((sum, page) => sum + page.panels.length, 0);
         comic.phase = 'illustrating';
+        comic.currentImage = null;
         await persistComics();
       }
+      let panelNumber = 0;
       for (let pageIndex = 0; pageIndex < comic.pages.length; pageIndex++) {
         const page = comic.pages[pageIndex];
         for (let panelIndex = 0; panelIndex < page.panels.length; panelIndex++) {
           const panel = page.panels[panelIndex];
+          panelNumber++;
           if (!panel.artwork) {
+            comic.currentImage = panelNumber;
+            comic.updatedAt = Date.now();
+            await persistComics();
             const result = await generateComicImage({
               story, panel, provider:jobSettings.imageProvider, accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
               apiToken:process.env.CLOUDFLARE_API_TOKEN, edenApiKey:process.env.EDEN_AI,
@@ -693,6 +699,7 @@ async function api(req, res, url) {
             });
             if (result.artwork) {
               panel.artwork = result.artwork;
+              comic.currentImage = null;
               comic.updatedAt = Date.now();
               await persistComics();
               continue;
@@ -709,7 +716,7 @@ async function api(req, res, url) {
           }
         }
       }
-      comic.status = 'complete'; comic.phase = 'complete'; comic.updatedAt = Date.now();
+      comic.status = 'complete'; comic.phase = 'complete'; comic.currentImage = null; comic.updatedAt = Date.now();
       await persistComics();
       return comic;
     })().catch(async e => {

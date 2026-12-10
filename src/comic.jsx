@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { storyById, storyFits, versionById } from './data.js';
 import { getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
+import { getComicImageProgress } from './comic-progress.js';
 import { useT } from './store.js';
 
 const COPY = {
@@ -20,7 +21,6 @@ const COPY = {
     confirmDeleteImages:'Ștergi definitiv de pe server toate imaginile generate pentru această poveste? Textul și panourile vor rămâne.',
     deleteImagesError:'Nu am putut șterge imaginile. Încearcă din nou.',
     viewLogs:'Vezi logurile reale', hideLogs:'Ascunde logurile',
-    transcribing:'Transcriem înregistrarea…',
     sourceUnavailable:'Nu am putut accesa audio-ul acestei înregistrări pentru transcriere. Înregistrările disponibile doar pe YouTube nu se transcriu automat.',
     audioTooLarge:'Fișierul audio este prea mare pentru transcrierea automată.',
     audioTooLong:'Înregistrarea depășește durata maximă acceptată de modelul de transcriere selectat.',
@@ -35,6 +35,7 @@ export function Comic({ story, version, onClose }) {
   const [comic, setComic] = useState(null);
   const [loading, setLoading] = useState(true);
   const [working, setWorking] = useState(false);
+  const [preparingPhase, setPreparingPhase] = useState('starting');
   const [error, setError] = useState('');
   const [logsOpen, setLogsOpen] = useState(false);
   const [page, setPage] = useState(0);
@@ -73,19 +74,25 @@ export function Comic({ story, version, onClose }) {
   async function start({ regenerate = false } = {}) {
     setError('');
     setWorking(true);
+    setPreparingPhase('starting');
     let transcript = getTranscript(sourceVersion?.id)?.text || '';
     if (regenerate || !comic?.pages?.length) {
-      if (!sourceVersion) { setError(t.sourceUnavailable); setWorking(false); return; }
+      if (!sourceVersion) {
+        setError(t.sourceUnavailable); setWorking(false); setPreparingPhase('starting'); return;
+      }
       if (!transcript) {
+        setPreparingPhase('transcribing');
         const result = await transcribeVersion(sourceVersion.id);
         transcript = result.transcript;
         if (!transcript) {
           setError(transcriptionMessage(result.error));
           setWorking(false);
+          setPreparingPhase('starting');
           return;
         }
       }
     }
+    setPreparingPhase('starting');
     try {
       const r = await fetch('/api/comics', {
         method:'POST', headers:{ 'content-type':'application/json' },
@@ -103,7 +110,7 @@ export function Comic({ story, version, onClose }) {
       }
       setComic(body.comic || { status:'generating', pages:[] });
     } catch { setError(t.error); }
-    finally { setWorking(false); }
+    finally { setWorking(false); setPreparingPhase('starting'); }
   }
 
   async function startRegeneration() {
@@ -161,13 +168,21 @@ export function Comic({ story, version, onClose }) {
   }, [comic?.status, story.id]);
 
   const pageData = comic?.pages?.[page];
-  const done = comic?.pages?.flatMap(p => p.panels || []).filter(p => p.artwork).length || 0;
-  const totalPanels = comic?.panelCount || comic?.pages?.reduce((sum, p) => sum + (p.panels?.length || 0), 0) || 12;
-  const comicProgress = comic?.phase === 'shorter-comic'
-    ? ui.comicFallbackProgress
-    : comic?.phase === 'illustrating'
-      ? ui.comicImageProgress(done, totalPanels)
-      : ui.comicAttempt(comic?.attempt || 1, Math.max(1, (comic?.totalAttempts || 5) - 1));
+  const imageProgress = getComicImageProgress(comic);
+  const textAttempts = Math.max(1, comic?.totalAttempts || comic?.attempt || 1);
+  const currentAttempt = Math.min(textAttempts, Math.max(1, comic?.attempt || 1));
+  const completedTextAttempts = Math.max(0, currentAttempt - 1);
+  const isIllustrating = comic?.phase === 'illustrating';
+  const comicProgress = isIllustrating
+    ? imageProgress.currentImage
+      ? ui.comicImageCurrent(imageProgress.currentImage, imageProgress.total)
+      : ui.comicImageWorking
+    : comic?.phase === 'shorter-comic'
+      ? ui.comicFallbackAttempt(currentAttempt, textAttempts)
+      : ui.comicAttempt(currentAttempt, textAttempts);
+  const comicProgressDetail = isIllustrating
+    ? ui.comicImageCount(imageProgress.generated, imageProgress.total, imageProgress.remaining)
+    : ui.comicTextAttemptsDone(completedTextAttempts, textAttempts);
   function messageFor(code) {
     if (code === 'insufficient_context') return t.unavailable;
     if (code === 'not_configured') return t.unavailableKey;
@@ -191,10 +206,17 @@ export function Comic({ story, version, onClose }) {
         <button type="button" class="btn ghost" onClick={onClose}>{t.close}</button>
       </header>
       <p class="comic-note">{t.intro}</p>
-      {working && !comic?.pages?.length && <p class="comic-progress" role="status">{t.transcribing}</p>}
-      {comic?.status === 'generating' && <p class="comic-progress" role="status">
-        {comicProgress}
-      </p>}
+      {working && !comic?.pages?.length && <section class="comic-progress" role="status" aria-live="polite">
+        <p>{preparingPhase === 'transcribing' ? ui.comicTranscribing : ui.comicPreparing}</p>
+        <progress class="comic-progress-bar" max="1" aria-label={ui.comicPreparing} />
+      </section>}
+      {comic?.status === 'generating' && <section class="comic-progress" role="status" aria-live="polite">
+        <p>{comicProgress}</p>
+        <progress class="comic-progress-bar" max={isIllustrating ? Math.max(1, imageProgress.total) : textAttempts}
+          value={isIllustrating ? imageProgress.generated : completedTextAttempts}
+          aria-label={comicProgress} />
+        <p class="comic-progress-detail">{comicProgressDetail}</p>
+      </section>}
       {error && <p role="alert">{error}</p>}
       {error && comic?.diagnostic && <>
         <button type="button" class="btn ghost comic-log-toggle" aria-expanded={logsOpen}
@@ -215,7 +237,7 @@ export function Comic({ story, version, onClose }) {
         <button type="button" class="btn ghost" disabled={working} onClick={startRegeneration}>
           {lang === 'en' ? 'Regenerate story' : t.regenerate}
         </button>
-        {done > 0 && <button type="button" class="btn ghost" disabled={working} onClick={removeGeneratedImages}>
+        {imageProgress.generated > 0 && <button type="button" class="btn ghost" disabled={working} onClick={removeGeneratedImages}>
           {lang === 'en' ? 'Delete generated images' : t.deleteImages}
         </button>}
       </div>}
