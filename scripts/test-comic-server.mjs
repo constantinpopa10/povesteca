@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { IMAGE_MODELS, TEXT_MODELS } from '../src/ai-models.js';
 import { copyFile, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -33,6 +34,30 @@ try {
     await wait(100);
   }
   assert.ok(ready, 'Isolated server did not start: ' + stderr);
+  const defaultSettingsResponse = await fetch(base + '/api/admin/ai-settings');
+  assert.equal(defaultSettingsResponse.status, 200);
+  assert.deepEqual((await defaultSettingsResponse.json()).settings, {
+    textModel:'nvidia/nemotron-3.5-bolt-e4b',
+    imageModel:'@cf/black-forest-labs/flux-1-schnell',
+    comicRetries:3,
+  });
+  const customSettings = {
+    textModel:TEXT_MODELS[1].id,
+    imageModel:IMAGE_MODELS[1].id,
+    comicRetries:4,
+  };
+  const saveSettingsResponse = await fetch(base + '/api/admin/ai-settings', {
+    method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify(customSettings),
+  });
+  assert.equal(saveSettingsResponse.status, 200);
+  assert.deepEqual((await saveSettingsResponse.json()).settings, customSettings);
+  const savedSettingsResponse = await fetch(base + '/api/admin/ai-settings');
+  assert.deepEqual((await savedSettingsResponse.json()).settings, customSettings);
+  const invalidSettingsResponse = await fetch(base + '/api/admin/ai-settings', {
+    method:'POST', headers:{ 'content-type':'application/json' },
+    body:JSON.stringify({ ...customSettings, comicRetries:99 }),
+  });
+  assert.equal(invalidSettingsResponse.status, 422);
   const transcription = await fetch(base + '/api/transcribe', {
     method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ versionId }),
   });

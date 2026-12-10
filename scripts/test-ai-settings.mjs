@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { mkdtemp, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {
+  DEFAULT_AI_SETTINGS, loadAISettings, saveAISettings, validateAISettings,
+} from './ai-settings.mjs';
+import { IMAGE_MODELS, TEXT_MODELS } from '../src/ai-models.js';
+
+const dir = await mkdtemp(path.join(os.tmpdir(), 'povesteca-ai-settings-'));
+const file = path.join(dir, 'ai-settings.json');
+try {
+  assert.deepEqual(await loadAISettings(file), DEFAULT_AI_SETTINGS);
+  const updated = {
+    textModel:TEXT_MODELS[1].id,
+    imageModel:IMAGE_MODELS[1].id,
+    comicRetries:4,
+  };
+  assert.deepEqual(validateAISettings(updated), updated);
+  assert.deepEqual(await saveAISettings(file, updated), updated);
+  assert.deepEqual(await loadAISettings(file), updated);
+  assert.deepEqual(Object.keys(JSON.parse(JSON.stringify(updated))).sort(), [
+    'comicRetries', 'imageModel', 'textModel',
+  ]);
+  assert.equal(validateAISettings({ ...updated, comicRetries:6 }), null);
+  assert.equal(validateAISettings({ ...updated, imageModel:'@cf/not-in-catalog/model' }), null);
+  assert.equal(validateAISettings({ ...updated, textModel:'nvidia/not-in-catalog' }), null);
+  console.log('AI settings: defaults, validation and persistent updates passed.');
+} finally {
+  await rm(dir, { recursive:true, force:true });
+}

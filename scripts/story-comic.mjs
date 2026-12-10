@@ -5,11 +5,14 @@ const ENDPOINT = 'https://integrate.api.nvidia.com/v1/chat/completions';
 export const COMIC_IMAGE_MODEL = '@cf/black-forest-labs/flux-1-schnell';
 const clean = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
 
-export function validateComic(value) {
+export function validateComic(value, { allowFewerPanels = false } = {}) {
   if (!value || !Array.isArray(value.pages) || value.pages.length !== 4) return null;
   const pages = [];
+  let totalPanels = 0;
   for (const page of value.pages) {
-    if (!page || !Array.isArray(page.panels) || page.panels.length !== 3) return null;
+    if (!page || !Array.isArray(page.panels)
+        || (allowFewerPanels ? page.panels.length < 1 || page.panels.length > 3 : page.panels.length !== 3)) return null;
+    totalPanels += page.panels.length;
     const panels = [];
     for (const panel of page.panels) {
       if (!panel || !clean(panel.scene, 400) || !clean(panel.caption, 240)
@@ -23,51 +26,67 @@ export function validateComic(value) {
     }
     pages.push({ panels });
   }
+  if (allowFewerPanels && totalPanels < 4) return null;
   return { pages };
 }
 
-export async function generateComic({ story, transcript, apiKey, request = fetch }) {
+export async function generateComic({
+  story, transcript, apiKey, request = fetch, model = COMIC_MODEL, retries = 3, onProgress = async () => {},
+}) {
   if (!clean(transcript, 100000) || transcript.trim().length < 40) return { error:'insufficient_context' };
   if (!apiKey) return { error:'not_configured' };
-  const system = 'Scrii scenariul unui comic pentru copii în limba română, bazat STRICT pe transcrierea înregistrării. Transcrierea poate avea erori de recunoaștere: nu inventa și nu completa cu presupuneri. Returnează JSON cu exact {"pages":[{"panels":[{"scene":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}]}]}: exact 4 pagini, fiecare cu 3 panouri. search este o căutare în engleză de 2-5 cuvinte pentru o ilustrație existentă a elementului vizual principal (ex. snowdrop flower illustration). scene descrie scena, caption și dialogue sunt text separat, concis și cu diacritice corecte. Folosește doar evenimente, personaje și obiecte explicite în transcriere; nu inventa aventuri sau replici atribuite personajelor. Dacă înregistrarea nu susține 12 momente vizuale distincte și coerente, răspunde exact {"unavailable":true}. Umor cald, potrivit copiilor; fără violență grafică, date personale sau morală inventată.';
-  let messages = [
-    { role:'system', content:system },
-    { role:'user', content:JSON.stringify({ title:story.title, transcript:transcript.trim() }) },
-  ];
-  for (let attempt = 0; attempt < 2; attempt++) {
+  const retryCount = Number.isInteger(retries) ? Math.max(0, Math.min(5, retries)) : 3;
+  const fullAttempts = retryCount + 1;
+  const totalAttempts = fullAttempts + 1;
+  const context = JSON.stringify({ title:story.title, transcript:transcript.trim() });
+  const baseSystem = 'Scrii scenariul unui comic pentru copii în limba română, bazat STRICT pe transcrierea înregistrării. Citește toată transcrierea și urmărește evenimentele în ordine. Transcrierea poate avea erori de recunoaștere: nu inventa și nu completa cu presupuneri. search este o căutare în engleză de 2-5 cuvinte pentru o ilustrație existentă a elementului vizual principal (ex. snowdrop flower illustration). scene descrie scena, caption și dialogue sunt text separat, concis și cu diacritice corecte. Folosește doar evenimente, personaje și obiecte explicite în transcriere; nu inventa aventuri sau replici atribuite personajelor. Umor cald, potrivit copiilor; fără violență grafică, date personale sau morală inventată.';
+  const strictSystem = `${baseSystem} Returnează JSON cu exact {"pages":[{"panels":[{"scene":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}]}]}: exact 4 pagini, fiecare cu exact 3 panouri distincte, în total 12. Caută momente vizuale explicite de-a lungul întregii povești; un gest, o schimbare de loc sau o reacție descrisă clar poate fi un panou separat. Nu răspunde că nu se poate doar fiindcă povestea e scurtă: încearcă să reprezinți fidel fiecare moment descris.`;
+  const messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
+  const send = async (attempt, phase, currentMessages) => {
+    await onProgress({ phase, attempt, totalAttempts });
     const response = await request(ENDPOINT, {
       method:'POST', headers:{ 'content-type':'application/json', authorization:`Bearer ${apiKey}` },
       signal:AbortSignal.timeout(45000),
       body:JSON.stringify({
-        model:COMIC_MODEL, stream:false, temperature:0.2, max_tokens:3500,
-        chat_template_kwargs:{ enable_thinking:false }, response_format:{ type:'json_object' }, messages,
+        model, stream:false, temperature:0.2, max_tokens:3500,
+        chat_template_kwargs:{ enable_thinking:false }, response_format:{ type:'json_object' }, messages:currentMessages,
       }),
     });
     if (!response.ok) return { error:'provider_unavailable' };
     const data = await response.json();
-    if (data.choices?.[0]?.finish_reason === 'length') {
-      console.error('Comic text response exceeded the token limit.');
-      return { error:'invalid_response' };
-    }
+    if (data.choices?.[0]?.finish_reason === 'length') return { retry:true, content:data.choices?.[0]?.message?.content || '' };
     let parsed;
     try { parsed = JSON.parse(data.choices?.[0]?.message?.content || ''); } catch { parsed = null; }
-    if (parsed?.unavailable === true) return { error:'insufficient_context' };
-    const comic = validateComic(parsed);
-    if (comic) return { comic };
-    if (attempt === 0) messages = [
-      ...messages,
-      { role:'assistant', content:data.choices?.[0]?.message?.content || '' },
-      { role:'user', content:'Corectează formatul: exact 4 pagini cu 3 panouri fiecare, cu scene, alt, caption și dialogue conform instrucțiunilor. Folosește numai transcrierea; nu adăuga fapte. Dacă nu se poate face fidel, răspunde {"unavailable":true}.' },
-    ];
+    return { parsed, content:data.choices?.[0]?.message?.content || '' };
+  };
+  for (let attempt = 1; attempt <= fullAttempts; attempt++) {
+    const result = await send(attempt, 'twelve-panels', messages);
+    if (result.error) return result;
+    if (result.parsed?.unavailable !== true) {
+      const comic = validateComic(result.parsed);
+      if (comic) return { comic };
+    }
+    if (attempt < fullAttempts) {
+      messages.push(
+        { role:'assistant', content:result.content || '{"unavailable":true}' },
+        { role:'user', content:'Reîncearcă pentru că transcrierea are scene și evenimente de urmărit. Citește din nou tot textul și construiește exact 12 panouri, câte 3 pe fiecare dintre cele 4 pagini. Folosește gesturi, reacții și schimbări de loc descrise explicit pentru a reda fidel firul poveștii; nu inventa nimic. Returnează numai JSON în schema cerută.' },
+      );
+    }
   }
-  return { error:'invalid_response' };
+  const shorterSystem = `${baseSystem} Returnează JSON cu exact 4 pagini. Fiecare pagină are între 1 și 3 panouri, iar totalul este între 4 și 12. Creează cât mai multe panouri distincte pe care transcrierea le susține; dacă nu ajung 12 momente, păstrează doar momentele fidele și nu inventa. Nu returna {"unavailable":true} dacă poți reda măcar 4 momente vizuale coerente. Schema fiecărui panou este {"scene":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}; returnează numai JSON valid.`;
+  const fallbackMessages = [{ role:'system', content:shorterSystem }, { role:'user', content:context }];
+  const finalResult = await send(totalAttempts, 'shorter-comic', fallbackMessages);
+  if (finalResult.error) return finalResult;
+  const shorterComic = validateComic(finalResult.parsed, { allowFewerPanels:true });
+  if (shorterComic) return { comic:shorterComic };
+  return { error:finalResult.parsed?.unavailable === true ? 'insufficient_context' : 'invalid_response' };
 }
 
-export async function generateComicImage({ story, panel, accountId, apiToken, request = fetch }) {
+export async function generateComicImage({ story, panel, accountId, apiToken, request = fetch, model = COMIC_IMAGE_MODEL }) {
   if (!apiToken || !/^[a-f0-9]{32}$/i.test(accountId || '')) return { error:'image_not_configured' };
   const prompt = `A warm hand-painted watercolor children's storybook illustration, gentle colors and clear composition. Story: ${story.title}. Scene: ${panel.scene}. Show only this scene. Friendly, appropriate for children, no graphic violence. No lettering, no captions, no speech bubbles, no watermark.`;
   try {
-    const url = `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${COMIC_IMAGE_MODEL}`;
+    const url = `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${model}`;
     const response = await request(url, {
       method:'POST', headers:{ authorization:`Bearer ${apiToken}`, 'content-type':'application/json', accept:'application/json' },
       body:JSON.stringify({ prompt, steps:4 }), signal:AbortSignal.timeout(120000),

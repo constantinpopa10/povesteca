@@ -41,6 +41,17 @@ const cloudflareRequest = async (url, opts) => {
 assert.deepEqual(await generateComicImage({
   story:{ title:'Test' }, panel:comic.pages[0].panels[0], accountId, apiToken:'test-token', request:cloudflareRequest,
 }), { artwork:'data:image/jpeg;base64,/9j/AAAA' });
+let selectedImageModel = '';
+assert.deepEqual(await generateComicImage({
+  story:{ title:'Test' }, panel:comic.pages[0].panels[0], accountId, apiToken:'test-token',
+  model:'@cf/test-provider/test-image-model',
+  request:async (url, opts) => {
+    selectedImageModel = new URL(url).pathname.split('/ai/run/')[1];
+    assert.equal(opts.headers.authorization, 'Bearer test-token');
+    return { ok:true, json:async () => ({ success:true, result:{ image:'/9j/AAAA' } }) };
+  },
+}), { artwork:'data:image/jpeg;base64,/9j/AAAA' });
+assert.equal(selectedImageModel, '@cf/test-provider/test-image-model');
 assert.deepEqual(await generateComicImage({
   story:{ title:'Test' }, panel:comic.pages[0].panels[0], accountId:'bad', apiToken:'test-token', request:cloudflareRequest,
 }), { error:'image_not_configured' });
@@ -63,4 +74,33 @@ assert.deepEqual(await generateComic({ story, transcript, apiKey:'test', request
 assert.equal(calls, 1);
 assert.deepEqual(await generateComic({ story, transcript:'Prea scurt.', apiKey:'test', request }), { error:'insufficient_context' });
 assert.equal(calls, 1);
+
+const shorterComic = {
+  pages:[2, 1, 2, 1].map((count, page) => ({
+    panels:Array.from({ length:count }, (_, panel) => ({
+      scene:`Scena mai scurtă ${page}-${panel}`, caption:'Un moment din poveste.',
+      dialogue:[], search:'tulip flower',
+    })),
+  })),
+};
+let retryCalls = 0;
+const progress = [];
+const retried = await generateComic({
+  story, transcript, apiKey:'test', model:'nvidia/test-model', retries:2,
+  onProgress:item => progress.push(item),
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    assert.equal(body.model, 'nvidia/test-model');
+    retryCalls++;
+    const content = retryCalls <= 3 ? '{"unavailable":true}' : JSON.stringify(shorterComic);
+    return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content } }] }) };
+  },
+});
+assert.equal(retryCalls, 4, 'initial attempt, configured retries, then one shorter-comic attempt');
+assert.equal(retried.comic.pages.flatMap(page => page.panels).length, 6);
+assert.deepEqual(progress.map(item => [item.phase, item.attempt]), [
+  ['twelve-panels', 1], ['twelve-panels', 2], ['twelve-panels', 3], ['shorter-comic', 4],
+]);
+assert.equal(validateComic(shorterComic), null, 'shorter panels are accepted only in the fallback path');
+
 console.log('Comic tests passed (mocked text response; no provider request).');

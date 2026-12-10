@@ -2,6 +2,14 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.56.0] - 2026-12-10
+
+### Added
+- Poți configura modelele AI pentru text și imagini și numărul de reîncercări.
+
+### Changed
+- La benzi desenate, modelul încearcă din nou să creeze 12 panouri, apoi oferă o variantă mai scurtă; progresul se vede pe ecran.
+
 ## [1.55.0] - 2026-12-10
 
 ### Changed

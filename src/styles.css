@@ -753,3 +753,11 @@ body:has(.night) .dock-bar { display: none; }
 .comic-entry a[aria-current="page"] { border-color: var(--primary); }
 @media (min-width: 700px) { .comic-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 360px) { .comic-dialog { padding: .7rem; } .comic-head { gap: .5rem; } .comic-head .btn { padding-inline: .55rem; } }
+
+.admin-settings { display: grid; gap: .75rem; width: min(100%, 42rem); padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.admin-settings label { display: grid; gap: .35rem; }
+.admin-settings input, .admin-settings select { width: 100%; min-height: 44px; padding: .45rem .7rem; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
+.admin-settings .muted { margin: -.35rem 0 .4rem; font-size: .9rem; }
+.admin-settings button { justify-self: start; min-height: 44px; }
+.admin-warning { width: min(100%, 42rem); padding: .65rem .8rem; border-left: 4px solid var(--primary); background: var(--surface-2); }
+.site-foot [aria-current="page"] { text-decoration: underline; text-underline-offset: .2em; }

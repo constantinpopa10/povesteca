@@ -7,6 +7,7 @@ import { Dock, Night, surprise } from './player.jsx';
 import { Icon } from './ui.jsx';
 import { Changelog } from './changelog.jsx';
 import { ComicLibrary } from './comic.jsx';
+import { AdminPage } from './admin.jsx';
 import { REPO, loadDetails, loadError, setMaxAge, stories, versions, allStories, allVersions, allVersionsByStory } from './data.js';
 import { version } from '../package.json';
 import './styles.css';
@@ -171,6 +172,14 @@ function Header({ path }) {
 
 function Footer({ path }) {
   const [t] = useT();
+  const [adminAvailable, setAdminAvailable] = useState(false);
+  useEffect(() => {
+    let active = true;
+    fetch('/api/admin/ai-settings').then(response => {
+      if (active && response.ok) setAdminAvailable(true);
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
   return (
     <footer class="site-foot">
       <div class="wrap">
@@ -179,6 +188,7 @@ function Footer({ path }) {
           <button type="button" class="link-btn" title={t.version(version)} onClick={() => set({ news: true })}>v{version} · {t.news}</button>
           <a href={REPO} target="_blank" rel="noopener">{t.code}<Icon n="ext" size={14} /></a>
           <a class="foot-about" href="/despre" aria-current={path === '/despre' ? 'page' : null}>{t.aboutProject}</a>
+          {adminAvailable && <a href="/admin" aria-current={path === '/admin' ? 'page' : null}>{t.adminMenu}</a>}
         </p>
       </div>
     </footer>
@@ -217,6 +227,7 @@ function App() {
     : seg[0] === 'colectie' && seg[1] ? <CollectionPage id={seg[1]} />
     : seg[0] === 'ale-mele' ? <Mine />
     : seg[0] === 'benzi-desenate' && !seg[1] ? <ComicLibrary />
+    : seg[0] === 'admin' && !seg[1] ? <AdminPage />
     : seg[0] === 'despre' && !seg[1] ? <AboutPage />
     : <NotFound />;
   return (

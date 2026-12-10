@@ -30,6 +30,16 @@ const request = async (url, opts) => {
 };
 assert.deepEqual(await generateQuiz({ story, version, transcript, apiKey:'secret-test-key', request }), { quiz });
 assert.equal(calls, 1);
+let selectedModel = '';
+assert.deepEqual(await generateQuiz({
+  story, version, transcript, apiKey:'test',
+  model:'nvidia/configured-text-model',
+  request:async (_url, options) => {
+    selectedModel = JSON.parse(options.body).model;
+    return { ok:true, json:async () => ({ choices:[{ message:{ content:JSON.stringify(quiz) } }] }) };
+  },
+}), { quiz });
+assert.equal(selectedModel, 'nvidia/configured-text-model');
 assert.deepEqual(await generateQuiz({ story, version, transcript, apiKey:'', request }), { error:'not_configured' });
 assert.deepEqual(await generateQuiz({ story, version, transcript:'Scurt', apiKey:'x', request }), { error:'insufficient_context' });
 assert.equal(calls, 1);

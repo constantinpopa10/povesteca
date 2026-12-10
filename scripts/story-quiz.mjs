@@ -15,7 +15,7 @@ export function validateQuiz(value) {
   return { questions, openQuestion:value.openQuestion.trim() };
 }
 
-export async function generateQuiz({ story, version, transcript, apiKey, request = fetch }) {
+export async function generateQuiz({ story, version, transcript, apiKey, request = fetch, model = QUIZ_MODEL }) {
   if (!clean(transcript, 100000) || transcript.trim().length < 40) return { error:'insufficient_context' };
   if (!apiKey) return { error:'not_configured' };
   const input = {
@@ -34,7 +34,7 @@ export async function generateQuiz({ story, version, transcript, apiKey, request
       headers:{ 'content-type':'application/json', authorization:`Bearer ${apiKey}` },
       signal:AbortSignal.timeout(45000),
       body:JSON.stringify({
-        model:QUIZ_MODEL, stream:false, temperature:0.1, max_tokens:1000,
+        model, stream:false, temperature:0.1, max_tokens:1000,
         chat_template_kwargs:{ enable_thinking:false }, response_format:{ type:'json_object' },
         messages,
       }),

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { storyById, storyFits } from './data.js';
 import { clearTranscript, getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
+import { useT } from './store.js';
 
 const COPY = {
     title:'Povestea în imagini', open:'Citește povestea în imagini', close:'Închide',
@@ -22,6 +23,7 @@ const COPY = {
 };
 
 export function Comic({ story, version, onClose }) {
+  const [ui] = useT();
   const ref = useRef();
   const [comic, setComic] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -122,6 +124,12 @@ export function Comic({ story, version, onClose }) {
 
   const pageData = comic?.pages?.[page];
   const done = comic?.pages?.flatMap(p => p.panels || []).filter(p => p.artwork).length || 0;
+  const totalPanels = comic?.panelCount || comic?.pages?.reduce((sum, p) => sum + (p.panels?.length || 0), 0) || 12;
+  const comicProgress = comic?.phase === 'shorter-comic'
+    ? ui.comicFallbackProgress
+    : comic?.phase === 'illustrating'
+      ? ui.comicImageProgress(done, totalPanels)
+      : ui.comicAttempt(comic?.attempt || 1, Math.max(1, (comic?.totalAttempts || 5) - 1));
   function messageFor(code) {
     if (code === 'insufficient_context') return t.unavailable;
     if (code === 'not_configured') return t.unavailableKey;
@@ -144,7 +152,7 @@ export function Comic({ story, version, onClose }) {
       <p class="comic-note">{t.intro}</p>
       {working && !comic?.pages?.length && <p class="comic-progress" role="status">{t.transcribing}</p>}
       {comic?.status === 'generating' && <p class="comic-progress" role="status">
-        {t.working} {Math.min(4, Math.floor(done / 3) + 1)} · {done}/12
+        {comicProgress}
       </p>}
       {error && <p role="alert">{error}</p>}
       {loading && <p role="status">Se încarcă…</p>}

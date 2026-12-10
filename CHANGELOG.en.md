@@ -2,6 +2,14 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.56.0] - 2026-12-10
+
+### Added
+- Configure the AI models for text and images and the number of retries.
+
+### Changed
+- Comic generation retries the 12-panel version, then offers a shorter one; progress is shown on screen.
+
 ## [1.55.0] - 2026-12-10
 
 ### Changed

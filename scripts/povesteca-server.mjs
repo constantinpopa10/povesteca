@@ -9,6 +9,7 @@ import { generateQuiz } from './story-quiz.mjs';
 import { generateComic, generateComicImage } from './story-comic.mjs';
 import { transcribeRecording } from './story-transcription.mjs';
 import { getYouTubeTranscript } from './youtube-captions.mjs';
+import { DEFAULT_AI_SETTINGS, loadAISettings, saveAISettings, validateAISettings } from './ai-settings.mjs';
 
 const HOME = process.env.HOME || '/data/data/com.termux/files/home';
 const ROOT = process.env.POVESTECA_ROOT || path.join(HOME, 'povesteca', 'dist');
@@ -16,6 +17,7 @@ const CATALOG = process.env.POVESTECA_CATALOG || path.join(HOME, 'povesteca', 'c
 const STORIES = process.env.POVESTECA_STORIES || path.join(path.dirname(CATALOG), 'stories.json');
 const DATA_DIR = process.env.POVESTECA_DATA_DIR || path.join(HOME, '.local', 'share', 'povesteca');
 const DATA_FILE = path.join(DATA_DIR, 'ratings.json');
+const AI_SETTINGS_FILE = path.join(DATA_DIR, 'ai-settings.json');
 const CAST_FILE = path.join(DATA_DIR, 'cast-sessions.json');
 const SHARED_FILE = path.join(DATA_DIR, 'shared-library.json');
 const COMICS_FILE = path.join(DATA_DIR, 'comics.json');
@@ -27,6 +29,7 @@ const MIME = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; chars
 let state = { salt: randomBytes(32).toString('hex'), ratings: {}, votes: {}, lastVote: {} };
 let castVersions = new Map();
 let quizStories = new Map();
+let aiSettings = { ...DEFAULT_AI_SETTINGS };
 const quizCache = new Map(), quizPending = new Map(), quizRates = new Map();
 const transcriptionPending = new Map(), transcriptionRates = new Map();
 const comicPending = new Map(), comicRates = new Map();
@@ -43,6 +46,7 @@ let sharedWriteQueue = Promise.resolve();
 
 async function loadState() {
   await fs.mkdir(DATA_DIR, { recursive: true });
+  aiSettings = await loadAISettings(AI_SETTINGS_FILE);
   try {
     const saved = JSON.parse(await fs.readFile(DATA_FILE, 'utf8'));
     if (saved && saved.ratings && saved.votes && saved.lastVote && saved.salt) state = saved;
@@ -205,6 +209,25 @@ async function readCastSession(device) {
 }
 async function api(req, res, url) {
   if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.55.0' });
+  if (url.pathname === '/api/admin/ai-settings') {
+    if (req.method === 'GET') return send(res, 200, { settings:aiSettings });
+    if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
+    const origin = req.headers.origin;
+    if ((origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`)
+        || !/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || ''))
+      return send(res, 403, { error:'origin' });
+    let body;
+    try { body = await requestBody(req); } catch { return send(res, 400, { error:'bad' }); }
+    const settings = validateAISettings(body);
+    if (!settings) return send(res, 422, { error:'invalid_settings' });
+    try {
+      aiSettings = await saveAISettings(AI_SETTINGS_FILE, settings);
+      return send(res, 200, { settings:aiSettings });
+    } catch (error) {
+      console.error('AI settings could not be saved:', error.message);
+      return send(res, 500, { error:'settings_unavailable' });
+    }
+  }
   if (url.pathname === '/api/transcribe') {
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'POST' });
     const origin = req.headers.origin;
@@ -258,7 +281,8 @@ async function api(req, res, url) {
     if (typeof body.transcript !== 'string' || body.transcript.length < 40 || body.transcript.length > 100000)
       return send(res, 422, { error:'transcription_required' });
     if (!process.env.NVIDIA_API_KEY) return send(res, 503, { error:'not_configured' });
-    const cacheKey = version.id + ':' + createHash('sha256').update(body.transcript).digest('hex');
+    const cacheKey = version.id + ':' + aiSettings.textModel + ':'
+      + createHash('sha256').update(body.transcript).digest('hex');
     const cached = quizCache.get(cacheKey);
     if (cached && cached.until > Date.now()) return send(res, 200, { quiz:cached.quiz });
     try {
@@ -268,7 +292,9 @@ async function api(req, res, url) {
         const recent = (quizRates.get(who) || []).filter(t => t > now - 60 * 60 * 1000);
         if (recent.length >= 10) return send(res, 429, { error:'rate_limit' });
         recent.push(now); quizRates.set(who, recent);
-        pending = generateQuiz({ story, version, transcript:body.transcript, apiKey:process.env.NVIDIA_API_KEY });
+      pending = generateQuiz({
+        story, version, transcript:body.transcript, apiKey:process.env.NVIDIA_API_KEY, model:aiSettings.textModel,
+      });
         quizPending.set(cacheKey, pending);
         pending.finally(() => quizPending.delete(cacheKey)).catch(() => {});
       }
@@ -314,6 +340,7 @@ async function api(req, res, url) {
     const recent = (comicRates.get(who) || []).filter(t => t > now - 60 * 60 * 1000);
     if (recent.length >= 5) return send(res, 429, { error:'rate_limit' });
     recent.push(now); comicRates.set(who, recent);
+    const jobSettings = { ...aiSettings };
     const pending = (async () => {
       let comic = comics[body.storyId] || {
         storyId:body.storyId, storyTitle:story.title, sourceVersionId:version.id, status:'generating', pages:[],
@@ -324,13 +351,25 @@ async function api(req, res, url) {
       comics[body.storyId] = comic;
       await persistComics();
       if (!comic.pages.length) {
-        const result = await generateComic({ story, transcript:body.transcript, apiKey:process.env.NVIDIA_API_KEY });
+        const result = await generateComic({
+          story, transcript:body.transcript, apiKey:process.env.NVIDIA_API_KEY,
+          model:jobSettings.textModel, retries:jobSettings.comicRetries,
+          onProgress:async progress => {
+            comic.phase = progress.phase;
+            comic.attempt = progress.attempt;
+            comic.totalAttempts = progress.totalAttempts;
+            comic.updatedAt = Date.now();
+            await persistComics();
+          },
+        });
         if (!result.comic) {
           comic.status = 'failed'; comic.error = result.error; comic.updatedAt = Date.now();
           await persistComics();
           throw new Error(result.error);
         }
         comic.pages = result.comic.pages.map(page => ({ panels:page.panels.map(panel => ({ ...panel })) }));
+        comic.panelCount = comic.pages.reduce((sum, page) => sum + page.panels.length, 0);
+        comic.phase = 'illustrating';
         await persistComics();
       }
       for (let pageIndex = 0; pageIndex < comic.pages.length; pageIndex++) {
@@ -339,7 +378,8 @@ async function api(req, res, url) {
           const panel = page.panels[panelIndex];
           if (!panel.artwork) {
             const result = await generateComicImage({
-              story, panel, accountId:process.env.CLOUDFLARE_ACCOUNT_ID, apiToken:process.env.CLOUDFLARE_API_TOKEN,
+              story, panel, accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
+              apiToken:process.env.CLOUDFLARE_API_TOKEN, model:jobSettings.imageModel,
             });
             if (result.artwork) {
               panel.artwork = result.artwork;
@@ -353,7 +393,7 @@ async function api(req, res, url) {
           }
         }
       }
-      comic.status = 'complete'; comic.updatedAt = Date.now();
+      comic.status = 'complete'; comic.phase = 'complete'; comic.updatedAt = Date.now();
       await persistComics();
       return comic;
     })().catch(async e => {
