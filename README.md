@@ -6,7 +6,7 @@
 
 Povesteca e o bibliotecă de povești audio de calitate în limba română: teatru radiofonic și alte povești jucate de actori, cu regie, muzică sau efecte sonore. Le adună de pe Internet Archive, YouTube și alte surse publice și le poți asculta direct în pagină.
 
-Nu are conturi, reclame sau AI și nu găzduiește fișiere audio.
+Nu are conturi sau reclame și nu găzduiește fișiere audio. Întrebările și benzile desenate sunt generate doar la cerere. Pentru sursele audio directe și Internet Archive, serverul trimite temporar audio-ul la Cloudflare Workers AI Whisper, apoi transcrierea la NVIDIA. Pentru clipurile YouTube fără altă sursă, serverul citește subtitrările publice în română prin mecanismul InnerTube folosit și de YouTube MCP; această metodă neoficială se poate schimba. Audio-ul și transcrierea sunt ținute temporar în memorie, nu salvate pe disc; răspunsurile copiilor rămân în browser.
 
 ## Ce fel de povești găsești
 
@@ -95,7 +95,7 @@ Când o înregistrare are mai multe linkuri, alegi din player pe care îl ascul�
 - Favoritele, istoricul, poziția din fiecare poveste, viteza de redare, tema, limba și vârsta maximă stau doar în browserul tău. Nu sunt trimise nicăieri și dispar dacă ștergi datele site-ului.
 - Pentru voturi se păstrează doar suma și numărul lor pentru fiecare înregistrare. Ca să limiteze voturile repetate, serverul ține un hash al IP-ului, care se șterge singur după cel mult 24 de ore.
 - Nu există conturi sau cookie-uri proprii.
-- Fonturile vin chiar de pe site-ul Povesteca, nu de la Google. Copertele mari (Discogs, Libsyn, CloudFront, eteatru, SRR, Radio Moldova, Radio Târgu Mureș, MiniPovești, Poveștile Cristinei) sunt redimensionate de `wsrv.nl` înainte să ajungă în pagină; cererea către acel serviciu conține adresa imaginii și IP-ul tău, ca orice cerere web, iar Povesteca nu le stochează. Copertele de pe YouTube și Internet Archive și fotografiile oamenilor se încarcă direct de la sursă; Wikimedia își servește propriile miniaturi. Sunetul și playerul video se încarcă de la Internet Archive, YouTube și sursele audio directe din catalog.
+- Fonturile vin chiar de pe site-ul Povesteca, nu de la Google. Copertele mari (Discogs, Libsyn, CloudFront, eteatru, SRR, Radio Moldova, Radio Târgu Mureș, MiniPovești, Poveștile Cristinei) sunt redimensionate de `wsrv.nl` înainte să ajungă în pagină; cererea către acel serviciu conține adresa imaginii și IP-ul tău, ca orice cerere web, iar Povesteca nu le stochează. Copertele de pe YouTube și Internet Archive și fotografiile oamenilor se încarcă direct de la sursă; Wikimedia își servește propriile miniaturi. Sunetul și playerul video se încarcă de la Internet Archive, YouTube și sursele audio directe din catalog. Când ceri transcrierea, audio-ul surselor directe și Internet Archive este trimis la Cloudflare, iar subtitrările publice YouTube sunt citite prin InnerTube; textul rezultat este trimis la NVIDIA. Povesteca nu salvează audio-ul sau transcrierea pe disc.
 
 ## Voturi
 

@@ -8,6 +8,7 @@ import { label, ENUMS, fmtDur, fmtTime } from './i18n.js';
 import { useStore, useT, set, state, navigate, toggleIn, voteBlock, vote } from './store.js';
 import { play, toggle, savedOffset, surprise } from './player.jsx';
 import { Icon, Cover, PlayButton, FavButton, Rating, Traits, VersionCard, StoryCard, Pick } from './ui.jsx';
+import { Comic, SavedComics } from './comic.jsx';
 
 const title = (txt) => { document.title = txt ? `${txt} · Povesteca` : 'Povesteca · povești audio pentru copii'; };
 
@@ -477,6 +478,7 @@ export function StoryPage({ id }) {
   const story = storyById.get(id);
   const [sort, setSort] = useState('recomandate');
   const [all, setAll] = useState(false); // "Arată oricum": the recordings hidden by the age too
+  const [comicOpen, setComicOpen] = useState(false);
   useEffect(() => { story && title(story.title); setAll(false); }, [id]);
   if (!story) return <NotFound />;
   const every = allVersionsByStory.get(id) || [];
@@ -500,6 +502,7 @@ export function StoryPage({ id }) {
           <div class="actions">
             {best && <PlayButton v={best} cls="btn primary big" label={t.play} />}
             <FavButton list="favStories" id={story.id} title={story.title} withText />
+            <button type="button" class="btn ghost" onClick={() => setComicOpen(true)}>Benzi desenate</button>
           </div>
           <dl class="tags">
             {story.origin && <><dt>{t.facts.origin}</dt><dd><a class="tag" href={`/explorare?origin=${encodeURIComponent(story.origin)}`}>{label('origin', story.origin, lang)}</a></dd></>}
@@ -521,6 +524,7 @@ export function StoryPage({ id }) {
         </div>
         <div class="compare">{vs.map((v) => <VersionRow key={v.id} v={v} best={vs.length > 1 && v.id === best.id} dupOf={dups.get(v.id)} />)}</div>
       </section>
+      {comicOpen && <Comic key={story.id} story={story} version={best} lang={lang} onClose={() => setComicOpen(false)} />}
     </main>
   );
 }
@@ -582,6 +586,7 @@ export function VersionPage({ id }) {
   const [t, lang] = useT();
   const v = versionById.get(id);
   const [all, setAll] = useState(false);
+  const [comicOpen, setComicOpen] = useState(false);
   useEffect(() => { v && title(storyById.get(v.storyId).title); setAll(false); }, [id]);
   if (!v) return <NotFound />;
   if (!all && !fits(v)) return <TooOld age={v.age} onShow={() => setAll(true)} />;
@@ -614,11 +619,13 @@ export function VersionPage({ id }) {
               ? <><PlayButton v={v} cls="btn primary big" label={t.resume(fmtTime(pos))} /><PlayButton v={v} cls="btn ghost" label={t.fromStart} from="start" /></>
               : <PlayButton v={v} cls="btn primary big" label={t.play} />}
             <FavButton list="favVersions" id={v.id} title={v.title} withText />
+            <button type="button" class="btn ghost" onClick={() => setComicOpen(true)}>Benzi desenate</button>
           </div>
           <Rate id={v.id} />
         </div>
       </section>
 
+      {comicOpen && <Comic key={story.id} story={story} version={v} lang={lang} onClose={() => setComicOpen(false)} />}
       <div class="detail-cols">
         <section aria-labelledby="ab">
           <h2 id="ab">{t.about}</h2>
@@ -1039,6 +1046,7 @@ export function Mine() {
       {none && <p class="empty">{t.mineEmpty}</p>}
       {hiddenMine > 0 && <p class="muted">{t.hiddenMine(hiddenMine)}</p>}
       {block('saved', t.savedH, saved)}
+      <SavedComics />
       {rows('people', t.peopleH, 'favPeople', (n) => {
         const photo = personInfo(n)?.photo;
         return { key: n, title: n, href: personUrl(n), sub: t.nRec(withPerson(n).length),

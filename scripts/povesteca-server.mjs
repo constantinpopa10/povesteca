@@ -5,14 +5,20 @@ import { createHash, randomBytes } from 'node:crypto';
 import { pipeline } from 'node:stream';
 import { createGzip } from 'node:zlib';
 import { execFile } from 'node:child_process';
+import { generateQuiz } from './story-quiz.mjs';
+import { generateComic, generateComicImage } from './story-comic.mjs';
+import { transcribeRecording } from './story-transcription.mjs';
+import { getYouTubeTranscript } from './youtube-captions.mjs';
 
 const HOME = process.env.HOME || '/data/data/com.termux/files/home';
 const ROOT = process.env.POVESTECA_ROOT || path.join(HOME, 'povesteca', 'dist');
 const CATALOG = process.env.POVESTECA_CATALOG || path.join(HOME, 'povesteca', 'catalog', 'versions.json');
+const STORIES = process.env.POVESTECA_STORIES || path.join(path.dirname(CATALOG), 'stories.json');
 const DATA_DIR = process.env.POVESTECA_DATA_DIR || path.join(HOME, '.local', 'share', 'povesteca');
 const DATA_FILE = path.join(DATA_DIR, 'ratings.json');
 const CAST_FILE = path.join(DATA_DIR, 'cast-sessions.json');
 const SHARED_FILE = path.join(DATA_DIR, 'shared-library.json');
+const COMICS_FILE = path.join(DATA_DIR, 'comics.json');
 const HOST = '0.0.0.0';
 const PREFIX = process.env.PREFIX || '/data/data/com.termux/files/usr';
 const CATT_BIN = path.join(PREFIX, 'bin', 'catt');
@@ -20,6 +26,10 @@ const PORT = Number(process.env.POVESTECA_PORT || 8080);
 const MIME = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8', '.xml':'application/xml; charset=utf-8', '.txt':'text/plain; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.webp':'image/webp', '.ico':'image/x-icon', '.woff2':'font/woff2', '.mp3':'audio/mpeg' };
 let state = { salt: randomBytes(32).toString('hex'), ratings: {}, votes: {}, lastVote: {} };
 let castVersions = new Map();
+let quizStories = new Map();
+const quizCache = new Map(), quizPending = new Map(), quizRates = new Map();
+const transcriptionPending = new Map(), transcriptionRates = new Map();
+const comicPending = new Map(), comicRates = new Map();
 let castSessions = {};
 let castDeviceCache = new Map();
 let castDeviceCacheAt = 0;
@@ -28,6 +38,7 @@ let writeQueue = Promise.resolve();
 let castWriteQueue = Promise.resolve();
 const sharedKeys = ['favStories', 'favVersions', 'favPeople', 'favSources', 'favCols'];
 let shared = { favorites: {}, history: [], positions: {} };
+let comics = {};
 let sharedWriteQueue = Promise.resolve();
 
 async function loadState() {
@@ -40,10 +51,21 @@ async function loadState() {
   }
   const versions = JSON.parse(await fs.readFile(CATALOG, 'utf8'));
   castVersions = new Map(versions.map(v => [v.id, v]));
+  try { quizStories = new Map(JSON.parse(await fs.readFile(STORIES, 'utf8')).map(s => [s.id, s])); }
+  catch (e) { console.error('Quiz catalogue unavailable:', e.message); }
   try { castSessions = JSON.parse(await fs.readFile(CAST_FILE, 'utf8')); }
   catch (e) { if (e.code !== 'ENOENT') console.error('Cast sessions unreadable:', e.message); }
   try { shared = JSON.parse(await fs.readFile(SHARED_FILE, 'utf8')); }
   catch (e) { if (e.code !== 'ENOENT') throw e; }
+  try { comics = JSON.parse(await fs.readFile(COMICS_FILE, 'utf8')); }
+  catch (e) { if (e.code !== 'ENOENT') console.error('Comics data unreadable:', e.message); }
+  for (const comic of Object.values(comics)) {
+    if (comic.status === 'generating') {
+      comic.status = 'failed';
+      comic.error = 'interrupted';
+      comic.updatedAt = Date.now();
+    }
+  }
 }
 function persist() {
   const snapshot = JSON.stringify(state);
@@ -72,6 +94,16 @@ function persistShared() {
   });
   return sharedWriteQueue;
 }
+let comicWriteQueue = Promise.resolve();
+function persistComics() {
+  const snapshot = JSON.stringify(comics);
+  comicWriteQueue = comicWriteQueue.catch(() => {}).then(async () => {
+    const tmp = COMICS_FILE + '.tmp';
+    await fs.writeFile(tmp, snapshot, { mode:0o600 });
+    await fs.rename(tmp, COMICS_FILE);
+  });
+  return comicWriteQueue;
+}
 function pruneExpiredVotes() {
   const now = Date.now();
   let changed = false;
@@ -91,7 +123,7 @@ async function requestBody(req) {
   let text = '';
   for await (const chunk of req) {
     text += chunk;
-    if (text.length > 10000) throw new Error('large');
+    if (text.length > 200000) throw new Error('large');
   }
   return JSON.parse(text || '{}');
 }
@@ -149,8 +181,9 @@ function matchCastContent(contentId) {
   return null;
 }
 function castSession(device, info) {
-  const playerState = String(info.player_state || '').toUpperCase();
-  if (!['PLAYING', 'PAUSED', 'BUFFERING'].includes(playerState)) return null;
+  let playerState = String(info.player_state || '').toUpperCase();
+  if (playerState === 'IDLE' && String(info.idle_reason || '').toUpperCase() === 'FINISHED') playerState = 'FINISHED';
+  if (!['PLAYING', 'PAUSED', 'BUFFERING', 'FINISHED'].includes(playerState)) return null;
   const saved = castSessions[device.ip];
   const version = saved?.contentId === info.content_id && castVersions.get(saved.versionId);
   const match = version?.links?.[saved.linkIndex] ? { version, linkIndex: saved.linkIndex } : matchCastContent(info.content_id);
@@ -171,7 +204,171 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.51.1' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.55.0' });
+  if (url.pathname === '/api/transcribe') {
+    if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'POST' });
+    const origin = req.headers.origin;
+    if ((origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`)
+        || !/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || ''))
+      return send(res, 403, { error:'origin' });
+    let body;
+    try { body = await requestBody(req); } catch { return send(res, 400, { error:'bad' }); }
+    if (!body || typeof body.versionId !== 'string') return send(res, 400, { error:'bad' });
+    const version = castVersions.get(body.versionId);
+    if (!version) return send(res, 404, { error:'not_found' });
+    const usesYouTubeCaptions = version.links.some(link => link.type === 'youtube')
+      && !version.links.some(link => link.type === 'audio' || link.type === 'archive');
+    let pending = transcriptionPending.get(version.id);
+    if (!pending) {
+      const who = ipKey(req), now = Date.now();
+      const recent = (transcriptionRates.get(who) || []).filter(t => t > now - 60 * 60 * 1000);
+      if (recent.length >= 5) return send(res, 429, { error:'rate_limit' });
+      recent.push(now); transcriptionRates.set(who, recent);
+      pending = !usesYouTubeCaptions
+        ? transcribeRecording({
+          version, accountId:process.env.CLOUDFLARE_ACCOUNT_ID, apiToken:process.env.CLOUDFLARE_API_TOKEN,
+        })
+        : getYouTubeTranscript({ version });
+      transcriptionPending.set(version.id, pending);
+      pending.finally(() => transcriptionPending.delete(version.id)).catch(() => {});
+    }
+    try {
+      const result = await pending;
+      if (!result.transcript) return send(res, result.error === 'transcription_source_unavailable' ? 422
+        : result.error === 'transcription_not_configured' ? 503
+          : result.error === 'transcription_rate_limit' ? 429 : 502, result);
+      return send(res, 200, { ...result, source:usesYouTubeCaptions ? 'youtube-captions' : 'cloudflare-whisper' });
+    } catch (error) {
+      console.error('Transcription request failed:', error.name);
+      return send(res, 502, { error:'transcription_provider_unavailable' });
+    }
+  }
+  if (url.pathname === '/api/quiz') {
+    if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'POST' });
+    const origin = req.headers.origin;
+    if ((origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`)
+        || !/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || ''))
+      return send(res, 403, { error:'origin' });
+    let body;
+    try { body = await requestBody(req); } catch { return send(res, 400, { error:'bad' }); }
+    if (!body || typeof body.versionId !== 'string') return send(res, 400, { error:'bad' });
+    const version = castVersions.get(body.versionId);
+    const story = version && quizStories.get(version.storyId);
+    if (!version || !story) return send(res, 404, { error:'not_found' });
+    if (typeof body.transcript !== 'string' || body.transcript.length < 40 || body.transcript.length > 100000)
+      return send(res, 422, { error:'transcription_required' });
+    if (!process.env.NVIDIA_API_KEY) return send(res, 503, { error:'not_configured' });
+    const cacheKey = version.id + ':' + createHash('sha256').update(body.transcript).digest('hex');
+    const cached = quizCache.get(cacheKey);
+    if (cached && cached.until > Date.now()) return send(res, 200, { quiz:cached.quiz });
+    try {
+      let pending = quizPending.get(cacheKey);
+      if (!pending) {
+        const who = ipKey(req), now = Date.now();
+        const recent = (quizRates.get(who) || []).filter(t => t > now - 60 * 60 * 1000);
+        if (recent.length >= 10) return send(res, 429, { error:'rate_limit' });
+        recent.push(now); quizRates.set(who, recent);
+        pending = generateQuiz({ story, version, transcript:body.transcript, apiKey:process.env.NVIDIA_API_KEY });
+        quizPending.set(cacheKey, pending);
+        pending.finally(() => quizPending.delete(cacheKey)).catch(() => {});
+      }
+      const result = await pending;
+      if (!result.quiz) return send(res, result.error === 'insufficient_context' ? 422 : 502, result);
+      quizCache.set(cacheKey, { quiz:result.quiz, until:Date.now() + 24 * 60 * 60 * 1000 });
+      return send(res, 200, { quiz:result.quiz });
+    } catch (e) {
+      console.error('Quiz generation failed:', e.name);
+      return send(res, 502, { error:'provider_unavailable' });
+    }
+  }
+  if (url.pathname === '/api/comics') {
+    if (req.method === 'GET') {
+      const storyId = url.searchParams.get('story');
+      return send(res, 200, storyId ? { comic:comics[storyId] || null } : {
+        comics:Object.values(comics).filter(item => item.status === 'complete').map(item => ({
+          storyId:item.storyId, storyTitle:item.storyTitle, updatedAt:item.updatedAt,
+        })),
+      });
+    }
+    if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
+    const origin = req.headers.origin;
+    if ((origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`)
+        || !/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || ''))
+      return send(res, 403, { error:'origin' });
+    let body;
+    try { body = await requestBody(req); } catch { return send(res, 400, { error:'bad' }); }
+    if (typeof body.storyId !== 'string') return send(res, 400, { error:'bad' });
+    const story = quizStories.get(body.storyId);
+    if (!story) return send(res, 404, { error:'not_found' });
+    const version = typeof body.versionId === 'string' ? castVersions.get(body.versionId) : null;
+    if (!version || version.storyId !== story.id) return send(res, 404, { error:'not_found' });
+    const existing = comics[body.storyId];
+    if (existing?.status === 'complete') return send(res, 200, { comic:existing });
+    if (!existing?.pages?.length && (typeof body.transcript !== 'string'
+        || body.transcript.length < 40 || body.transcript.length > 100000))
+      return send(res, 422, { error:'transcription_required' });
+    if (comicPending.has(body.storyId)) {
+      return send(res, 202, { comic:existing });
+    }
+    const who = ipKey(req), now = Date.now();
+    const recent = (comicRates.get(who) || []).filter(t => t > now - 60 * 60 * 1000);
+    if (recent.length >= 5) return send(res, 429, { error:'rate_limit' });
+    recent.push(now); comicRates.set(who, recent);
+    const pending = (async () => {
+      let comic = comics[body.storyId] || {
+        storyId:body.storyId, storyTitle:story.title, sourceVersionId:version.id, status:'generating', pages:[],
+        createdAt:Date.now(), updatedAt:Date.now(),
+      };
+      comic.sourceVersionId ||= version.id;
+      comic.status = 'generating'; comic.error = null;
+      comics[body.storyId] = comic;
+      await persistComics();
+      if (!comic.pages.length) {
+        const result = await generateComic({ story, transcript:body.transcript, apiKey:process.env.NVIDIA_API_KEY });
+        if (!result.comic) {
+          comic.status = 'failed'; comic.error = result.error; comic.updatedAt = Date.now();
+          await persistComics();
+          throw new Error(result.error);
+        }
+        comic.pages = result.comic.pages.map(page => ({ panels:page.panels.map(panel => ({ ...panel })) }));
+        await persistComics();
+      }
+      for (let pageIndex = 0; pageIndex < comic.pages.length; pageIndex++) {
+        const page = comic.pages[pageIndex];
+        for (let panelIndex = 0; panelIndex < page.panels.length; panelIndex++) {
+          const panel = page.panels[panelIndex];
+          if (!panel.artwork) {
+            const result = await generateComicImage({
+              story, panel, accountId:process.env.CLOUDFLARE_ACCOUNT_ID, apiToken:process.env.CLOUDFLARE_API_TOKEN,
+            });
+            if (result.artwork) {
+              panel.artwork = result.artwork;
+              comic.updatedAt = Date.now();
+              await persistComics();
+              continue;
+            }
+            comic.status = 'failed'; comic.error = result.error; comic.updatedAt = Date.now();
+            await persistComics();
+            throw new Error(result.error);
+          }
+        }
+      }
+      comic.status = 'complete'; comic.updatedAt = Date.now();
+      await persistComics();
+      return comic;
+    })().catch(async e => {
+      const comic = comics[body.storyId];
+      if (comic && comic.status === 'generating') {
+        comic.status = 'failed'; comic.error = 'provider_unavailable'; comic.updatedAt = Date.now();
+        try { await persistComics(); } catch {}
+      }
+      throw e;
+    });
+    comicPending.set(body.storyId, pending);
+    pending.finally(() => comicPending.delete(body.storyId)).catch(() => {});
+    pending.catch(e => console.error('Comic generation failed:', e.message));
+    return send(res, 202, { comic:comics[body.storyId] });
+  }
   if (url.pathname === '/api/shared') {
     if (req.method === 'GET') return send(res, 200, shared);
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });

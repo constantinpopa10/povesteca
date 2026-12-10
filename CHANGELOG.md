@@ -2,6 +2,32 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.55.0] - 2026-12-10
+
+### Changed
+- La cerere, întrebările și scenariul benzilor desenate se bazează pe transcrierea înregistrării, nu pe rezumatul scurt.
+- Poți porni transcrierea în timp ce asculți; subtitrările publice YouTube și audio-ul accesibil sunt folosite la cerere, fără a fi salvate pe disc.
+
+## [1.54.0] - 2026-12-10
+
+### Changed
+- Poți încerca să creezi o bandă desenată de pe pagina oricărei povești sau înregistrări, fără să aștepți finalul redării.
+
+## [1.53.1] - 2026-12-10
+
+### Added
+- Un buton separat pentru benzile desenate și poveștile pentru care le poți pregăti.
+
+## [1.53.0] - 2026-12-10
+
+### Added
+- După unele povești, poți cere o poveste în imagini generată cu AI și o poți reciti de pe dispozitivele din rețea.
+
+## [1.52.0] - 2026-12-09
+
+### Added
+- După poveste, poți cere trei întrebări și o întrebare deschisă, generate cu AI din rezumat pe serverul local configurat. Răspunsurile rămân pe dispozitiv.
+
 ## [1.51.1] - 2026-12-09
 
 ### Fixed

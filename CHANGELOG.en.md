@@ -2,6 +2,32 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.55.0] - 2026-12-10
+
+### Changed
+- On request, quiz questions and comic scripts use a recording transcript instead of the short summary.
+- Start transcription while listening; public YouTube captions and accessible audio are used on request and not saved to disk.
+
+## [1.54.0] - 2026-12-10
+
+### Changed
+- Try creating a picture story from any story or recording page, without waiting for playback to end.
+
+## [1.53.1] - 2026-12-10
+
+### Added
+- A dedicated button for picture stories and the stories that support them.
+
+## [1.53.0] - 2026-12-10
+
+### Added
+- After selected stories, request an AI-generated picture story and read it again on devices on the network.
+
+## [1.52.0] - 2026-12-09
+
+### Added
+- After a story, optionally request three quiz questions and an open question generated from the summary by AI on a configured local server. Answers stay on your device.
+
 ## [1.51.1] - 2026-12-09
 
 ### Fixed

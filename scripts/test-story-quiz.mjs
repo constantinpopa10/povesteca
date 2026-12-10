@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict';
+import { generateQuiz, validateQuiz } from './story-quiz.mjs';
+
+const quiz = {
+  questions: [
+    { question:'Cine pleacă?', options:['Capra', 'Lupul', 'Iedul'], answer:0 },
+    { question:'Cine se preface?', options:['Iedul', 'Lupul', 'Capra'], answer:1 },
+    { question:'Cine scapă?', options:['Lupul', 'Capra', 'Iedul mic'], answer:2 },
+  ],
+  openQuestion:'Tu ce ai face?',
+};
+assert.deepEqual(validateQuiz(quiz), quiz);
+assert.equal(validateQuiz({ ...quiz, questions:quiz.questions.slice(0, 2) }), null);
+assert.equal(validateQuiz({ ...quiz, questions:quiz.questions.map(q => ({ ...q, answer:3 })) }), null);
+const story = { title:'Capra', author:'Ion', summary:{ ro:'Rezumatul vechi nu este folosit.' } };
+const transcript = 'Capra pleacă și îi avertizează pe iezi. Lupul se preface că este capra, iar iedul mic scapă.';
+const version = { id:'test', title:'Capra', age:5 };
+let calls = 0;
+const request = async (url, opts) => {
+  calls++;
+  assert.equal(url, 'https://integrate.api.nvidia.com/v1/chat/completions');
+  const body = JSON.parse(opts.body);
+  assert.equal(body.model, 'nvidia/nemotron-3.5-bolt-e4b');
+  assert.equal(body.response_format.type, 'json_object');
+  assert.ok(JSON.stringify(body.messages).includes(transcript));
+  assert.ok(!JSON.stringify(body.messages).includes('Rezumatul vechi'));
+  assert.ok(body.messages.length >= 2);
+  assert.ok(!JSON.stringify(body).includes('secret-test-key'));
+  return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(quiz) } }] }) };
+};
+assert.deepEqual(await generateQuiz({ story, version, transcript, apiKey:'secret-test-key', request }), { quiz });
+assert.equal(calls, 1);
+assert.deepEqual(await generateQuiz({ story, version, transcript, apiKey:'', request }), { error:'not_configured' });
+assert.deepEqual(await generateQuiz({ story, version, transcript:'Scurt', apiKey:'x', request }), { error:'insufficient_context' });
+assert.equal(calls, 1);
+let retryCalls = 0;
+const retry = async () => ({
+  ok:true,
+  json:async () => ({ choices:[{ message:{ content:retryCalls++ === 0 ? '{"questions":[]}' : JSON.stringify(quiz) } }] }),
+});
+assert.deepEqual(await generateQuiz({ story, version, transcript, apiKey:'x', request:retry }), { quiz });
+assert.equal(retryCalls, 2);
+let invalidCalls = 0;
+assert.deepEqual(await generateQuiz({
+  story, version, transcript, apiKey:'x',
+  request:async () => ({ ok:true, json:async () => ({ choices:[{ message:{ content:invalidCalls++ === 0 ? 'not json' : '{"questions":[]}' } }] }) }),
+}), { error:'invalid_response' });
+assert.equal(invalidCalls, 2);
+console.log('story quiz: validation, provider payload and failure cases passed');

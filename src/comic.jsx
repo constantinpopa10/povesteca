@@ -1,0 +1,217 @@
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { storyById, storyFits } from './data.js';
+import { clearTranscript, getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
+
+const COPY = {
+    title:'Povestea în imagini', open:'Citește povestea în imagini', close:'Închide',
+    intro:'La cerere, audio-ul este trimis la Cloudflare pentru transcriere, apoi textul la NVIDIA pentru scenariul comic-ului. Datele nu sunt salvate pe disc.',
+    start:'Pregătește comic', working:'Pregătim pagina', retry:'Reia panourile lipsă',
+    unavailable:'Transcrierea nu oferă destule momente pentru un comic fidel.',
+    error:'Nu am putut pregăti povestea în imagini. Încearcă mai târziu.',
+    filtered:'Modelul nu a putut crea o imagine pentru acest panou.',
+    imageError:'Ilustrația nu s-a generat. Apasă „Reia panourile lipsă” ca să încerci din nou.',
+    searchUnavailable:'Nu am putut căuta imagini acum. Încearcă din nou mai târziu.',
+    prev:'Pagina anterioară', next:'Pagina următoare', page:(n) => `Pagina ${n} din 4`,
+    unavailableKey:'Generarea de text nu este configurată pe server.',
+    transcribing:'Transcriem înregistrarea…',
+    sourceUnavailable:'Nu am putut accesa audio-ul acestei înregistrări pentru transcriere. Înregistrările disponibile doar pe YouTube nu se transcriu automat.',
+    audioTooLarge:'Fișierul audio este prea mare pentru transcrierea automată.',
+    transcriptionNotConfigured:'Transcrierea nu este configurată pe server.',
+    transcriptionUnavailable:'Nu am putut transcrie înregistrarea. Încearcă mai târziu.',
+    rateLimit:'Ai cerut prea multe transcrieri. Încearcă mai târziu.',
+};
+
+export function Comic({ story, version, onClose }) {
+  const ref = useRef();
+  const [comic, setComic] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [working, setWorking] = useState(false);
+  const [error, setError] = useState('');
+  const [page, setPage] = useState(0);
+  const youtubeCaptions = usesYouTubeCaptions(version);
+  const t = {
+    ...COPY,
+    intro:youtubeCaptions
+      ? 'Folosim subtitrările românești ale clipului YouTube și trimitem textul la NVIDIA pentru scenariul comic-ului. Nu salvăm subtitrările pe disc.'
+      : COPY.intro,
+    sourceUnavailable:youtubeCaptions
+      ? 'Nu am găsit subtitrări românești disponibile pentru acest clip YouTube.'
+      : COPY.sourceUnavailable,
+  };
+
+  useEffect(() => {
+    const dialog = ref.current;
+    dialog?.showModal();
+    let active = true, timer;
+    const load = async () => {
+      try {
+        const r = await fetch(`/api/comics?story=${encodeURIComponent(story.id)}`);
+        const body = await r.json().catch(() => ({}));
+        if (!active) return;
+        if (!r.ok) throw new Error('request');
+        setComic(body.comic || null);
+        setLoading(false);
+        setError(messageFor(body.comic?.error));
+        if (body.comic?.status === 'generating') timer = setTimeout(load, 1200);
+      } catch { if (active) { setLoading(false); setError(t.error); } }
+    };
+    load();
+    return () => { active = false; clearTimeout(timer); dialog?.close(); };
+  }, [story.id]);
+
+  async function start() {
+    setError('');
+    setWorking(true);
+    let transcript = getTranscript(version?.id)?.text || '';
+    if (!comic?.pages?.length) {
+      if (!version) { setError(t.sourceUnavailable); setWorking(false); return; }
+      if (!transcript) {
+        const result = await transcribeVersion(version.id);
+        transcript = result.transcript;
+        if (!transcript) {
+          setError(transcriptionMessage(result.error));
+          setWorking(false);
+          return;
+        }
+      }
+    }
+    try {
+      const r = await fetch('/api/comics', {
+        method:'POST', headers:{ 'content-type':'application/json' },
+        body:JSON.stringify({ storyId:story.id, versionId:version?.id, transcript }),
+      });
+      const body = await r.json().catch(() => ({}));
+      if (!r.ok && r.status !== 202) {
+        setError(body.error === 'insufficient_context' ? t.unavailable
+          : body.error === 'not_configured' ? t.unavailableKey
+            : body.error === 'transcription_required' ? t.sourceUnavailable : t.error);
+        return;
+      }
+      if (transcript) clearTranscript(version.id);
+      setComic(body.comic || { status:'generating', pages:[] });
+    } catch { setError(t.error); }
+    finally { setWorking(false); }
+  }
+
+  function transcriptionMessage(code) {
+    if (code === 'transcription_source_unavailable') return t.sourceUnavailable;
+    if (code === 'transcription_audio_too_large') return t.audioTooLarge;
+    if (code === 'transcription_not_configured') return t.transcriptionNotConfigured;
+    if (code === 'transcription_rate_limit' || code === 'rate_limit') return t.rateLimit;
+    return t.transcriptionUnavailable;
+  }
+
+  useEffect(() => {
+    if (comic?.status !== 'generating') return;
+    let active = true, timer;
+    const poll = async () => {
+      try {
+        const r = await fetch(`/api/comics?story=${encodeURIComponent(story.id)}`);
+        const body = await r.json();
+        if (!active) return;
+        setComic(body.comic || null);
+        if (body.comic?.status === 'generating') timer = setTimeout(poll, 1200);
+        else if (body.comic?.status === 'failed') {
+          setError(messageFor(body.comic.error));
+        }
+      } catch { if (active) timer = setTimeout(poll, 2000); }
+    };
+    timer = setTimeout(poll, 800);
+    return () => { active = false; clearTimeout(timer); };
+  }, [comic?.status, story.id]);
+
+  const pageData = comic?.pages?.[page];
+  const done = comic?.pages?.flatMap(p => p.panels || []).filter(p => p.artwork).length || 0;
+  function messageFor(code) {
+    if (code === 'insufficient_context') return t.unavailable;
+    if (code === 'not_configured') return t.unavailableKey;
+    if (code === 'image_not_configured') return 'Generarea imaginilor nu este configurată pe server.';
+    if (code === 'image_rate_limit') return 'S-a atins limita de imagini. Încearcă mai târziu.';
+    if (code === 'image_search_unavailable') return t.searchUnavailable;
+    if (code === 'image_review_required') return 'Am găsit o imagine, dar trebuie verificată înainte să poată fi arătată copiilor.';
+    if (code === 'image_not_found') return 'Nu am găsit o imagine reutilizabilă pentru un panou. Poți încerca din nou mai târziu.';
+    if (code === 'image_filtered') return t.filtered;
+    if (['image_timeout', 'image_provider_unavailable', 'invalid_image'].includes(code)) return t.imageError;
+    return code ? t.error : '';
+  }
+  return (
+    <dialog ref={ref} class="comic-dialog" aria-labelledby="comic-title"
+      onCancel={e => { e.preventDefault(); onClose(); }}>
+      <header class="comic-head">
+        <div><h2 id="comic-title">{t.title}</h2><p>{story.title}</p></div>
+        <button type="button" class="btn ghost" onClick={onClose}>{t.close}</button>
+      </header>
+      <p class="comic-note">{t.intro}</p>
+      {working && !comic?.pages?.length && <p class="comic-progress" role="status">{t.transcribing}</p>}
+      {comic?.status === 'generating' && <p class="comic-progress" role="status">
+        {t.working} {Math.min(4, Math.floor(done / 3) + 1)} · {done}/12
+      </p>}
+      {error && <p role="alert">{error}</p>}
+      {loading && <p role="status">Se încarcă…</p>}
+      {!loading && comic?.status !== 'complete' && comic?.status !== 'generating' &&
+        <button type="button" class="btn primary comic-start" disabled={working} onClick={start}>
+          {comic?.pages?.length ? t.retry : t.start}
+        </button>}
+      {pageData && <section class="comic-page" aria-label={t.page(page + 1)}>
+        <div class="comic-panels">
+          {pageData.panels.map((panel, i) => <article class="comic-panel" key={`${page}-${i}`}>
+            {panel.artwork && <img src={panel.artwork} alt={panel.alt} loading="lazy" />}
+            <div class="comic-copy">
+              {panel.caption && <p>{panel.caption}</p>}
+              {panel.dialogue.map((line, j) => <p class="comic-dialogue" key={j}>{line}</p>)}
+            </div>
+          </article>)}
+        </div>
+        <nav class="comic-nav" aria-label={t.title}>
+          <button type="button" class="btn ghost" disabled={page === 0}
+            aria-label={t.prev} onClick={() => setPage(page - 1)}>←</button>
+          <span aria-live="polite">{t.page(page + 1)}</span>
+          <button type="button" class="btn ghost" disabled={page === 3}
+            aria-label={t.next} onClick={() => setPage(page + 1)}>→</button>
+        </nav>
+      </section>}
+    </dialog>
+  );
+}
+
+export function SavedComics({ showEmpty = false }) {
+  const [items, setItems] = useState([]);
+  const [status, setStatus] = useState('loading');
+  const [selected, setSelected] = useState(null);
+  useEffect(() => {
+    let active = true;
+    fetch('/api/comics').then(r => {
+      if (!r.ok || !/json/i.test(r.headers.get('content-type') || '')) throw new Error('unavailable');
+      return r.json();
+    }).then(body => {
+      if (!Array.isArray(body?.comics)) throw new Error('unavailable');
+      if (active) { setItems(body.comics); setStatus('ready'); }
+    }).catch(() => { if (active) setStatus('error'); });
+    return () => { active = false; };
+  }, []);
+  const available = items.map(item => storyById.get(item.storyId)).filter(story => story && storyFits(story));
+  if (!available.length) return showEmpty ? <p role="status">{status === 'loading' ? 'Se încarcă…'
+    : status === 'error' ? 'Nu am putut încărca benzile desenate. Verifică legătura cu serverul Povesteca.'
+      : 'Nu ai încă benzi desenate salvate.'}</p> : null;
+  return <>
+    <section class="shelf-section" aria-labelledby="saved-comics-heading">
+      <div class="shelf-head"><h2 id="saved-comics-heading">Povești în imagini salvate {available.length}</h2></div>
+      <ul class="comic-saved-list">{available.map(story => <li key={story.id}>
+        <button type="button" class="btn ghost" onClick={() => setSelected(story)}>{story.title}</button>
+      </li>)}</ul>
+    </section>
+    {selected && <Comic story={selected} onClose={() => setSelected(null)} />}
+  </>;
+}
+
+export function ComicLibrary() {
+  useEffect(() => { document.title = 'Benzi desenate · Povesteca'; }, []);
+  return <main id="main" tabindex="-1" class="wrap page">
+    <header class="page-head">
+      <h1>Benzi desenate</h1>
+      <p class="muted">Alege orice poveste din catalog și apasă „Benzi desenate” pe pagina ei. Benzile pregătite apar aici și pe celelalte dispozitive conectate la server. Dacă rezumatul nu este suficient, nu se poate crea o bandă fidelă.</p>
+    </header>
+    <SavedComics showEmpty />
+    <p><a class="btn primary" href="/explorare">Alege o poveste</a></p>
+  </main>;
+}

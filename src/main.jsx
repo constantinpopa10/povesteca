@@ -6,6 +6,7 @@ import { Home, Explore, StoryPage, VersionPage, PersonPage, SourcesPage, SourceP
 import { Dock, Night, surprise } from './player.jsx';
 import { Icon } from './ui.jsx';
 import { Changelog } from './changelog.jsx';
+import { ComicLibrary } from './comic.jsx';
 import { REPO, loadDetails, loadError, setMaxAge, stories, versions, allStories, allVersions, allVersionsByStory } from './data.js';
 import { version } from '../package.json';
 import './styles.css';
@@ -33,7 +34,7 @@ function runFx(theme) {
 
 // pages with credits, photos, summaries or the search index; the rest render from the main catalog alone
 const needsDetails = (path, query) =>
-  /^\/(poveste|inregistrare|persoana|autor|ale-mele|colectie)(\/|$)/.test(path) ||
+  /^\/(poveste|inregistrare|persoana|autor|ale-mele|benzi-desenate|colectie)(\/|$)/.test(path) ||
   /^\/explorare(\/|$)/.test(path) || /[?&]q=./.test(query);
 
 // Settings: language, the oldest age to show, theme. Kept in the browser like the rest.
@@ -215,12 +216,14 @@ function App() {
     : seg[0] === 'sursa' && seg[1] ? <SourcePage id={seg[1]} />
     : seg[0] === 'colectie' && seg[1] ? <CollectionPage id={seg[1]} />
     : seg[0] === 'ale-mele' ? <Mine />
+    : seg[0] === 'benzi-desenate' && !seg[1] ? <ComicLibrary />
     : seg[0] === 'despre' && !seg[1] ? <AboutPage />
     : <NotFound />;
   return (
     <>
       <a class="skip-link" href="#main">{t.skip}</a>
       <Header path={path} />
+      <div class="wrap comic-entry"><a class="btn ghost" href="/benzi-desenate" aria-current={path === '/benzi-desenate' ? 'page' : null}>Benzi desenate</a></div>
       {page}
       <Footer path={path} />
       <Dock />
