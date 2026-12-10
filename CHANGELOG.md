@@ -2,6 +2,16 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.57.0] - 2026-12-10
+
+### Added
+- Poți vedea transcrierea completă folosită pentru o poveste; aceeași transcriere temporară este reutilizată de comic și întrebări.
+- Benzile desenate și întrebările generate se păstrează pe server și se reutilizează după reîncărcare.
+- Meniurile de administrare folosesc cataloagele NVIDIA și Cloudflare pentru modelele text și imagine.
+
+### Changed
+- Mesajul despre transcriere din player poate fi închis.
+
 ## [1.56.0] - 2026-12-10
 
 ### Added

@@ -761,3 +761,14 @@ body:has(.night) .dock-bar { display: none; }
 .admin-settings button { justify-self: start; min-height: 44px; }
 .admin-warning { width: min(100%, 42rem); padding: .65rem .8rem; border-left: 4px solid var(--primary); background: var(--surface-2); }
 .site-foot [aria-current="page"] { text-decoration: underline; text-underline-offset: .2em; }
+
+.transcript-dialog { width: min(94vw, 760px); max-height: min(88vh, 900px); padding: 1.1rem; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); background: var(--surface); }
+.transcript-dialog::backdrop { background: rgb(0 0 0 / .55); }
+.transcript-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.transcript-head h2 { margin: 0; }
+.transcript-head p { margin: .25rem 0 0; color: var(--muted); }
+.transcript-source { color: var(--muted); font-size: .9rem; }
+.transcript-text { max-height: 65vh; margin: .75rem 0 0; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.65; }
+.dock-transcription-status { display: inline-flex; align-items: flex-start; gap: .35rem; }
+.dock-transcription-dismiss { flex: 0 0 auto; display: inline-grid; place-items: center; width: 1.35rem; height: 1.35rem; padding: 0; border: 0; border-radius: 50%; color: inherit; background: transparent; font: inherit; font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.dock-transcription-dismiss:hover { background: color-mix(in srgb, currentColor 12%, transparent); }

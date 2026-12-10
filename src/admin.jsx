@@ -5,6 +5,7 @@ import { IMAGE_MODELS, TEXT_MODELS } from './ai-models.js';
 export function AdminPage() {
   const [t] = useT();
   const [settings, setSettings] = useState(null);
+  const [models, setModels] = useState({ text:TEXT_MODELS, image:IMAGE_MODELS });
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [failed, setFailed] = useState(false);
@@ -19,6 +20,12 @@ export function AdminPage() {
     }).catch(() => {
       if (active) { setFailed(true); setMessage('load-error'); }
     });
+    fetch('/api/admin/ai-models').then(async response => {
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok || !Array.isArray(body.models?.text) || !Array.isArray(body.models?.image))
+        throw new Error('models');
+      if (active) setModels(body.models);
+    }).catch(() => {});
     return () => { active = false; };
   }, [t.adminTitle, t.adminLoadError]);
 
@@ -44,6 +51,11 @@ export function AdminPage() {
     } finally { setBusy(false); }
   }
 
+  const textModels = settings && models.text.some(model => model.id === settings.textModel)
+    ? models.text : settings ? [{ id:settings.textModel, name:`${settings.textModel} · salvat` }, ...models.text] : models.text;
+  const imageModels = settings && models.image.some(model => model.id === settings.imageModel)
+    ? models.image : settings ? [{ id:settings.imageModel, name:`${settings.imageModel} · salvat` }, ...models.image] : models.image;
+
   return (
     <main id="main" tabIndex="-1" class="wrap page admin-page">
       <header class="page-head">
@@ -57,14 +69,14 @@ export function AdminPage() {
           <strong>{t.adminTextModel}</strong>
           <select value={settings.textModel}
             onChange={event => setSettings({ ...settings, textModel:event.currentTarget.value })}>
-            {TEXT_MODELS.map(model => <option value={model.id} key={model.id}>{model.name}</option>)}
+            {textModels.map(model => <option value={model.id} key={model.id}>{model.name}</option>)}
           </select>
         </label>
         <label>
           <strong>{t.adminImageModel}</strong>
           <select value={settings.imageModel}
             onChange={event => setSettings({ ...settings, imageModel:event.currentTarget.value })}>
-            {IMAGE_MODELS.map(model => <option value={model.id} key={model.id}>{model.name}</option>)}
+            {imageModels.map(model => <option value={model.id} key={model.id}>{model.name}</option>)}
           </select>
         </label>
         <p class="muted">{t.adminModelHint}</p>

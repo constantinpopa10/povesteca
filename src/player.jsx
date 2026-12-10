@@ -963,7 +963,11 @@ export function Dock() {
               disabled={transcribing} onClick={transcribeForActivities}>
               {transcribing ? 'Pregătim…' : usesYouTubeCaptions(v) ? 'Folosește subtitrările YouTube' : 'Transcrie audio cu Cloudflare'}
             </button>}
-            {transcriptionNotice && <small class="dock-transcription-status" role="status">{transcriptionNotice}</small>}
+            {transcriptionNotice && <small class="dock-transcription-status" role="status">
+              <span>{transcriptionNotice}</span>
+              <button type="button" class="dock-transcription-dismiss" aria-label={t.dismissTranscriptNotice}
+                title={t.dismissTranscriptNotice} onClick={() => setTranscriptionNotice('')}>×</button>
+            </small>}
             {p.status === 'ended' && <button type="button" class="dock-switch cast-button" onClick={() => setQuizOpen(true)}>Întrebări despre poveste</button>}
             {comicEligible && <button type="button" class="btn ghost small cast-button comic-launch" onClick={() => setComicOpen(true)}>Citește povestea în imagini</button>}
             {v.links.length > 1 && p.status !== 'error' && !p.castDevice && (

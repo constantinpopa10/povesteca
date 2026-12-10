@@ -2,6 +2,16 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.57.0] - 2026-12-10
+
+### Added
+- View the full transcript used for a story; the same temporary transcript is reused by comics and quizzes.
+- Generated comics and quiz questions are stored on the server and reused after reload.
+- Admin model menus use the NVIDIA and Cloudflare text and image catalogs.
+
+### Changed
+- The transcription notice in the player can be dismissed.
+
 ## [1.56.0] - 2026-12-10
 
 ### Added

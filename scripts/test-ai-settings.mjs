@@ -23,8 +23,8 @@ try {
     'comicRetries', 'imageModel', 'textModel',
   ]);
   assert.equal(validateAISettings({ ...updated, comicRetries:6 }), null);
-  assert.equal(validateAISettings({ ...updated, imageModel:'@cf/not-in-catalog/model' }), null);
-  assert.equal(validateAISettings({ ...updated, textModel:'nvidia/not-in-catalog' }), null);
+  assert.equal(validateAISettings({ ...updated, imageModel:'@cf/../../external/model' }), null);
+  assert.equal(validateAISettings({ ...updated, textModel:'nvidia/../../external' }), null);
   console.log('AI settings: defaults, validation and persistent updates passed.');
 } finally {
   await rm(dir, { recursive:true, force:true });

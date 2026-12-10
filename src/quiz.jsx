@@ -1,16 +1,23 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { clearTranscript, getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
+import { getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
 
 export function Quiz({ version, onClose }) {
   const ref = useRef();
   const [quiz, setQuiz] = useState(null);
+  const [lookupDone, setLookupDone] = useState(false);
   const [error, setError] = useState('');
   const [working, setWorking] = useState(false);
   const [answers, setAnswers] = useState({});
   useEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
-    return () => dialog?.close();
+    let active = true;
+    fetch(`/api/quiz?versionId=${encodeURIComponent(version.id)}`)
+      .then(async response => {
+        const body = await response.json().catch(() => ({}));
+        if (active && response.ok && body.quiz) setQuiz(body.quiz);
+      }).catch(() => {}).finally(() => { if (active) setLookupDone(true); });
+    return () => { active = false; dialog?.close(); };
   }, []);
 
   function messageFor(code) {
@@ -44,7 +51,6 @@ export function Quiz({ version, onClose }) {
         body:JSON.stringify({ versionId:version.id, transcript }),
       });
       const body = await r.json().catch(() => ({}));
-      clearTranscript(version.id);
       if (!r.ok || !body.quiz) { setError(messageFor(body.error)); return; }
       setQuiz(body.quiz);
     } catch { setError(messageFor('request_failed')); }
@@ -60,7 +66,8 @@ export function Quiz({ version, onClose }) {
       <p class="quiz-disclaimer">{usesYouTubeCaptions(version)
         ? 'Folosim subtitrările românești ale clipului YouTube și trimitem textul la NVIDIA pentru întrebări. Nu salvăm subtitrările pe disc; răspunsurile rămân pe dispozitiv.'
         : 'La cerere, audio-ul este trimis la Cloudflare pentru transcriere, apoi textul la NVIDIA pentru întrebări. Răspunsurile rămân pe dispozitiv.'}</p>
-      {!quiz && !working && <button type="button" class="btn primary" onClick={prepare}>Transcrie și pregătește întrebările</button>}
+      {!quiz && !working && lookupDone && <button type="button" class="btn primary" onClick={prepare}>Transcrie și pregătește întrebările</button>}
+      {!quiz && !lookupDone && <p role="status">Verificăm dacă întrebările sunt deja pregătite…</p>}
       {working && <p role="status">Transcriem înregistrarea și pregătim întrebările…</p>}
       {error && <p role="alert">{error}</p>}
       {quiz && <>

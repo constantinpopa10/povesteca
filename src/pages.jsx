@@ -9,6 +9,7 @@ import { useStore, useT, set, state, navigate, toggleIn, voteBlock, vote } from 
 import { play, toggle, savedOffset, surprise } from './player.jsx';
 import { Icon, Cover, PlayButton, FavButton, Rating, Traits, VersionCard, StoryCard, Pick } from './ui.jsx';
 import { Comic, SavedComics } from './comic.jsx';
+import { TranscriptDialog } from './transcript.jsx';
 
 const title = (txt) => { document.title = txt ? `${txt} · Povesteca` : 'Povesteca · povești audio pentru copii'; };
 
@@ -479,6 +480,7 @@ export function StoryPage({ id }) {
   const [sort, setSort] = useState('recomandate');
   const [all, setAll] = useState(false); // "Arată oricum": the recordings hidden by the age too
   const [comicOpen, setComicOpen] = useState(false);
+  const [transcriptOpen, setTranscriptOpen] = useState(false);
   useEffect(() => { story && title(story.title); setAll(false); }, [id]);
   if (!story) return <NotFound />;
   const every = allVersionsByStory.get(id) || [];
@@ -503,6 +505,7 @@ export function StoryPage({ id }) {
             {best && <PlayButton v={best} cls="btn primary big" label={t.play} />}
             <FavButton list="favStories" id={story.id} title={story.title} withText />
             <button type="button" class="btn ghost" onClick={() => setComicOpen(true)}>Benzi desenate</button>
+            {best && <button type="button" class="btn ghost" onClick={() => setTranscriptOpen(true)}>{t.transcriptButton}</button>}
           </div>
           <dl class="tags">
             {story.origin && <><dt>{t.facts.origin}</dt><dd><a class="tag" href={`/explorare?origin=${encodeURIComponent(story.origin)}`}>{label('origin', story.origin, lang)}</a></dd></>}
@@ -525,6 +528,7 @@ export function StoryPage({ id }) {
         <div class="compare">{vs.map((v) => <VersionRow key={v.id} v={v} best={vs.length > 1 && v.id === best.id} dupOf={dups.get(v.id)} />)}</div>
       </section>
       {comicOpen && <Comic key={story.id} story={story} version={best} lang={lang} onClose={() => setComicOpen(false)} />}
+      {transcriptOpen && best && <TranscriptDialog key={best.id} version={best} onClose={() => setTranscriptOpen(false)} />}
     </main>
   );
 }
@@ -587,6 +591,7 @@ export function VersionPage({ id }) {
   const v = versionById.get(id);
   const [all, setAll] = useState(false);
   const [comicOpen, setComicOpen] = useState(false);
+  const [transcriptOpen, setTranscriptOpen] = useState(false);
   useEffect(() => { v && title(storyById.get(v.storyId).title); setAll(false); }, [id]);
   if (!v) return <NotFound />;
   if (!all && !fits(v)) return <TooOld age={v.age} onShow={() => setAll(true)} />;
@@ -620,12 +625,14 @@ export function VersionPage({ id }) {
               : <PlayButton v={v} cls="btn primary big" label={t.play} />}
             <FavButton list="favVersions" id={v.id} title={v.title} withText />
             <button type="button" class="btn ghost" onClick={() => setComicOpen(true)}>Benzi desenate</button>
+            <button type="button" class="btn ghost" onClick={() => setTranscriptOpen(true)}>{t.transcriptButton}</button>
           </div>
           <Rate id={v.id} />
         </div>
       </section>
 
       {comicOpen && <Comic key={story.id} story={story} version={v} lang={lang} onClose={() => setComicOpen(false)} />}
+      {transcriptOpen && <TranscriptDialog key={v.id} version={v} onClose={() => setTranscriptOpen(false)} />}
       <div class="detail-cols">
         <section aria-labelledby="ab">
           <h2 id="ab">{t.about}</h2>

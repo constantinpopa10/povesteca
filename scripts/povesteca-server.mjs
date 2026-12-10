@@ -10,6 +10,7 @@ import { generateComic, generateComicImage } from './story-comic.mjs';
 import { transcribeRecording } from './story-transcription.mjs';
 import { getYouTubeTranscript } from './youtube-captions.mjs';
 import { DEFAULT_AI_SETTINGS, loadAISettings, saveAISettings, validateAISettings } from './ai-settings.mjs';
+import { fetchAIModelCatalog } from './ai-model-catalog.mjs';
 
 const HOME = process.env.HOME || '/data/data/com.termux/files/home';
 const ROOT = process.env.POVESTECA_ROOT || path.join(HOME, 'povesteca', 'dist');
@@ -21,6 +22,7 @@ const AI_SETTINGS_FILE = path.join(DATA_DIR, 'ai-settings.json');
 const CAST_FILE = path.join(DATA_DIR, 'cast-sessions.json');
 const SHARED_FILE = path.join(DATA_DIR, 'shared-library.json');
 const COMICS_FILE = path.join(DATA_DIR, 'comics.json');
+const QUIZZES_FILE = path.join(DATA_DIR, 'quizzes.json');
 const HOST = '0.0.0.0';
 const PREFIX = process.env.PREFIX || '/data/data/com.termux/files/usr';
 const CATT_BIN = path.join(PREFIX, 'bin', 'catt');
@@ -30,8 +32,11 @@ let state = { salt: randomBytes(32).toString('hex'), ratings: {}, votes: {}, las
 let castVersions = new Map();
 let quizStories = new Map();
 let aiSettings = { ...DEFAULT_AI_SETTINGS };
-const quizCache = new Map(), quizPending = new Map(), quizRates = new Map();
+let aiModelCatalog = null;
+let aiModelCatalogUntil = 0;
+const quizPending = new Map(), quizRates = new Map();
 const transcriptionPending = new Map(), transcriptionRates = new Map();
+const transcriptionCache = new Map();
 const comicPending = new Map(), comicRates = new Map();
 let castSessions = {};
 let castDeviceCache = new Map();
@@ -42,6 +47,7 @@ let castWriteQueue = Promise.resolve();
 const sharedKeys = ['favStories', 'favVersions', 'favPeople', 'favSources', 'favCols'];
 let shared = { favorites: {}, history: [], positions: {} };
 let comics = {};
+let quizzes = {};
 let sharedWriteQueue = Promise.resolve();
 
 async function loadState() {
@@ -63,6 +69,8 @@ async function loadState() {
   catch (e) { if (e.code !== 'ENOENT') throw e; }
   try { comics = JSON.parse(await fs.readFile(COMICS_FILE, 'utf8')); }
   catch (e) { if (e.code !== 'ENOENT') console.error('Comics data unreadable:', e.message); }
+  try { quizzes = JSON.parse(await fs.readFile(QUIZZES_FILE, 'utf8')); }
+  catch (e) { if (e.code !== 'ENOENT') console.error('Quiz data unreadable:', e.message); }
   for (const comic of Object.values(comics)) {
     if (comic.status === 'generating') {
       comic.status = 'failed';
@@ -107,6 +115,16 @@ function persistComics() {
     await fs.rename(tmp, COMICS_FILE);
   });
   return comicWriteQueue;
+}
+let quizWriteQueue = Promise.resolve();
+function persistQuizzes() {
+  const snapshot = JSON.stringify(quizzes);
+  quizWriteQueue = quizWriteQueue.catch(() => {}).then(async () => {
+    const tmp = QUIZZES_FILE + '.tmp';
+    await fs.writeFile(tmp, snapshot, { mode:0o600 });
+    await fs.rename(tmp, QUIZZES_FILE);
+  });
+  return quizWriteQueue;
 }
 function pruneExpiredVotes() {
   const now = Date.now();
@@ -208,7 +226,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.56.0' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.57.0' });
   if (url.pathname === '/api/admin/ai-settings') {
     if (req.method === 'GET') return send(res, 200, { settings:aiSettings });
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
@@ -228,6 +246,16 @@ async function api(req, res, url) {
       return send(res, 500, { error:'settings_unavailable' });
     }
   }
+  if (url.pathname === '/api/admin/ai-models' && req.method === 'GET') {
+    if (!aiModelCatalog || aiModelCatalogUntil <= Date.now()) {
+      aiModelCatalog = await fetchAIModelCatalog({
+        accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
+        cloudflareToken:process.env.CLOUDFLARE_API_TOKEN,
+      });
+      aiModelCatalogUntil = Date.now() + 60 * 60 * 1000;
+    }
+    return send(res, 200, { models:aiModelCatalog });
+  }
   if (url.pathname === '/api/transcribe') {
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'POST' });
     const origin = req.headers.origin;
@@ -241,6 +269,12 @@ async function api(req, res, url) {
     if (!version) return send(res, 404, { error:'not_found' });
     const usesYouTubeCaptions = version.links.some(link => link.type === 'youtube')
       && !version.links.some(link => link.type === 'audio' || link.type === 'archive');
+    const cached = transcriptionCache.get(version.id);
+    if (cached?.until > Date.now()) return send(res, 200, cached.result);
+    if (cached) transcriptionCache.delete(version.id);
+    if (transcriptionCache.size > 200) {
+      for (const [id, entry] of transcriptionCache) if (entry.until <= Date.now()) transcriptionCache.delete(id);
+    }
     let pending = transcriptionPending.get(version.id);
     if (!pending) {
       const who = ipKey(req), now = Date.now();
@@ -260,14 +294,25 @@ async function api(req, res, url) {
       if (!result.transcript) return send(res, result.error === 'transcription_source_unavailable' ? 422
         : result.error === 'transcription_not_configured' ? 503
           : result.error === 'transcription_rate_limit' ? 429 : 502, result);
-      return send(res, 200, { ...result, source:usesYouTubeCaptions ? 'youtube-captions' : 'cloudflare-whisper' });
+      const response = { ...result, source:usesYouTubeCaptions ? 'youtube-captions' : 'cloudflare-whisper' };
+      transcriptionCache.set(version.id, { result:response, until:Date.now() + 30 * 60 * 1000 });
+      return send(res, 200, response);
     } catch (error) {
       console.error('Transcription request failed:', error.name);
       return send(res, 502, { error:'transcription_provider_unavailable' });
     }
   }
   if (url.pathname === '/api/quiz') {
-    if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'POST' });
+    if (req.method === 'GET') {
+      const versionId = url.searchParams.get('versionId');
+      const version = typeof versionId === 'string' ? castVersions.get(versionId) : null;
+      if (!version) return send(res, 404, { error:'not_found' });
+      const saved = Object.values(quizzes)
+        .filter(item => item.versionId === version.id && item.model === aiSettings.textModel)
+        .sort((a, b) => b.updatedAt - a.updatedAt)[0];
+      return send(res, 200, { quiz:saved?.quiz || null });
+    }
+    if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
     const origin = req.headers.origin;
     if ((origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`)
         || !/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || ''))
@@ -280,11 +325,10 @@ async function api(req, res, url) {
     if (!version || !story) return send(res, 404, { error:'not_found' });
     if (typeof body.transcript !== 'string' || body.transcript.length < 40 || body.transcript.length > 100000)
       return send(res, 422, { error:'transcription_required' });
-    if (!process.env.NVIDIA_API_KEY) return send(res, 503, { error:'not_configured' });
     const cacheKey = version.id + ':' + aiSettings.textModel + ':'
       + createHash('sha256').update(body.transcript).digest('hex');
-    const cached = quizCache.get(cacheKey);
-    if (cached && cached.until > Date.now()) return send(res, 200, { quiz:cached.quiz });
+    if (quizzes[cacheKey]?.quiz) return send(res, 200, { quiz:quizzes[cacheKey].quiz });
+    if (!process.env.NVIDIA_API_KEY) return send(res, 503, { error:'not_configured' });
     try {
       let pending = quizPending.get(cacheKey);
       if (!pending) {
@@ -292,15 +336,21 @@ async function api(req, res, url) {
         const recent = (quizRates.get(who) || []).filter(t => t > now - 60 * 60 * 1000);
         if (recent.length >= 10) return send(res, 429, { error:'rate_limit' });
         recent.push(now); quizRates.set(who, recent);
-      pending = generateQuiz({
-        story, version, transcript:body.transcript, apiKey:process.env.NVIDIA_API_KEY, model:aiSettings.textModel,
-      });
+        pending = generateQuiz({
+          story, version, transcript:body.transcript, apiKey:process.env.NVIDIA_API_KEY, model:aiSettings.textModel,
+        });
         quizPending.set(cacheKey, pending);
         pending.finally(() => quizPending.delete(cacheKey)).catch(() => {});
       }
       const result = await pending;
       if (!result.quiz) return send(res, result.error === 'insufficient_context' ? 422 : 502, result);
-      quizCache.set(cacheKey, { quiz:result.quiz, until:Date.now() + 24 * 60 * 60 * 1000 });
+      for (const [key, item] of Object.entries(quizzes)) {
+        if (item.versionId === version.id && item.model === aiSettings.textModel) delete quizzes[key];
+      }
+      quizzes[cacheKey] = {
+        versionId:version.id, model:aiSettings.textModel, quiz:result.quiz, updatedAt:Date.now(),
+      };
+      await persistQuizzes();
       return send(res, 200, { quiz:result.quiz });
     } catch (e) {
       console.error('Quiz generation failed:', e.name);

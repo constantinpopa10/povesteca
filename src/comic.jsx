@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { storyById, storyFits } from './data.js';
-import { clearTranscript, getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
+import { getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
 import { useT } from './store.js';
 
 const COPY = {
     title:'Povestea în imagini', open:'Citește povestea în imagini', close:'Închide',
-    intro:'La cerere, audio-ul este trimis la Cloudflare pentru transcriere, apoi textul la NVIDIA pentru scenariul comic-ului. Datele nu sunt salvate pe disc.',
+    intro:'La cerere, audio-ul este trimis la Cloudflare pentru transcriere, apoi textul la NVIDIA pentru scenariul comic-ului. Transcrierea nu se salvează; scenariul și imaginile finalizate se păstrează pe server pentru a fi reutilizate.',
     start:'Pregătește comic', working:'Pregătim pagina', retry:'Reia panourile lipsă',
     unavailable:'Transcrierea nu oferă destule momente pentru un comic fidel.',
     error:'Nu am putut pregăti povestea în imagini. Încearcă mai târziu.',
@@ -34,7 +34,7 @@ export function Comic({ story, version, onClose }) {
   const t = {
     ...COPY,
     intro:youtubeCaptions
-      ? 'Folosim subtitrările românești ale clipului YouTube și trimitem textul la NVIDIA pentru scenariul comic-ului. Nu salvăm subtitrările pe disc.'
+      ? 'Folosim subtitrările românești ale clipului YouTube și trimitem textul la NVIDIA pentru scenariul comic-ului. Subtitrările nu se salvează; scenariul și imaginile finalizate se păstrează pe server pentru a fi reutilizate.'
       : COPY.intro,
     sourceUnavailable:youtubeCaptions
       ? 'Nu am găsit subtitrări românești disponibile pentru acest clip YouTube.'
@@ -89,7 +89,6 @@ export function Comic({ story, version, onClose }) {
             : body.error === 'transcription_required' ? t.sourceUnavailable : t.error);
         return;
       }
-      if (transcript) clearTranscript(version.id);
       setComic(body.comic || { status:'generating', pages:[] });
     } catch { setError(t.error); }
     finally { setWorking(false); }

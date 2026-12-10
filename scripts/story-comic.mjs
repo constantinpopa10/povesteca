@@ -87,9 +87,20 @@ export async function generateComicImage({ story, panel, accountId, apiToken, re
   const prompt = `A warm hand-painted watercolor children's storybook illustration, gentle colors and clear composition. Story: ${story.title}. Scene: ${panel.scene}. Show only this scene. Friendly, appropriate for children, no graphic violence. No lettering, no captions, no speech bubbles, no watermark.`;
   try {
     const url = `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${model}`;
+    const multipart = model.startsWith('@cf/black-forest-labs/flux-2-');
+    let body;
+    const headers = { authorization:`Bearer ${apiToken}`, accept:'application/json' };
+    if (multipart) {
+      body = new FormData();
+      body.set('prompt', prompt);
+      body.set('width', '1024');
+      body.set('height', '1024');
+    } else {
+      body = JSON.stringify({ prompt });
+      headers['content-type'] = 'application/json';
+    }
     const response = await request(url, {
-      method:'POST', headers:{ authorization:`Bearer ${apiToken}`, 'content-type':'application/json', accept:'application/json' },
-      body:JSON.stringify({ prompt, steps:4 }), signal:AbortSignal.timeout(120000),
+      method:'POST', headers, body, signal:AbortSignal.timeout(120000),
     });
     if (!response.ok) {
       console.error(`Cloudflare Workers AI image request: HTTP ${response.status}`);
@@ -98,8 +109,13 @@ export async function generateComicImage({ story, panel, accountId, apiToken, re
     const data = await response.json();
     const image = data?.result?.image;
     if (!data.success || typeof image !== 'string' || image.length > 8_000_000
-        || !/^[A-Za-z0-9+/]+={0,2}$/.test(image) || !image.startsWith('/9j/')) return { error:'invalid_image' };
-    return { artwork:`data:image/jpeg;base64,${image}` };
+        || !/^[A-Za-z0-9+/]+={0,2}$/.test(image)) return { error:'invalid_image' };
+    const bytes = Buffer.from(image, 'base64');
+    const mime = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff ? 'image/jpeg'
+      : bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) ? 'image/png'
+        : bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP' ? 'image/webp' : null;
+    if (!mime) return { error:'invalid_image' };
+    return { artwork:`data:${mime};base64,${image}` };
   } catch (e) {
     console.error('Cloudflare Workers AI image request failed:', e.name);
     return { error:'image_provider_unavailable' };

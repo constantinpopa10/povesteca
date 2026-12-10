@@ -2,7 +2,6 @@ import { dirname } from 'node:path';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { COMIC_IMAGE_MODEL, COMIC_MODEL } from './story-comic.mjs';
 import { QUIZ_MODEL } from './story-quiz.mjs';
-import { IMAGE_MODELS, TEXT_MODELS } from '../src/ai-models.js';
 
 export const DEFAULT_AI_SETTINGS = Object.freeze({
   textModel:QUIZ_MODEL || COMIC_MODEL,
@@ -10,10 +9,13 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
   comicRetries:3,
 });
 
-const hasModel = (models, value) => models.some(model => model.id === value);
+const validTextModel = value => typeof value === 'string'
+  && /^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i.test(value);
+const validImageModel = value => typeof value === 'string'
+  && /^@cf\/[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i.test(value);
 
 export function validateAISettings(value) {
-  if (!value || !hasModel(TEXT_MODELS, value.textModel) || !hasModel(IMAGE_MODELS, value.imageModel)
+  if (!value || !validTextModel(value.textModel) || !validImageModel(value.imageModel)
       || !Number.isInteger(value.comicRetries) || value.comicRetries < 0 || value.comicRetries > 5)
     return null;
   return {

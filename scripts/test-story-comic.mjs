@@ -31,16 +31,17 @@ assert.deepEqual(await searchComicImage({
 }), { error:'image_not_found' });
 let cloudflareCalls = 0;
 const accountId = 'a'.repeat(32);
+const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0x00]).toString('base64');
 const cloudflareRequest = async (url, opts) => {
   cloudflareCalls++;
   assert.equal(url, `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/@cf/black-forest-labs/flux-1-schnell`);
   assert.equal(opts.headers.authorization, 'Bearer test-token');
-  assert.equal(JSON.parse(opts.body).steps, 4);
-  return { ok:true, json:async () => ({ success:true, result:{ image:'/9j/AAAA' } }) };
+  assert.equal(JSON.parse(opts.body).prompt.includes('Scena 0-0'), true);
+  return { ok:true, json:async () => ({ success:true, result:{ image:jpeg } }) };
 };
 assert.deepEqual(await generateComicImage({
   story:{ title:'Test' }, panel:comic.pages[0].panels[0], accountId, apiToken:'test-token', request:cloudflareRequest,
-}), { artwork:'data:image/jpeg;base64,/9j/AAAA' });
+}), { artwork:`data:image/jpeg;base64,${jpeg}` });
 let selectedImageModel = '';
 assert.deepEqual(await generateComicImage({
   story:{ title:'Test' }, panel:comic.pages[0].panels[0], accountId, apiToken:'test-token',
@@ -48,10 +49,26 @@ assert.deepEqual(await generateComicImage({
   request:async (url, opts) => {
     selectedImageModel = new URL(url).pathname.split('/ai/run/')[1];
     assert.equal(opts.headers.authorization, 'Bearer test-token');
-    return { ok:true, json:async () => ({ success:true, result:{ image:'/9j/AAAA' } }) };
+    return { ok:true, json:async () => ({ success:true, result:{ image:jpeg } }) };
   },
-}), { artwork:'data:image/jpeg;base64,/9j/AAAA' });
+}), { artwork:`data:image/jpeg;base64,${jpeg}` });
 assert.equal(selectedImageModel, '@cf/test-provider/test-image-model');
+const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00]).toString('base64');
+let multipartModel = '';
+assert.deepEqual(await generateComicImage({
+  story:{ title:'Test' }, panel:comic.pages[0].panels[0], accountId, apiToken:'test-token',
+  model:'@cf/black-forest-labs/flux-2-klein-4b',
+  request:async (url, opts) => {
+    multipartModel = new URL(url).pathname.split('/ai/run/')[1];
+    assert.ok(opts.body instanceof FormData);
+    assert.equal(opts.body.get('width'), '1024');
+    assert.equal(opts.body.get('height'), '1024');
+    assert.match(opts.body.get('prompt'), /Scena 0-0/);
+    assert.equal(opts.headers['content-type'], undefined, 'fetch sets the multipart boundary');
+    return { ok:true, json:async () => ({ success:true, result:{ image:png } }) };
+  },
+}), { artwork:`data:image/png;base64,${png}` });
+assert.equal(multipartModel, '@cf/black-forest-labs/flux-2-klein-4b');
 assert.deepEqual(await generateComicImage({
   story:{ title:'Test' }, panel:comic.pages[0].panels[0], accountId:'bad', apiToken:'test-token', request:cloudflareRequest,
 }), { error:'image_not_configured' });
