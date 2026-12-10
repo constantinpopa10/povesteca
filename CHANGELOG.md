@@ -2,6 +2,12 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.66.6] - 2026-12-10
+
+### Changed
+- Scenariile de comic sunt acceptate cu orice număr rezonabil de pagini date de model și normalizate în 4 pagini ale aplicației, păstrând până la 12 panouri în ordinea poveștii.
+- Promptul cere acum direct lista de panouri, fără paginare, iar ieșirea veche cu `pages` rămâne compatibilă.
+
 ## [1.66.5] - 2026-12-10
 
 ### Changed

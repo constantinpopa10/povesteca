@@ -10,6 +10,20 @@ const comic = { pages:Array.from({ length:4 }, (_, page) => ({
 assert.deepEqual(validateComic(comic), comic);
 assert.equal(validateComic({ pages:comic.pages.slice(0, 3) }), null);
 assert.equal(validateComic({ pages:comic.pages.map(p => ({ panels:p.panels.slice(0, 2) })) }), null);
+const modelTenPages = {
+  pages:Array.from({ length:10 }, (_, page) => ({
+    panels:Array.from({ length:2 }, (_, panel) => ({
+      scene:`Momentul ${page}-${panel}`, caption:'Scenă din poveste.', dialogue:[],
+    })),
+  })),
+};
+const normalizedTenPages = validateComic(modelTenPages);
+assert.equal(normalizedTenPages.pages.length, 4, 'the UI always receives four normalized pages');
+assert.deepEqual(normalizedTenPages.pages.map(page => page.panels.length), [3, 3, 3, 3]);
+assert.equal(normalizedTenPages.pages.flatMap(page => page.panels).length, 12);
+assert.equal(normalizedTenPages.pages[0].panels[0].scene, 'Momentul 0-0');
+assert.equal(normalizedTenPages.pages[3].panels[2].scene, 'Momentul 9-1',
+  'normalization keeps representative panels from the entire story in order');
 let imageCalls = 0;
 const imageRequest = async (url, opts) => {
   imageCalls++;
@@ -283,7 +297,8 @@ assert.equal(badResponse.diagnostic.attempts[1].jsonParsed, false);
 assert.equal(badResponse.diagnostic.attempts[1].responseCharacters, 8);
 assert.equal(badResponse.diagnostic.attempts[1].responseExcerpt, 'not JSON');
 assert.equal(badResponseCalls, 2);
-const wrongPanels = { pages:comic.pages.map(page => ({ panels:[...page.panels, page.panels[0]] })) };
+const wrongPanels = { pages:comic.pages.map(page => ({ panels:page.panels.map(panel => ({ ...panel })) })) };
+wrongPanels.pages[0].panels[2].caption = '';
 const invalidSchema = await generateComic({
   story, transcript, provider:'minimax-coding-plan', minimaxApiKey:'test-minimax-key',
   model:'MiniMax-M3', retries:0,
@@ -294,9 +309,11 @@ const invalidSchema = await generateComic({
 });
 assert.equal(invalidSchema.error, 'invalid_response');
 assert.equal(invalidSchema.diagnostic.attempts[0].thinkBlocksRemoved, 1);
-assert.equal(invalidSchema.diagnostic.attempts[0].validation.reason, 'wrong_panel_count');
-assert.deepEqual(invalidSchema.diagnostic.attempts[0].validation.pageDetails.map(page => page.panelCount), [4, 4, 4, 4]);
+assert.equal(invalidSchema.diagnostic.attempts[0].validation.reason, 'invalid_caption');
+assert.deepEqual(invalidSchema.diagnostic.attempts[0].validation.panelIssues, [
+  { page:1, panel:3, reason:'invalid_caption' },
+]);
 assert.ok(invalidSchema.diagnostic.attempts[0].responseExcerpt.startsWith('{"pages":'));
-assert.equal(invalidSchema.diagnostic.attempts[0].responseTruncated, true);
+assert.equal(invalidSchema.diagnostic.attempts[0].responseTruncated, false);
 
 console.log('Comic tests passed (mocked text response; no provider request).');

@@ -2,6 +2,12 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.66.6] - 2026-12-10
+
+### Changed
+- Comic scripts accept a reasonable number of model-provided pages and normalize them to the app's four pages, keeping up to 12 panels in story order.
+- The prompt now asks directly for a panel list; existing `pages` responses remain supported.
+
 ## [1.66.5] - 2026-12-10
 
 ### Changed

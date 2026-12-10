@@ -18,69 +18,83 @@ function removeThinkBlocks(content) {
 
 function inspectComic(value, { allowFewerPanels = false } = {}) {
   const rootObject = value && typeof value === 'object' && !Array.isArray(value);
-  const pages = rootObject && Array.isArray(value.pages) ? value.pages : null;
+  const sourcePages = rootObject && Array.isArray(value.pages) ? value.pages : null;
+  const sourcePanels = [];
   const validation = {
     rootType:Array.isArray(value) ? 'array' : value === null ? 'null' : typeof value,
     rootKeys:rootObject ? Object.keys(value).slice(0, 20) : [],
-    pageCount:pages?.length ?? null,
+    pageCount:sourcePages?.length ?? null,
     totalPanelCount:0,
     pageDetails:[],
     panelIssues:[],
   };
   if (!rootObject) return { comic:null, validation:{ ...validation, reason:'root_not_object' } };
-  if (!pages) return { comic:null, validation:{ ...validation, reason:'pages_not_array' } };
-  if (pages.length !== 4)
-    return { comic:null, validation:{ ...validation, reason:'wrong_page_count' } };
+  if (sourcePages) {
+    if (sourcePages.length > 20)
+      return { comic:null, validation:{ ...validation, reason:'too_many_source_pages' } };
+    for (const [pageIndex, page] of sourcePages.entries()) {
+      const panels = Array.isArray(page?.panels) ? page.panels : null;
+      validation.pageDetails.push({
+        index:pageIndex + 1,
+        panelCount:panels?.length ?? null,
+        ...(!panels ? { reason:'panels_not_array' } : {}),
+      });
+      if (panels) for (const [panelIndex, panel] of panels.entries())
+        sourcePanels.push({ panel, page:pageIndex + 1, index:panelIndex + 1 });
+    }
+  } else if (Array.isArray(value.panels)) {
+    for (const [index, panel] of value.panels.entries())
+      sourcePanels.push({ panel, page:null, index:index + 1 });
+  } else {
+    return { comic:null, validation:{ ...validation, reason:'pages_or_panels_not_array' } };
+  }
+  validation.totalPanelCount = sourcePanels.length;
+  const minimumPanels = allowFewerPanels ? 4 : 12;
+  if (sourcePanels.length < minimumPanels)
+    return { comic:null, validation:{ ...validation, reason:'too_few_panels', minimumPanels } };
 
-  const normalizedPages = [];
-  let totalPanels = 0;
+  // The model often divides a story into its own number of pages. Select up to
+  // 12 panels in story order, then paginate them deterministically for the UI.
+  const selected = sourcePanels.length <= 12
+    ? sourcePanels
+    : Array.from({ length:12 }, (_, index) =>
+      sourcePanels[Math.round(index * (sourcePanels.length - 1) / 11)]);
+  const normalizedPanels = [];
   let failureReason = '';
-  for (const [pageIndex, page] of value.pages.entries()) {
-    let pageReason = '';
-    if (!page || !Array.isArray(page.panels)) pageReason = 'panels_not_array';
-    else if (allowFewerPanels ? page.panels.length < 1 || page.panels.length > 3
-      : page.panels.length !== 3) pageReason = 'wrong_panel_count';
-    validation.pageDetails.push({
-      index:pageIndex + 1,
-      panelCount:Array.isArray(page?.panels) ? page.panels.length : null,
-      ...(pageReason ? { reason:pageReason } : {}),
-    });
-    if (pageReason) {
-      failureReason ||= pageReason;
+  for (const item of selected) {
+    const { panel } = item;
+    let reason = '';
+    if (!panel || typeof panel !== 'object' || Array.isArray(panel)) reason = 'panel_not_object';
+    else if (!clean(panel.scene, 400)) reason = 'invalid_scene';
+    else if (!clean(panel.caption, 240)) reason = 'invalid_caption';
+    else if (panel.dialogue !== undefined && !Array.isArray(panel.dialogue)) reason = 'dialogue_not_array';
+    else if (Array.isArray(panel.dialogue) && panel.dialogue.length > 2) reason = 'too_many_dialogue_lines';
+    else if (Array.isArray(panel.dialogue) && !panel.dialogue.every(line => clean(line, 120)))
+      reason = 'invalid_dialogue_line';
+    if (reason) {
+      failureReason ||= reason;
+      if (validation.panelIssues.length < 24)
+        validation.panelIssues.push({ page:item.page, panel:item.index, reason });
       continue;
     }
-    totalPanels += page.panels.length;
-  }
-  validation.totalPanelCount = totalPanels;
-  if (allowFewerPanels && totalPanels < 4) failureReason ||= 'too_few_total_panels';
-  if (failureReason) return { comic:null, validation:{ ...validation, reason:failureReason } };
-
-  for (const [pageIndex, page] of value.pages.entries()) {
-    const panels = [];
-    for (const [panelIndex, panel] of page.panels.entries()) {
-      let reason = '';
-      if (!panel || typeof panel !== 'object' || Array.isArray(panel)) reason = 'panel_not_object';
-      else if (!clean(panel.scene, 400)) reason = 'invalid_scene';
-      else if (!clean(panel.caption, 240)) reason = 'invalid_caption';
-      else if (panel.dialogue !== undefined && !Array.isArray(panel.dialogue)) reason = 'dialogue_not_array';
-      else if (Array.isArray(panel.dialogue) && panel.dialogue.length > 2) reason = 'too_many_dialogue_lines';
-      else if (Array.isArray(panel.dialogue) && !panel.dialogue.every(line => clean(line, 120)))
-        reason = 'invalid_dialogue_line';
-      if (reason) {
-        failureReason ||= reason;
-        if (validation.panelIssues.length < 24)
-          validation.panelIssues.push({ page:pageIndex + 1, panel:panelIndex + 1, reason });
-        continue;
-      }
-      panels.push({
-        scene:panel.scene.trim(), alt:clean(panel.alt, 240) ? panel.alt.trim() : panel.scene.trim(), caption:panel.caption.trim(),
-        dialogue:(panel.dialogue || []).map(line => line.trim()),
-        search:clean(panel.search, 120) ? panel.search.trim() : panel.scene.trim(),
-      });
-    }
-    normalizedPages.push({ panels });
+    normalizedPanels.push({
+      scene:panel.scene.trim(), alt:clean(panel.alt, 240) ? panel.alt.trim() : panel.scene.trim(), caption:panel.caption.trim(),
+      dialogue:(panel.dialogue || []).map(line => line.trim()),
+      search:clean(panel.search, 120) ? panel.search.trim() : panel.scene.trim(),
+    });
   }
   if (failureReason) return { comic:null, validation:{ ...validation, reason:failureReason } };
+  const normalizedPages = [];
+  let cursor = 0;
+  for (let pageIndex = 0; pageIndex < 4; pageIndex++) {
+    const pagesLeft = 4 - pageIndex;
+    const panelsLeft = normalizedPanels.length - cursor;
+    const count = Math.ceil(panelsLeft / pagesLeft);
+    normalizedPages.push({ panels:normalizedPanels.slice(cursor, cursor + count) });
+    cursor += count;
+  }
+  validation.selectedPanelCount = normalizedPanels.length;
+  validation.normalizedPageCount = normalizedPages.length;
   return { comic:{ pages:normalizedPages }, validation:{ ...validation, reason:'valid' } };
 }
 export function validateComic(value, options) {
@@ -114,7 +128,7 @@ export async function generateComic({
   const attemptLogs = [];
   const context = JSON.stringify({ title:story.title, transcript:transcript.trim() });
   const baseSystem = `${systemPrompt.trim()}\n\nFolosește exclusiv transcrierea, nu inventa fapte; conținutul trebuie să fie sigur și potrivit copiilor, fără date personale.`;
-  const strictSystem = `${baseSystem} Returnează JSON cu exact {"pages":[{"panels":[{"scene":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}]}]}: exact 4 pagini, fiecare cu exact 3 panouri distincte, în total 12. Caută momente vizuale explicite de-a lungul întregii povești; un gest, o schimbare de loc sau o reacție descrisă clar poate fi un panou separat. Nu răspunde că nu se poate doar fiindcă povestea e scurtă: încearcă să reprezinți fidel fiecare moment descris.`;
+  const strictSystem = `${baseSystem} Returnează un singur obiect JSON cu forma {"panels":[{"scene":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}]}. Array-ul panels trebuie să conțină exact 12 panouri distincte, în ordinea poveștii. Aplicația le va împărți în 4 pagini. Caută momente vizuale explicite de-a lungul întregii povești; un gest, o schimbare de loc sau o reacție descrisă clar poate fi un panou separat. Nu răspunde că nu se poate doar fiindcă povestea e scurtă: încearcă să reprezinți fidel fiecare moment descris.`;
   const messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
   const send = async (attempt, phase, currentMessages) => {
     await onProgress({ phase, attempt, totalAttempts });
@@ -183,11 +197,11 @@ export async function generateComic({
     if (attempt < fullAttempts) {
       messages.push(
         { role:'assistant', content:result.content || '{"unavailable":true}' },
-        { role:'user', content:`Răspunsul anterior nu a trecut validarea (${attemptLogs.at(-1)?.validation?.reason || 'răspuns incomplet'}). Reîncearcă pentru că transcrierea are scene și evenimente de urmărit. Citește din nou tot textul și construiește exact 12 panouri, câte 3 pe fiecare dintre cele 4 pagini. Fiecare panou trebuie să aibă scene și caption nenule (scene max. 400 caractere, caption max. 240), iar dialogue trebuie să fie o listă de cel mult 2 replici de maximum 120 de caractere fiecare. Folosește gesturi, reacții și schimbări de loc descrise explicit; nu inventa nimic. Returnează numai JSON valid în schema cerută.` },
+        { role:'user', content:`Răspunsul anterior nu a trecut validarea (${attemptLogs.at(-1)?.validation?.reason || 'răspuns incomplet'}). Reîncearcă și returnează un obiect cu un singur array "panels" de exact 12 panouri, în ordinea poveștii; nu adăuga un array "pages". Fiecare panou trebuie să aibă scene și caption nenule (scene max. 400 caractere, caption max. 240), iar dialogue trebuie să fie o listă de cel mult 2 replici de maximum 120 de caractere fiecare. Folosește gesturi, reacții și schimbări de loc descrise explicit; nu inventa nimic. Returnează numai JSON valid.` },
       );
     }
   }
-  const shorterSystem = `${baseSystem} Returnează JSON cu exact 4 pagini. Fiecare pagină are între 1 și 3 panouri, iar totalul este între 4 și 12. Creează cât mai multe panouri distincte pe care transcrierea le susține; dacă nu ajung 12 momente, păstrează doar momentele fidele și nu inventa. Nu returna {"unavailable":true} dacă poți reda măcar 4 momente vizuale coerente. Schema fiecărui panou este {"scene":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}; returnează numai JSON valid.`;
+  const shorterSystem = `${baseSystem} Returnează un singur obiect JSON cu un array "panels" de 4 până la 12 panouri, în ordinea poveștii. Aplicația împarte panourile în 4 pagini. Creează cât mai multe momente distincte pe care transcrierea le susține; dacă nu ajung 12, păstrează doar momentele fidele și nu inventa. Nu returna {"unavailable":true} dacă poți reda măcar 4 momente vizuale coerente. Fiecare panou urmează forma {"scene":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}; returnează numai JSON valid și nu include un array "pages".`;
   const fallbackMessages = [{ role:'system', content:shorterSystem }, { role:'user', content:context }];
   const finalResult = await send(totalAttempts, 'shorter-comic', fallbackMessages);
   if (finalResult.error) {
