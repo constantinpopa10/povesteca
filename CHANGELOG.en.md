@@ -2,6 +2,18 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.69.0] - 2026-12-11
+
+### Added
+- Choose the story tone: gentle, funny, adventurous, mysterious or poetic; changing it rewrites the text while keeping the existing illustrations.
+- See which styles already have a saved comic in the style selector.
+- From the saved comics list, replay the story recording or open its comic.
+- Each story now has ten questions; answer all of them correctly to reveal a surprise picture.
+
+### Changed
+- Comic style favorites sync across devices.
+- The model checks Romanian grammar and natural phrasing in every panel.
+
 ## [1.68.7] - 2026-12-11
 
 ### Added

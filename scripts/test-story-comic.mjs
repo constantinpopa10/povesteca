@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { validateComic, generateComic, generateComicImage, searchComicImage, COMIC_MODEL } from './story-comic.mjs';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE } from '../src/comic-styles.js';
+import { COMIC_TONES, DEFAULT_COMIC_TONE } from '../src/comic-tones.js';
 
 assert.equal(COMIC_STYLES.length, 20, 'the style selector has twenty distinct choices');
 assert.deepEqual(COMIC_STYLES.slice(10).map(style => style.id), [
@@ -10,6 +11,8 @@ assert.deepEqual(COMIC_STYLES.slice(10).map(style => style.id), [
 assert.ok(COMIC_STYLES.every(style => style.ro && style.en && style.descriptionRo && style.descriptionEn
   && style.textPrompt && style.imagePrompt), 'each style has localized copy and both generation prompts');
 assert.equal(DEFAULT_COMIC_STYLE, 'acuarela', 'watercolor remains the current default style');
+assert.equal(COMIC_TONES.length, 5, 'the story tone picker offers five options');
+assert.equal(DEFAULT_COMIC_TONE, 'bland');
 
 const comic = { pages:Array.from({ length:4 }, (_, page) => ({
   panels:Array.from({ length:4 }, (_, panel) => ({
@@ -299,6 +302,19 @@ assert.match(styledImagePrompt, /Distinctive comic ink style/,
   'selected style is passed directly to the image model');
 assert.deepEqual(await generateComic({ story, transcript, apiKey:'test', request }), { comic });
 assert.equal(calls, 1);
+let toneSystemPrompt = '';
+const tonedComic = await generateComic({
+  story, transcript, apiKey:'test', tone:COMIC_TONES.find(tone => tone.id === 'amuzant'),
+  request:async (_url, opts) => {
+    toneSystemPrompt = JSON.parse(opts.body).messages[0].content;
+    return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(comic) } }] }) };
+  },
+});
+assert.deepEqual(tonedComic, { comic });
+assert.match(toneSystemPrompt, /TON AMUZANT/);
+assert.match(toneSystemPrompt, /FIECĂRUI panou/);
+assert.match(toneSystemPrompt, /română firească și corectă gramatical/);
+assert.match(toneSystemPrompt, /„i se spunea”, nu „îi se spunea”/);
 let miniMaxAttempts = 0;
 const miniMaxComic = await generateComic({
   story, transcript, provider:'minimax-coding-plan', minimaxApiKey:'test-minimax-key',

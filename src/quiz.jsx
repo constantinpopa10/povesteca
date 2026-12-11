@@ -59,6 +59,9 @@ export function Quiz({ version, onClose }) {
     finally { setWorking(false); setWorkingStatus(''); }
   }
 
+  const allCorrect = quiz?.questions?.length === 10
+    && quiz.questions.every((question, index) => answers[index] === question.answer);
+
   return (
     <dialog ref={ref} class="quiz-dialog" aria-labelledby="quiz-title" onCancel={(e) => { e.preventDefault(); onClose(); }}>
       <div class="quiz-head">
@@ -88,13 +91,19 @@ export function Quiz({ version, onClose }) {
             <div class="quiz-options">
               {q.options.map((option, j) => (
                 <button type="button" class={'btn ' + (answers[i] === j ? 'primary' : 'ghost')}
-                  aria-pressed={answers[i] === j} onClick={() => setAnswers({ ...answers, [i]:j })}>{option}</button>
+                  aria-pressed={answers[i] === j} disabled={answers[i] === q.answer}
+                  onClick={() => setAnswers({ ...answers, [i]:j })}>{option}</button>
               ))}
             </div>
             {answers[i] !== undefined && <p role="status">{answers[i] === q.answer ? 'Așa este!' : `Mai încercăm? Răspunsul propus: ${q.options[q.answer]}.`}</p>}
           </fieldset>
         ))}
         <div class="quiz-question"><h3>De vorbit împreună</h3><p>{quiz.openQuestion}</p></div>
+        {allCorrect && <figure class="quiz-surprise">
+          <figcaption>{ui.quizPerfectReward}</figcaption>
+          <img src="/quiz-surprise.jpg" width="1024" height="1024"
+            alt={ui.quizPerfectRewardAlt} loading="eager" decoding="async" />
+        </figure>}
       </>}
     </dialog>
   );

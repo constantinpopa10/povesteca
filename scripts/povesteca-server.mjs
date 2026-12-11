@@ -14,6 +14,7 @@ import { fetchAIModelCatalog } from './ai-model-catalog.mjs';
 import { requestTextCompletion } from './ai-text-provider.mjs';
 import { IMAGE_MODELS } from '../src/ai-models.js';
 import { DEFAULT_COMIC_STYLE, getComicStyle, isComicStyle } from '../src/comic-styles.js';
+import { DEFAULT_COMIC_TONE, getComicTone, isComicTone } from '../src/comic-tones.js';
 import {
   comicImageMime, comicImageUrl, migrateComicImages,
   readComicImage, removeUnreferencedComicImages, storeComicImage,
@@ -55,7 +56,7 @@ let castScanPending = null;
 let writeQueue = Promise.resolve();
 let castWriteQueue = Promise.resolve();
 const sharedKeys = ['favStories', 'favVersions', 'favPeople', 'favSources', 'favCols'];
-let shared = { favorites: {}, history: [], positions: {}, continueHidden:{} };
+let shared = { favorites: {}, history: [], positions: {}, continueHidden:{}, comicStyleLikes:{} };
 let comics = {};
 let quizzes = {};
 let transcripts = {};
@@ -79,7 +80,7 @@ async function loadState() {
   try {
     const savedShared = JSON.parse(await fs.readFile(SHARED_FILE, 'utf8'));
     shared = {
-      favorites:{}, history:[], positions:{}, continueHidden:{},
+      favorites:{}, history:[], positions:{}, continueHidden:{}, comicStyleLikes:{},
       ...savedShared,
       continueHidden:savedShared.continueHidden || {},
     };
@@ -355,7 +356,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.68.7' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.69.0' });
   if (url.pathname.startsWith('/api/comic-images/')) {
     if (req.method !== 'GET' && req.method !== 'HEAD')
       return send(res, 405, { error:'method' }, { allow:'GET, HEAD' });
@@ -561,7 +562,10 @@ async function api(req, res, url) {
           && (item.promptHash === currentPromptHash
             || (!item.promptHash && aiSettings.quizPrompt === DEFAULT_QUIZ_PROMPT)))
         .sort((a, b) => b.updatedAt - a.updatedAt)[0];
-      return send(res, 200, { quiz:saved?.quiz || null });
+      return send(res, 200, {
+        quiz:Array.isArray(saved?.quiz?.questions) && saved.quiz.questions.length === 10
+          ? saved.quiz : null,
+      });
     }
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
     const origin = req.headers.origin;
@@ -589,10 +593,12 @@ async function api(req, res, url) {
       : aiSettings.textProvider + '@' + aiSettings.textModel;
     const cacheKey = version.id + ':' + textCacheId + ':' + promptHash + ':'
       + createHash('sha256').update(body.transcript).digest('hex');
-    if (quizzes[cacheKey]?.quiz) return send(res, 200, { quiz:quizzes[cacheKey].quiz });
+    if (quizzes[cacheKey]?.quiz?.questions?.length === 10)
+      return send(res, 200, { quiz:quizzes[cacheKey].quiz });
     const legacyCacheKey = version.id + ':' + aiSettings.textModel + ':'
       + createHash('sha256').update(body.transcript).digest('hex');
-    if (aiSettings.quizPrompt === DEFAULT_QUIZ_PROMPT && quizzes[legacyCacheKey]?.quiz)
+    if (aiSettings.quizPrompt === DEFAULT_QUIZ_PROMPT
+        && quizzes[legacyCacheKey]?.quiz?.questions?.length === 10)
       return send(res, 200, { quiz:quizzes[legacyCacheKey].quiz });
     if (!textModelConfigured(aiSettings.textProvider)) return send(res, 503, { error:'not_configured' });
     try {
@@ -649,7 +655,8 @@ async function api(req, res, url) {
       }
       return send(res, 200, { comics:Object.values(comics).flatMap(variants =>
         Object.values(variants || {}).filter(item => item.status === 'complete').map(item => ({
-          storyId:item.storyId, storyTitle:item.storyTitle, styleId:item.styleId || DEFAULT_COMIC_STYLE,
+          storyId:item.storyId, storyTitle:item.storyTitle, sourceVersionId:item.sourceVersionId,
+          styleId:item.styleId || DEFAULT_COMIC_STYLE,
           updatedAt:item.updatedAt,
         }))) });
     }
@@ -666,7 +673,9 @@ async function api(req, res, url) {
     const version = typeof body.versionId === 'string' ? castVersions.get(body.versionId) : null;
     if (!version || version.storyId !== story.id) return send(res, 404, { error:'not_found' });
     if (body.styleId !== undefined && !isComicStyle(body.styleId)) return send(res, 400, { error:'bad_style' });
+    if (body.toneId !== undefined && !isComicTone(body.toneId)) return send(res, 400, { error:'bad_tone' });
     const targetStyleId = body.styleId || DEFAULT_COMIC_STYLE;
+    const targetToneId = body.toneId || DEFAULT_COMIC_TONE;
     if (body.action === 'cancel') {
       const key = comicKey(body.storyId, targetStyleId);
       const controller = comicControllers.get(key);
@@ -696,8 +705,9 @@ async function api(req, res, url) {
       await removeUnreferencedComicImages(removedArtworks, comics, COMIC_IMAGES_DIR);
       return send(res, 200, { comic:comicView(comic) });
     }
-    if (body.action && body.action !== 'regenerate') return send(res, 400, { error:'bad' });
-    const regenerate = body.action === 'regenerate';
+    if (body.action && !['regenerate', 'retone'].includes(body.action)) return send(res, 400, { error:'bad' });
+    const retone = body.action === 'retone';
+    const regenerate = body.action === 'regenerate' || retone;
     if (typeof body.transcript === 'string') {
       try {
         await saveTranscript(version, body.transcript, version.links.some(link => link.type === 'youtube')
@@ -720,7 +730,7 @@ async function api(req, res, url) {
     }
     const jobSettings = { ...aiSettings };
     const hadCompleteComic = existing?.status === 'complete';
-    const replacedArtworks = regenerate ? comicArtworks(existing) : [];
+    const replacedArtworks = regenerate && !retone ? comicArtworks(existing) : [];
     const controller = new AbortController();
     const pending = (async () => {
       let comic = comics[body.storyId]?.[targetStyleId] || {
@@ -753,6 +763,7 @@ async function api(req, res, url) {
             textPrompt:jobSettings.comicStylePrompts[targetStyleId].text,
             imagePrompt:jobSettings.comicStylePrompts[targetStyleId].image,
           } },
+          tone:getComicTone(targetToneId),
           onProgress:async progress => {
             comic.phase = progress.phase;
             comic.attempt = progress.attempt;
@@ -780,7 +791,16 @@ async function api(req, res, url) {
           throw new Error(result.error);
         }
         comic.styleId = targetStyleId;
-        comic.pages = result.comic.pages.map(page => ({ panels:page.panels.map(panel => ({ ...panel })) }));
+        comic.toneId = targetToneId;
+        const existingPanels = retone
+          ? (comic.pages || []).flatMap(page => page.panels || []) : [];
+        let panelIndex = 0;
+        comic.pages = result.comic.pages.map(page => ({
+          panels:page.panels.map(panel => {
+            const existingArtwork = existingPanels[panelIndex++]?.artwork;
+            return { ...panel, ...(existingArtwork ? { artwork:existingArtwork } : {}) };
+          }),
+        }));
         comic.panelCount = comic.pages.reduce((sum, page) => sum + page.panels.length, 0);
         comic.phase = 'illustrating';
         comic.currentImage = null;
@@ -880,10 +900,15 @@ async function api(req, res, url) {
     try { body = await requestBody(req); } catch { return send(res, 400, { error:'bad' }); }
     if (!Array.isArray(body.ops) || body.ops.length > 500) return send(res, 400, { error:'bad' });
     for (const op of body.ops) {
-      if (!op || typeof op.id !== 'string' || op.id.length > 300 || !Number.isFinite(op.at) || op.at <= 0
-          || !['favorite', 'position', 'history', 'continue', 'clearHistory'].includes(op.type)
+      if (!op || !Number.isFinite(op.at) || op.at <= 0
+          || !['favorite', 'position', 'history', 'continue', 'clearHistory', 'comicStyleLike'].includes(op.type)
+          || (op.type !== 'comicStyleLike' && (typeof op.id !== 'string' || op.id.length > 300))
           || (op.type === 'favorite' && (!sharedKeys.includes(op.key) || typeof op.value !== 'boolean'))
           || (op.type === 'continue' && typeof op.value !== 'boolean')
+          || (op.type === 'comicStyleLike' && (
+            typeof op.storyId !== 'string' || !op.storyId.trim() || op.storyId.length > 300
+            || !isComicStyle(op.styleId) || typeof op.value !== 'boolean'
+          ))
           || (op.type === 'position' && !(op.value === null || (Number.isFinite(op.value) && op.value >= 0 && op.value <= 43200)))) {
         return send(res, 400, { error:'bad' });
       }
@@ -905,6 +930,11 @@ async function api(req, res, url) {
         const existing = shared.continueHidden[op.id];
         if (!existing || existing.at < op.at)
           shared.continueHidden[op.id] = { hidden:op.value, at:op.at };
+      } else if (op.type === 'comicStyleLike') {
+        const storyLikes = shared.comicStyleLikes[op.storyId] ||= {};
+        const existing = storyLikes[op.styleId];
+        if (!existing || existing.at < op.at)
+          storyLikes[op.styleId] = { value:op.value, at:op.at };
       } else {
         shared.clearedAt = Math.max(shared.clearedAt || 0, op.at);
         shared.history = shared.history.filter(item => item.at > shared.clearedAt);

@@ -3,7 +3,9 @@ import { storyById, storyFits, versionById } from './data.js';
 import { getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
 import { getComicImageProgress } from './comic-progress.js';
 import { set, useStore, useT } from './store.js';
+import { play } from './player.jsx';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE } from './comic-styles.js';
+import { COMIC_TONES, DEFAULT_COMIC_TONE } from './comic-tones.js';
 import { orderComicStylesByLikes, toggleComicStyleLike } from './comic-style-likes.js';
 import { comicStyleSampleSrc } from './comic-style-samples.js';
 import { comicErrorMessage } from './comic-errors.js';
@@ -39,7 +41,9 @@ export function Comic({ story, version, onClose }) {
   const ref = useRef();
   const [comic, setComic] = useState(null);
   const [selectedStyleId, setSelectedStyleId] = useState(DEFAULT_COMIC_STYLE);
+  const [selectedToneId, setSelectedToneId] = useState(DEFAULT_COMIC_TONE);
   const [availableStyles, setAvailableStyles] = useState(COMIC_STYLES);
+  const [generatedStyleIds, setGeneratedStyleIds] = useState([]);
   const [loading, setLoading] = useState(true);
   const [working, setWorking] = useState(false);
   const [cancelling, setCancelling] = useState(false);
@@ -53,6 +57,8 @@ export function Comic({ story, version, onClose }) {
   const orderedAvailableStyles = orderComicStylesByLikes(availableStyles, likedStyleIds);
   const selectedStyleLiked = likedStyles.has(selectedStyleId);
   const selectedStyle = availableStyles.find(style => style.id === selectedStyleId);
+  const selectedTone = COMIC_TONES.find(tone => tone.id === selectedToneId) || COMIC_TONES[0];
+  const comicToneId = comic?.toneId || DEFAULT_COMIC_TONE;
   const youtubeCaptions = usesYouTubeCaptions(sourceVersion);
   const t = {
     ...COPY,
@@ -85,8 +91,11 @@ export function Comic({ story, version, onClose }) {
         const initialStyle = styles.some(style => style.id === DEFAULT_COMIC_STYLE) ? DEFAULT_COMIC_STYLE : styles[0]?.id || DEFAULT_COMIC_STYLE;
         const initialComic = body.comics?.[initialStyle] || (initialStyle === DEFAULT_COMIC_STYLE ? body.comic : null);
         setAvailableStyles(styles);
+        setGeneratedStyleIds(Object.entries(body.comics || {})
+          .filter(([, savedComic]) => savedComic?.pages?.length).map(([styleId]) => styleId));
         setSelectedStyleId(initialStyle);
         setComic(initialComic);
+        setSelectedToneId(initialComic?.toneId || DEFAULT_COMIC_TONE);
         setLoading(false);
         setError(messageFor(initialComic?.error, initialComic?.diagnostic));
         if (initialComic?.status === 'generating') timer = setTimeout(load, 1200);
@@ -96,12 +105,13 @@ export function Comic({ story, version, onClose }) {
     return () => { active = false; clearTimeout(timer); dialog?.close(); };
   }, [story.id]);
 
-  async function start({ regenerate = false, styleId = selectedStyleId } = {}) {
+  async function start({ regenerate = false, styleId = selectedStyleId, toneId = selectedToneId } = {}) {
+    const retone = !regenerate && Boolean(comic?.pages?.length && comicToneId !== toneId);
     setError('');
     setWorking(true);
     setPreparingPhase('starting');
     let transcript = getTranscript(sourceVersion?.id)?.text || '';
-    if (regenerate || comic?.styleId !== styleId || !comic?.pages?.length) {
+    if (regenerate || comic?.styleId !== styleId || comicToneId !== toneId || !comic?.pages?.length) {
       if (!sourceVersion) {
         setError(t.sourceUnavailable); setWorking(false); setPreparingPhase('starting'); return;
       }
@@ -123,8 +133,8 @@ export function Comic({ story, version, onClose }) {
         method:'POST', headers:{ 'content-type':'application/json' },
         body:JSON.stringify({
           storyId:story.id, versionId:sourceVersion?.id, transcript,
-          styleId,
-          ...(regenerate ? { action:'regenerate' } : {}),
+          styleId, toneId,
+          ...(regenerate ? { action:'regenerate' } : retone ? { action:'retone' } : {}),
         }),
       });
       const body = await r.json().catch(() => ({}));
@@ -149,6 +159,8 @@ export function Comic({ story, version, onClose }) {
       const body = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error('request');
       setComic(body.comic || null);
+      if (body.comic?.pages?.length)
+        setGeneratedStyleIds(current => current.includes(styleId) ? current : [...current, styleId]);
       setLoading(false);
       if (!body.comic || body.comic.status !== 'complete') {
         await start({ styleId });
@@ -233,6 +245,8 @@ export function Comic({ story, version, onClose }) {
         const body = await r.json();
         if (!active) return;
         setComic(body.comic || null);
+        if (body.comic?.pages?.length)
+          setGeneratedStyleIds(current => current.includes(selectedStyleId) ? current : [...current, selectedStyleId]);
         if (body.comic?.status === 'generating') timer = setTimeout(poll, 1200);
         else if (body.comic?.error) {
           setError(messageFor(body.comic.error, body.comic.diagnostic));
@@ -316,7 +330,7 @@ export function Comic({ story, version, onClose }) {
               onChange={event => selectStyle(event.currentTarget.value)}>
               {orderedAvailableStyles.map(style =>
                 <option value={style.id} key={style.id}>
-                  {likedStyles.has(style.id) ? '★ ' : ''}{lang === 'en' ? style.en : style.ro}
+                  {generatedStyleIds.includes(style.id) ? '✓ ' : ''}{likedStyles.has(style.id) ? '★ ' : ''}{lang === 'en' ? style.en : style.ro}
                 </option>)}
             </select>
             <button type="button" class="btn ghost comic-style-like" disabled={working || comic?.status !== 'complete'}
@@ -324,6 +338,7 @@ export function Comic({ story, version, onClose }) {
               {selectedStyleLiked ? `★ ${ui.comicStyleLiked}` : `☆ ${ui.comicStyleLike}`}
             </button>
           </div>
+          {generatedStyleIds.includes(selectedStyleId) && <small>{ui.comicGeneratedMarker}</small>}
           <small>{selectedStyle?.[lang === 'en' ? 'descriptionEn' : 'descriptionRo']}</small>
           {selectedStyle && <figure class="comic-style-sample" key={selectedStyle.id}>
             <img src={comicStyleSampleSrc(selectedStyle.id)} width="1024" height="1024"
@@ -331,7 +346,20 @@ export function Comic({ story, version, onClose }) {
               loading="lazy" decoding="async" />
             <figcaption>{ui.comicStyleSampleCaption}</figcaption>
           </figure>}
+          <label for="comic-tone-choice"><strong>{ui.comicToneLabel}</strong></label>
+          <select id="comic-tone-choice" value={selectedToneId} disabled={working}
+            onChange={event => setSelectedToneId(event.currentTarget.value)}>
+            {COMIC_TONES.map(tone =>
+              <option value={tone.id} key={tone.id}>{lang === 'en' ? tone.en : tone.ro}</option>)}
+          </select>
+          <small>{selectedTone?.[lang === 'en' ? 'descriptionEn' : 'descriptionRo']}</small>
+          {comic?.status === 'complete' && comicToneId !== selectedToneId &&
+            <p class="comic-tone-pending">{ui.comicTonePending}</p>}
         </div>}
+      {!loading && comic?.status === 'complete' && comicToneId !== selectedToneId &&
+        <button type="button" class="btn primary comic-start" disabled={working} onClick={() => start()}>
+          {ui.comicToneGenerate}
+        </button>}
       {!loading && comic?.status !== 'complete' && comic?.status !== 'generating' &&
         <button type="button" class="btn primary comic-start" disabled={working} onClick={start}>
           {comic?.pages?.length ? t.retry : t.start}
@@ -383,6 +411,11 @@ export function SavedComics({ showEmpty = false }) {
   }, []);
   const available = [...new Set(items.map(item => item.storyId))]
     .map(id => storyById.get(id)).filter(story => story && storyFits(story));
+  const replayByStory = new Map();
+  for (const item of [...items].sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0))) {
+    if (item.sourceVersionId && !replayByStory.has(item.storyId))
+      replayByStory.set(item.storyId, item.sourceVersionId);
+  }
   if (!available.length) return showEmpty ? <p role="status">{status === 'loading' ? 'Se încarcă…'
     : status === 'error' ? 'Nu am putut încărca benzile desenate. Verifică legătura cu serverul Povesteca.'
       : 'Nu ai încă benzi desenate salvate.'}</p> : null;
@@ -390,7 +423,10 @@ export function SavedComics({ showEmpty = false }) {
     <section class="shelf-section" aria-labelledby="saved-comics-heading">
       <div class="shelf-head"><h2 id="saved-comics-heading">Povești în imagini salvate {available.length}</h2></div>
       <ul class="comic-saved-list">{available.map(story => <li key={story.id}>
-        <button type="button" class="btn ghost" onClick={() => setSelected(story)}>{story.title}</button>
+        <button type="button" class="btn ghost" disabled={!replayByStory.has(story.id)}
+          aria-label={`${story.title}: ${ui.comicReplayAudio}`}
+          onClick={() => play(replayByStory.get(story.id), 'start')}>{story.title}</button>
+        <button type="button" class="btn ghost" onClick={() => setSelected(story)}>{ui.comicViewSaved}</button>
       </li>)}</ul>
     </section>
     {selected && <Comic story={selected} onClose={() => setSelected(null)} />}

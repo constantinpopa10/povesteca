@@ -38,7 +38,14 @@ else await writeFile(path.join(dir, 'comics.json'), JSON.stringify(liveText ? {}
     },
   },
 }));
-const savedQuiz = { questions:[{ question:'Întrebare persistentă?', options:['Da','Nu'], answer:0 }], openQuestion:'Ce ai observat?' };
+const savedQuiz = {
+  questions:Array.from({ length:10 }, (_, index) => ({
+    question:`Întrebare persistentă ${index + 1}?`,
+    options:[`Da ${index}`, `Nu ${index}`, `Poate ${index}`],
+    answer:0,
+  })),
+  openQuestion:'Ce ai observat?',
+};
 await writeFile(path.join(dir, 'quizzes.json'), JSON.stringify({
   'seeded-quiz':{ versionId:storedVersion.id, model:TEXT_MODELS[1].id, quiz:savedQuiz, updatedAt:Date.now() },
 }));
@@ -170,6 +177,8 @@ try {
   const storedComicBody = await storedComicResponse.json();
   assert.equal(storedComicBody.comic.status, 'complete', 'completed comic loads from disk');
   assert.deepEqual(Object.keys(storedComicBody.comics), ['acuarela', 'manga']);
+  assert.equal(storedComicBody.comics.acuarela.toneId, undefined,
+    'legacy comics without a saved tone remain readable');
   const storedImageUrl = storedComicBody.comics.acuarela.pages[0].panels[0].artwork;
   assert.match(storedImageUrl, /^\/api\/comic-images\/[a-f0-9]{64}\.jpg$/);
   const storedImageResponse = await fetch(base + storedImageUrl);
@@ -191,6 +200,14 @@ try {
     }),
   });
   assert.equal(idleCancelResponse.status, 409, 'cancel only applies to an active generation');
+  const invalidToneResponse = await fetch(base + '/api/comics', {
+    method:'POST', headers:{ 'content-type':'application/json' },
+    body:JSON.stringify({
+      storyId:storedStoryId, versionId:storedVersion.id, toneId:'nonsense-tone',
+    }),
+  });
+  assert.equal(invalidToneResponse.status, 400, 'unknown story tones are rejected');
+  assert.equal((await invalidToneResponse.json()).error, 'bad_tone');
   const persistedComics = JSON.parse(await readFile(path.join(dir, 'comics.json'), 'utf8'));
   assert.equal(persistedComics[storedStoryId].acuarela.pages[0].panels[0].artwork,
     storedComicBody.comics.acuarela.pages[0].panels[0].artwork.replace('/api/comic-images/', 'asset:'));
@@ -267,6 +284,24 @@ try {
   assert.equal(hideAgain.status, 200);
   const sharedAfterHide = (await hideAgain.json()).continueHidden[versionId];
   assert.equal(sharedAfterHide.hidden, true, 'dismissal persists on the shared server');
+  const likedAt = Date.now() + 3;
+  const shareComicLike = async (value, at) => fetch(base + '/api/shared', {
+    method:'POST', headers:{ 'content-type':'application/json' },
+    body:JSON.stringify({ ops:[{
+      type:'comicStyleLike', storyId:storedStoryId, styleId:'manga', value, at,
+    }] }),
+  });
+  const savedComicLike = await shareComicLike(true, likedAt);
+  assert.equal(savedComicLike.status, 200, 'comic style likes are accepted by the shared library');
+  assert.equal((await savedComicLike.json()).comicStyleLikes[storedStoryId].manga.value, true);
+  const reloadedComicLike = await (await fetch(base + '/api/shared')).json();
+  assert.equal(reloadedComicLike.comicStyleLikes[storedStoryId].manga.value, true,
+    'a second device can read the comic style favorite');
+  const removedComicLike = await shareComicLike(false, likedAt + 1);
+  assert.equal(removedComicLike.status, 200);
+  const reloadedRemovedComicLike = await (await fetch(base + '/api/shared')).json();
+  assert.equal(reloadedRemovedComicLike.comicStyleLikes[storedStoryId].manga.value, false,
+    'unliking a style propagates to other devices too');
   const transcription = await fetch(base + '/api/transcribe', {
     method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ versionId }),
   });
@@ -346,7 +381,10 @@ try {
   assert.equal(saved[storyId].acuarela.status, 'failed');
   if (!liveText && !resumeFile)
     assert.match(saved[storyId].acuarela.pages[0].panels[0].artwork, /^asset:[a-f0-9]{64}\.jpg$/);
-  assert.ok((await (await fetch(base + '/api/comics')).json()).comics.some(item => item.storyId === storedStoryId));
+  const comicLibrary = await (await fetch(base + '/api/comics')).json();
+  assert.ok(comicLibrary.comics.some(item => item.storyId === storedStoryId));
+  assert.ok(comicLibrary.comics.every(item => item.sourceVersionId),
+    'the saved-comic list includes a recording ID so its story can be replayed');
   console.log('Comic server: duplicate requests, saved panels, and missing-configuration error passed.');
   if (liveText || resumeFile) console.log(JSON.stringify({ file:path.join(dir, 'comics.json'), images:images.map(image => ({ title:image.title, source:image.source })) }));
 } finally {

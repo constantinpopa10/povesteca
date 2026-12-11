@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'preact/hooks';
 import { DICT } from './i18n.js';
-import { normalizeComicStyleLikes } from './comic-style-likes.js';
+import {
+  comicStyleLikesFromShared, comicStyleLikesToOps, missingComicStyleLikeOps,
+  normalizeComicStyleLikes,
+} from './comic-style-likes.js';
 
 // Personal settings remain local; the LAN server may share the library and progress.
 const KEY = 'povesteca:v1';
@@ -57,6 +60,9 @@ function recordSharedChanges(patch) {
     else for (const item of patch.history) if (!state.history.some(old => old.id === item.id && old.at === item.at))
       enqueue({ type:'history', id:item.id, at:opTime() });
   }
+  if (patch.comicStyleLikes && typeof patch.comicStyleLikes === 'object')
+    for (const op of comicStyleLikesToOps(state.comicStyleLikes, patch.comicStyleLikes, opTime))
+      enqueue(op);
   if (Array.isArray(patch.continueHidden)) {
     const old = new Set(state.continueHidden || []), next = new Set(patch.continueHidden);
     for (const id of next) if (!old.has(id)) enqueue({ type:'continue', id, value:true, at:opTime() });
@@ -71,6 +77,11 @@ async function syncShared() {
     if (response.status === 404 || !/json/i.test(response.headers.get('content-type') || '')) { sharedDisabled = true; return; }
     if (!response.ok) throw new Error('shared library unavailable');
     let remote = await response.json();
+    for (const op of missingComicStyleLikeOps(state.comicStyleLikes, remote.comicStyleLikes, opTime)) {
+      const alreadyQueued = pending.some(item => item.type === op.type
+        && item.storyId === op.storyId && item.styleId === op.styleId && item.value === op.value);
+      if (!alreadyQueued) enqueue(op);
+    }
     if (!localStorage.getItem(MIGRATED_KEY)) {
       for (const key of SHARED_KEYS) for (const id of state[key]) if (!remote.favorites?.[key]?.[id])
         enqueue({ type:'favorite', key, id, value:true, at:opTime() });
@@ -94,6 +105,7 @@ async function syncShared() {
     patch.history = remote.history || [];
     patch.continueHidden = Object.entries(remote.continueHidden || {})
       .filter(([, entry]) => entry.hidden).map(([id]) => id);
+    patch.comicStyleLikes = comicStyleLikesFromShared(remote.comicStyleLikes);
     applyingShared = true;
     try { set(patch); } finally { applyingShared = false; }
   } catch { /* keep the local copy and retry later */ }
@@ -114,7 +126,9 @@ addEventListener('pagehide', () => saveTimer && save());
 
 export function set(patch) {
   if (typeof patch === 'function') patch = patch(state);
-  if (!applyingShared && Object.keys(patch).some(k => SHARED_KEYS.includes(k) || k === 'pos' || k === 'history')) recordSharedChanges(patch);
+  if (!applyingShared && Object.keys(patch).some(k =>
+    SHARED_KEYS.includes(k) || k === 'pos' || k === 'history' || k === 'comicStyleLikes'))
+    recordSharedChanges(patch);
   Object.assign(state, patch);
   subs.forEach((f) => f());
   if (!Object.keys(patch).some((k) => PERSIST.includes(k))) return; // ratings, player: nothing to save

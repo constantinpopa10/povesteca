@@ -2,6 +2,18 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.69.0] - 2026-12-11
+
+### Added
+- Poți alege tonul poveștii: blând, amuzant, aventuros, misterios sau poetic; schimbarea rescrie textul și păstrează ilustrațiile existente.
+- În selectorul de stil vezi ce stiluri au deja o bandă salvată.
+- Din lista benzilor salvate poți porni din nou înregistrarea poveștii sau poți deschide banda.
+- Fiecare poveste are zece întrebări; dacă răspunzi corect la toate, primești o imagine surpriză.
+
+### Changed
+- Preferințele pentru stilurile de comic se sincronizează între dispozitive.
+- Modelul verifică gramatica și exprimarea firească în română pentru fiecare panou.
+
 ## [1.68.7] - 2026-12-11
 
 ### Added

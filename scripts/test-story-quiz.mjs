@@ -2,15 +2,17 @@ import assert from 'node:assert/strict';
 import { generateQuiz, validateQuiz } from './story-quiz.mjs';
 
 const quiz = {
-  questions: [
-    { question:'Cine pleacă?', options:['Capra', 'Lupul', 'Iedul'], answer:0 },
-    { question:'Cine se preface?', options:['Iedul', 'Lupul', 'Capra'], answer:1 },
-    { question:'Cine scapă?', options:['Lupul', 'Capra', 'Iedul mic'], answer:2 },
-  ],
+  questions:Array.from({ length:10 }, (_, index) => ({
+    question:`Întrebarea ${index + 1}?`,
+    options:[`Varianta A${index}`, `Varianta B${index}`, `Varianta C${index}`],
+    answer:index % 3,
+  })),
   openQuestion:'Tu ce ai face?',
 };
 assert.deepEqual(validateQuiz(quiz), quiz);
-assert.equal(validateQuiz({ ...quiz, questions:quiz.questions.slice(0, 2) }), null);
+assert.equal(validateQuiz({ ...quiz, questions:quiz.questions.slice(0, 9) }), null);
+assert.equal(validateQuiz({ ...quiz, questions:quiz.questions.slice(0, 3) }), null,
+  'the former three-question format is no longer accepted');
 assert.equal(validateQuiz({ ...quiz, questions:quiz.questions.map(q => ({ ...q, answer:3 })) }), null);
 const story = { title:'Capra', author:'Ion', summary:{ ro:'Rezumatul vechi nu este folosit.' } };
 const transcript = 'Capra pleacă și îi avertizează pe iezi. Lupul se preface că este capra, iar iedul mic scapă.';
@@ -22,7 +24,7 @@ const request = async (url, opts) => {
   const body = JSON.parse(opts.body);
   assert.equal(body.model, 'nvidia/nemotron-3.5-bolt-e4b');
   assert.equal(body.response_format.type, 'json_object');
-  assert.equal(body.max_tokens, 2500, 'NVIDIA quiz requests have room for a complete JSON response');
+  assert.equal(body.max_tokens, 5000, 'NVIDIA quiz requests have room for ten questions and a complete JSON response');
   assert.ok(JSON.stringify(body.messages).includes(transcript));
   assert.ok(!JSON.stringify(body.messages).includes('Rezumatul vechi'));
   assert.ok(body.messages.length >= 2);
@@ -71,7 +73,7 @@ assert.equal(edenRetryCalls, 2);
 assert.equal(edenRetryMessages.some(message => message.role === 'assistant'), false,
   'retry must not feed the malformed/truncated EdenAI answer back as assistant context');
 assert.ok(edenRetryMessages.at(-1).content.toLocaleLowerCase('ro').includes('reia de la zero'));
-assert.ok(edenRetryMessages.at(-1).content.includes('opțiuni din fiecare întrebare trebuie să fie diferite'));
+assert.ok(edenRetryMessages.at(-1).content.includes('fiecare are trei opțiuni distincte'));
 assert.ok(edenRetryMessages.at(-1).content.includes('"questions"'));
 assert.ok(edenRetryMessages.at(-1).content.includes('"openQuestion"'));
 assert.deepEqual(await generateQuiz({
@@ -168,7 +170,7 @@ assert.deepEqual(await generateQuiz({
     };
   },
 }), { quiz });
-assert.equal(retryBodies[1].max_tokens, 2500);
+assert.equal(retryBodies[1].max_tokens, 5000);
 assert.ok(!retryBodies[1].messages.some(message => message.role === 'assistant' && !message.content),
   'retry does not submit an empty assistant turn that NVIDIA may reject with HTTP 400');
 let invalidCalls = 0;

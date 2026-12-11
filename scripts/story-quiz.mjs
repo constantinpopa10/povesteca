@@ -2,7 +2,7 @@ import { requestTextCompletion } from './ai-text-provider.mjs';
 
 // The provider only receives catalogue metadata, never a child's answers.
 export const QUIZ_MODEL = 'nvidia/nemotron-3.5-bolt-e4b';
-export const DEFAULT_QUIZ_PROMPT = 'Creezi întrebări în limba română pentru copii, folosind exclusiv faptele explicite din transcrierea înregistrării. Transcrierea poate conține greșeli de recunoaștere: nu completa cu presupuneri și nu folosi rezumate sau alte versiuni. Dacă nu poți formula trei întrebări factuale distincte cu câte un singur răspuns cert, returnează exact {"unavailable":true}. Nu cere date personale și nu formula conținut nepotrivit vârstei. Returnează JSON cu exact forma {"questions":[{"question":"...","options":["...","...","..."],"answer":0}],"openQuestion":"..."}. Sunt exact trei întrebări factuale, fiecare cu trei variante distincte și un singur răspuns corect; answer este indicele corect de la 0 la 2. A patra întrebare, openQuestion, este deschisă și invită copilul să-și imagineze sau să-și exprime o părere, de exemplu „Tu ce ai fi făcut?”, fără răspuns corect unic. Nu transforma întrebarea deschisă în întrebare cu variante. Scrie clar și corect gramatical.';
+export const DEFAULT_QUIZ_PROMPT = 'Creezi întrebări în limba română pentru copii, folosind exclusiv faptele explicite din transcrierea înregistrării. Transcrierea poate conține greșeli de recunoaștere: nu completa cu presupuneri și nu folosi rezumate sau alte versiuni. Creează exact zece întrebări factuale distincte, fiecare cu un singur răspuns cert. Dacă transcrierea nu susține zece întrebări factuale distincte, returnează exact {"unavailable":true}. Nu cere date personale și nu formula conținut nepotrivit vârstei. Returnează JSON cu exact forma {"questions":[{"question":"...","options":["...","...","..."],"answer":0}],"openQuestion":"..."}. Array-ul questions conține exact zece întrebări; fiecare are trei variante distincte și un singur răspuns corect; answer este indicele corect de la 0 la 2. La sfârșit adaugă openQuestion, o întrebare deschisă care invită copilul să-și imagineze sau să-și exprime o părere, de exemplu „Tu ce ai fi făcut?”, fără răspuns corect unic. Nu transforma întrebarea deschisă în întrebare cu variante. Scrie clar și corect gramatical.';
 const clean = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
 
 function inspectQuiz(value) {
@@ -19,7 +19,7 @@ function inspectQuiz(value) {
   if (!questionsValue) return { quiz:null, validation:{ ...validation, reason:'questions_not_array' } };
 
   const questions = [];
-  let failureReason = questionsValue.length !== 3 ? 'wrong_question_count' : '';
+  let failureReason = questionsValue.length !== 10 ? 'wrong_question_count' : '';
   if (!validation.openQuestionValid) failureReason ||= 'invalid_open_question';
   for (const [index, q] of questionsValue.entries()) {
     const options = Array.isArray(q?.options) ? q.options : null;
@@ -94,7 +94,7 @@ export async function generateQuiz({
     title:story.title, author:story.author, transcript:transcript.trim(),
     recording:version.title, age:version.age || null,
   };
-  const system = `${systemPrompt.trim()}\n\nFolosește doar faptele din transcriere, nu cere date personale și păstrează conținutul sigur și potrivit copiilor.`;
+  const system = `${systemPrompt.trim()}\n\nFolosește doar faptele din transcriere, nu cere date personale și păstrează conținutul sigur și potrivit copiilor. Returnează exact zece întrebări factuale distincte, cu trei opțiuni distincte fiecare și answer între 0 și 2, plus openQuestion. Dacă transcrierea nu susține zece întrebări distincte, returnează {"unavailable":true}.`;
   let messages = [
     { role:'system', content:system },
     { role:'user', content:JSON.stringify(input) },
@@ -109,7 +109,7 @@ export async function generateQuiz({
           provider, model, apiKey, edenApiKey, minimaxApiKey,
           cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds,
           body:{
-             stream:false, temperature:0.1, max_tokens:provider === 'nvidia' ? 2500 : 1000,
+            stream:false, temperature:0.1, max_tokens:provider === 'nvidia' ? 5000 : 4000,
             ...(provider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:false } } : {}),
             response_format:{ type:'json_object' }, messages,
         },
@@ -168,10 +168,10 @@ export async function generateQuiz({
     });
     if (attempt === 0) {
       const retryInstruction = provider === 'edenai'
-        ? `Răspunsul anterior ${finishReason === 'length' ? 'a fost trunchiat sau repetitiv' : 'nu respectă schema'}. Reia de la zero pe baza transcrierii inițiale; nu continua și nu copia răspunsul anterior. Returnează numai JSON în forma {"questions":[{"question":"...","options":["...","...","..."],"answer":0},{"question":"...","options":["...","...","..."],"answer":1},{"question":"...","options":["...","...","..."],"answer":2}],"openQuestion":"..."}. Cele 3 întrebări trebuie să verifice fapte distincte; cele 3 opțiuni din fiecare întrebare trebuie să fie diferite, cu un singur răspuns corect. Scrie concis. Dacă transcrierea nu susține 3 întrebări distincte, returnează exact {"unavailable":true}.`
+        ? `Răspunsul anterior ${finishReason === 'length' ? 'a fost trunchiat sau repetitiv' : 'nu respectă schema'}. Reia de la zero pe baza transcrierii inițiale; nu continua și nu copia răspunsul anterior. Returnează numai JSON în forma {"questions":[{"question":"...","options":["...","...","..."],"answer":0}],"openQuestion":"..."}. Array-ul questions trebuie să conțină exact 10 întrebări factuale distincte; fiecare are trei opțiuni distincte și un singur răspuns corect. Scrie concis. Dacă transcrierea nu susține 10 întrebări distincte, returnează exact {"unavailable":true}.`
         : finishReason === 'length'
-          ? 'Răspunsul anterior a fost tăiat. Returnează JSON complet: exact 3 întrebări factuale cu 3 opțiuni distincte fiecare și answer între 0 și 2, plus openQuestion. Folosește doar faptele din transcriere.'
-          : 'Răspunsul anterior nu respectă schema. Corectează-l: exact 3 întrebări factuale cu 3 opțiuni fiecare și answer între 0 și 2, plus o a patra întrebare deschisă fără variante. Folosește doar faptele din transcriere. Returnează JSON valid.';
+          ? 'Răspunsul anterior a fost tăiat. Returnează JSON complet: exact 10 întrebări factuale distincte cu 3 opțiuni fiecare și answer între 0 și 2, plus openQuestion. Folosește doar faptele din transcriere.'
+          : 'Răspunsul anterior nu respectă schema. Corectează-l: exact 10 întrebări factuale distincte cu 3 opțiuni fiecare și answer între 0 și 2, plus o întrebare deschisă fără variante. Folosește doar faptele din transcriere. Returnează JSON valid.';
       messages = [
         ...messages,
         ...(provider === 'edenai' || !content ? [] : [{ role:'assistant', content }]),
