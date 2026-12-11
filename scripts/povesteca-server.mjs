@@ -40,7 +40,7 @@ let aiModelCatalog = null;
 let aiModelCatalogUntil = 0;
 const quizPending = new Map(), quizRates = new Map();
 const transcriptionPending = new Map(), transcriptionRates = new Map();
-const comicPending = new Map(), comicRates = new Map();
+const comicPending = new Map();
 const imageTestRates = new Map(), textTestRates = new Map();
 let castSessions = {};
 let castDeviceCache = new Map();
@@ -331,7 +331,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.68.3' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.68.4' });
   if (url.pathname === '/api/admin/ai-settings') {
     if (req.method === 'GET') return send(res, 200, { settings:aiSettings });
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
@@ -659,10 +659,6 @@ async function api(req, res, url) {
     if (comicPending.has(pendingKey)) {
       return send(res, 202, { comic:existing });
     }
-    const who = ipKey(req), now = Date.now();
-    const recent = (comicRates.get(who) || []).filter(t => t > now - 60 * 60 * 1000);
-    if (recent.length >= 5) return send(res, 429, { error:'rate_limit' });
-    recent.push(now); comicRates.set(who, recent);
     const jobSettings = { ...aiSettings };
     const hadCompleteComic = existing?.status === 'complete';
     const pending = (async () => {

@@ -17,7 +17,6 @@ function retryHint(seconds, t) {
 export function comicErrorMessage(code, lang = 'ro', diagnostic = {}, translations = DICT[lang] || DICT.ro) {
   if (code === 'not_configured') return translations.comicErrorNoTextConfig;
   if (code === 'image_not_configured') return translations.comicErrorNoImageConfig;
-  if (code === 'rate_limit') return translations.comicErrorAppRateLimit;
   const attempts = Array.isArray(diagnostic.attempts) ? diagnostic.attempts : [];
   const latestAttempt = [...attempts].reverse().find(attempt => attempt
     && (attempt.httpStatus || attempt.exception || attempt.retryAfterSeconds)) || {};

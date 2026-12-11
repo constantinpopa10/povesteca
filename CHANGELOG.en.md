@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.68.4] - 2026-12-11
+
+### Removed
+- Removed Povesteca’s five-comics-per-hour cap. Provider limits still apply.
+
 ## [1.68.3] - 2026-12-11
 
 ### Added

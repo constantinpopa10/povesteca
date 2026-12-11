@@ -268,6 +268,19 @@ try {
   });
   assert.equal(missingTranscript.status, 422);
   assert.equal((await missingTranscript.json()).error, 'transcription_required');
+  const styleStarts = [];
+  for (const styleId of ['balon', 'dinamic', 'manga', 'colaj', 'creion', 'plat']) {
+    const response = await fetch(base + '/api/comics', {
+      method:'POST', headers:{ 'content-type':'application/json' },
+      body:JSON.stringify({
+        storyId, versionId, styleId,
+        transcript:'Transcriere de test suficient de lungă pentru a construi un comic. '.repeat(2),
+      }),
+    });
+    styleStarts.push(response.status);
+  }
+  assert.deepEqual(styleStarts, Array(6).fill(202),
+    'one client can start comics in six styles without an application-level hourly cap');
   const start = () => fetch(base + '/api/comics', { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({
     storyId, versionId, transcript:'Transcriere de test suficient de lungă pentru a construi un comic. '.repeat(2),
   }) });

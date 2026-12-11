@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.68.4] - 2026-12-11
+
+### Removed
+- Am eliminat limita Povesteca de cinci comicuri pe oră. Se aplică în continuare limitele providerilor.
+
 ## [1.68.3] - 2026-12-11
 
 ### Added

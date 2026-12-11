@@ -23,8 +23,8 @@ assert.match(comicErrorMessage('provider_unavailable', 'ro', { exception:'Timeou
 assert.match(comicErrorMessage('provider_unavailable', 'ro', { exception:'TypeError' }), /internet|contacta/i);
 assert.match(comicErrorMessage('image_rate_limit', 'ro', { provider:'pollinations', httpStatus:429 }), /HTTP 429.*imagini/i);
 assert.match(comicErrorMessage('provider_unavailable', 'ro', { httpStatus:418 }), /HTTP 418.*logurile/i);
-assert.match(comicErrorMessage('rate_limit', 'ro'), /limita aplicației.*nu limita planului/i);
-assert.match(comicErrorMessage('rate_limit', 'en'), /app’s limit.*not the model plan/i);
+assert.equal(comicErrorMessage('rate_limit', 'ro'), '',
+  'comic error translation no longer exposes the removed application-level rate limit');
 assert.match(comicErrorMessage('not_configured', 'ro'), /Administrare.*cheia API/i);
 
 console.log('Comic error messages: provider status and next steps are specific.');
