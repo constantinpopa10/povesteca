@@ -8,6 +8,7 @@ import { spawn } from 'node:child_process';
 // Isolated server and temporary data only. No provider calls are made.
 const dir = await mkdtemp(path.join(process.env.LOCALAPPDATA || process.env.TMP, 'Temp', 'opencode', 'comic-test-'));
 const panel = () => ({ scene:'Un ghiocel', alt:'Un ghiocel', caption:'Un ghiocel înflorește.', dialogue:[], search:'snowdrop illustration' });
+const appVersion = JSON.parse(await readFile(path.resolve('package.json'), 'utf8')).version;
 const catalogVersions = JSON.parse(await readFile(path.resolve('catalog/versions.json'), 'utf8'));
 const liveText = process.env.COMIC_LIVE_TEXT === '1';
 const liveYoutube = process.env.YOUTUBE_CAPTIONS_LIVE === '1';
@@ -60,7 +61,7 @@ try {
   }
   assert.ok(ready, 'Isolated server did not start: ' + stderr);
   const health = await fetch(base + '/api/health');
-  assert.deepEqual(await health.json(), { ok:true, version:'1.68.0' });
+  assert.deepEqual(await health.json(), { ok:true, version:appVersion });
   const defaultSettingsResponse = await fetch(base + '/api/admin/ai-settings');
   assert.equal(defaultSettingsResponse.status, 200);
   assert.deepEqual((await defaultSettingsResponse.json()).settings, {
