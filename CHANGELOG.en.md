@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.70.6] - 2026-12-11
+
+### Fixed
+- Saved legacy quiz prompts now upgrade to the current ten-question format without conflicting instructions.
+
 ## [1.70.5] - 2026-12-11
 
 ### Fixed

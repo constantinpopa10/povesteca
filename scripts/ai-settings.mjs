@@ -6,7 +6,9 @@ import {
   DEFAULT_COMIC_RULES_PROMPT, DEFAULT_IMAGE_PROMPT,
   LEGACY_CONTINUITY_IMAGE_PROMPT, LEGACY_DEFAULT_IMAGE_PROMPT,
 } from './story-comic.mjs';
-import { DEFAULT_QUIZ_PROMPT, DEFAULT_QUIZ_RULES_PROMPT, QUIZ_MODEL } from './story-quiz.mjs';
+import {
+  DEFAULT_QUIZ_PROMPT, DEFAULT_QUIZ_RULES_PROMPT, LEGACY_DEFAULT_QUIZ_PROMPT, QUIZ_MODEL,
+} from './story-quiz.mjs';
 import { DEFAULT_TEXT_TIMEOUT_SECONDS } from './ai-text-provider.mjs';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE_PROMPTS, isComicStyle } from '../src/comic-styles.js';
 import { COMIC_TONES, DEFAULT_COMIC_TONE, isComicTone } from '../src/comic-tones.js';
@@ -100,7 +102,9 @@ export function validateAISettings(value) {
   const transcriptionModel = value?.transcriptionModel ?? '@cf/openai/whisper-large-v3-turbo';
   const transcriptionProvider = value?.transcriptionProvider ?? 'cloudflare';
   const textTimeoutSeconds = value?.textTimeoutSeconds ?? DEFAULT_TEXT_TIMEOUT_SECONDS;
-  const quizPrompt = value?.quizPrompt ?? DEFAULT_QUIZ_PROMPT;
+  const savedQuizPrompt = value?.quizPrompt;
+  const quizPrompt = savedQuizPrompt === LEGACY_DEFAULT_QUIZ_PROMPT
+    ? DEFAULT_QUIZ_PROMPT : savedQuizPrompt ?? DEFAULT_QUIZ_PROMPT;
   const quizRulesPrompt = value?.quizRulesPrompt ?? DEFAULT_QUIZ_RULES_PROMPT;
   const comicPrompt = value?.comicPrompt ?? DEFAULT_COMIC_PROMPT;
   const savedContinuityPrompt = value?.comicContinuityPrompt;

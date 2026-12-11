@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.70.6] - 2026-12-11
+
+### Fixed
+- Prompturile vechi salvate pentru quizuri sunt actualizate la formatul actual cu zece întrebări, fără instrucțiuni contradictorii.
+
 ## [1.70.5] - 2026-12-11
 
 ### Fixed

@@ -6,11 +6,13 @@ import {
   DEFAULT_AI_SETTINGS, loadAISettings, saveAISettings, validateAISettings,
 } from './ai-settings.mjs';
 import { LEGACY_CONTINUITY_IMAGE_PROMPT, LEGACY_DEFAULT_IMAGE_PROMPT } from './story-comic.mjs';
+import { LEGACY_DEFAULT_QUIZ_PROMPT } from './story-quiz.mjs';
 import { IMAGE_MODELS, TEXT_MODELS } from '../src/ai-models.js';
 
 const dir = await mkdtemp(path.join(os.tmpdir(), 'povesteca-ai-settings-'));
 const file = path.join(dir, 'ai-settings.json');
 const legacyFile = path.join(dir, 'legacy-ai-settings.json');
+const legacyQuizFile = path.join(dir, 'legacy-quiz-settings.json');
 try {
   assert.deepEqual(await loadAISettings(file), DEFAULT_AI_SETTINGS);
   const updated = {
@@ -111,6 +113,16 @@ try {
   assert.equal(validateAISettings({
     textModel:TEXT_MODELS[1].id, imageModel:IMAGE_MODELS[1].id, comicRetries:4,
   }).quizPrompt, DEFAULT_AI_SETTINGS.quizPrompt, 'old settings migrate to default prompts');
+  const migratedLegacyQuizPrompt = validateAISettings({
+    ...DEFAULT_AI_SETTINGS, quizPrompt:LEGACY_DEFAULT_QUIZ_PROMPT,
+  });
+  assert.equal(migratedLegacyQuizPrompt.quizPrompt, DEFAULT_AI_SETTINGS.quizPrompt,
+    'the saved built-in three-question quiz prompt migrates to the matching ten-question prompt');
+  await writeFile(legacyQuizFile, JSON.stringify({
+    ...DEFAULT_AI_SETTINGS, quizPrompt:LEGACY_DEFAULT_QUIZ_PROMPT,
+  }));
+  assert.equal((await loadAISettings(legacyQuizFile)).quizPrompt, DEFAULT_AI_SETTINGS.quizPrompt,
+    'loading saved settings migrates the former built-in three-question prompt');
   assert.equal(validateAISettings({
     textModel:TEXT_MODELS[1].id, imageModel:IMAGE_MODELS[1].id, comicRetries:4,
   }).comicImageResolution, DEFAULT_AI_SETTINGS.comicImageResolution,
