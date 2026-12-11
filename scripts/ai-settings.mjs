@@ -3,7 +3,8 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import {
   COMIC_IMAGE_MODEL, COMIC_MODEL, DEFAULT_COMIC_FORMAT_PROMPT, DEFAULT_COMIC_FINAL_PROMPT,
   DEFAULT_COMIC_CONTINUITY_PROMPT, DEFAULT_COMIC_LANGUAGE_PROMPT, DEFAULT_COMIC_PROMPT, DEFAULT_COMIC_RETRY_PROMPT,
-  DEFAULT_COMIC_RULES_PROMPT, DEFAULT_IMAGE_PROMPT, LEGACY_DEFAULT_IMAGE_PROMPT,
+  DEFAULT_COMIC_RULES_PROMPT, DEFAULT_IMAGE_PROMPT,
+  LEGACY_CONTINUITY_IMAGE_PROMPT, LEGACY_DEFAULT_IMAGE_PROMPT,
 } from './story-comic.mjs';
 import { DEFAULT_QUIZ_PROMPT, DEFAULT_QUIZ_RULES_PROMPT, QUIZ_MODEL } from './story-quiz.mjs';
 import { DEFAULT_TEXT_TIMEOUT_SECONDS } from './ai-text-provider.mjs';
@@ -70,6 +71,7 @@ export function validateAISettings(value) {
   let imageModel = typeof value?.imageModel === 'string' ? value.imageModel : '';
   const savedImagePrompt = value?.imagePrompt;
   const imagePrompt = savedImagePrompt === LEGACY_DEFAULT_IMAGE_PROMPT
+    || savedImagePrompt === LEGACY_CONTINUITY_IMAGE_PROMPT
     || (typeof savedImagePrompt === 'string'
       && ((savedImagePrompt.startsWith('Depict this exact action as the main subject:')
         && savedImagePrompt.includes('Stable story continuity: {{continuity}}'))

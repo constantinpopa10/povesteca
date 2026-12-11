@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.70.4] - 2026-12-11
+
+### Fixed
+- Promptul vizual salvat anterior este actualizat la instrucțiunile noi pentru continuitatea personajelor, obiectelor și decorurilor.
+
 ## [1.70.3] - 2026-12-11
 
 ### Changed

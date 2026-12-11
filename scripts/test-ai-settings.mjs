@@ -5,7 +5,7 @@ import path from 'node:path';
 import {
   DEFAULT_AI_SETTINGS, loadAISettings, saveAISettings, validateAISettings,
 } from './ai-settings.mjs';
-import { LEGACY_DEFAULT_IMAGE_PROMPT } from './story-comic.mjs';
+import { LEGACY_CONTINUITY_IMAGE_PROMPT, LEGACY_DEFAULT_IMAGE_PROMPT } from './story-comic.mjs';
 import { IMAGE_MODELS, TEXT_MODELS } from '../src/ai-models.js';
 
 const dir = await mkdtemp(path.join(os.tmpdir(), 'povesteca-ai-settings-'));
@@ -118,6 +118,8 @@ try {
   assert.equal(validateAISettings({ ...updated, imageModel:'@cf/../../external/model' }), null);
   assert.equal(validateAISettings({ ...updated, imagePrompt:LEGACY_DEFAULT_IMAGE_PROMPT }).imagePrompt,
     DEFAULT_AI_SETTINGS.imagePrompt, 'the built-in old image prompt migrates to the scene-focused prompt');
+  assert.equal(validateAISettings({ ...updated, imagePrompt:LEGACY_CONTINUITY_IMAGE_PROMPT }).imagePrompt,
+    DEFAULT_AI_SETTINGS.imagePrompt, 'the previous built-in continuity prompt migrates to the all-elements prompt');
   const savedContinuityDefaults = validateAISettings({
     ...updated,
     imagePrompt:'Depict the scene using the exact recurring character designs in the visual continuity notes: {{continuity}}.',
