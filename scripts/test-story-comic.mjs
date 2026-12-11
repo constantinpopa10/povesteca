@@ -364,8 +364,36 @@ await generateComicImage({
 });
 assert.match(tonedImagePrompt, /TEST gentle lavender light/,
   'the selected story tone is included in image-generation prompts');
+let legacyImagePrompt = '';
+await generateComicImage({
+  story, panel:{ scene:'Ana privește floarea', visual:'Ana looks at a flower' },
+  continuityPrompt:'- character (ana): red coat', continuityEnabled:false,
+  provider:'cloudflare', accountId:'c'.repeat(32), apiToken:'mock',
+  request:async (_url, opts) => {
+    legacyImagePrompt = JSON.parse(opts.body).prompt;
+    return { ok:false, status:503 };
+  },
+});
+assert.doesNotMatch(legacyImagePrompt, /character \(ana\)|continuity notes|fixed character model sheets/,
+  'disabled continuity removes character references from image prompts');
 assert.deepEqual(await generateComic({ story, transcript, apiKey:'test', request }), { comic });
 assert.equal(calls, 2, 'generation and proofreading are separate AI requests');
+const legacyComic = structuredClone(comic);
+delete legacyComic.continuity;
+for (const panel of legacyComic.pages.flatMap(page => page.panels)) delete panel.continuityRefs;
+let disabledContinuitySystem = '';
+const withoutContinuity = await generateComic({
+  story, transcript, apiKey:'test', continuityEnabled:false,
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (!body.messages[0].content.includes('Ești corector de limbă română'))
+      disabledContinuitySystem = body.messages[0].content;
+    return mockedTextResponse(body, legacyComic);
+  },
+});
+assert.ok(withoutContinuity.comic, 'comics can be generated without continuity data when disabled');
+assert.doesNotMatch(disabledContinuitySystem, /fișă vizuală canonică|continuityRefs/,
+  'disabled continuity restores the old text-generation format');
 let toneSystemPrompt = '';
 const tonedComic = await generateComic({
   story, transcript, apiKey:'test', tone:COMIC_TONES.find(tone => tone.id === 'amuzant'),

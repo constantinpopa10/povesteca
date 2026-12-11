@@ -251,6 +251,11 @@ export function AdminPage() {
           </select>
         </label>
         <p class="muted">{t.adminComicImageResolutionHint}</p>
+        <label class="admin-checkbox">
+          <input type="checkbox" checked={settings.comicContinuityEnabled}
+            onChange={event => setSettings({ ...settings, comicContinuityEnabled:event.currentTarget.checked })} />
+          <span><strong>{t.adminComicContinuity}</strong><small>{t.adminComicContinuityHint}</small></span>
+        </label>
         <label>
           <strong>{t.adminTranscriptionProvider}</strong>
           <select value={settings.transcriptionProvider}

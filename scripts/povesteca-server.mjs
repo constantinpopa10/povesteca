@@ -768,6 +768,7 @@ async function api(req, res, url) {
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
             model:jobSettings.textModel, retries:jobSettings.comicRetries,
             timeoutSeconds:jobSettings.textTimeoutSeconds, systemPrompt:jobSettings.comicPrompt,
+            continuityEnabled:jobSettings.comicContinuityEnabled,
             continuityPrompt:jobSettings.comicContinuityPrompt,
            rulesPrompt:jobSettings.comicRulesPrompt,
            languagePrompt:jobSettings.comicLanguagePrompt,
@@ -821,7 +822,7 @@ async function api(req, res, url) {
             return { ...panel, ...(existingArtwork ? { artwork:existingArtwork } : {}) };
           }),
         }));
-        comic.continuity = result.comic.continuity || [];
+        comic.continuity = jobSettings.comicContinuityEnabled ? result.comic.continuity || [] : [];
         comic.panelCount = comic.pages.reduce((sum, page) => sum + page.panels.length, 0);
         comic.phase = 'illustrating';
         comic.currentImage = null;
@@ -848,6 +849,7 @@ async function api(req, res, url) {
               pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
               puterAuthToken:process.env.PUTER_AUTH_TOKEN || process.env.PUTER_JS,
               model:jobSettings.imageModel, promptTemplate:jobSettings.imagePrompt,
+              continuityEnabled:jobSettings.comicContinuityEnabled,
               resolution:jobSettings.comicImageResolution,
               continuityPrompt:comicContinuityPrompt(comic.continuity, panel),
               tone:{

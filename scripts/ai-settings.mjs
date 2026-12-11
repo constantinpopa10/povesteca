@@ -19,6 +19,7 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
   imageProvider:'cloudflare',
   imagePrompt:DEFAULT_IMAGE_PROMPT,
   comicImageResolution:DEFAULT_COMIC_IMAGE_RESOLUTION,
+  comicContinuityEnabled:true,
   transcriptionModel:'@cf/openai/whisper-large-v3-turbo',
   transcriptionProvider:'cloudflare',
   showActivitiesEarly:false,
@@ -67,9 +68,14 @@ const validTranscriptionModel = (provider, value) => typeof value === 'string' &
 export function validateAISettings(value) {
   let textModel = typeof value?.textModel === 'string' ? value.textModel : '';
   let imageModel = typeof value?.imageModel === 'string' ? value.imageModel : '';
-  const imagePrompt = value?.imagePrompt === LEGACY_DEFAULT_IMAGE_PROMPT
-    ? DEFAULT_IMAGE_PROMPT : value?.imagePrompt ?? DEFAULT_IMAGE_PROMPT;
+  const savedImagePrompt = value?.imagePrompt;
+  const imagePrompt = savedImagePrompt === LEGACY_DEFAULT_IMAGE_PROMPT
+    || (typeof savedImagePrompt === 'string'
+      && savedImagePrompt.startsWith('Depict this exact action as the main subject:')
+      && savedImagePrompt.includes('Stable story continuity: {{continuity}}'))
+    ? DEFAULT_IMAGE_PROMPT : savedImagePrompt ?? DEFAULT_IMAGE_PROMPT;
   const comicImageResolution = value?.comicImageResolution ?? DEFAULT_COMIC_IMAGE_RESOLUTION;
+  const comicContinuityEnabled = value?.comicContinuityEnabled ?? true;
   let textProvider = value?.textProvider ?? (textModel.startsWith('@cf/') ? 'cloudflare'
     : textModel.startsWith('edenai:') ? 'edenai' : 'nvidia');
   let imageProvider = value?.imageProvider ?? (imageModel.startsWith('edenai') ? 'edenai'
@@ -94,11 +100,21 @@ export function validateAISettings(value) {
   const quizPrompt = value?.quizPrompt ?? DEFAULT_QUIZ_PROMPT;
   const quizRulesPrompt = value?.quizRulesPrompt ?? DEFAULT_QUIZ_RULES_PROMPT;
   const comicPrompt = value?.comicPrompt ?? DEFAULT_COMIC_PROMPT;
-  const comicContinuityPrompt = value?.comicContinuityPrompt ?? DEFAULT_COMIC_CONTINUITY_PROMPT;
+  const savedContinuityPrompt = value?.comicContinuityPrompt;
+  const comicContinuityPrompt = typeof savedContinuityPrompt === 'string'
+    && savedContinuityPrompt.startsWith('Pe lângă scenariu, creează o fișă vizuală comună')
+    ? DEFAULT_COMIC_CONTINUITY_PROMPT : savedContinuityPrompt ?? DEFAULT_COMIC_CONTINUITY_PROMPT;
   const comicRulesPrompt = value?.comicRulesPrompt ?? DEFAULT_COMIC_RULES_PROMPT;
   const comicLanguagePrompt = value?.comicLanguagePrompt ?? DEFAULT_COMIC_LANGUAGE_PROMPT;
-  const comicFormatPrompt = value?.comicFormatPrompt ?? DEFAULT_COMIC_FORMAT_PROMPT;
-  const comicRetryPrompt = value?.comicRetryPrompt ?? DEFAULT_COMIC_RETRY_PROMPT;
+  const savedFormatPrompt = value?.comicFormatPrompt;
+  const comicFormatPrompt = typeof savedFormatPrompt === 'string'
+    && savedFormatPrompt.includes('fișa vizuală comună')
+    && savedFormatPrompt.includes('"continuityRefs"')
+    ? DEFAULT_COMIC_FORMAT_PROMPT : savedFormatPrompt ?? DEFAULT_COMIC_FORMAT_PROMPT;
+  const savedRetryPrompt = value?.comicRetryPrompt;
+  const comicRetryPrompt = typeof savedRetryPrompt === 'string'
+    && savedRetryPrompt.includes('Fișa trebuie să aibă cel puțin un reper world')
+    ? DEFAULT_COMIC_RETRY_PROMPT : savedRetryPrompt ?? DEFAULT_COMIC_RETRY_PROMPT;
   const comicFinalPrompt = value?.comicFinalPrompt ?? DEFAULT_COMIC_FINAL_PROMPT;
   const comicProofreadingPrompt = value?.comicProofreadingPrompt ?? DEFAULT_COMIC_PROOFREADING_PROMPT;
   const comicStylePrompts = value?.comicStylePrompts ?? DEFAULT_COMIC_STYLE_PROMPTS;
@@ -139,6 +155,7 @@ export function validateAISettings(value) {
       || !validImageModel(imageProvider, imageModel)
       || typeof imagePrompt !== 'string' || !imagePrompt.trim() || imagePrompt.length > 8000
       || !isComicImageResolution(comicImageResolution)
+      || typeof comicContinuityEnabled !== 'boolean'
       || !validTranscriptionModel(transcriptionProvider, transcriptionModel)
       || !Number.isInteger(value.comicRetries) || value.comicRetries < 0 || value.comicRetries > 5
       || !Number.isInteger(textTimeoutSeconds) || textTimeoutSeconds < 15 || textTimeoutSeconds > 300
@@ -163,6 +180,7 @@ export function validateAISettings(value) {
     imageProvider,
     imagePrompt,
     comicImageResolution,
+    comicContinuityEnabled,
     transcriptionModel,
     transcriptionProvider,
     showActivitiesEarly,

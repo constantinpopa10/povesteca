@@ -2,6 +2,12 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.70.1] - 2026-12-11
+
+### Changed
+- Illustration instructions more clearly lock the recurring characters' distinctive features.
+- Turn off visual continuity in Administration to return fully to the previous generation behavior.
+
 ## [1.70.0] - 2026-12-11
 
 ### Added

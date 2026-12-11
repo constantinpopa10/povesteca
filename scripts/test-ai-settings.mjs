@@ -68,7 +68,7 @@ try {
     addedStyleIds.map(id => DEFAULT_AI_SETTINGS.comicStylePrompts[id]),
     'new styles receive their built-in prompts');
   assert.deepEqual(Object.keys(JSON.parse(JSON.stringify(updated))).sort(), [
-    'comicContinuityPrompt', 'comicEnabledStyles', 'comicFinalPrompt', 'comicFormatPrompt',
+    'comicContinuityEnabled', 'comicContinuityPrompt', 'comicEnabledStyles', 'comicFinalPrompt', 'comicFormatPrompt',
     'comicImageResolution', 'comicLanguagePrompt',
     'comicPrompt', 'comicProofreadingPrompt', 'comicRetries', 'comicRetryPrompt', 'comicRulesPrompt',
     'comicStyleOrder', 'comicStylePrompts', 'comicToneOrder', 'comicTonePrompts', 'defaultComicTone',
@@ -90,6 +90,7 @@ try {
     ...updated.comicStylePrompts, balon:{ ...updated.comicStylePrompts.balon, image:' ' },
   } }), null);
   assert.equal(validateAISettings({ ...updated, showActivitiesEarly:'yes' }), null);
+  assert.equal(validateAISettings({ ...updated, comicContinuityEnabled:'yes' }), null);
   assert.equal(validateAISettings({ ...updated, comicStyleOrder:['acuarela'] }), null);
   assert.equal(validateAISettings({ ...updated, comicEnabledStyles:[] }), null);
   assert.equal(validateAISettings({ ...updated, comicToneOrder:['bland'] }), null);
@@ -117,6 +118,18 @@ try {
   assert.equal(validateAISettings({ ...updated, imageModel:'@cf/../../external/model' }), null);
   assert.equal(validateAISettings({ ...updated, imagePrompt:LEGACY_DEFAULT_IMAGE_PROMPT }).imagePrompt,
     DEFAULT_AI_SETTINGS.imagePrompt, 'the built-in old image prompt migrates to the scene-focused prompt');
+  const savedContinuityDefaults = validateAISettings({
+    ...updated,
+    imagePrompt:'Depict this exact action as the main subject: {{visual}}. Stable story continuity: {{continuity}}.',
+    comicContinuityPrompt:'Pe lângă scenariu, creează o fișă vizuală comună pentru toate cele 16 panouri.',
+    comicFormatPrompt:'Returnează JSON cu "continuityRefs" și fișa vizuală comună.',
+    comicRetryPrompt:'Fișa trebuie să aibă cel puțin un reper world.',
+  });
+  assert.equal(savedContinuityDefaults.imagePrompt, DEFAULT_AI_SETTINGS.imagePrompt,
+    'saved built-in image prompts are upgraded to the stronger character-design instructions');
+  assert.equal(savedContinuityDefaults.comicContinuityPrompt, DEFAULT_AI_SETTINGS.comicContinuityPrompt);
+  assert.equal(savedContinuityDefaults.comicFormatPrompt, DEFAULT_AI_SETTINGS.comicFormatPrompt);
+  assert.equal(savedContinuityDefaults.comicRetryPrompt, DEFAULT_AI_SETTINGS.comicRetryPrompt);
   assert.ok(validateAISettings({ ...updated, imageProvider:'edenai', imageModel:'edenai:image/generation/stabilityai/sd3.5-large' }));
   assert.ok(validateAISettings({ ...updated, imageProvider:'edenai',
     imageModel:'edenai-universal:image/generation/ovhcloud/stable-diffusion-xl-base-v10' }));

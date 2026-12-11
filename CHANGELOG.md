@@ -2,6 +2,12 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.70.1] - 2026-12-11
+
+### Changed
+- Instrucțiunile de ilustrare fixează mai clar trăsăturile personajelor recurente.
+- În Administrare poți dezactiva complet continuitatea vizuală și reveni la generarea anterioară.
+
 ## [1.70.0] - 2026-12-11
 
 ### Added
