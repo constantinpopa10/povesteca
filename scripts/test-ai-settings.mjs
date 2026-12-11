@@ -14,6 +14,7 @@ const legacyFile = path.join(dir, 'legacy-ai-settings.json');
 try {
   assert.deepEqual(await loadAISettings(file), DEFAULT_AI_SETTINGS);
   const updated = {
+    ...DEFAULT_AI_SETTINGS,
     textModel:TEXT_MODELS[1].id,
     textProvider:TEXT_MODELS[1].provider,
     imageModel:IMAGE_MODELS[1].id,
@@ -67,8 +68,10 @@ try {
     addedStyleIds.map(id => DEFAULT_AI_SETTINGS.comicStylePrompts[id]),
     'new styles receive their built-in prompts');
   assert.deepEqual(Object.keys(JSON.parse(JSON.stringify(updated))).sort(), [
-    'comicEnabledStyles', 'comicPrompt', 'comicRetries', 'comicStyleOrder', 'comicStylePrompts',
-    'imageModel', 'imagePrompt', 'imageProvider', 'quizPrompt', 'showActivitiesEarly',
+    'comicEnabledStyles', 'comicFinalPrompt', 'comicFormatPrompt', 'comicLanguagePrompt',
+    'comicPrompt', 'comicProofreadingPrompt', 'comicRetries', 'comicRetryPrompt', 'comicRulesPrompt',
+    'comicStyleOrder', 'comicStylePrompts', 'comicToneOrder', 'comicTonePrompts', 'defaultComicTone',
+    'imageModel', 'imagePrompt', 'imageProvider', 'quizPrompt', 'quizRulesPrompt', 'showActivitiesEarly',
     'textModel', 'textProvider', 'textTimeoutSeconds',
     'transcriptionModel', 'transcriptionProvider',
   ]);
@@ -77,6 +80,7 @@ try {
   assert.equal(validateAISettings({ ...updated, textTimeoutSeconds:301 }), null);
   assert.equal(validateAISettings({ ...updated, quizPrompt:' ' }), null);
   assert.equal(validateAISettings({ ...updated, comicPrompt:'x'.repeat(8001) }), null);
+  assert.equal(validateAISettings({ ...updated, comicProofreadingPrompt:' ' }), null);
   assert.equal(validateAISettings({ ...updated, imagePrompt:' ' }), null);
   assert.equal(validateAISettings({ ...updated, imagePrompt:'x'.repeat(8001) }), null);
   assert.equal(validateAISettings({ ...updated, comicStylePrompts:{
@@ -85,6 +89,8 @@ try {
   assert.equal(validateAISettings({ ...updated, showActivitiesEarly:'yes' }), null);
   assert.equal(validateAISettings({ ...updated, comicStyleOrder:['acuarela'] }), null);
   assert.equal(validateAISettings({ ...updated, comicEnabledStyles:[] }), null);
+  assert.equal(validateAISettings({ ...updated, comicToneOrder:['bland'] }), null);
+  assert.equal(validateAISettings({ ...updated, defaultComicTone:'missing' }), null);
   assert.equal(validateAISettings({
     ...updated, transcriptionProvider:'edenai', transcriptionModel:'edenai:whisper-large-v3-turbo',
   }).transcriptionModel, 'edenai:whisper-large-v3-turbo');

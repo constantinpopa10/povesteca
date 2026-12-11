@@ -3,6 +3,7 @@ import { requestTextCompletion } from './ai-text-provider.mjs';
 // The provider only receives catalogue metadata, never a child's answers.
 export const QUIZ_MODEL = 'nvidia/nemotron-3.5-bolt-e4b';
 export const DEFAULT_QUIZ_PROMPT = 'Creezi întrebări în limba română pentru copii, folosind exclusiv faptele explicite din transcrierea înregistrării. Transcrierea poate conține greșeli de recunoaștere: nu completa cu presupuneri și nu folosi rezumate sau alte versiuni. Creează exact zece întrebări factuale distincte, fiecare cu un singur răspuns cert. Dacă transcrierea nu susține zece întrebări factuale distincte, returnează exact {"unavailable":true}. Nu cere date personale și nu formula conținut nepotrivit vârstei. Returnează JSON cu exact forma {"questions":[{"question":"...","options":["...","...","..."],"answer":0}],"openQuestion":"..."}. Array-ul questions conține exact zece întrebări; fiecare are trei variante distincte și un singur răspuns corect; answer este indicele corect de la 0 la 2. La sfârșit adaugă openQuestion, o întrebare deschisă care invită copilul să-și imagineze sau să-și exprime o părere, de exemplu „Tu ce ai fi făcut?”, fără răspuns corect unic. Nu transforma întrebarea deschisă în întrebare cu variante. Scrie clar și corect gramatical.';
+export const DEFAULT_QUIZ_RULES_PROMPT = 'Folosește doar faptele din transcriere, nu cere date personale și păstrează conținutul sigur și potrivit copiilor. Returnează exact zece întrebări factuale distincte, cu trei opțiuni distincte fiecare și answer între 0 și 2, plus openQuestion. Dacă transcrierea nu susține zece întrebări distincte, returnează {"unavailable":true}.';
 const clean = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
 
 function inspectQuiz(value) {
@@ -81,6 +82,7 @@ function removeThinkBlocks(content) {
 export async function generateQuiz({
   story, version, transcript, provider, apiKey, edenApiKey, minimaxApiKey, cloudflareAccountId, cloudflareApiToken,
   request = fetch, model = QUIZ_MODEL, timeoutSeconds, systemPrompt = DEFAULT_QUIZ_PROMPT,
+  rulesPrompt = DEFAULT_QUIZ_RULES_PROMPT,
 }) {
   if (!clean(transcript, 100000) || transcript.trim().length < 40) return { error:'insufficient_context' };
   provider ||= model.startsWith('@cf/') ? 'cloudflare'
@@ -94,7 +96,7 @@ export async function generateQuiz({
     title:story.title, author:story.author, transcript:transcript.trim(),
     recording:version.title, age:version.age || null,
   };
-  const system = `${systemPrompt.trim()}\n\nFolosește doar faptele din transcriere, nu cere date personale și păstrează conținutul sigur și potrivit copiilor. Returnează exact zece întrebări factuale distincte, cu trei opțiuni distincte fiecare și answer între 0 și 2, plus openQuestion. Dacă transcrierea nu susține zece întrebări distincte, returnează {"unavailable":true}.`;
+  const system = `${systemPrompt.trim()}\n\n${rulesPrompt.trim()}`;
   let messages = [
     { role:'system', content:system },
     { role:'user', content:JSON.stringify(input) },

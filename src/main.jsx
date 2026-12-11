@@ -8,6 +8,7 @@ import { Icon } from './ui.jsx';
 import { Changelog } from './changelog.jsx';
 import { ComicLibrary } from './comic.jsx';
 import { AdminPage } from './admin.jsx';
+import { PromptSettingsPage } from './prompts.jsx';
 import { REPO, loadDetails, loadError, setMaxAge, stories, versions, allStories, allVersions, allVersionsByStory } from './data.js';
 import { version } from '../package.json';
 import './styles.css';
@@ -236,6 +237,7 @@ function App() {
     : seg[0] === 'colectie' && seg[1] ? <CollectionPage id={seg[1]} />
     : seg[0] === 'ale-mele' ? <Mine />
     : seg[0] === 'benzi-desenate' && !seg[1] ? <ComicLibrary />
+    : seg[0] === 'admin' && seg[1] === 'prompts' ? <PromptSettingsPage />
     : seg[0] === 'admin' && !seg[1] ? <AdminPage />
     : seg[0] === 'despre' && !seg[1] ? <AboutPage />
     : <NotFound />;

@@ -43,6 +43,7 @@ export function Comic({ story, version, onClose }) {
   const [selectedStyleId, setSelectedStyleId] = useState(DEFAULT_COMIC_STYLE);
   const [selectedToneId, setSelectedToneId] = useState(DEFAULT_COMIC_TONE);
   const [availableStyles, setAvailableStyles] = useState(COMIC_STYLES);
+  const [availableTones, setAvailableTones] = useState(COMIC_TONES);
   const [generatedStyleIds, setGeneratedStyleIds] = useState([]);
   const [loading, setLoading] = useState(true);
   const [working, setWorking] = useState(false);
@@ -57,7 +58,7 @@ export function Comic({ story, version, onClose }) {
   const orderedAvailableStyles = orderComicStylesByLikes(availableStyles, likedStyleIds);
   const selectedStyleLiked = likedStyles.has(selectedStyleId);
   const selectedStyle = availableStyles.find(style => style.id === selectedStyleId);
-  const selectedTone = COMIC_TONES.find(tone => tone.id === selectedToneId) || COMIC_TONES[0];
+  const selectedTone = availableTones.find(tone => tone.id === selectedToneId) || availableTones[0];
   const comicToneId = comic?.toneId || DEFAULT_COMIC_TONE;
   const youtubeCaptions = usesYouTubeCaptions(sourceVersion);
   const t = {
@@ -86,16 +87,22 @@ export function Comic({ story, version, onClose }) {
         if (!r.ok) throw new Error('request');
         const enabled = new Set(settings.comicEnabledStyles || COMIC_STYLES.map(style => style.id));
         const order = settings.comicStyleOrder || COMIC_STYLES.map(style => style.id);
+        const toneOrder = settings.comicToneOrder || COMIC_TONES.map(tone => tone.id);
         const ordered = order.map(id => COMIC_STYLES.find(style => style.id === id)).filter(style => style && enabled.has(style.id));
+        const orderedTones = toneOrder.map(id => COMIC_TONES.find(tone => tone.id === id)).filter(Boolean);
         const styles = ordered.length ? ordered : COMIC_STYLES.filter(style => enabled.has(style.id));
+        const tones = orderedTones.length ? orderedTones : COMIC_TONES;
+        const configuredDefaultTone = COMIC_TONES.some(tone => tone.id === settings.defaultComicTone)
+          ? settings.defaultComicTone : DEFAULT_COMIC_TONE;
         const initialStyle = styles.some(style => style.id === DEFAULT_COMIC_STYLE) ? DEFAULT_COMIC_STYLE : styles[0]?.id || DEFAULT_COMIC_STYLE;
         const initialComic = body.comics?.[initialStyle] || (initialStyle === DEFAULT_COMIC_STYLE ? body.comic : null);
         setAvailableStyles(styles);
+        setAvailableTones(tones);
         setGeneratedStyleIds(Object.entries(body.comics || {})
           .filter(([, savedComic]) => savedComic?.pages?.length).map(([styleId]) => styleId));
         setSelectedStyleId(initialStyle);
         setComic(initialComic);
-        setSelectedToneId(initialComic?.toneId || DEFAULT_COMIC_TONE);
+        setSelectedToneId(initialComic?.toneId || configuredDefaultTone);
         setLoading(false);
         setError(messageFor(initialComic?.error, initialComic?.diagnostic));
         if (initialComic?.status === 'generating') timer = setTimeout(load, 1200);
@@ -259,15 +266,18 @@ export function Comic({ story, version, onClose }) {
   const currentAttempt = Math.min(textAttempts, Math.max(1, comic?.attempt || 1));
   const completedTextAttempts = Math.max(0, currentAttempt - 1);
   const isIllustrating = comic?.phase === 'illustrating';
+  const isProofreading = comic?.phase === 'proofreading';
   const comicProgress = isIllustrating
     ? imageProgress.currentImage
       ? ui.comicImageCurrent(imageProgress.currentImage, imageProgress.total)
       : ui.comicImageWorking
+    : isProofreading ? ui.comicProofreading
     : comic?.phase === 'shorter-comic'
       ? ui.comicFallbackAttempt(currentAttempt, textAttempts)
       : ui.comicAttempt(currentAttempt, textAttempts);
   const comicProgressDetail = isIllustrating
     ? ui.comicImageCount(imageProgress.generated, imageProgress.total, imageProgress.remaining)
+    : isProofreading ? ui.comicProofreadingDetail
     : ui.comicTextAttemptsDone(completedTextAttempts, textAttempts);
   function messageFor(code, diagnostic = {}) {
     const providerMessage = comicErrorMessage(code, lang, diagnostic, ui);
@@ -343,11 +353,13 @@ export function Comic({ story, version, onClose }) {
             <figcaption>{ui.comicStyleSampleCaption}</figcaption>
           </figure>}
           <label for="comic-tone-choice"><strong>{ui.comicToneLabel}</strong></label>
-          <select id="comic-tone-choice" value={selectedToneId} disabled={working}
-            onChange={event => setSelectedToneId(event.currentTarget.value)}>
-            {COMIC_TONES.map(tone =>
-              <option value={tone.id} key={tone.id}>{lang === 'en' ? tone.en : tone.ro}</option>)}
-          </select>
+          <div class="comic-style-picker comic-tone-picker">
+            <select id="comic-tone-choice" value={selectedToneId} disabled={working}
+              onChange={event => setSelectedToneId(event.currentTarget.value)}>
+              {availableTones.map(tone =>
+                <option value={tone.id} key={tone.id}>{lang === 'en' ? tone.en : tone.ro}</option>)}
+            </select>
+          </div>
           <small>{selectedTone?.[lang === 'en' ? 'descriptionEn' : 'descriptionRo']}</small>
           {comic?.status === 'complete' && comicToneId !== selectedToneId &&
             <p class="comic-tone-pending">{ui.comicTonePending}</p>}

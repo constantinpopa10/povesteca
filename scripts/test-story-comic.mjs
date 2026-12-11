@@ -11,7 +11,9 @@ assert.deepEqual(COMIC_STYLES.slice(10).map(style => style.id), [
 assert.ok(COMIC_STYLES.every(style => style.ro && style.en && style.descriptionRo && style.descriptionEn
   && style.textPrompt && style.imagePrompt), 'each style has localized copy and both generation prompts');
 assert.equal(DEFAULT_COMIC_STYLE, 'acuarela', 'watercolor remains the current default style');
-assert.equal(COMIC_TONES.length, 5, 'the story tone picker offers five options');
+assert.equal(COMIC_TONES.length, 10, 'the story tone picker offers ten options');
+assert.ok(COMIC_TONES.every(tone => tone.textPrompt && tone.imagePrompt),
+  'each tone guides both comic text and illustrations');
 assert.equal(DEFAULT_COMIC_TONE, 'bland');
 
 const comic = { pages:Array.from({ length:4 }, (_, page) => ({
@@ -21,6 +23,14 @@ const comic = { pages:Array.from({ length:4 }, (_, page) => ({
     dialogue:['Ce surpriză!'], search:'flower illustration',
   })),
 })) };
+function mockedTextResponse(body, generated = comic) {
+  const isProofreading = body.messages[0].content.includes('Ești corector de limbă română');
+  const content = isProofreading
+    ? JSON.stringify({ panels:generated.pages.flatMap(page => page.panels)
+      .map(({ caption, dialogue = [] }) => ({ caption, dialogue })) })
+    : JSON.stringify(generated);
+  return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content } }] }) };
+}
 assert.deepEqual(validateComic(comic), comic);
 assert.equal(validateComic({ pages:comic.pages.slice(0, 3) }), null);
 assert.equal(validateComic({ pages:comic.pages.map(p => ({ panels:p.panels.slice(0, 2) })) }), null);
@@ -252,7 +262,7 @@ const request = async (url, opts) => {
   const context = JSON.parse(body.messages[1].content);
   assert.equal(context.transcript, transcript.trim());
   assert.equal(context.summary, undefined);
-  return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(comic) } }] }) };
+  return mockedTextResponse(body);
 };
 const transcript = 'Aceasta este transcrierea poveștii testată pentru scenariul de comic. '.repeat(3);
 const story = { title:'Test', summary:{ ro:'Rezumatul vechi nu este folosit.' } };
@@ -285,7 +295,7 @@ await generateComic({
     const body = JSON.parse(opts.body);
     assert.match(body.messages[0].content, /GÂNDURI TEST PENTRU STIL/,
       'selected style is passed directly to the text model');
-    return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(comic) } }] }) };
+    return mockedTextResponse(body);
   },
 });
 let styledImagePrompt;
@@ -300,14 +310,27 @@ await generateComicImage({
 });
 assert.match(styledImagePrompt, /Distinctive comic ink style/,
   'selected style is passed directly to the image model');
+let tonedImagePrompt = '';
+await generateComicImage({
+  story, panel:{ scene:'Ana privește floarea', visual:'Ana looks at a flower' },
+  tone:{ imagePrompt:'TEST gentle lavender light' },
+  provider:'cloudflare', accountId:'c'.repeat(32), apiToken:'mock',
+  request:async (_url, opts) => {
+    tonedImagePrompt = JSON.parse(opts.body).prompt;
+    return { ok:false, status:503 };
+  },
+});
+assert.match(tonedImagePrompt, /TEST gentle lavender light/,
+  'the selected story tone is included in image-generation prompts');
 assert.deepEqual(await generateComic({ story, transcript, apiKey:'test', request }), { comic });
-assert.equal(calls, 1);
+assert.equal(calls, 2, 'generation and proofreading are separate AI requests');
 let toneSystemPrompt = '';
 const tonedComic = await generateComic({
   story, transcript, apiKey:'test', tone:COMIC_TONES.find(tone => tone.id === 'amuzant'),
   request:async (_url, opts) => {
-    toneSystemPrompt = JSON.parse(opts.body).messages[0].content;
-    return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(comic) } }] }) };
+    const body = JSON.parse(opts.body);
+    if (body.messages[0].content.includes('TON AMUZANT')) toneSystemPrompt = body.messages[0].content;
+    return mockedTextResponse(body);
   },
 });
 assert.deepEqual(tonedComic, { comic });
@@ -315,6 +338,29 @@ assert.match(toneSystemPrompt, /TON AMUZANT/);
 assert.match(toneSystemPrompt, /FIECĂRUI panou/);
 assert.match(toneSystemPrompt, /română firească și corectă gramatical/);
 assert.match(toneSystemPrompt, /„i se spunea”, nu „îi se spunea”/);
+const typoComic = structuredClone(comic);
+typoComic.pages[0].panels[0].caption = 'La cuptorul cu microonde.';
+let correctionPrompt = '';
+const proofreadResult = await generateComic({
+  story, transcript, apiKey:'test',
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (!body.messages[0].content.includes('Ești corector de limbă română'))
+      return mockedTextResponse(body, typoComic);
+    correctionPrompt = body.messages[0].content;
+    const panels = typoComic.pages.flatMap(page => page.panels)
+      .map(({ caption, dialogue }) => ({ caption, dialogue }));
+    panels[0].caption = 'La cuptorul cu microunde.';
+    return { ok:true, json:async () => ({ choices:[{
+      finish_reason:'stop', message:{ content:JSON.stringify({ panels }) },
+    }] }) };
+  },
+});
+assert.match(correctionPrompt, /Ești corector de limbă română/);
+assert.match(correctionPrompt, /nu „la cuptorul cu microonde”/);
+assert.equal(proofreadResult.comic.pages[0].panels[0].caption, 'La cuptorul cu microunde.');
+assert.equal(proofreadResult.comic.pages[0].panels[0].scene, comic.pages[0].panels[0].scene,
+  'proofreading cannot alter generated scene facts');
 let miniMaxAttempts = 0;
 const miniMaxComic = await generateComic({
   story, transcript, provider:'minimax-coding-plan', minimaxApiKey:'test-minimax-key',
@@ -328,14 +374,15 @@ const miniMaxComic = await generateComic({
     assert.deepEqual(body.thinking, { type:'disabled' });
     assert.equal(body.reasoning_split, true);
     miniMaxAttempts++;
-    return { ok:true, status:200, json:async () => ({ choices:[{
-      finish_reason:'stop',
-      message:{ content:`<think>private reasoning</think>\n${JSON.stringify(comic)}` },
+    const response = mockedTextResponse(body);
+    if (body.messages[0].content.includes('Ești corector de limbă română')) return response;
+    return { ...response, json:async () => ({ choices:[{
+      finish_reason:'stop', message:{ content:`<think>private reasoning</think>\n${JSON.stringify(comic)}` },
     }] }) };
   },
 });
 assert.deepEqual(miniMaxComic, { comic });
-assert.equal(miniMaxAttempts, 1, 'MiniMax-M3 reasoning is disabled and any think block is stripped');
+assert.equal(miniMaxAttempts, 2, 'MiniMax-M3 reasoning is disabled for both requests');
 let thinkTruncationCalls = 0;
 const retriedThinkTruncation = await generateComic({
   story, transcript, provider:'minimax-coding-plan', minimaxApiKey:'test-minimax-key',
@@ -350,13 +397,11 @@ const retriedThinkTruncation = await generateComic({
       }] }) };
     assert.ok(!JSON.stringify(body.messages).includes('<think>'),
       'retry conversation does not include MiniMax thinking text');
-    return { ok:true, status:200, json:async () => ({ choices:[{
-      finish_reason:'stop', message:{ content:JSON.stringify(comic) },
-    }] }) };
+    return mockedTextResponse(body);
   },
 });
 assert.deepEqual(retriedThinkTruncation, { comic });
-assert.equal(thinkTruncationCalls, 2, 'truncated JSON is retried without the think block');
+assert.equal(thinkTruncationCalls, 3, 'truncated JSON is retried, then proofread without including think text');
 let cloudflareTextBody;
 assert.deepEqual(await generateComic({
   story, transcript, cloudflareAccountId:'c'.repeat(32), cloudflareApiToken:'test-cloudflare-token',
@@ -367,7 +412,7 @@ assert.deepEqual(await generateComic({
     cloudflareTextBody = JSON.parse(opts.body);
     assert.equal(cloudflareTextBody.model, '@cf/meta/llama-3.1-8b-instruct');
     assert.equal('chat_template_kwargs' in cloudflareTextBody, false);
-    return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(comic) } }] }) };
+    return mockedTextResponse(cloudflareTextBody);
   },
 }), { comic });
 let edenTextModel = '';
@@ -378,7 +423,7 @@ assert.deepEqual(await generateComic({
     assert.equal(url, 'https://api.edenai.run/v3/chat/completions');
     assert.equal(opts.headers.authorization, 'Bearer mock-eden-key');
     edenTextModel = JSON.parse(opts.body).model;
-    return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(comic) } }] }) };
+    return mockedTextResponse(JSON.parse(opts.body));
   },
 }), { comic });
 assert.equal(edenTextModel, 'ovhcloud/Olala-v1.0-mini-7A1B');
@@ -386,7 +431,7 @@ assert.deepEqual(await generateComic({
   story, transcript, model:'@cf/meta/llama-3.1-8b-instruct',
 }), { error:'not_configured' });
 assert.deepEqual(await generateComic({ story, transcript:'Prea scurt.', apiKey:'test', request }), { error:'insufficient_context' });
-assert.equal(calls, 1);
+assert.equal(calls, 2);
 
 const fallbackComic = {
   pages:Array.from({ length:4 }, (_, page) => ({
@@ -405,14 +450,19 @@ const retried = await generateComic({
     const body = JSON.parse(opts.body);
     assert.equal(body.model, 'nvidia/test-model');
     retryCalls++;
-    const content = retryCalls <= 3 ? '{"unavailable":true}' : JSON.stringify(fallbackComic);
+    const content = retryCalls <= 3 ? '{"unavailable":true}'
+      : body.messages[0].content.includes('Ești corector de limbă română')
+        ? JSON.stringify({ panels:fallbackComic.pages.flatMap(page => page.panels)
+          .map(({ caption, dialogue = [] }) => ({ caption, dialogue })) })
+        : JSON.stringify(fallbackComic);
     return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content } }] }) };
   },
 });
-assert.equal(retryCalls, 4, 'initial attempt, configured retries, then one final 16-panel attempt');
+assert.equal(retryCalls, 5, 'generation attempts finish before a separate proofreading request');
 assert.equal(retried.comic.pages.flatMap(page => page.panels).length, 16);
 assert.deepEqual(progress.map(item => [item.phase, item.attempt]), [
   ['sixteen-panels', 1], ['sixteen-panels', 2], ['sixteen-panels', 3], ['final-attempt', 4],
+  ['proofreading', 5],
 ]);
 assert.deepEqual(retried.comic.pages.map(page => page.panels.length), [4, 4, 4, 4]);
 assert.ok(validateComic(fallbackComic));

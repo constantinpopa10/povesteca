@@ -95,16 +95,28 @@ try {
     comicRetries:3,
     textTimeoutSeconds:90,
       quizPrompt:DEFAULT_AI_SETTINGS.quizPrompt,
+      quizRulesPrompt:DEFAULT_AI_SETTINGS.quizRulesPrompt,
       comicPrompt:DEFAULT_AI_SETTINGS.comicPrompt,
+      comicRulesPrompt:DEFAULT_AI_SETTINGS.comicRulesPrompt,
+      comicLanguagePrompt:DEFAULT_AI_SETTINGS.comicLanguagePrompt,
+      comicFormatPrompt:DEFAULT_AI_SETTINGS.comicFormatPrompt,
+      comicRetryPrompt:DEFAULT_AI_SETTINGS.comicRetryPrompt,
+      comicFinalPrompt:DEFAULT_AI_SETTINGS.comicFinalPrompt,
       comicStylePrompts:DEFAULT_AI_SETTINGS.comicStylePrompts,
       comicStyleOrder:DEFAULT_AI_SETTINGS.comicStyleOrder,
       comicEnabledStyles:DEFAULT_AI_SETTINGS.comicEnabledStyles,
+      comicProofreadingPrompt:DEFAULT_AI_SETTINGS.comicProofreadingPrompt,
+      comicToneOrder:DEFAULT_AI_SETTINGS.comicToneOrder,
+      defaultComicTone:DEFAULT_AI_SETTINGS.defaultComicTone,
+      comicTonePrompts:DEFAULT_AI_SETTINGS.comicTonePrompts,
   });
   const publicSettings = await fetch(base + '/api/app-settings');
   assert.deepEqual(await publicSettings.json(), {
     showActivitiesEarly:false,
     comicStyleOrder:DEFAULT_AI_SETTINGS.comicStyleOrder,
     comicEnabledStyles:DEFAULT_AI_SETTINGS.comicEnabledStyles,
+    comicToneOrder:DEFAULT_AI_SETTINGS.comicToneOrder,
+    defaultComicTone:DEFAULT_AI_SETTINGS.defaultComicTone,
   });
   const reusedTranscriptResponse = await fetch(base + '/api/transcribe', {
     method:'POST', headers:{ 'content-type':'application/json' },
@@ -142,6 +154,7 @@ try {
   assert.equal((await unconfiguredPuterTest.json()).error, 'image_not_configured',
     'Puter is listed in Admin but does not call the SDK without the server auth token');
   const customSettings = {
+    ...DEFAULT_AI_SETTINGS,
     textModel:TEXT_MODELS[1].id,
     textProvider:TEXT_MODELS[1].provider,
     imageModel:IMAGE_MODELS[1].id,
@@ -157,6 +170,8 @@ try {
     comicStylePrompts:DEFAULT_AI_SETTINGS.comicStylePrompts,
     comicStyleOrder:[...DEFAULT_AI_SETTINGS.comicStyleOrder].reverse(),
     comicEnabledStyles:DEFAULT_AI_SETTINGS.comicEnabledStyles.filter(id => id !== 'balon'),
+    comicToneOrder:[...DEFAULT_AI_SETTINGS.comicToneOrder].reverse(),
+    defaultComicTone:'jucaus',
   };
   const saveSettingsResponse = await fetch(base + '/api/admin/ai-settings', {
     method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify(customSettings),
@@ -168,6 +183,8 @@ try {
   assert.deepEqual(await (await fetch(base + '/api/app-settings')).json(), {
     showActivitiesEarly:true, comicStyleOrder:customSettings.comicStyleOrder,
     comicEnabledStyles:customSettings.comicEnabledStyles,
+    comicToneOrder:customSettings.comicToneOrder,
+    defaultComicTone:customSettings.defaultComicTone,
   });
   const storedQuizResponse = await fetch(base + '/api/quiz?versionId=' + encodeURIComponent(storedVersion.id));
   assert.equal(storedQuizResponse.status, 200);

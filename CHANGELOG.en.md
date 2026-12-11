@@ -2,6 +2,16 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.69.2] - 2026-12-11
+
+### Changed
+- Comic text gets a separate proofreading pass before it is shown.
+- The tone selector matches the style selector’s size and layout; there are now ten tones.
+- The selected tone also guides the illustrations.
+
+### Added
+- Administration now lets you reorder tones, choose the default tone, and view or edit prompts for text and images.
+
 ## [1.69.1] - 2026-12-11
 
 ### Changed

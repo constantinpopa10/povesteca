@@ -2,6 +2,14 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.69.2] - 2026-12-11
+
+### Changed
+- Scenariul comic trece printr-o cerere separată de corectură pentru toate caption-urile și replicile înainte de afișare.
+- Selectorul tonului folosește aceeași dimensiune și așezare ca selectorul stilului.
+- Tonul ales influențează și atmosfera ilustrațiilor; acum sunt zece tonuri.
+- În Administrare poți schimba ordinea tonurilor, tonul implicit și prompturile pentru text și imagini.
+
 ## [1.69.1] - 2026-12-11
 
 ### Changed

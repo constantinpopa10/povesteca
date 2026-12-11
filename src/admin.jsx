@@ -5,6 +5,7 @@ import {
   TRANSCRIPTION_MODELS, TRANSCRIPTION_PROVIDERS,
 } from './ai-models.js';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE_PROMPTS } from './comic-styles.js';
+import { COMIC_TONES } from './comic-tones.js';
 
 export function AdminPage() {
   const [t, lang] = useT();
@@ -184,12 +185,21 @@ export function AdminPage() {
     setSettings({ ...settings, comicEnabledStyles:next });
   }
 
+  function moveComicTone(id, delta) {
+    const order = [...settings.comicToneOrder];
+    const index = order.indexOf(id), target = index + delta;
+    if (target < 0 || target >= order.length) return;
+    [order[index], order[target]] = [order[target], order[index]];
+    setSettings({ ...settings, comicToneOrder:order });
+  }
+
   return (
     <main id="main" tabIndex="-1" class="wrap page admin-page">
       <header class="page-head">
         <h1>{t.adminTitle}</h1>
         <p class="lead">{t.adminDescription}</p>
         <p class="admin-warning" role="note">{t.adminLanWarning}</p>
+        <p><a class="btn ghost" href="/admin/prompts">{t.adminPromptsLink}</a></p>
       </header>
       {!settings && !failed && <p role="status">{t.adminLoading}</p>}
       {settings && <form class="admin-settings" onSubmit={save}>
@@ -230,12 +240,6 @@ export function AdminPage() {
           </select>
         </label>
         <label>
-          <strong>{t.adminImagePrompt}</strong>
-          <textarea rows={7} maxLength={8000} value={settings.imagePrompt}
-            onInput={event => setSettings({ ...settings, imagePrompt:event.currentTarget.value })} />
-        </label>
-        <p class="muted">{t.adminImagePromptHint}</p>
-        <label>
           <strong>{t.adminTranscriptionProvider}</strong>
           <select value={settings.transcriptionProvider}
             onChange={event => chooseTranscriptionProvider(event.currentTarget.value)}>
@@ -275,24 +279,12 @@ export function AdminPage() {
           </select>
         </label>
         <p class="muted">{t.adminTextTimeoutHint}</p>
-        <label>
-          <strong>{lang === 'en' ? 'Question-generation prompt' : 'Prompt pentru întrebări'}</strong>
-          <textarea rows={7} maxLength={8000} value={settings.quizPrompt}
-            onInput={event => setSettings({ ...settings, quizPrompt:event.currentTarget.value })} />
-        </label>
-        <label>
-          <strong>{lang === 'en' ? 'Comic-script prompt' : 'Prompt pentru scenariul comic-ului'}</strong>
-          <textarea rows={7} maxLength={8000} value={settings.comicPrompt}
-            onInput={event => setSettings({ ...settings, comicPrompt:event.currentTarget.value })} />
-        </label>
         <section class="admin-comic-styles" aria-labelledby="admin-comic-styles-title">
           <h2 id="admin-comic-styles-title">{t.adminComicStyleTitle}</h2>
           <p class="muted">{t.adminComicStyleHint}</p>
           {settings.comicStyleOrder.map((styleId, index) => {
             const style = COMIC_STYLES.find(item => item.id === styleId);
             if (!style) return null;
-            const prompts = settings.comicStylePrompts?.[style.id]
-              || DEFAULT_COMIC_STYLE_PROMPTS[style.id];
             return <details class="admin-comic-style" key={style.id}>
               <summary><span>{lang === 'en' ? style.en : style.ro}{style.id === 'acuarela'
               ? ` · ${t.comicStyleDefault}` : ''}</span></summary>
@@ -310,34 +302,34 @@ export function AdminPage() {
                   onClick={() => moveComicStyle(style.id, 1)}>↓</button>
               </div>
               <p class="muted">{lang === 'en' ? style.descriptionEn : style.descriptionRo}</p>
-              <label>
-                <strong>{t.adminComicStyleText}</strong>
-                <textarea rows={4} maxLength={2000} value={prompts.text}
-                  onInput={event => setSettings({
-                    ...settings,
-                    comicStylePrompts:{
-                      ...settings.comicStylePrompts,
-                      [style.id]:{ ...prompts, text:event.currentTarget.value },
-                    },
-                  })} />
-              </label>
-              <label>
-                <strong>{t.adminComicStyleImage}</strong>
-                <textarea rows={4} maxLength={2000} value={prompts.image}
-                  onInput={event => setSettings({
-                    ...settings,
-                    comicStylePrompts:{
-                      ...settings.comicStylePrompts,
-                      [style.id]:{ ...prompts, image:event.currentTarget.value },
-                    },
-                  })} />
-              </label>
             </details>;
           })}
         </section>
-        <p class="muted">{lang === 'en'
-          ? 'These prompts are sent to the selected text model. The output format and child-safety checks remain enforced by the app.'
-          : 'Aceste prompturi sunt trimise modelului text selectat. Aplicația păstrează verificările de format și siguranță pentru copii.'}</p>
+        <section class="admin-comic-styles" aria-labelledby="admin-comic-tones-title">
+          <h2 id="admin-comic-tones-title">{t.adminComicToneTitle}</h2>
+          <p class="muted">{t.adminComicToneHint}</p>
+          <label>
+            <strong>{t.adminComicToneDefault}</strong>
+            <select value={settings.defaultComicTone}
+              onChange={event => setSettings({ ...settings, defaultComicTone:event.currentTarget.value })}>
+              {settings.comicToneOrder.map(id => COMIC_TONES.find(tone => tone.id === id)).filter(Boolean).map(tone =>
+                <option value={tone.id} key={tone.id}>{lang === 'en' ? tone.en : tone.ro}</option>)}
+            </select>
+          </label>
+          {settings.comicToneOrder.map((id, index) => {
+            const tone = COMIC_TONES.find(item => item.id === id);
+            if (!tone) return null;
+            return <div class="admin-comic-style-controls" key={tone.id}>
+              <strong>{lang === 'en' ? tone.en : tone.ro}{settings.defaultComicTone === tone.id ? ` · ${t.comicStyleDefault}` : ''}</strong>
+              <button type="button" class="btn ghost small" disabled={index === 0}
+                aria-label={lang === 'en' ? `Move ${tone.en} up` : `Mută ${tone.ro} mai sus`}
+                onClick={() => moveComicTone(tone.id, -1)}>↑</button>
+              <button type="button" class="btn ghost small" disabled={index === settings.comicToneOrder.length - 1}
+                aria-label={lang === 'en' ? `Move ${tone.en} down` : `Mută ${tone.ro} mai jos`}
+                onClick={() => moveComicTone(tone.id, 1)}>↓</button>
+            </div>;
+          })}
+        </section>
       </form>}
       {settings && <section class="admin-image-chat admin-text-chat" aria-labelledby="admin-text-chat-title">
         <h2 id="admin-text-chat-title">{t.adminTextTestTitle}</h2>

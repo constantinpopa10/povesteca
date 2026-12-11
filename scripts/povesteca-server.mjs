@@ -5,7 +5,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { pipeline } from 'node:stream';
 import { createGzip } from 'node:zlib';
 import { execFile } from 'node:child_process';
-import { DEFAULT_QUIZ_PROMPT, generateQuiz } from './story-quiz.mjs';
+import { DEFAULT_QUIZ_PROMPT, DEFAULT_QUIZ_RULES_PROMPT, generateQuiz } from './story-quiz.mjs';
 import { DEFAULT_COMIC_PROMPT, generateComic, generateComicImage } from './story-comic.mjs';
 import { transcribeRecording } from './story-transcription.mjs';
 import { getYouTubeTranscript } from './youtube-captions.mjs';
@@ -356,7 +356,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.69.1' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.69.2' });
   if (url.pathname.startsWith('/api/comic-images/')) {
     if (req.method !== 'GET' && req.method !== 'HEAD')
       return send(res, 405, { error:'method' }, { allow:'GET, HEAD' });
@@ -396,6 +396,8 @@ async function api(req, res, url) {
       showActivitiesEarly:aiSettings.showActivitiesEarly,
       comicStyleOrder:aiSettings.comicStyleOrder,
       comicEnabledStyles:aiSettings.comicEnabledStyles,
+      comicToneOrder:aiSettings.comicToneOrder,
+      defaultComicTone:aiSettings.defaultComicTone,
     });
   }
   if (url.pathname === '/api/admin/ai-models' && req.method === 'GET') {
@@ -555,12 +557,14 @@ async function api(req, res, url) {
       const versionId = url.searchParams.get('versionId');
       const version = typeof versionId === 'string' ? castVersions.get(versionId) : null;
       if (!version) return send(res, 404, { error:'not_found' });
-      const currentPromptHash = createHash('sha256').update(aiSettings.quizPrompt).digest('hex');
+      const currentPromptHash = createHash('sha256')
+        .update(JSON.stringify([aiSettings.quizPrompt, aiSettings.quizRulesPrompt])).digest('hex');
       const saved = Object.values(quizzes)
         .filter(item => item.versionId === version.id && item.model === aiSettings.textModel
           && (item.provider || 'nvidia') === aiSettings.textProvider
           && (item.promptHash === currentPromptHash
-            || (!item.promptHash && aiSettings.quizPrompt === DEFAULT_QUIZ_PROMPT)))
+            || (!item.promptHash && aiSettings.quizPrompt === DEFAULT_QUIZ_PROMPT
+              && aiSettings.quizRulesPrompt === DEFAULT_QUIZ_RULES_PROMPT)))
         .sort((a, b) => b.updatedAt - a.updatedAt)[0];
       return send(res, 200, {
         quiz:Array.isArray(saved?.quiz?.questions) && saved.quiz.questions.length === 10
@@ -588,7 +592,8 @@ async function api(req, res, url) {
       console.error('Could not save transcript:', error.message);
       return send(res, 500, { error:'transcript_storage_unavailable' });
     }
-    const promptHash = createHash('sha256').update(aiSettings.quizPrompt).digest('hex');
+    const promptHash = createHash('sha256')
+      .update(JSON.stringify([aiSettings.quizPrompt, aiSettings.quizRulesPrompt])).digest('hex');
     const textCacheId = aiSettings.textProvider === 'nvidia' ? aiSettings.textModel
       : aiSettings.textProvider + '@' + aiSettings.textModel;
     const cacheKey = version.id + ':' + textCacheId + ':' + promptHash + ':'
@@ -598,6 +603,7 @@ async function api(req, res, url) {
     const legacyCacheKey = version.id + ':' + aiSettings.textModel + ':'
       + createHash('sha256').update(body.transcript).digest('hex');
     if (aiSettings.quizPrompt === DEFAULT_QUIZ_PROMPT
+        && aiSettings.quizRulesPrompt === DEFAULT_QUIZ_RULES_PROMPT
         && quizzes[legacyCacheKey]?.quiz?.questions?.length === 10)
       return send(res, 200, { quiz:quizzes[legacyCacheKey].quiz });
     if (!textModelConfigured(aiSettings.textProvider)) return send(res, 503, { error:'not_configured' });
@@ -615,6 +621,7 @@ async function api(req, res, url) {
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN, model:aiSettings.textModel,
           timeoutSeconds:aiSettings.textTimeoutSeconds, systemPrompt:aiSettings.quizPrompt,
+          rulesPrompt:aiSettings.quizRulesPrompt,
         });
         quizPending.set(cacheKey, pending);
         pending.finally(() => quizPending.delete(cacheKey)).catch(() => {});
@@ -757,13 +764,22 @@ async function api(req, res, url) {
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
           model:jobSettings.textModel, retries:jobSettings.comicRetries,
-          timeoutSeconds:jobSettings.textTimeoutSeconds, systemPrompt:jobSettings.comicPrompt,
+           timeoutSeconds:jobSettings.textTimeoutSeconds, systemPrompt:jobSettings.comicPrompt,
+           rulesPrompt:jobSettings.comicRulesPrompt,
+           languagePrompt:jobSettings.comicLanguagePrompt,
+           formatPrompt:jobSettings.comicFormatPrompt,
+           retryPrompt:jobSettings.comicRetryPrompt,
+           finalPrompt:jobSettings.comicFinalPrompt,
+           proofreadingPrompt:jobSettings.comicProofreadingPrompt,
           signal:controller.signal,
           style:{ ...getComicStyle(targetStyleId), ...{
             textPrompt:jobSettings.comicStylePrompts[targetStyleId].text,
             imagePrompt:jobSettings.comicStylePrompts[targetStyleId].image,
           } },
-          tone:getComicTone(targetToneId),
+          tone:{
+            ...getComicTone(targetToneId),
+            ...jobSettings.comicTonePrompts[targetToneId],
+          },
           onProgress:async progress => {
             comic.phase = progress.phase;
             comic.attempt = progress.attempt;
@@ -827,6 +843,10 @@ async function api(req, res, url) {
               pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
               puterAuthToken:process.env.PUTER_AUTH_TOKEN || process.env.PUTER_JS,
               model:jobSettings.imageModel, promptTemplate:jobSettings.imagePrompt,
+              tone:{
+                ...getComicTone(targetToneId),
+                ...jobSettings.comicTonePrompts[targetToneId],
+              },
               signal:controller.signal,
               style:{
                 ...getComicStyle(targetStyleId),
