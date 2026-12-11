@@ -167,12 +167,15 @@ export async function generateQuiz({
       jsonParsed:Boolean(parsed), validation:inspected.validation, ...output,
     });
     if (attempt === 0) {
+      const retryInstruction = provider === 'edenai'
+        ? `Răspunsul anterior ${finishReason === 'length' ? 'a fost trunchiat sau repetitiv' : 'nu respectă schema'}. Reia de la zero pe baza transcrierii inițiale; nu continua și nu copia răspunsul anterior. Returnează numai JSON în forma {"questions":[{"question":"...","options":["...","...","..."],"answer":0},{"question":"...","options":["...","...","..."],"answer":1},{"question":"...","options":["...","...","..."],"answer":2}],"openQuestion":"..."}. Cele 3 întrebări trebuie să verifice fapte distincte; cele 3 opțiuni din fiecare întrebare trebuie să fie diferite, cu un singur răspuns corect. Scrie concis. Dacă transcrierea nu susține 3 întrebări distincte, returnează exact {"unavailable":true}.`
+        : finishReason === 'length'
+          ? 'Răspunsul anterior a fost tăiat. Returnează JSON complet: exact 3 întrebări factuale cu 3 opțiuni distincte fiecare și answer între 0 și 2, plus openQuestion. Folosește doar faptele din transcriere.'
+          : 'Răspunsul anterior nu respectă schema. Corectează-l: exact 3 întrebări factuale cu 3 opțiuni fiecare și answer între 0 și 2, plus o a patra întrebare deschisă fără variante. Folosește doar faptele din transcriere. Returnează JSON valid.';
       messages = [
         ...messages,
-        { role:'assistant', content },
-        { role:'user', content:finishReason === 'length'
-          ? 'Răspunsul anterior a fost tăiat. Returnează JSON complet: exact 3 întrebări factuale cu 3 opțiuni distincte fiecare și answer între 0 și 2, plus openQuestion. Folosește doar faptele din transcriere.'
-          : 'Răspunsul anterior nu respectă schema. Corectează-l: exact 3 întrebări factuale cu 3 opțiuni fiecare și answer între 0 și 2, plus o a patra întrebare deschisă fără variante. Folosește doar faptele din transcriere. Returnează JSON valid.' },
+        ...(provider === 'edenai' ? [] : [{ role:'assistant', content }]),
+        { role:'user', content:retryInstruction },
       ];
     }
   }

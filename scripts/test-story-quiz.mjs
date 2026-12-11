@@ -42,6 +42,37 @@ assert.deepEqual(await generateQuiz({
   },
 }), { quiz });
 assert.equal(edenQuizModel, 'ovhcloud/Olala-v1.0-mini-7A1B');
+let edenRetryCalls = 0;
+let edenRetryMessages;
+const edenTruncatedRepeatedQuiz = `{
+  "questions": [
+    {"question":"Ce a făcut Albăstrica în prima noapte?","options":["A dormit","A stat și a gândit","A jucat cu prietenii"],"answer":1},
+    {"question":"Ce a folosit pentru mâini?","options":["Plastilină albastră","Plastilină albastră","Plastilină albastră"],"answer":0},
+    {"question":"Ce a folosit pentru ochi?","options":["Plastilină albastră","Plastilină albastră","Plastilină albastră"],"answer":0}
+`;
+const edenRetryResult = await generateQuiz({
+  story, version, transcript, provider:'edenai',
+  model:'edenai:together_ai/Prism-ML/Ternary-Bonsai-27B', edenApiKey:'mock-eden-key',
+  request:async (_url, options) => {
+    const body = JSON.parse(options.body);
+    if (edenRetryCalls++ === 0)
+      return { ok:true, json:async () => ({ choices:[{
+        finish_reason:'length', message:{ content:edenTruncatedRepeatedQuiz },
+      }] }) };
+    edenRetryMessages = body.messages;
+    return { ok:true, json:async () => ({ choices:[{
+      finish_reason:'stop', message:{ content:JSON.stringify(quiz) },
+    }] }) };
+  },
+});
+assert.deepEqual(edenRetryResult, { quiz });
+assert.equal(edenRetryCalls, 2);
+assert.equal(edenRetryMessages.some(message => message.role === 'assistant'), false,
+  'retry must not feed the malformed/truncated EdenAI answer back as assistant context');
+assert.ok(edenRetryMessages.at(-1).content.toLocaleLowerCase('ro').includes('reia de la zero'));
+assert.ok(edenRetryMessages.at(-1).content.includes('opțiuni din fiecare întrebare trebuie să fie diferite'));
+assert.ok(edenRetryMessages.at(-1).content.includes('"questions"'));
+assert.ok(edenRetryMessages.at(-1).content.includes('"openQuestion"'));
 assert.deepEqual(await generateQuiz({
   story, version, transcript, provider:'edenai',
   model:'edenai:ovhcloud/Olala-v1.0-mini-7A1B',
