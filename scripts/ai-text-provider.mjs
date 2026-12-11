@@ -5,10 +5,15 @@ const TEXT_ENDPOINTS = Object.freeze({
 });
 export const DEFAULT_TEXT_TIMEOUT_SECONDS = 90;
 
+function combinedSignal(signal, timeoutMs) {
+  const timeout = AbortSignal.timeout(timeoutMs);
+  return signal ? AbortSignal.any([signal, timeout]) : timeout;
+}
+
 export async function requestTextCompletion({
   provider, model, apiKey, edenApiKey, minimaxApiKey,
   cloudflareAccountId, cloudflareApiToken, request = fetch, body,
-  timeoutSeconds = DEFAULT_TEXT_TIMEOUT_SECONDS,
+  timeoutSeconds = DEFAULT_TEXT_TIMEOUT_SECONDS, signal,
 }) {
   const resolvedProvider = provider || (model.startsWith('@cf/') ? 'cloudflare'
     : model.startsWith('edenai:') ? 'edenai' : 'nvidia');
@@ -19,7 +24,7 @@ export async function requestTextCompletion({
     const response = await request(endpoint, {
       method:'POST',
       headers:{ 'content-type':'application/json', authorization:`Bearer ${cloudflareApiToken}` },
-      signal:AbortSignal.timeout(timeoutSeconds * 1000),
+      signal:combinedSignal(signal, timeoutSeconds * 1000),
       body:JSON.stringify({ ...body, model }),
     });
     return { response };
@@ -34,7 +39,7 @@ export async function requestTextCompletion({
   const response = await request(endpoint, {
     method:'POST',
     headers:{ 'content-type':'application/json', authorization:`Bearer ${key}` },
-    signal:AbortSignal.timeout(timeoutSeconds * 1000),
+    signal:combinedSignal(signal, timeoutSeconds * 1000),
     body:JSON.stringify({ ...body, model:providerModel }),
   });
   return { response };

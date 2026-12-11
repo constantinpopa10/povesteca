@@ -2,6 +2,25 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.68.7] - 2026-12-11
+
+### Added
+- Poți opri generarea unui comic aflat în curs; panourile deja create se păstrează.
+- Fiecare stil are un exemplu vizual Pollinations, afișat la rezoluție completă lângă selector.
+
+### Changed
+- Imaginile comicurilor sunt servite separat și încărcate doar pentru stilul și pagina afișate. Comicurile salvate anterior sunt migrate automat, fără să le piardă.
+
+## [1.68.6] - 2026-12-11
+
+### Added
+- Poți marca stilurile de comic preferate pentru fiecare poveste; acestea apar primele în selector.
+
+## [1.68.5] - 2026-12-11
+
+### Added
+- În selectorul comicurilor sunt disponibile încă zece stiluri de ilustrație.
+
 ## [1.68.4] - 2026-12-11
 
 ### Removed

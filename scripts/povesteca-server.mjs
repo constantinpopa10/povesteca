@@ -14,6 +14,10 @@ import { fetchAIModelCatalog } from './ai-model-catalog.mjs';
 import { requestTextCompletion } from './ai-text-provider.mjs';
 import { IMAGE_MODELS } from '../src/ai-models.js';
 import { DEFAULT_COMIC_STYLE, getComicStyle, isComicStyle } from '../src/comic-styles.js';
+import {
+  comicImageMime, comicImageUrl, migrateComicImages,
+  readComicImage, removeUnreferencedComicImages, storeComicImage,
+} from './comic-image-store.mjs';
 
 const HOME = process.env.HOME || '/data/data/com.termux/files/home';
 const ROOT = process.env.POVESTECA_ROOT || path.join(HOME, 'povesteca', 'dist');
@@ -27,11 +31,12 @@ const SHARED_FILE = path.join(DATA_DIR, 'shared-library.json');
 const COMICS_FILE = path.join(DATA_DIR, 'comics.json');
 const QUIZZES_FILE = path.join(DATA_DIR, 'quizzes.json');
 const TRANSCRIPTS_FILE = path.join(DATA_DIR, 'transcripts.json');
+const COMIC_IMAGES_DIR = path.join(DATA_DIR, 'comic-images');
 const HOST = '0.0.0.0';
 const PREFIX = process.env.PREFIX || '/data/data/com.termux/files/usr';
 const CATT_BIN = path.join(PREFIX, 'bin', 'catt');
 const PORT = Number(process.env.POVESTECA_PORT || 8080);
-const MIME = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8', '.xml':'application/xml; charset=utf-8', '.txt':'text/plain; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.webp':'image/webp', '.ico':'image/x-icon', '.woff2':'font/woff2', '.mp3':'audio/mpeg' };
+const MIME = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8', '.xml':'application/xml; charset=utf-8', '.txt':'text/plain; charset=utf-8', '.svg':'image/svg+xml', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png', '.webp':'image/webp', '.ico':'image/x-icon', '.woff2':'font/woff2', '.mp3':'audio/mpeg' };
 let state = { salt: randomBytes(32).toString('hex'), ratings: {}, votes: {}, lastVote: {} };
 let castVersions = new Map();
 let quizStories = new Map();
@@ -41,6 +46,7 @@ let aiModelCatalogUntil = 0;
 const quizPending = new Map(), quizRates = new Map();
 const transcriptionPending = new Map(), transcriptionRates = new Map();
 const comicPending = new Map();
+const comicControllers = new Map();
 const imageTestRates = new Map(), textTestRates = new Map();
 let castSessions = {};
 let castDeviceCache = new Map();
@@ -94,6 +100,8 @@ async function loadState() {
       }
     }
   }
+  const migratedImages = await migrateComicImages(comics, COMIC_IMAGES_DIR);
+  if (migratedImages) await persistComics();
   try { quizzes = JSON.parse(await fs.readFile(QUIZZES_FILE, 'utf8')); }
   catch (e) { if (e.code !== 'ENOENT') console.error('Quiz data unreadable:', e.message); }
   try {
@@ -208,13 +216,25 @@ function providerForModel(model, provider) {
 }
 function comicView(comic) {
   if (!comic) return comic;
-  comic.styleId ||= DEFAULT_COMIC_STYLE;
-  if (!comic.error || comic.diagnostic) return comic;
+  const view = {
+    ...comic,
+    styleId:comic.styleId || DEFAULT_COMIC_STYLE,
+    ...(Array.isArray(comic.pages) ? {
+      pages:comic.pages.map(page => ({
+        ...page,
+        panels:(page.panels || []).map(panel => ({
+          ...panel,
+          ...(panel.artwork ? { artwork:comicImageUrl(panel.artwork) } : {}),
+        })),
+      })),
+    } : {}),
+  };
+  if (!comic.error || comic.diagnostic || comic.error === 'cancelled') return view;
   const imageStage = comic.error.startsWith('image_') || comic.error === 'invalid_image';
   const model = imageStage ? (comic.imageModel || aiSettings.imageModel)
     : (comic.textModel || aiSettings.textModel);
   return {
-    ...comic,
+    ...view,
     diagnostic:{
       stage:imageStage ? 'image_generation' : 'text_generation',
       provider:providerForModel(model, imageStage ? comic.imageProvider : comic.textProvider), model, error:comic.error,
@@ -228,6 +248,10 @@ function appendComicLog(comic, event) {
   comic.logs ||= [];
   comic.logs.push({ at:Date.now(), ...event });
   if (comic.logs.length > 80) comic.logs.splice(0, comic.logs.length - 80);
+}
+function comicArtworks(comic) {
+  return (comic?.pages || []).flatMap(page => (page.panels || [])
+    .map(panel => panel.artwork).filter(Boolean));
 }
 function send(res, status, data, extra = {}) {
   res.writeHead(status, { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store', 'x-content-type-options':'nosniff', ...extra });
@@ -331,7 +355,22 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.68.4' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.68.7' });
+  if (url.pathname.startsWith('/api/comic-images/')) {
+    if (req.method !== 'GET' && req.method !== 'HEAD')
+      return send(res, 405, { error:'method' }, { allow:'GET, HEAD' });
+    const filename = url.pathname.slice('/api/comic-images/'.length);
+    const image = await readComicImage(filename, COMIC_IMAGES_DIR);
+    const mime = comicImageMime(filename);
+    if (!image || !mime) return send(res, 404, { error:'not_found' });
+    res.writeHead(200, {
+      'content-type':mime,
+      'content-length':image.length,
+      'cache-control':'private, max-age=31536000, immutable',
+      'x-content-type-options':'nosniff',
+    });
+    return res.end(req.method === 'HEAD' ? undefined : image);
+  }
   if (url.pathname === '/api/admin/ai-settings') {
     if (req.method === 'GET') return send(res, 200, { settings:aiSettings });
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
@@ -595,13 +634,19 @@ async function api(req, res, url) {
     if (req.method === 'GET') {
       const storyId = url.searchParams.get('story');
       const styleId = url.searchParams.get('style');
-      if (storyId) return send(res, 200, {
-        comic:comicView(styleId && isComicStyle(styleId)
-          ? comics[storyId]?.[styleId] || null
-          : Object.values(comics[storyId] || {}).find(item => item.status === 'complete')
-            || Object.values(comics[storyId] || {})[0] || null),
-        comics:Object.fromEntries(Object.entries(comics[storyId] || {}).map(([style, item]) => [style, comicView(item)])),
-      });
+      if (storyId) {
+        if (styleId && isComicStyle(styleId)) {
+          const comic = comicView(comics[storyId]?.[styleId] || null);
+          return send(res, 200, { comic });
+        }
+        const variants = Object.fromEntries(Object.entries(comics[storyId] || {})
+          .map(([style, item]) => [style, comicView(item)]));
+        return send(res, 200, {
+          comic:Object.values(variants).find(item => item.status === 'complete')
+            || Object.values(variants)[0] || null,
+          comics:variants,
+        });
+      }
       return send(res, 200, { comics:Object.values(comics).flatMap(variants =>
         Object.values(variants || {}).filter(item => item.status === 'complete').map(item => ({
           storyId:item.storyId, storyTitle:item.storyTitle, styleId:item.styleId || DEFAULT_COMIC_STYLE,
@@ -621,12 +666,26 @@ async function api(req, res, url) {
     const version = typeof body.versionId === 'string' ? castVersions.get(body.versionId) : null;
     if (!version || version.storyId !== story.id) return send(res, 404, { error:'not_found' });
     if (body.styleId !== undefined && !isComicStyle(body.styleId)) return send(res, 400, { error:'bad_style' });
+    const targetStyleId = body.styleId || DEFAULT_COMIC_STYLE;
+    if (body.action === 'cancel') {
+      const key = comicKey(body.storyId, targetStyleId);
+      const controller = comicControllers.get(key);
+      const comic = comics[body.storyId]?.[targetStyleId];
+      if (!controller || !comic || comic.status !== 'generating')
+        return send(res, 409, { error:'comic_not_generating' });
+      controller.abort();
+      return send(res, 202, { comic:comicView(comic) });
+    }
     if (body.action === 'delete-images') {
-      const comic = comics[body.storyId]?.[body.styleId || DEFAULT_COMIC_STYLE];
+      const comic = comics[body.storyId]?.[targetStyleId];
       if (!comic) return send(res, 404, { error:'not_found' });
       if (comic.status === 'generating') return send(res, 409, { error:'comic_generating' });
+      const removedArtworks = [];
       for (const page of comic.pages || []) {
-        for (const panel of page.panels || []) delete panel.artwork;
+        for (const panel of page.panels || []) {
+          if (panel.artwork) removedArtworks.push(panel.artwork);
+          delete panel.artwork;
+        }
       }
       comic.updatedAt = Date.now();
       try { await persistComics(); }
@@ -634,7 +693,8 @@ async function api(req, res, url) {
         console.error('Could not delete comic images:', error.message);
         return send(res, 500, { error:'comic_storage_unavailable' });
       }
-      return send(res, 200, { comic });
+      await removeUnreferencedComicImages(removedArtworks, comics, COMIC_IMAGES_DIR);
+      return send(res, 200, { comic:comicView(comic) });
     }
     if (body.action && body.action !== 'regenerate') return send(res, 400, { error:'bad' });
     const regenerate = body.action === 'regenerate';
@@ -648,7 +708,6 @@ async function api(req, res, url) {
         return send(res, 500, { error:'transcript_storage_unavailable' });
       }
     }
-    const targetStyleId = body.styleId || DEFAULT_COMIC_STYLE;
     const existing = comics[body.storyId]?.[targetStyleId];
     if (existing?.status === 'complete' && !regenerate) return send(res, 200, { comic:comicView(existing) });
     if (regenerate && existing?.status === 'generating') return send(res, 409, { error:'comic_generating' });
@@ -657,10 +716,12 @@ async function api(req, res, url) {
       return send(res, 422, { error:'transcription_required' });
     const pendingKey = comicKey(body.storyId, targetStyleId);
     if (comicPending.has(pendingKey)) {
-      return send(res, 202, { comic:existing });
+      return send(res, 202, { comic:comicView(existing) });
     }
     const jobSettings = { ...aiSettings };
     const hadCompleteComic = existing?.status === 'complete';
+    const replacedArtworks = regenerate ? comicArtworks(existing) : [];
+    const controller = new AbortController();
     const pending = (async () => {
       let comic = comics[body.storyId]?.[targetStyleId] || {
         storyId:body.storyId, storyTitle:story.title, sourceVersionId:version.id,
@@ -687,6 +748,7 @@ async function api(req, res, url) {
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
           model:jobSettings.textModel, retries:jobSettings.comicRetries,
           timeoutSeconds:jobSettings.textTimeoutSeconds, systemPrompt:jobSettings.comicPrompt,
+          signal:controller.signal,
           style:{ ...getComicStyle(targetStyleId), ...{
             textPrompt:jobSettings.comicStylePrompts[targetStyleId].text,
             imagePrompt:jobSettings.comicStylePrompts[targetStyleId].image,
@@ -704,6 +766,7 @@ async function api(req, res, url) {
             await persistComics();
           },
         });
+        if (controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
         if (!result.comic) {
           comic.status = hadCompleteComic ? 'complete' : 'failed';
           comic.error = result.error; comic.updatedAt = Date.now();
@@ -722,11 +785,16 @@ async function api(req, res, url) {
         comic.phase = 'illustrating';
         comic.currentImage = null;
         await persistComics();
+        if (replacedArtworks.length) {
+          try { await removeUnreferencedComicImages(replacedArtworks, comics, COMIC_IMAGES_DIR); }
+          catch (error) { console.error('Could not clean replaced comic images:', error.message); }
+        }
       }
       let panelNumber = 0;
       for (let pageIndex = 0; pageIndex < comic.pages.length; pageIndex++) {
         const page = comic.pages[pageIndex];
         for (let panelIndex = 0; panelIndex < page.panels.length; panelIndex++) {
+          if (controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
           const panel = page.panels[panelIndex];
           panelNumber++;
           if (!panel.artwork) {
@@ -739,13 +807,15 @@ async function api(req, res, url) {
               pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
               puterAuthToken:process.env.PUTER_AUTH_TOKEN || process.env.PUTER_JS,
               model:jobSettings.imageModel, promptTemplate:jobSettings.imagePrompt,
+              signal:controller.signal,
               style:{
                 ...getComicStyle(targetStyleId),
                 imagePrompt:jobSettings.comicStylePrompts[targetStyleId].image,
               },
             });
+            if (controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
             if (result.artwork) {
-              panel.artwork = result.artwork;
+              panel.artwork = await storeComicImage(result.artwork, COMIC_IMAGES_DIR);
               comic.currentImage = null;
               comic.updatedAt = Date.now();
               await persistComics();
@@ -764,30 +834,44 @@ async function api(req, res, url) {
           }
         }
       }
+      if (controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
       comic.status = 'complete'; comic.phase = 'complete'; comic.currentImage = null; comic.updatedAt = Date.now();
       await persistComics();
       return comic;
     })().catch(async e => {
       const comic = comics[body.storyId]?.[targetStyleId];
       if (comic && comic.status === 'generating') {
-        comic.status = 'failed'; comic.error = 'provider_unavailable'; comic.updatedAt = Date.now();
-        comic.diagnostic = {
-          stage:comic.phase === 'illustrating' ? 'image_generation' : 'text_generation',
-          provider:providerForModel(comic.phase === 'illustrating' ? comic.imageModel : comic.textModel,
-            comic.phase === 'illustrating' ? comic.imageProvider : comic.textProvider),
-          model:comic.phase === 'illustrating' ? comic.imageModel : comic.textModel,
-          error:'provider_unavailable', exception:e.name,
-          message:String(e.message || '').replace(/Bearer\s+\S+/gi, 'Bearer [redacted]').slice(0, 240),
-        };
-        appendComicLog(comic, { event:'failed', ...comic.diagnostic });
+        if (controller.signal.aborted || e.name === 'AbortError') {
+          comic.status = 'cancelled';
+          comic.error = 'cancelled';
+          comic.phase = 'cancelled';
+          comic.currentImage = null;
+          appendComicLog(comic, { event:'cancelled', phase:comic.phase });
+        } else {
+          comic.status = 'failed'; comic.error = 'provider_unavailable'; comic.updatedAt = Date.now();
+          comic.diagnostic = {
+            stage:comic.phase === 'illustrating' ? 'image_generation' : 'text_generation',
+            provider:providerForModel(comic.phase === 'illustrating' ? comic.imageModel : comic.textModel,
+              comic.phase === 'illustrating' ? comic.imageProvider : comic.textProvider),
+            model:comic.phase === 'illustrating' ? comic.imageModel : comic.textModel,
+            error:'provider_unavailable', exception:e.name,
+            message:String(e.message || '').replace(/Bearer\s+\S+/gi, 'Bearer [redacted]').slice(0, 240),
+          };
+          appendComicLog(comic, { event:'failed', ...comic.diagnostic });
+        }
+        comic.updatedAt = Date.now();
         try { await persistComics(); } catch {}
       }
       throw e;
     });
     comicPending.set(pendingKey, pending);
-    pending.finally(() => comicPending.delete(pendingKey)).catch(() => {});
+    comicControllers.set(pendingKey, controller);
+    pending.finally(() => {
+      comicPending.delete(pendingKey);
+      comicControllers.delete(pendingKey);
+    }).catch(() => {});
     pending.catch(e => console.error('Comic generation failed:', e.message));
-    return send(res, 202, { comic:comics[body.storyId]?.[targetStyleId] });
+    return send(res, 202, { comic:comicView(comics[body.storyId]?.[targetStyleId]) });
   }
   if (url.pathname === '/api/shared') {
     if (req.method === 'GET') return send(res, 200, shared);

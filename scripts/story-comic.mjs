@@ -8,6 +8,19 @@ export const LEGACY_DEFAULT_IMAGE_PROMPT = "A warm hand-painted watercolor child
 export const DEFAULT_IMAGE_PROMPT = "Depict this exact action as the main subject: {{visual}}. Scene details: {{scene}}. Supporting visual anchor: {{search}}. Visual style: {{style}}. Keep the people, setting, and action from the scene; do not substitute decorative imagery suggested by the story title. Do not add unrelated people, animals, plants, or objects. Show only this scene, with the main action clearly visible. Friendly and suitable for children. No lettering, captions, speech bubbles, or watermark.";
 export const DEFAULT_COMIC_PROMPT = 'Scrii scenariul unui comic pentru copii în limba română, bazat STRICT pe transcrierea înregistrării. Citește toată transcrierea și urmărește evenimentele în ordine. Transcrierea poate avea erori de recunoaștere: nu inventa și nu completa cu presupuneri. search este o căutare în engleză de 2-5 cuvinte pentru o ilustrație existentă a elementului vizual principal (ex. snowdrop flower illustration). scene descrie scena, caption și dialogue sunt text separat, concis și cu diacritice corecte. Folosește doar evenimente, personaje și obiecte explicite în transcriere; nu inventa aventuri sau replici atribuite personajelor. Umor cald, potrivit copiilor; fără violență grafică, date personale sau morală inventată.';
 const clean = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
+const timeoutSignal = (signal, ms) => {
+  const timeout = AbortSignal.timeout(ms);
+  return signal ? AbortSignal.any([signal, timeout]) : timeout;
+};
+function waitForSignal(promise, signal) {
+  if (!signal) return promise;
+  if (signal.aborted) return Promise.reject(new DOMException('Aborted', 'AbortError'));
+  return new Promise((resolve, reject) => {
+    const abort = () => reject(new DOMException('Aborted', 'AbortError'));
+    signal.addEventListener('abort', abort, { once:true });
+    promise.then(resolve, reject).finally(() => signal.removeEventListener('abort', abort));
+  });
+}
 function retryAfterSeconds(response) {
   const header = response.headers?.get?.('retry-after');
   if (!header) return null;
@@ -133,7 +146,7 @@ function responseExcerpt(content, transcript) {
 export async function generateComic({
   story, transcript, provider, apiKey, edenApiKey, minimaxApiKey, cloudflareAccountId, cloudflareApiToken,
   request = fetch, model = COMIC_MODEL, retries = 3, timeoutSeconds,
-  systemPrompt = DEFAULT_COMIC_PROMPT, style,
+  systemPrompt = DEFAULT_COMIC_PROMPT, style, signal,
   onProgress = async () => {},
 }) {
   if (!clean(transcript, 100000) || transcript.trim().length < 40) return { error:'insufficient_context' };
@@ -159,7 +172,7 @@ export async function generateComic({
     try {
       const providerRequest = await requestTextCompletion({
         provider, model, apiKey, edenApiKey, minimaxApiKey,
-        cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds,
+        cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds, signal,
         body:{
           stream:false, temperature:0.2,
           ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:6000 } : { max_tokens:3500 }),
@@ -200,6 +213,8 @@ export async function generateComic({
       } else if (!parsed) Object.assign(diagnostic, responseExcerpt(content, transcript));
       return { parsed, content, diagnostic };
     } catch (error) {
+      if (signal?.aborted || error.name === 'AbortError')
+        return { error:'cancelled', diagnostic:{ ...diagnostic, reason:'cancelled' } };
       return {
         error:'provider_unavailable',
         diagnostic:{
@@ -262,8 +277,9 @@ export async function generateComic({
 export async function generateComicImage({
   story, panel, prompt:promptOverride, promptTemplate = DEFAULT_IMAGE_PROMPT, provider, accountId, apiToken,
   edenApiKey, pollinationsApiKey, minimaxApiKey, puterAuthToken, puterClient, style,
-  request = fetch, model = COMIC_IMAGE_MODEL,
+  request = fetch, model = COMIC_IMAGE_MODEL, signal,
 }) {
+  if (signal?.aborted) return { error:'cancelled' };
   let prompt = typeof promptOverride === 'string' && promptOverride.trim()
     ? promptOverride.trim()
     : promptTemplate.replaceAll('{{story_title}}', String(story.title || ''))
@@ -288,7 +304,7 @@ export async function generateComicImage({
             model:model.slice('edenai-universal:'.length),
             input:{ text:prompt, resolution:'1024x1024', num_images:1 },
           }),
-          signal:AbortSignal.timeout(120000),
+          signal:timeoutSignal(signal, 120000),
         });
         if (!response.ok) return {
           error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable',
@@ -310,7 +326,7 @@ export async function generateComicImage({
         const imageUrl = new URL(remote);
         if (imageUrl.protocol !== 'https:' || !(imageUrl.hostname === 'edenai.run'
             || imageUrl.hostname.endsWith('.edenai.run'))) return { error:'invalid_image' };
-        const imageResponse = await request(imageUrl.toString(), { signal:AbortSignal.timeout(30000), redirect:'error' });
+        const imageResponse = await request(imageUrl.toString(), { signal:timeoutSignal(signal, 30000), redirect:'error' });
         if (!imageResponse.ok) return { error:'image_provider_unavailable', httpStatus:imageResponse.status };
         const bytes = Buffer.from(await imageResponse.arrayBuffer());
         return artworkFromBytes(bytes);
@@ -321,7 +337,7 @@ export async function generateComicImage({
         body:JSON.stringify({
           model:model.slice('edenai:image/generation/'.length), prompt, size:'1024x1024', n:1,
         }),
-        signal:AbortSignal.timeout(120000),
+        signal:timeoutSignal(signal, 120000),
       });
       if (!response.ok) {
         console.error(`EdenAI image request: HTTP ${response.status}`);
@@ -339,7 +355,7 @@ export async function generateComicImage({
       const imageUrl = new URL(remote);
       if (imageUrl.protocol !== 'https:' || !imageUrl.hostname.endsWith('.edenai.run'))
         return { error:'invalid_image' };
-      const imageResponse = await request(imageUrl.toString(), { signal:AbortSignal.timeout(30000), redirect:'error' });
+      const imageResponse = await request(imageUrl.toString(), { signal:timeoutSignal(signal, 30000), redirect:'error' });
       if (!imageResponse.ok) return { error:'image_provider_unavailable', httpStatus:imageResponse.status };
       const bytes = Buffer.from(await imageResponse.arrayBuffer());
       return artworkFromBytes(bytes);
@@ -354,7 +370,7 @@ export async function generateComicImage({
       });
       const response = await request(url.toString(), {
         headers:{ authorization:`Bearer ${pollinationsApiKey}`, accept:'image/*' },
-        signal:AbortSignal.timeout(120000),
+        signal:timeoutSignal(signal, 120000),
       });
       if (!response.ok) {
         console.error(`Pollinations image request: HTTP ${response.status}`);
@@ -372,9 +388,9 @@ export async function generateComicImage({
       if (!puterAuthToken && !puterClient) return { error:'image_not_configured' };
       const { init } = puterClient ? {} : await import('@heyputer/puter.js/src/init.cjs');
       const client = puterClient || init(puterAuthToken);
-      const result = await client.ai.txt2img(prompt, {
+      const result = await waitForSignal(client.ai.txt2img(prompt, {
         model:model.slice('puter:'.length), width:1024, height:1024,
-      });
+      }), signal);
       const source = typeof result === 'string' ? result : result?.src;
       if (typeof source !== 'string') return { error:'invalid_image' };
       const dataUri = source.match(/^data:image\/(?:jpeg|png|webp);base64,([a-z0-9+/=]+)$/i);
@@ -386,7 +402,7 @@ export async function generateComicImage({
         imageUrl.hostname === host || imageUrl.hostname.endsWith(`.${host}`)))
         return { error:'invalid_image' };
       const response = await request(imageUrl.toString(), {
-        signal:AbortSignal.timeout(30000), redirect:'error',
+        signal:timeoutSignal(signal, 30000), redirect:'error',
       });
       if (!response.ok) return { error:'image_provider_unavailable', httpStatus:response.status };
       return artworkFromBytes(Buffer.from(await response.arrayBuffer()));
@@ -403,7 +419,7 @@ export async function generateComicImage({
             model:minimaxModel, prompt:prompt.slice(0, 4000), size:'1024x1024',
             n:1, response_format:'url',
           }),
-          signal:AbortSignal.timeout(600000),
+          signal:timeoutSignal(signal, 600000),
         });
         if (!response.ok) return {
           error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable',
@@ -419,7 +435,7 @@ export async function generateComicImage({
           .some(host => imageUrl.hostname === host || imageUrl.hostname.endsWith(`.${host}`));
         if (imageUrl.protocol !== 'https:' || !allowedHost) return { error:'invalid_image' };
         const imageResponse = await request(imageUrl.toString(), {
-          signal:AbortSignal.timeout(30000), redirect:'error',
+          signal:timeoutSignal(signal, 30000), redirect:'error',
         });
         if (!imageResponse.ok) return { error:'image_provider_unavailable', httpStatus:imageResponse.status };
         return artworkFromBytes(Buffer.from(await imageResponse.arrayBuffer()));
@@ -431,7 +447,7 @@ export async function generateComicImage({
           model:minimaxModel, prompt:prompt.slice(0, 1500),
           aspect_ratio:'1:1', response_format:'base64', n:1,
         }),
-        signal:AbortSignal.timeout(120000),
+        signal:timeoutSignal(signal, 120000),
       });
       if (!response.ok) return {
         error:response.status === 429 ? 'image_rate_limit' : 'image_provider_unavailable',
@@ -460,7 +476,7 @@ export async function generateComicImage({
       headers['content-type'] = 'application/json';
     }
     const response = await request(url, {
-      method:'POST', headers, body, signal:AbortSignal.timeout(120000),
+      method:'POST', headers, body, signal:timeoutSignal(signal, 120000),
     });
     if (!response.ok) {
       console.error(`Cloudflare Workers AI image request: HTTP ${response.status}`);
@@ -476,6 +492,7 @@ export async function generateComicImage({
         || !/^[A-Za-z0-9+/]+={0,2}$/.test(image)) return { error:'invalid_image' };
     return artworkFromBytes(Buffer.from(image, 'base64'));
   } catch (e) {
+    if (signal?.aborted || e.name === 'AbortError') return { error:'cancelled' };
     console.error('Image provider request failed:', e.name);
     return { error:'image_provider_unavailable' };
   }

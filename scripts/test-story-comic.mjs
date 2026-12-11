@@ -2,7 +2,13 @@ import assert from 'node:assert/strict';
 import { validateComic, generateComic, generateComicImage, searchComicImage, COMIC_MODEL } from './story-comic.mjs';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE } from '../src/comic-styles.js';
 
-assert.equal(COMIC_STYLES.length, 10, 'the style selector has ten distinct choices');
+assert.equal(COMIC_STYLES.length, 20, 'the style selector has twenty distinct choices');
+assert.deepEqual(COMIC_STYLES.slice(10).map(style => style.id), [
+  'gouasa', 'plastilina', 'miniaturi', 'pixel', 'cerate',
+  'vitraliu', 'pasla', 'popup', 'animatie', 'art-nouveau',
+], 'the ten added styles appear after the existing styles');
+assert.ok(COMIC_STYLES.every(style => style.ro && style.en && style.descriptionRo && style.descriptionEn
+  && style.textPrompt && style.imagePrompt), 'each style has localized copy and both generation prompts');
 assert.equal(DEFAULT_COMIC_STYLE, 'acuarela', 'watercolor remains the current default style');
 
 const comic = { pages:Array.from({ length:4 }, (_, page) => ({

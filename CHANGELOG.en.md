@@ -2,6 +2,25 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.68.7] - 2026-12-11
+
+### Added
+- Cancel comic generation in progress; panels already created are kept.
+- Every style has a Pollinations visual sample displayed at full source resolution beside the selector.
+
+### Changed
+- Comic images are served separately and loaded only for the selected style and visible page. Existing saved comics are migrated automatically without losing them.
+
+## [1.68.6] - 2026-12-11
+
+### Added
+- Mark favorite comic styles for each story; they appear first in the selector.
+
+## [1.68.5] - 2026-12-11
+
+### Added
+- Ten more illustration styles are available in the comic selector.
+
 ## [1.68.4] - 2026-12-11
 
 ### Removed

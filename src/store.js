@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'preact/hooks';
 import { DICT } from './i18n.js';
+import { normalizeComicStyleLikes } from './comic-style-likes.js';
 
 // Personal settings remain local; the LAN server may share the library and progress.
 const KEY = 'povesteca:v1';
-const DEFAULTS = { lang: 'ro', theme: 'clasic', favStories: [], favVersions: [], favPeople: [], favSources: [], favCols: [], history: [], continueHidden: [], pos: {}, votes: {}, lastVoteAt: 0, rate: 1, volume: 100, muted: false, maxAge: 10, ageAsked: false, savedPlayer: null, playerClosed: false };
+const DEFAULTS = { lang: 'ro', theme: 'clasic', favStories: [], favVersions: [], favPeople: [], favSources: [], favCols: [], history: [], continueHidden: [], pos: {}, votes: {}, lastVoteAt: 0, rate: 1, volume: 100, muted: false, maxAge: 10, ageAsked: false, savedPlayer: null, playerClosed: false, comicStyleLikes:{} };
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
 
@@ -20,6 +21,7 @@ export const state = {
   filtersReady: false, // the sorted filter lists have arrived (loadBrowse in data.js)
   player: { id: null, status: 'idle', time: 0, duration: 0, sleepAt: 0, sleepEnd: false, night: false, link: 0 },
 };
+state.comicStyleLikes = normalizeComicStyleLikes(state.comicStyleLikes);
 if (!Array.isArray(state.continueHidden)) state.continueHidden = [];
 // the oldest age shown, 3 to 10; 10 shows everything (every story is for 10 or younger). 0 was "every age" before 1.32.5
 if (!(state.maxAge >= 3 && state.maxAge <= 10)) state.maxAge = 10;

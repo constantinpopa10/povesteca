@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { storyById, storyFits, versionById } from './data.js';
 import { getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
 import { getComicImageProgress } from './comic-progress.js';
-import { useT } from './store.js';
+import { set, useStore, useT } from './store.js';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE } from './comic-styles.js';
+import { orderComicStylesByLikes, toggleComicStyleLike } from './comic-style-likes.js';
+import { comicStyleSampleSrc } from './comic-style-samples.js';
 import { comicErrorMessage } from './comic-errors.js';
 
 const COPY = {
@@ -33,17 +35,24 @@ const COPY = {
 
 export function Comic({ story, version, onClose }) {
   const [ui, lang] = useT();
+  const store = useStore();
   const ref = useRef();
   const [comic, setComic] = useState(null);
   const [selectedStyleId, setSelectedStyleId] = useState(DEFAULT_COMIC_STYLE);
   const [availableStyles, setAvailableStyles] = useState(COMIC_STYLES);
   const [loading, setLoading] = useState(true);
   const [working, setWorking] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   const [preparingPhase, setPreparingPhase] = useState('starting');
   const [error, setError] = useState('');
   const [logsOpen, setLogsOpen] = useState(false);
   const [page, setPage] = useState(0);
   const sourceVersion = version || versionById.get(comic?.sourceVersionId) || null;
+  const likedStyleIds = store.comicStyleLikes?.[story.id] || [];
+  const likedStyles = new Set(likedStyleIds);
+  const orderedAvailableStyles = orderComicStylesByLikes(availableStyles, likedStyleIds);
+  const selectedStyleLiked = likedStyles.has(selectedStyleId);
+  const selectedStyle = availableStyles.find(style => style.id === selectedStyleId);
   const youtubeCaptions = usesYouTubeCaptions(sourceVersion);
   const t = {
     ...COPY,
@@ -62,7 +71,7 @@ export function Comic({ story, version, onClose }) {
     const load = async () => {
       try {
         const [r, settingsResponse] = await Promise.all([
-          fetch(`/api/comics?story=${encodeURIComponent(story.id)}&style=${DEFAULT_COMIC_STYLE}`),
+          fetch(`/api/comics?story=${encodeURIComponent(story.id)}`),
           fetch('/api/app-settings'),
         ]);
         const body = await r.json().catch(() => ({}));
@@ -152,6 +161,34 @@ export function Comic({ story, version, onClose }) {
     }
   }
 
+  async function cancelGeneration() {
+    if (cancelling || comic?.status !== 'generating') return;
+    setCancelling(true);
+    try {
+      const response = await fetch('/api/comics', {
+        method:'POST', headers:{ 'content-type':'application/json' },
+        body:JSON.stringify({
+          storyId:story.id, versionId:sourceVersion?.id, styleId:selectedStyleId, action:'cancel',
+        }),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (response.status === 409) {
+        const latest = await fetch(`/api/comics?story=${encodeURIComponent(story.id)}&style=${encodeURIComponent(selectedStyleId)}`);
+        const latestBody = await latest.json().catch(() => ({}));
+        if (latest.ok) setComic(latestBody.comic || null);
+        return;
+      }
+      if (!response.ok) throw new Error('cancel');
+      if (body.comic) setComic(body.comic);
+    } catch { setError(ui.comicCancelError); }
+    finally { setCancelling(false); }
+  }
+
+  function toggleSelectedStyleLike() {
+    if (comic?.status !== 'complete') return;
+    set({ comicStyleLikes:toggleComicStyleLike(store.comicStyleLikes, story.id, selectedStyleId) });
+  }
+
   async function startRegeneration() {
     if (working || !window.confirm(lang === 'en'
       ? 'This makes new AI calls for the story and illustrations, which may cost money. Continue?'
@@ -233,6 +270,7 @@ export function Comic({ story, version, onClose }) {
     if (code === 'image_review_required') return 'Am găsit o imagine, dar trebuie verificată înainte să poată fi arătată copiilor.';
     if (code === 'image_not_found') return 'Nu am găsit o imagine reutilizabilă pentru un panou. Poți încerca din nou mai târziu.';
     if (code === 'image_filtered') return t.filtered;
+    if (code === 'cancelled') return ui.comicCancelled;
     if (['image_timeout', 'image_provider_unavailable', 'invalid_image'].includes(code)) return t.imageError;
     return code ? t.error : '';
   }
@@ -254,6 +292,9 @@ export function Comic({ story, version, onClose }) {
           value={isIllustrating ? imageProgress.generated : completedTextAttempts}
           aria-label={comicProgress} />
         <p class="comic-progress-detail">{comicProgressDetail}</p>
+        <button type="button" class="btn ghost comic-cancel" disabled={cancelling} onClick={cancelGeneration}>
+          {cancelling ? ui.comicCancelling : ui.comicCancel}
+        </button>
       </section>}
       {error && <p role="alert">{error}</p>}
       {error && comic?.diagnostic && <>
@@ -268,15 +309,29 @@ export function Comic({ story, version, onClose }) {
       </>}
       {loading && <p role="status">Se încarcă…</p>}
       {!loading && comic?.status !== 'generating' &&
-        <label class="comic-style-select">
-          <strong>{ui.comicStyleLabel}</strong>
-          <select value={selectedStyleId} disabled={working}
-            onChange={event => selectStyle(event.currentTarget.value)}>
-            {availableStyles.map(style =>
-              <option value={style.id} key={style.id}>{lang === 'en' ? style.en : style.ro}</option>)}
-          </select>
-          <small>{availableStyles.find(style => style.id === selectedStyleId)?.[lang === 'en' ? 'descriptionEn' : 'descriptionRo']}</small>
-        </label>}
+        <div class="comic-style-select">
+          <label for="comic-style-choice"><strong>{ui.comicStyleLabel}</strong></label>
+          <div class="comic-style-picker">
+            <select id="comic-style-choice" value={selectedStyleId} disabled={working}
+              onChange={event => selectStyle(event.currentTarget.value)}>
+              {orderedAvailableStyles.map(style =>
+                <option value={style.id} key={style.id}>
+                  {likedStyles.has(style.id) ? '★ ' : ''}{lang === 'en' ? style.en : style.ro}
+                </option>)}
+            </select>
+            <button type="button" class="btn ghost comic-style-like" disabled={working || comic?.status !== 'complete'}
+              aria-pressed={selectedStyleLiked} onClick={toggleSelectedStyleLike}>
+              {selectedStyleLiked ? `★ ${ui.comicStyleLiked}` : `☆ ${ui.comicStyleLike}`}
+            </button>
+          </div>
+          <small>{selectedStyle?.[lang === 'en' ? 'descriptionEn' : 'descriptionRo']}</small>
+          {selectedStyle && <figure class="comic-style-sample" key={selectedStyle.id}>
+            <img src={comicStyleSampleSrc(selectedStyle.id)} width="1024" height="1024"
+              alt={`${lang === 'en' ? 'Style sample' : 'Exemplu de stil'}: ${lang === 'en' ? selectedStyle.en : selectedStyle.ro}`}
+              loading="lazy" decoding="async" />
+            <figcaption>{ui.comicStyleSampleCaption}</figcaption>
+          </figure>}
+        </div>}
       {!loading && comic?.status !== 'complete' && comic?.status !== 'generating' &&
         <button type="button" class="btn primary comic-start" disabled={working} onClick={start}>
           {comic?.pages?.length ? t.retry : t.start}

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {
@@ -10,6 +10,7 @@ import { IMAGE_MODELS, TEXT_MODELS } from '../src/ai-models.js';
 
 const dir = await mkdtemp(path.join(os.tmpdir(), 'povesteca-ai-settings-'));
 const file = path.join(dir, 'ai-settings.json');
+const legacyFile = path.join(dir, 'legacy-ai-settings.json');
 try {
   assert.deepEqual(await loadAISettings(file), DEFAULT_AI_SETTINGS);
   const updated = {
@@ -32,6 +33,39 @@ try {
   assert.deepEqual(validateAISettings(updated), updated);
   assert.deepEqual(await saveAISettings(file, updated), updated);
   assert.deepEqual(await loadAISettings(file), updated);
+  const legacyStyleIds = ['acuarela', 'balon', 'dinamic', 'manga', 'colaj',
+    'creion', 'retro', 'plat', 'gravura', 'somn'];
+  const legacySettings = {
+    ...updated,
+    textModel:TEXT_MODELS[1].id,
+    textProvider:TEXT_MODELS[1].provider,
+    comicStylePrompts:{
+      ...Object.fromEntries(legacyStyleIds.map(id => [id, updated.comicStylePrompts[id]])),
+      balon:{ text:'Instrucțiune text personalizată', image:'Custom image direction' },
+    },
+    comicStyleOrder:[...legacyStyleIds].reverse(),
+    comicEnabledStyles:legacyStyleIds.filter(id => id !== 'balon'),
+  };
+  await writeFile(legacyFile, JSON.stringify(legacySettings));
+  const migratedStyles = await loadAISettings(legacyFile);
+  const addedStyleIds = DEFAULT_AI_SETTINGS.comicStyleOrder.filter(id => !legacyStyleIds.includes(id));
+  assert.equal(addedStyleIds.length, 10, 'ten new comic styles are available');
+  assert.equal(migratedStyles.textModel, legacySettings.textModel,
+    'adding styles preserves the saved text model');
+  assert.equal(migratedStyles.textProvider, legacySettings.textProvider,
+    'adding styles preserves the saved text provider');
+  assert.deepEqual(migratedStyles.comicStyleOrder,
+    [...legacySettings.comicStyleOrder, ...addedStyleIds],
+    'new styles append after the previously saved order');
+  assert.deepEqual(migratedStyles.comicEnabledStyles,
+    [...legacySettings.comicEnabledStyles, ...addedStyleIds],
+    'new styles appear in the selector while existing hidden styles stay hidden');
+  assert.deepEqual(migratedStyles.comicStylePrompts.balon,
+    legacySettings.comicStylePrompts.balon,
+    'adding styles preserves custom prompts for existing styles');
+  assert.deepEqual(addedStyleIds.map(id => migratedStyles.comicStylePrompts[id]),
+    addedStyleIds.map(id => DEFAULT_AI_SETTINGS.comicStylePrompts[id]),
+    'new styles receive their built-in prompts');
   assert.deepEqual(Object.keys(JSON.parse(JSON.stringify(updated))).sort(), [
     'comicEnabledStyles', 'comicPrompt', 'comicRetries', 'comicStyleOrder', 'comicStylePrompts',
     'imageModel', 'imagePrompt', 'imageProvider', 'quizPrompt', 'showActivitiesEarly',

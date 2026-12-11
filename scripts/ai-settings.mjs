@@ -123,9 +123,38 @@ export function validateAISettings(value) {
   };
 }
 
+function migrateComicStyleSettings(value) {
+  const savedOrder = Array.isArray(value.comicStyleOrder)
+    ? [...new Set(value.comicStyleOrder.filter(isComicStyle))] : [];
+  const savedStyleIds = new Set(savedOrder);
+  const newStyleIds = DEFAULT_AI_SETTINGS.comicStyleOrder.filter(id => !savedStyleIds.has(id));
+  const comicStyleOrder = [...savedOrder, ...newStyleIds];
+  const savedEnabled = Array.isArray(value.comicEnabledStyles)
+    ? [...new Set(value.comicEnabledStyles.filter(isComicStyle))]
+    : [...DEFAULT_AI_SETTINGS.comicEnabledStyles];
+  const comicEnabledStyles = [
+    ...savedEnabled,
+    ...newStyleIds.filter(id => !savedEnabled.includes(id)),
+  ];
+  const savedPrompts = value.comicStylePrompts && typeof value.comicStylePrompts === 'object'
+    ? value.comicStylePrompts : {};
+  const comicStylePrompts = Object.fromEntries(COMIC_STYLES.map(style => {
+    const defaults = DEFAULT_COMIC_STYLE_PROMPTS[style.id];
+    const saved = savedPrompts[style.id];
+    return [style.id, {
+      text:typeof saved?.text === 'string' && saved.text.trim() && saved.text.length <= 2000
+        ? saved.text : defaults.text,
+      image:typeof saved?.image === 'string' && saved.image.trim() && saved.image.length <= 2000
+        ? saved.image : defaults.image,
+    }];
+  }));
+  return { ...value, comicStyleOrder, comicEnabledStyles, comicStylePrompts };
+}
+
 export async function loadAISettings(filePath) {
   try {
-    return validateAISettings(JSON.parse(await readFile(filePath, 'utf8'))) || { ...DEFAULT_AI_SETTINGS };
+    const saved = JSON.parse(await readFile(filePath, 'utf8'));
+    return validateAISettings(migrateComicStyleSettings(saved)) || { ...DEFAULT_AI_SETTINGS };
   } catch (error) {
     if (error.code !== 'ENOENT') console.error('AI settings could not be loaded:', error.message);
     return { ...DEFAULT_AI_SETTINGS };

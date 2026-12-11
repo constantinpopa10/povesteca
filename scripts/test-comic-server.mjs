@@ -20,14 +20,22 @@ const storedVersion = catalogVersions.find(item => item.storyId !== storyId);
 assert.ok(storedVersion, 'Need a second recording for persistence tests');
 const storedStoryId = storedVersion.storyId;
 const comic = { storyId, storyTitle:'Poveste de test', status:'failed', pages:Array.from({ length:4 }, () => ({ panels:Array.from({ length:4 }, panel) })) };
-comic.pages[0].panels[0].artwork = 'data:image/jpeg;base64,/9j/AAAA';
+comic.pages[0].panels[0].artwork = 'data:image/jpeg;base64,/9j/AAAC';
 if (resumeFile) await copyFile(resumeFile, path.join(dir, 'comics.json'));
 else await writeFile(path.join(dir, 'comics.json'), JSON.stringify(liveText ? {} : {
   [storyId]:comic,
   [storedStoryId]:{
-    storyId:storedStoryId, storyTitle:'Comic persistent', sourceVersionId:storedVersion.id,
-    status:'complete', error:'invalid_response', phase:'shorter-comic', attempt:5, totalAttempts:5, updatedAt:Date.now(),
-    pages:[{ panels:[{ ...panel(), artwork:'data:image/jpeg;base64,/9j/AAAA' }] }],
+    acuarela:{
+      storyId:storedStoryId, storyTitle:'Comic persistent', sourceVersionId:storedVersion.id,
+      styleId:'acuarela', status:'complete', error:'invalid_response', phase:'shorter-comic',
+      attempt:5, totalAttempts:5, updatedAt:Date.now(),
+      pages:[{ panels:[{ ...panel(), artwork:'data:image/jpeg;base64,/9j/AAAA' }] }],
+    },
+    manga:{
+      storyId:storedStoryId, storyTitle:'Comic persistent', sourceVersionId:storedVersion.id,
+      styleId:'manga', status:'complete', updatedAt:Date.now(),
+      pages:[{ panels:[{ ...panel(), artwork:'data:image/jpeg;base64,/9j/AAAB' }] }],
+    },
   },
 }));
 const savedQuiz = { questions:[{ question:'Întrebare persistentă?', options:['Da','Nu'], answer:0 }], openQuestion:'Ce ai observat?' };
@@ -63,6 +71,9 @@ try {
   assert.ok(ready, 'Isolated server did not start: ' + stderr);
   const health = await fetch(base + '/api/health');
   assert.deepEqual(await health.json(), { ok:true, version:appVersion });
+  const styleSample = await fetch(base + '/comic-style-samples/acuarela.jpg');
+  assert.equal(styleSample.status, 200, 'style samples ship in the application build');
+  assert.equal(styleSample.headers.get('content-type'), 'image/jpeg');
   const defaultSettingsResponse = await fetch(base + '/api/admin/ai-settings');
   assert.equal(defaultSettingsResponse.status, 200);
   assert.deepEqual((await defaultSettingsResponse.json()).settings, {
@@ -156,7 +167,35 @@ try {
   assert.deepEqual((await storedQuizResponse.json()).quiz, savedQuiz, 'quiz file loads for reuse after restart');
   const storedComicResponse = await fetch(base + '/api/comics?story=' + encodeURIComponent(storedStoryId));
   assert.equal(storedComicResponse.status, 200);
-  assert.equal((await storedComicResponse.json()).comic.status, 'complete', 'completed comic loads from disk');
+  const storedComicBody = await storedComicResponse.json();
+  assert.equal(storedComicBody.comic.status, 'complete', 'completed comic loads from disk');
+  assert.deepEqual(Object.keys(storedComicBody.comics), ['acuarela', 'manga']);
+  const storedImageUrl = storedComicBody.comics.acuarela.pages[0].panels[0].artwork;
+  assert.match(storedImageUrl, /^\/api\/comic-images\/[a-f0-9]{64}\.jpg$/);
+  const storedImageResponse = await fetch(base + storedImageUrl);
+  assert.equal(storedImageResponse.status, 200, 'migrated image is served as a separate file');
+  assert.equal(storedImageResponse.headers.get('content-type'), 'image/jpeg');
+  assert.deepEqual(Buffer.from(await storedImageResponse.arrayBuffer()), Buffer.from('/9j/AAAA', 'base64'));
+  const storedSelectedStyleResponse = await fetch(base
+    + '/api/comics?story=' + encodeURIComponent(storedStoryId) + '&style=manga');
+  const storedSelectedStyleBody = await storedSelectedStyleResponse.json();
+  assert.equal(storedSelectedStyleBody.comic.styleId, 'manga');
+  assert.equal('comics' in storedSelectedStyleBody, false,
+    'a request for one style does not serialize the other saved styles');
+  assert.ok(JSON.stringify(storedSelectedStyleBody).length < 10_000,
+    'a selected-style response contains image URLs, not embedded artwork bytes');
+  const idleCancelResponse = await fetch(base + '/api/comics', {
+    method:'POST', headers:{ 'content-type':'application/json' },
+    body:JSON.stringify({
+      storyId:storedStoryId, versionId:storedVersion.id, styleId:'manga', action:'cancel',
+    }),
+  });
+  assert.equal(idleCancelResponse.status, 409, 'cancel only applies to an active generation');
+  const persistedComics = JSON.parse(await readFile(path.join(dir, 'comics.json'), 'utf8'));
+  assert.equal(persistedComics[storedStoryId].acuarela.pages[0].panels[0].artwork,
+    storedComicBody.comics.acuarela.pages[0].panels[0].artwork.replace('/api/comic-images/', 'asset:'));
+  assert.equal(JSON.stringify(persistedComics).includes('data:image/'), false,
+    'migration moves existing image bytes out of comics.json without losing comics');
   assert.equal((await (await fetch(base + '/api/comics?story=' + encodeURIComponent(storedStoryId))).json()).comic.styleId,
     'acuarela', 'older saved comics receive the current default style');
   const missingStyleResponse = await fetch(base + '/api/comics?story=' + encodeURIComponent(storedStoryId) + '&style=retro');
@@ -180,6 +219,8 @@ try {
   const imageDeletedComic = (await deleteImagesResponse.json()).comic;
   assert.equal(imageDeletedComic.pages[0].panels[0].artwork, undefined, 'image deletion removes artwork only');
   assert.equal(imageDeletedComic.pages[0].panels[0].caption, 'Un ghiocel înflorește.', 'story text remains saved');
+  assert.equal((await fetch(base + storedImageUrl)).status, 404,
+    'deleting generated images also removes unreferenced image files');
   const regenerateResponse = await fetch(base + '/api/comics', {
     method:'POST', headers:{ 'content-type':'application/json' },
     body:JSON.stringify({
@@ -297,10 +338,14 @@ try {
   const images = result.pages.flatMap(page => page.panels.map(item => item.artwork).filter(Boolean));
   if (!liveText && !resumeFile) {
     assert.equal(images.length, 1);
-    assert.equal(images[0], 'data:image/jpeg;base64,/9j/AAAA');
+    assert.match(images[0], /^\/api\/comic-images\/[a-f0-9]{64}\.jpg$/);
+    const savedImage = await fetch(base + images[0]);
+    assert.deepEqual(Buffer.from(await savedImage.arrayBuffer()), Buffer.from('/9j/AAAC', 'base64'));
   }
   const saved = JSON.parse(await readFile(path.join(dir, 'comics.json'), 'utf8'));
   assert.equal(saved[storyId].acuarela.status, 'failed');
+  if (!liveText && !resumeFile)
+    assert.match(saved[storyId].acuarela.pages[0].panels[0].artwork, /^asset:[a-f0-9]{64}\.jpg$/);
   assert.ok((await (await fetch(base + '/api/comics')).json()).comics.some(item => item.storyId === storedStoryId));
   console.log('Comic server: duplicate requests, saved panels, and missing-configuration error passed.');
   if (liveText || resumeFile) console.log(JSON.stringify({ file:path.join(dir, 'comics.json'), images:images.map(image => ({ title:image.title, source:image.source })) }));
