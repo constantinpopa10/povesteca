@@ -403,6 +403,7 @@ export function Comic({ story, version, onClose }) {
 }
 
 export function SavedComics({ showEmpty = false }) {
+  const [ui] = useT();
   const [items, setItems] = useState([]);
   const [status, setStatus] = useState('loading');
   const [selected, setSelected] = useState(null);

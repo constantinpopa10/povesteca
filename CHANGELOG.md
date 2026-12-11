@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.69.3] - 2026-12-11
+
+### Fixed
+- Pagina „Benzi desenate” nu mai rămâne blocată la încărcare când afișează etichetele benzilor salvate.
+
 ## [1.69.2] - 2026-12-11
 
 ### Changed
