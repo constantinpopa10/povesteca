@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.70.5] - 2026-12-11
+
+### Fixed
+- MiniMax-M3 quiz generation no longer spends the response budget on reasoning before producing the questions.
+
 ## [1.70.4] - 2026-12-11
 
 ### Fixed

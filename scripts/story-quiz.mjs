@@ -108,12 +108,19 @@ export async function generateQuiz({
     let providerRequest;
     try {
       providerRequest = await requestTextCompletion({
-          provider, model, apiKey, edenApiKey, minimaxApiKey,
-          cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds,
-          body:{
-            stream:false, temperature:0.1, max_tokens:provider === 'nvidia' ? 5000 : 4000,
-            ...(provider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:false } } : {}),
-            response_format:{ type:'json_object' }, messages,
+        provider, model, apiKey, edenApiKey, minimaxApiKey,
+        cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds,
+        body:{
+          stream:false, temperature:0.1,
+          ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:6000 } : {
+            max_tokens:provider === 'nvidia' ? 5000 : 4000,
+          }),
+          ...(provider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:false } } : {}),
+          ...(provider === 'minimax-coding-plan' ? {
+            reasoning_split:true,
+            ...(model === 'MiniMax-M3' ? { thinking:{ type:'disabled' } } : {}),
+          } : {}),
+          response_format:{ type:'json_object' }, messages,
         },
       });
     } catch (error) {

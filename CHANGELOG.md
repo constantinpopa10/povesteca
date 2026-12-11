@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.70.5] - 2026-12-11
+
+### Fixed
+- Generarea quizurilor cu MiniMax-M3 nu mai consumă bugetul răspunsului cu raționament înainte de a produce întrebările.
+
 ## [1.70.4] - 2026-12-11
 
 ### Fixed

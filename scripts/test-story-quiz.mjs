@@ -110,6 +110,11 @@ const miniMaxWrappedOutput = await generateQuiz({
   request:async (url, options) => {
     assert.equal(url, 'https://api.minimax.io/v1/chat/completions');
     assert.equal(options.headers.authorization, 'Bearer test-minimax-key');
+    const body = JSON.parse(options.body);
+    assert.equal(body.max_completion_tokens, 6000);
+    assert.equal(body.max_tokens, undefined);
+    assert.equal(body.reasoning_split, true);
+    assert.deepEqual(body.thinking, { type:'disabled' });
     return { ok:true, status:200, json:async () => ({ choices:[{
       finish_reason:'stop',
       message:{ content:`<think>private reasoning that is not quiz JSON</think>\n${JSON.stringify(quiz)}` },
@@ -117,6 +122,44 @@ const miniMaxWrappedOutput = await generateQuiz({
   },
 });
 assert.deepEqual(miniMaxWrappedOutput, { quiz });
+let minimaxQuestionCalls = 0;
+const minimaxM3ThoughtTruncation = await generateQuiz({
+  story, version, transcript, provider:'minimax-coding-plan', minimaxApiKey:'test-minimax-key',
+  model:'MiniMax-M3',
+  request:async (_url, options) => {
+    const body = JSON.parse(options.body);
+    if (body.max_completion_tokens === 6000 && body.thinking?.type === 'disabled')
+      return { ok:true, status:200, json:async () => ({ choices:[{
+        finish_reason:'stop', message:{ content:JSON.stringify(quiz) },
+      }] }) };
+    minimaxQuestionCalls++;
+    return { ok:true, status:200, json:async () => ({ choices:[{
+      finish_reason:'length', message:{ content:'<think>reasoning exhausted the output budget</think>' },
+    }] }) };
+  },
+});
+assert.deepEqual(minimaxM3ThoughtTruncation, { quiz },
+  'MiniMax-M3 quiz generation disables thinking and uses the MiniMax completion-token field');
+assert.equal(minimaxQuestionCalls, 0,
+  'a MiniMax-M3 quiz should not enter the thought-only truncated response path');
+for (const model of ['MiniMax-M3.1-Flash', 'MiniMax-M4']) {
+  let modelBody;
+  assert.deepEqual(await generateQuiz({
+    story, version, transcript, provider:'minimax-coding-plan', minimaxApiKey:'test-minimax-key', model,
+    request:async (_url, options) => {
+      modelBody = JSON.parse(options.body);
+      return { ok:true, status:200, json:async () => ({ choices:[{
+        finish_reason:'stop', message:{ content:JSON.stringify(quiz) },
+      }] }) };
+    },
+  }), { quiz });
+  assert.equal(modelBody.max_completion_tokens, 6000);
+  assert.equal(modelBody.reasoning_split, true);
+  assert.equal(modelBody.thinking, undefined,
+    `${model} must not receive MiniMax-M3-only thinking controls`);
+  assert.equal(modelBody.reasoning_effort, undefined,
+    `${model} uses the supported MiniMax reasoning controls only`);
+}
 let unclosedThinkCalls = 0;
 const unclosedThinkOutput = await generateQuiz({
   story, version, transcript, provider:'minimax-coding-plan', minimaxApiKey:'test-minimax-key',
