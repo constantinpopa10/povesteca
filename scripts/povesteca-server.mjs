@@ -22,6 +22,7 @@ import {
   readComicImage, removeUnreferencedComicImages, storeComicImage,
 } from './comic-image-store.mjs';
 
+const APP_VERSION = JSON.parse(await fs.readFile(new URL('../package.json', import.meta.url), 'utf8')).version;
 const HOME = process.env.HOME || '/data/data/com.termux/files/home';
 const ROOT = process.env.POVESTECA_ROOT || path.join(HOME, 'povesteca', 'dist');
 const CATALOG = process.env.POVESTECA_CATALOG || path.join(HOME, 'povesteca', 'catalog', 'versions.json');
@@ -358,7 +359,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.70.0' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:APP_VERSION });
   if (url.pathname.startsWith('/api/comic-images/')) {
     if (req.method !== 'GET' && req.method !== 'HEAD')
       return send(res, 405, { error:'method' }, { allow:'GET, HEAD' });

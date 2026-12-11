@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.70.2] - 2026-12-11
+
+### Changed
+- Each release is now installed and verified on Povesteca's Blackview server.
+
 ## [1.70.1] - 2026-12-11
 
 ### Changed

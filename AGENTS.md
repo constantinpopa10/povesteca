@@ -58,6 +58,7 @@ Rules for every AI agent working in this repository. Read this file before makin
 
 - Commit and push every change directly to `main` on `origin`, which must point to the personal fork (`https://github.com/constantinpopa10/povesteca.git`). The canonical repository is `upstream` and is read-only. If `origin` is missing or points elsewhere, stop and ask before pushing. No branches, pull requests or similar unless explicitly asked.
 - “Push to main” means the release workflow below, including its versioning exceptions, without asking. Run `npm run check` and `npm run build`, then commit and push to `origin`.
+- After every release is pushed to `main`, deploy it to the Blackview Povesteca service and verify `/api/health`. A push alone is not a deployment. Skip deployment only when the user explicitly tells you not to deploy that change.
 - Other people and agents may work in the same folder at the same time. Never delete, overwrite or revert uncommitted files or changes you didn't make. Commit only your own files and tell the user what else you found.
 - Never commit `.env` files, tokens (Upstash or any other) or personal data, and never run anything against the production ratings database.
 
