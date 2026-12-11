@@ -6,7 +6,9 @@ import { pipeline } from 'node:stream';
 import { createGzip } from 'node:zlib';
 import { execFile } from 'node:child_process';
 import { DEFAULT_QUIZ_PROMPT, DEFAULT_QUIZ_RULES_PROMPT, generateQuiz } from './story-quiz.mjs';
-import { DEFAULT_COMIC_PROMPT, generateComic, generateComicImage } from './story-comic.mjs';
+import {
+  DEFAULT_COMIC_PROMPT, comicContinuityPrompt, generateComic, generateComicImage,
+} from './story-comic.mjs';
 import { transcribeRecording } from './story-transcription.mjs';
 import { getYouTubeTranscript } from './youtube-captions.mjs';
 import { DEFAULT_AI_SETTINGS, loadAISettings, saveAISettings, validateAISettings } from './ai-settings.mjs';
@@ -356,7 +358,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.69.3' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.70.0' });
   if (url.pathname.startsWith('/api/comic-images/')) {
     if (req.method !== 'GET' && req.method !== 'HEAD')
       return send(res, 405, { error:'method' }, { allow:'GET, HEAD' });
@@ -750,6 +752,7 @@ async function api(req, res, url) {
       comic.textProvider = jobSettings.textProvider;
       comic.imageModel = jobSettings.imageModel;
       comic.imageProvider = jobSettings.imageProvider;
+      comic.imageResolution = jobSettings.comicImageResolution;
       if (regenerate) comic.logs = [];
       comic.diagnostic = null;
       comic.status = 'generating'; comic.error = null;
@@ -763,8 +766,9 @@ async function api(req, res, url) {
           minimaxApiKey:process.env.MINIMAX_API_KEY,
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
-          model:jobSettings.textModel, retries:jobSettings.comicRetries,
-           timeoutSeconds:jobSettings.textTimeoutSeconds, systemPrompt:jobSettings.comicPrompt,
+            model:jobSettings.textModel, retries:jobSettings.comicRetries,
+            timeoutSeconds:jobSettings.textTimeoutSeconds, systemPrompt:jobSettings.comicPrompt,
+            continuityPrompt:jobSettings.comicContinuityPrompt,
            rulesPrompt:jobSettings.comicRulesPrompt,
            languagePrompt:jobSettings.comicLanguagePrompt,
            formatPrompt:jobSettings.comicFormatPrompt,
@@ -817,6 +821,7 @@ async function api(req, res, url) {
             return { ...panel, ...(existingArtwork ? { artwork:existingArtwork } : {}) };
           }),
         }));
+        comic.continuity = result.comic.continuity || [];
         comic.panelCount = comic.pages.reduce((sum, page) => sum + page.panels.length, 0);
         comic.phase = 'illustrating';
         comic.currentImage = null;
@@ -843,6 +848,8 @@ async function api(req, res, url) {
               pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
               puterAuthToken:process.env.PUTER_AUTH_TOKEN || process.env.PUTER_JS,
               model:jobSettings.imageModel, promptTemplate:jobSettings.imagePrompt,
+              resolution:jobSettings.comicImageResolution,
+              continuityPrompt:comicContinuityPrompt(comic.continuity, panel),
               tone:{
                 ...getComicTone(targetToneId),
                 ...jobSettings.comicTonePrompts[targetToneId],

@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
-import { validateComic, generateComic, generateComicImage, searchComicImage, COMIC_MODEL } from './story-comic.mjs';
+import {
+  validateComic, generateComic, generateComicImage, searchComicImage,
+  comicContinuityPrompt, COMIC_MODEL,
+} from './story-comic.mjs';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE } from '../src/comic-styles.js';
 import { COMIC_TONES, DEFAULT_COMIC_TONE } from '../src/comic-tones.js';
 
@@ -16,11 +19,18 @@ assert.ok(COMIC_TONES.every(tone => tone.textPrompt && tone.imagePrompt),
   'each tone guides both comic text and illustrations');
 assert.equal(DEFAULT_COMIC_TONE, 'bland');
 
-const comic = { pages:Array.from({ length:4 }, (_, page) => ({
+const continuity = [
+  { id:'story-world', kind:'world', description:'Warm illustrated European village, soft green and ochre palette.' },
+  { id:'ana', kind:'character', description:'A young girl with two dark braids and a red coat.' },
+  { id:'red-basket', kind:'object', description:'A small woven basket with a red handle.' },
+  { id:'kitchen', kind:'location', description:'A cozy kitchen with a white stove beside a square window.' },
+];
+const comic = { continuity, pages:Array.from({ length:4 }, (_, page) => ({
   panels:Array.from({ length:4 }, (_, panel) => ({
     scene:`Scena ${page}-${panel}`, alt:`Descriere ${page}-${panel}`,
     visual:'A child sees a small flower.', caption:'Se petrece ceva.',
     dialogue:['Ce surpriză!'], search:'flower illustration',
+    continuityRefs:['ana', 'red-basket'],
   })),
 })) };
 function mockedTextResponse(body, generated = comic) {
@@ -32,6 +42,20 @@ function mockedTextResponse(body, generated = comic) {
   return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content } }] }) };
 }
 assert.deepEqual(validateComic(comic), comic);
+assert.ok(validateComic(comic, { requireContinuity:true }));
+assert.equal(validateComic({ ...comic, continuity:undefined }, { requireContinuity:true }), null,
+  'new generated comics require a shared visual continuity sheet');
+assert.equal(validateComic({
+  ...comic,
+  pages:comic.pages.map((page, pageIndex) => ({
+    panels:page.panels.map((panel, panelIndex) => pageIndex === 0 && panelIndex === 0
+      ? { ...panel, continuityRefs:['missing-reference'] } : panel),
+  })),
+}, { requireContinuity:true }), null, 'panel references must resolve to known continuity anchors');
+assert.deepEqual(comicContinuityPrompt(continuity, { continuityRefs:['ana'] }), [
+  '- world (story-world): Warm illustrated European village, soft green and ochre palette.',
+  '- character (ana): A young girl with two dark braids and a red coat.',
+].join('\n'), 'each image receives the shared world and only the visible referenced elements');
 assert.equal(validateComic({ pages:comic.pages.slice(0, 3) }), null);
 assert.equal(validateComic({ pages:comic.pages.map(p => ({ panels:p.panels.slice(0, 2) })) }), null);
 assert.equal(validateComic({
@@ -184,12 +208,29 @@ assert.deepEqual(await generateComicImage({
     assert.match(prompt, /Supporting visual anchor: flower illustration/);
     assert.doesNotMatch(prompt, /Story: Test/,
       'the story title is not allowed to override the scene in the default image prompt');
+    assert.equal(pollinationsUrl.searchParams.get('width'), '1024');
+    assert.equal(pollinationsUrl.searchParams.get('height'), '1024');
     return { ok:true, arrayBuffer:async () => pollinationsBytes };
   },
 }), { artwork:`data:image/jpeg;base64,${pollinationsBytes.toString('base64')}` });
 assert.equal(pollinationsUrl.hostname, 'gen.pollinations.ai');
 assert.equal(pollinationsUrl.searchParams.get('model'), 'black-forest-labs/flux.1-schnell');
 assert.equal(pollinationsUrl.searchParams.get('private'), 'true');
+let resizedPromptUrl;
+await generateComicImage({
+  story:{ title:'Test' }, panel:comic.pages[0].panels[0],
+  model:'pollinations:black-forest-labs/flux.1-schnell', pollinationsApiKey:'test-pollinations-key',
+  resolution:'512x384',
+  continuityPrompt:'- world (story-world): Same illustrated storybook world.',
+  request:async url => {
+    resizedPromptUrl = new URL(url);
+    const prompt = decodeURIComponent(resizedPromptUrl.pathname.split('/image/')[1]);
+    assert.match(prompt, /Same illustrated storybook world/);
+    return { ok:true, arrayBuffer:async () => pollinationsBytes };
+  },
+});
+assert.equal(resizedPromptUrl.searchParams.get('width'), '512');
+assert.equal(resizedPromptUrl.searchParams.get('height'), '384');
 let puterCall;
 assert.deepEqual(await generateComicImage({
   story:{ title:'Test' }, panel:comic.pages[0].panels[0],
@@ -247,12 +288,13 @@ let customImagePrompt;
 await generateComicImage({
   story:{ title:'Titlu' }, panel:{ scene:'O scenă' },
   promptTemplate:'{{story_title}} — {{scene}}', accountId:'a'.repeat(32), apiToken:'mock',
+  continuityPrompt:'- world (story-world): Shared visual setting.',
   request:async (url, opts) => {
     customImagePrompt = JSON.parse(opts.body).prompt;
     return { ok:false, status:503 };
   },
 });
-assert.equal(customImagePrompt, 'Titlu — O scenă');
+assert.equal(customImagePrompt, 'Titlu — O scenă Stable visual details shared across this story: - world (story-world): Shared visual setting.');
 let calls = 0;
 const request = async (url, opts) => {
   calls++;
@@ -434,10 +476,11 @@ assert.deepEqual(await generateComic({ story, transcript:'Prea scurt.', apiKey:'
 assert.equal(calls, 2);
 
 const fallbackComic = {
+  continuity,
   pages:Array.from({ length:4 }, (_, page) => ({
     panels:Array.from({ length:4 }, (_, panel) => ({
       scene:`Scena mai scurtă ${page}-${panel}`, caption:'Un moment din poveste.',
-      dialogue:[], search:'tulip flower',
+      dialogue:[], search:'tulip flower', continuityRefs:['ana'],
     })),
   })),
 };
@@ -494,7 +537,10 @@ assert.equal(badResponse.diagnostic.attempts[1].jsonParsed, false);
 assert.equal(badResponse.diagnostic.attempts[1].responseCharacters, 8);
 assert.equal(badResponse.diagnostic.attempts[1].responseExcerpt, 'not JSON');
 assert.equal(badResponseCalls, 2);
-const wrongPanels = { pages:comic.pages.map(page => ({ panels:page.panels.map(panel => ({ ...panel })) })) };
+const wrongPanels = {
+  continuity,
+  pages:comic.pages.map(page => ({ panels:page.panels.map(panel => ({ ...panel })) })),
+};
 wrongPanels.pages[0].panels[2].caption = '';
 const invalidSchema = await generateComic({
   story, transcript, provider:'minimax-coding-plan', minimaxApiKey:'test-minimax-key',
@@ -510,7 +556,7 @@ assert.equal(invalidSchema.diagnostic.attempts[0].validation.reason, 'invalid_ca
 assert.deepEqual(invalidSchema.diagnostic.attempts[0].validation.panelIssues, [
   { page:1, panel:3, reason:'invalid_caption' },
 ]);
-assert.ok(invalidSchema.diagnostic.attempts[0].responseExcerpt.startsWith('{"pages":'));
+assert.ok(invalidSchema.diagnostic.attempts[0].responseExcerpt.startsWith('{"continuity":'));
 assert.equal(invalidSchema.diagnostic.attempts[0].responseTruncated, true);
 
 console.log('Comic tests passed (mocked text response; no provider request).');

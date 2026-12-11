@@ -8,6 +8,7 @@ const GLOBAL_PROMPTS = [
   { id:'quizPrompt', max:8000, ro:'Prompt pentru întrebările quizului', en:'Quiz-question prompt' },
   { id:'quizRulesPrompt', max:8000, ro:'Format și reguli pentru quiz', en:'Quiz format and rules' },
   { id:'comicPrompt', max:8000, ro:'Prompt pentru scenariul comic', en:'Comic-script prompt' },
+  { id:'comicContinuityPrompt', max:8000, ro:'Instrucțiuni pentru fișa vizuală și continuitate', en:'Visual continuity sheet instructions' },
   { id:'comicRulesPrompt', max:8000, ro:'Reguli de siguranță și folosire a transcrierii', en:'Transcript and safety rules' },
   { id:'comicLanguagePrompt', max:8000, ro:'Reguli de limbă română', en:'Romanian-language rules' },
   { id:'comicFormatPrompt', max:8000, ro:'Structura scenariului comic', en:'Comic-script format' },

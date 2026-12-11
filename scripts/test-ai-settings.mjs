@@ -68,7 +68,8 @@ try {
     addedStyleIds.map(id => DEFAULT_AI_SETTINGS.comicStylePrompts[id]),
     'new styles receive their built-in prompts');
   assert.deepEqual(Object.keys(JSON.parse(JSON.stringify(updated))).sort(), [
-    'comicEnabledStyles', 'comicFinalPrompt', 'comicFormatPrompt', 'comicLanguagePrompt',
+    'comicContinuityPrompt', 'comicEnabledStyles', 'comicFinalPrompt', 'comicFormatPrompt',
+    'comicImageResolution', 'comicLanguagePrompt',
     'comicPrompt', 'comicProofreadingPrompt', 'comicRetries', 'comicRetryPrompt', 'comicRulesPrompt',
     'comicStyleOrder', 'comicStylePrompts', 'comicToneOrder', 'comicTonePrompts', 'defaultComicTone',
     'imageModel', 'imagePrompt', 'imageProvider', 'quizPrompt', 'quizRulesPrompt', 'showActivitiesEarly',
@@ -80,6 +81,8 @@ try {
   assert.equal(validateAISettings({ ...updated, textTimeoutSeconds:301 }), null);
   assert.equal(validateAISettings({ ...updated, quizPrompt:' ' }), null);
   assert.equal(validateAISettings({ ...updated, comicPrompt:'x'.repeat(8001) }), null);
+  assert.equal(validateAISettings({ ...updated, comicImageResolution:'17x17' }), null);
+  assert.equal(validateAISettings({ ...updated, comicContinuityPrompt:' ' }), null);
   assert.equal(validateAISettings({ ...updated, comicProofreadingPrompt:' ' }), null);
   assert.equal(validateAISettings({ ...updated, imagePrompt:' ' }), null);
   assert.equal(validateAISettings({ ...updated, imagePrompt:'x'.repeat(8001) }), null);
@@ -107,6 +110,10 @@ try {
   assert.equal(validateAISettings({
     textModel:TEXT_MODELS[1].id, imageModel:IMAGE_MODELS[1].id, comicRetries:4,
   }).quizPrompt, DEFAULT_AI_SETTINGS.quizPrompt, 'old settings migrate to default prompts');
+  assert.equal(validateAISettings({
+    textModel:TEXT_MODELS[1].id, imageModel:IMAGE_MODELS[1].id, comicRetries:4,
+  }).comicImageResolution, DEFAULT_AI_SETTINGS.comicImageResolution,
+  'old settings migrate to the current image size');
   assert.equal(validateAISettings({ ...updated, imageModel:'@cf/../../external/model' }), null);
   assert.equal(validateAISettings({ ...updated, imagePrompt:LEGACY_DEFAULT_IMAGE_PROMPT }).imagePrompt,
     DEFAULT_AI_SETTINGS.imagePrompt, 'the built-in old image prompt migrates to the scene-focused prompt');

@@ -2,6 +2,12 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.70.0] - 2026-12-11
+
+### Added
+- În Administrare poți alege dimensiunea cerută pentru imaginile fiecărui panou, de la 1024 × 1024 până la 256 × 192 pixeli.
+- Fiecare comic păstrează o fișă vizuală comună pentru personaje, locuri și obiecte; imaginile folosesc doar reperele vizibile în panou.
+
 ## [1.69.3] - 2026-12-11
 
 ### Fixed

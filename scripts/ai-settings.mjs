@@ -2,7 +2,7 @@ import { dirname } from 'node:path';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import {
   COMIC_IMAGE_MODEL, COMIC_MODEL, DEFAULT_COMIC_FORMAT_PROMPT, DEFAULT_COMIC_FINAL_PROMPT,
-  DEFAULT_COMIC_LANGUAGE_PROMPT, DEFAULT_COMIC_PROMPT, DEFAULT_COMIC_RETRY_PROMPT,
+  DEFAULT_COMIC_CONTINUITY_PROMPT, DEFAULT_COMIC_LANGUAGE_PROMPT, DEFAULT_COMIC_PROMPT, DEFAULT_COMIC_RETRY_PROMPT,
   DEFAULT_COMIC_RULES_PROMPT, DEFAULT_IMAGE_PROMPT, LEGACY_DEFAULT_IMAGE_PROMPT,
 } from './story-comic.mjs';
 import { DEFAULT_QUIZ_PROMPT, DEFAULT_QUIZ_RULES_PROMPT, QUIZ_MODEL } from './story-quiz.mjs';
@@ -10,6 +10,7 @@ import { DEFAULT_TEXT_TIMEOUT_SECONDS } from './ai-text-provider.mjs';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE_PROMPTS, isComicStyle } from '../src/comic-styles.js';
 import { COMIC_TONES, DEFAULT_COMIC_TONE, isComicTone } from '../src/comic-tones.js';
 import { DEFAULT_COMIC_PROOFREADING_PROMPT } from './story-comic.mjs';
+import { DEFAULT_COMIC_IMAGE_RESOLUTION, isComicImageResolution } from '../src/comic-image-resolutions.js';
 
 export const DEFAULT_AI_SETTINGS = Object.freeze({
   textModel:QUIZ_MODEL || COMIC_MODEL,
@@ -17,6 +18,7 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
   imageModel:COMIC_IMAGE_MODEL,
   imageProvider:'cloudflare',
   imagePrompt:DEFAULT_IMAGE_PROMPT,
+  comicImageResolution:DEFAULT_COMIC_IMAGE_RESOLUTION,
   transcriptionModel:'@cf/openai/whisper-large-v3-turbo',
   transcriptionProvider:'cloudflare',
   showActivitiesEarly:false,
@@ -25,6 +27,7 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
   quizPrompt:DEFAULT_QUIZ_PROMPT,
   quizRulesPrompt:DEFAULT_QUIZ_RULES_PROMPT,
   comicPrompt:DEFAULT_COMIC_PROMPT,
+  comicContinuityPrompt:DEFAULT_COMIC_CONTINUITY_PROMPT,
   comicRulesPrompt:DEFAULT_COMIC_RULES_PROMPT,
   comicLanguagePrompt:DEFAULT_COMIC_LANGUAGE_PROMPT,
   comicFormatPrompt:DEFAULT_COMIC_FORMAT_PROMPT,
@@ -66,6 +69,7 @@ export function validateAISettings(value) {
   let imageModel = typeof value?.imageModel === 'string' ? value.imageModel : '';
   const imagePrompt = value?.imagePrompt === LEGACY_DEFAULT_IMAGE_PROMPT
     ? DEFAULT_IMAGE_PROMPT : value?.imagePrompt ?? DEFAULT_IMAGE_PROMPT;
+  const comicImageResolution = value?.comicImageResolution ?? DEFAULT_COMIC_IMAGE_RESOLUTION;
   let textProvider = value?.textProvider ?? (textModel.startsWith('@cf/') ? 'cloudflare'
     : textModel.startsWith('edenai:') ? 'edenai' : 'nvidia');
   let imageProvider = value?.imageProvider ?? (imageModel.startsWith('edenai') ? 'edenai'
@@ -90,6 +94,7 @@ export function validateAISettings(value) {
   const quizPrompt = value?.quizPrompt ?? DEFAULT_QUIZ_PROMPT;
   const quizRulesPrompt = value?.quizRulesPrompt ?? DEFAULT_QUIZ_RULES_PROMPT;
   const comicPrompt = value?.comicPrompt ?? DEFAULT_COMIC_PROMPT;
+  const comicContinuityPrompt = value?.comicContinuityPrompt ?? DEFAULT_COMIC_CONTINUITY_PROMPT;
   const comicRulesPrompt = value?.comicRulesPrompt ?? DEFAULT_COMIC_RULES_PROMPT;
   const comicLanguagePrompt = value?.comicLanguagePrompt ?? DEFAULT_COMIC_LANGUAGE_PROMPT;
   const comicFormatPrompt = value?.comicFormatPrompt ?? DEFAULT_COMIC_FORMAT_PROMPT;
@@ -133,12 +138,14 @@ export function validateAISettings(value) {
   if (!value || !validTextModel(textProvider, textModel)
       || !validImageModel(imageProvider, imageModel)
       || typeof imagePrompt !== 'string' || !imagePrompt.trim() || imagePrompt.length > 8000
+      || !isComicImageResolution(comicImageResolution)
       || !validTranscriptionModel(transcriptionProvider, transcriptionModel)
       || !Number.isInteger(value.comicRetries) || value.comicRetries < 0 || value.comicRetries > 5
       || !Number.isInteger(textTimeoutSeconds) || textTimeoutSeconds < 15 || textTimeoutSeconds > 300
       || typeof quizPrompt !== 'string' || !quizPrompt.trim() || quizPrompt.length > 8000
       || typeof quizRulesPrompt !== 'string' || !quizRulesPrompt.trim() || quizRulesPrompt.length > 8000
       || typeof comicPrompt !== 'string' || !comicPrompt.trim() || comicPrompt.length > 8000
+      || typeof comicContinuityPrompt !== 'string' || !comicContinuityPrompt.trim() || comicContinuityPrompt.length > 8000
       || typeof comicRulesPrompt !== 'string' || !comicRulesPrompt.trim() || comicRulesPrompt.length > 8000
       || typeof comicLanguagePrompt !== 'string' || !comicLanguagePrompt.trim() || comicLanguagePrompt.length > 8000
       || typeof comicFormatPrompt !== 'string' || !comicFormatPrompt.trim() || comicFormatPrompt.length > 8000
@@ -155,6 +162,7 @@ export function validateAISettings(value) {
     imageModel,
     imageProvider,
     imagePrompt,
+    comicImageResolution,
     transcriptionModel,
     transcriptionProvider,
     showActivitiesEarly,
@@ -163,6 +171,7 @@ export function validateAISettings(value) {
     quizPrompt,
     quizRulesPrompt,
     comicPrompt,
+    comicContinuityPrompt,
     comicRulesPrompt,
     comicLanguagePrompt,
     comicFormatPrompt,

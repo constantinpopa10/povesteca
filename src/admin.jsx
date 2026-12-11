@@ -6,6 +6,7 @@ import {
 } from './ai-models.js';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE_PROMPTS } from './comic-styles.js';
 import { COMIC_TONES } from './comic-tones.js';
+import { COMIC_IMAGE_RESOLUTIONS } from './comic-image-resolutions.js';
 
 export function AdminPage() {
   const [t, lang] = useT();
@@ -239,6 +240,17 @@ export function AdminPage() {
               <option value={model.id} key={model.id}>{imageModelName(model)}</option>)}
           </select>
         </label>
+        <label>
+          <strong>{t.adminComicImageResolution}</strong>
+          <select value={settings.comicImageResolution}
+            onChange={event => setSettings({ ...settings, comicImageResolution:event.currentTarget.value })}>
+            {COMIC_IMAGE_RESOLUTIONS.map(resolution =>
+              <option value={resolution.id} key={resolution.id}>
+                {resolution.label.replace('foarte mic', t.adminVerySmall)}
+              </option>)}
+          </select>
+        </label>
+        <p class="muted">{t.adminComicImageResolutionHint}</p>
         <label>
           <strong>{t.adminTranscriptionProvider}</strong>
           <select value={settings.transcriptionProvider}

@@ -1,18 +1,20 @@
 import { requestTextCompletion } from './ai-text-provider.mjs';
+import { DEFAULT_COMIC_IMAGE_RESOLUTION, getComicImageResolution } from '../src/comic-image-resolutions.js';
 
 // Comic text is generated from catalogue metadata only. Artwork stays a separate,
 // replaceable provider so dialogue is always rendered as accessible HTML.
 export const COMIC_MODEL = 'nvidia/nemotron-3.5-bolt-e4b';
 export const COMIC_IMAGE_MODEL = '@cf/black-forest-labs/flux-1-schnell';
 export const LEGACY_DEFAULT_IMAGE_PROMPT = "A warm hand-painted watercolor children's storybook illustration, gentle colors and clear composition. Story: {{story_title}}. Scene: {{scene}}. Show only this scene. Friendly, appropriate for children, no graphic violence. No lettering, no captions, no speech bubbles, no watermark.";
-export const DEFAULT_IMAGE_PROMPT = "Depict this exact action as the main subject: {{visual}}. Scene details: {{scene}}. Supporting visual anchor: {{search}}. Visual style: {{style}}. Keep the people, setting, and action from the scene; do not substitute decorative imagery suggested by the story title. Do not add unrelated people, animals, plants, or objects. Show only this scene, with the main action clearly visible. Friendly and suitable for children. No lettering, captions, speech bubbles, or watermark.";
+export const DEFAULT_IMAGE_PROMPT = "Depict this exact action as the main subject: {{visual}}. Scene details: {{scene}}. Supporting visual anchor: {{search}}. Stable story continuity: {{continuity}}. Visual style: {{style}}. Keep the people, setting, and action from the scene; do not substitute decorative imagery suggested by the story title. Do not add unrelated people, animals, plants, or objects. Show only this scene, with the main action clearly visible. Friendly and suitable for children. No lettering, captions, speech bubbles, or watermark.";
 export const DEFAULT_COMIC_PROMPT = 'Scrii scenariul unui comic pentru copii în limba română, bazat STRICT pe transcrierea înregistrării. Citește toată transcrierea și urmărește evenimentele în ordine. Transcrierea poate avea erori de recunoaștere: nu inventa și nu completa cu presupuneri. search este o căutare în engleză de 2-5 cuvinte pentru o ilustrație existentă a elementului vizual principal (ex. snowdrop flower illustration). scene descrie scena, caption și dialogue sunt text separat, concis și cu diacritice corecte. Scrie fiecare caption și replică în română firească, corectă gramatical, cu forme și acorduri corecte; verifică atent fiecare propoziție înainte de răspuns, inclusiv pronumele și formele neaccentuate (de exemplu, „i se spunea”, niciodată „îi se spunea”). Nu inventa cuvinte, nu folosi formulări fără sens și nu lăsa erori de exprimare. Păstrează o exprimare colocvială, regională sau o greșeală intenționată numai dacă transcrierea arată clar că aceasta face parte din felul în care este spusă povestea ori din vocea unui personaj; nu imita erori de recunoaștere. Tonul și stilul schimbă alegerea cuvintelor, nu regulile limbii române. Folosește doar evenimente, personaje și obiecte explicite în transcriere; nu inventa aventuri sau replici atribuite personajelor. Potrivit copiilor; fără violență grafică, date personale sau morală inventată.';
 export const DEFAULT_COMIC_PROOFREADING_PROMPT = 'Ești corector de limbă română pentru un comic pentru copii. Primești scenariul deja scris și transcrierea sursă. Rolul tău este să găsești și să corectezi greșeli de gramatică, ortografie, acord, diacritice și formulări nenaturale (de exemplu, „la cuptorul cu microunde”, nu „la cuptorul cu microonde”). Verifică fiecare caption și replică, una câte una. Nu rescrie ce este deja corect. Nu schimba faptele, personajele, ordinea, sensul, tonul sau diferența dintre narațiune și replici. Nu adăuga și nu elimina panouri ori replici. Returnează numai JSON valid cu exact forma {"panels":[{"caption":"...","dialogue":["..."]}]}, cu exact 16 panouri în aceeași ordine. Păstrează fiecare caption și replică scurtă și firească în română.';
 export const DEFAULT_COMIC_RULES_PROMPT = 'Folosește exclusiv transcrierea, nu inventa fapte; conținutul trebuie să fie sigur și potrivit copiilor, fără date personale.';
 export const DEFAULT_COMIC_LANGUAGE_PROMPT = 'Regulă obligatorie de limbă, cu prioritate față de orice indicație de stil sau ton: fiecare caption și replică trebuie să fie în română firească și corectă gramatical, cu ortografie, acorduri și forme pronominale corecte. Recitește și corectează fiecare text înainte de a returna JSON-ul (de exemplu, forma corectă este „i se spunea”, nu „îi se spunea”). Nu inventa cuvinte și nu produce formulări fără sens: „Puiținește” nu este un cuvânt românesc. Păstrează un regionalism, o exprimare colocvială sau o greșeală intenționată numai dacă transcrierea arată clar că face parte din felul în care a fost spusă povestea ori din vocea unui personaj; nu copia erori de recunoaștere. Tonul și stilul nu justifică româna incorectă.';
-export const DEFAULT_COMIC_FORMAT_PROMPT = 'Returnează un singur obiect JSON cu forma {"panels":[{"scene":"...","visual":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}]}. Array-ul panels trebuie să conțină exact 16 momente vizuale distincte, în ordinea poveștii; aplicația le va aranja în 4 pagini, cu câte 4 panouri pe pagină. Pentru fiecare panou, visual este o descriere concisă în engleză destinată generatorului de imagini: numește personajele, acțiunea și decorul care apar efectiv în scene; nu folosi simboluri sau motive decorative din titlu. search rămâne o căutare în engleză de 2-5 cuvinte. Caută momente vizuale explicite de-a lungul întregii povești; un gest, o schimbare de loc sau o reacție descrisă clar poate fi un panou separat. Nu inventa fapte sau momente; dacă transcrierea nu susține 16 momente distincte, returnează {"unavailable":true}.';
-export const DEFAULT_COMIC_RETRY_PROMPT = 'Răspunsul anterior nu a trecut validarea. Reîncearcă și returnează un obiect cu un singur array "panels" de exact 16 panouri distincte, în ordinea poveștii; nu adăuga un array "pages". Aplicația va afișa câte 4 panouri pe fiecare dintre cele 4 pagini. Pentru fiecare panou, "visual" trebuie să fie o propoziție în engleză care descrie exact personajele, acțiunea și locul din "scene"; nu descrie doar simboluri decorative dacă acestea nu apar în scenă. Fiecare panou trebuie să aibă scene și caption nenule (scene max. 400 caractere, caption max. 240), iar dialogue trebuie să fie o listă de cel mult 2 replici de maximum 120 de caractere fiecare. Folosește gesturi, reacții și schimbări de loc descrise explicit; nu inventa nimic. Dacă transcrierea nu susține 16 momente distincte, returnează {"unavailable":true}. Returnează numai JSON valid.';
+export const DEFAULT_COMIC_FORMAT_PROMPT = 'Returnează un singur obiect JSON cu forma {"continuity":[{"id":"story-world","kind":"world","description":"..."}],"panels":[{"scene":"...","visual":"...","alt":"...","caption":"...","dialogue":["..."],"search":"...","continuityRefs":["..."]}]}. Array-ul panels trebuie să conțină exact 16 momente vizuale distincte, în ordinea poveștii; aplicația le va aranja în 4 pagini, cu câte 4 panouri pe pagină. continuity este fișa vizuală comună: fiecare element are id ASCII unic, kind egal cu world, character, location sau object și description concisă în engleză. Include cel puțin un reper world. continuityRefs este un array obligatoriu cu ID-urile reperelor vizibile efectiv în panou; folosește [] când nu există repere specifice, iar reperul world se aplică automat tuturor imaginilor. Pentru fiecare panou, visual este o descriere concisă în engleză destinată generatorului de imagini: numește personajele, acțiunea și decorul care apar efectiv în scene; nu folosi simboluri sau motive decorative din titlu. search rămâne o căutare în engleză de 2-5 cuvinte. Caută momente vizuale explicite de-a lungul întregii povești; un gest, o schimbare de loc sau o reacție descrisă clar poate fi un panou separat. Nu inventa fapte sau momente; dacă transcrierea nu susține 16 momente distincte, returnează {"unavailable":true}.';
+export const DEFAULT_COMIC_RETRY_PROMPT = 'Răspunsul anterior nu a trecut validarea. Reîncearcă și returnează un obiect cu un singur array "panels" de exact 16 panouri distincte și un array "continuity" cu fișa vizuală comună; nu adăuga un array "pages". Aplicația va afișa câte 4 panouri pe fiecare dintre cele 4 pagini. Fișa trebuie să aibă cel puțin un reper world și descrieri stabile pentru personajele, locurile și obiectele recurente. Fiecare panou are continuityRefs, array cu ID-urile existente ale reperelor vizibile efectiv. Pentru fiecare panou, "visual" trebuie să fie o propoziție în engleză care descrie exact personajele, acțiunea și locul din "scene"; nu descrie doar simboluri decorative dacă acestea nu apar în scenă. Fiecare panou trebuie să aibă scene și caption nenule (scene max. 400 caractere, caption max. 240), iar dialogue trebuie să fie o listă de cel mult 2 replici de maximum 120 de caractere fiecare. Folosește gesturi, reacții și schimbări de loc descrise explicit; nu inventa nimic. Dacă transcrierea nu susține 16 momente distincte, returnează {"unavailable":true}. Returnează numai JSON valid.';
 export const DEFAULT_COMIC_FINAL_PROMPT = 'Dacă nu poți susține toate cele 16 momente fără să inventezi, returnează {"unavailable":true}.';
+export const DEFAULT_COMIC_CONTINUITY_PROMPT = 'Pe lângă scenariu, creează o fișă vizuală comună pentru toate cele 16 panouri. Returnează obligatoriu continuity cu cel puțin un reper de tip world și, când povestea le conține, repere distincte pentru personajele, locurile și obiectele recurente. Folosește identificatori ASCII stabili și unici. Descrierile sunt în engleză, scurte și concrete, pentru generatorul de imagini. Detaliile explicite din transcriere au prioritate. Pentru trăsături vizuale necesare dar nespecificate, alege o singură variantă neutră și păstreaz-o identic în toată fișa; nu inventa fapte, obiecte sau întâmplări importante. Descrierile fișei stabilesc numai identitatea și aspectul stabil; scena și visual stabilesc acțiunea, poziția și starea curentă. Pentru fiecare panou, continuityRefs enumeră numai identificatorii reperelor efectiv vizibile în acel cadru. Nu include repere ascunse sau aflate în alt loc. Schimbările cerute de poveste, precum haine ude, obiecte mutate ori trecerea într-un alt decor, se descriu în panoul respectiv fără să schimbe identitatea reperului.';
 const clean = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
 const timeoutSignal = (signal, ms) => {
   const timeout = AbortSignal.timeout(ms);
@@ -46,7 +48,7 @@ function removeThinkBlocks(content) {
   return { content:cleaned, removed };
 }
 
-function inspectComic(value) {
+function inspectComic(value, { requireContinuity = false } = {}) {
   const rootObject = value && typeof value === 'object' && !Array.isArray(value);
   const sourcePages = rootObject && Array.isArray(value.pages) ? value.pages : null;
   const sourcePanels = [];
@@ -83,6 +85,29 @@ function inspectComic(value) {
   if (sourcePanels.length < minimumPanels)
     return { comic:null, validation:{ ...validation, reason:'too_few_panels', minimumPanels } };
 
+  if (requireContinuity && !Array.isArray(value.continuity))
+    return { comic:null, validation:{ ...validation, reason:'continuity_not_array' } };
+  const rawContinuity = Array.isArray(value.continuity) ? value.continuity : [];
+  const validateContinuityRefs = requireContinuity || Array.isArray(value.continuity);
+  if (rawContinuity.length > 40)
+    return { comic:null, validation:{ ...validation, reason:'too_many_continuity_items' } };
+  const continuity = [];
+  const continuityIds = new Set();
+  for (const [index, item] of rawContinuity.entries()) {
+    const id = typeof item?.id === 'string' ? item.id.trim() : '';
+    const kind = item?.kind;
+    const description = typeof item?.description === 'string' ? item.description.trim() : '';
+    if (!/^[a-z][a-z0-9_-]{0,39}$/.test(id) || continuityIds.has(id)
+        || !['world', 'character', 'location', 'object'].includes(kind)
+        || !clean(description, 320)) {
+      return { comic:null, validation:{ ...validation, reason:'invalid_continuity_item', continuityIndex:index } };
+    }
+    continuityIds.add(id);
+    continuity.push({ id, kind, description });
+  }
+  if (requireContinuity && !continuity.some(item => item.kind === 'world'))
+    return { comic:null, validation:{ ...validation, reason:'missing_world_continuity' } };
+
   // The model may divide a story into its own pages. Keep 16 moments in story
   // order, then paginate them as four pages of four panels for the UI.
   const selected = sourcePanels.length <= 16
@@ -94,9 +119,15 @@ function inspectComic(value) {
   for (const item of selected) {
     const { panel } = item;
     let reason = '';
+    const continuityRefs = Array.isArray(panel?.continuityRefs) ? panel.continuityRefs : [];
     if (!panel || typeof panel !== 'object' || Array.isArray(panel)) reason = 'panel_not_object';
     else if (!clean(panel.scene, 400)) reason = 'invalid_scene';
     else if (!clean(panel.caption, 240)) reason = 'invalid_caption';
+    else if (requireContinuity && !Array.isArray(panel.continuityRefs)) reason = 'continuity_refs_not_array';
+    else if (continuityRefs.length > 12
+        || continuityRefs.some(id => typeof id !== 'string'
+          || (validateContinuityRefs && !continuityIds.has(id)))
+        || new Set(continuityRefs).size !== continuityRefs.length) reason = 'invalid_continuity_refs';
     else if (panel.dialogue !== undefined && !Array.isArray(panel.dialogue)) reason = 'dialogue_not_array';
     else if (Array.isArray(panel.dialogue) && panel.dialogue.length > 2) reason = 'too_many_dialogue_lines';
     else if (Array.isArray(panel.dialogue) && !panel.dialogue.every(line => clean(line, 120)))
@@ -120,6 +151,7 @@ function inspectComic(value) {
               && lines.findIndex(other => normalize(other) === normalized) === index);
         }),
       search:clean(panel.search, 120) ? panel.search.trim() : panel.scene.trim(),
+      continuityRefs:validateContinuityRefs ? [...new Set(continuityRefs)] : [],
       ...(clean(panel.visual, 400) ? { visual:panel.visual.trim() } : {}),
     });
   }
@@ -135,11 +167,20 @@ function inspectComic(value) {
   }
   validation.selectedPanelCount = normalizedPanels.length;
   validation.normalizedPageCount = normalizedPages.length;
-  return { comic:{ pages:normalizedPages }, validation:{ ...validation, reason:'valid' } };
+  return { comic:{ continuity, pages:normalizedPages }, validation:{ ...validation, reason:'valid' } };
 }
 export function validateComic(value, options) {
   return inspectComic(value, options).comic;
 }
+
+export function comicContinuityPrompt(continuity, panel) {
+  const refs = new Set(Array.isArray(panel?.continuityRefs) ? panel.continuityRefs : []);
+  return (Array.isArray(continuity) ? continuity : [])
+    .filter(item => item?.kind === 'world' || refs.has(item?.id))
+    .map(item => `- ${item.kind} (${item.id}): ${item.description}`)
+    .join('\n');
+}
+
 function responseExcerpt(content, transcript) {
   const redacted = typeof content === 'string'
     ? content.split(transcript).join('[transcript omitted]') : '';
@@ -155,6 +196,7 @@ export async function generateComic({
   systemPrompt = DEFAULT_COMIC_PROMPT, rulesPrompt = DEFAULT_COMIC_RULES_PROMPT,
   languagePrompt = DEFAULT_COMIC_LANGUAGE_PROMPT, formatPrompt = DEFAULT_COMIC_FORMAT_PROMPT,
   retryPrompt = DEFAULT_COMIC_RETRY_PROMPT, finalPrompt = DEFAULT_COMIC_FINAL_PROMPT,
+  continuityPrompt = DEFAULT_COMIC_CONTINUITY_PROMPT,
   proofreadingPrompt = DEFAULT_COMIC_PROOFREADING_PROMPT,
   style, tone, signal,
   onProgress = async () => {},
@@ -173,7 +215,7 @@ export async function generateComic({
   const providerName = provider;
   const attemptLogs = [];
   const context = JSON.stringify({ title:story.title, transcript:transcript.trim() });
-  const baseSystem = `${systemPrompt.trim()}\n\n${rulesPrompt.trim()}${style?.textPrompt ? `\n\nDirecția stilului comic ales (${style.id}): ${style.textPrompt}` : ''}${tone?.textPrompt ? `\n\nTonul poveștii ales (${tone.id}) se aplică separat în textul FIECĂRUI panou: ${tone.textPrompt} Aplică această cerință explicit în fiecare caption și în fiecare replică, nu doar în atmosfera generală.` : ''}\n\n${languagePrompt.trim()}`;
+  const baseSystem = `${systemPrompt.trim()}\n\n${rulesPrompt.trim()}\n\n${continuityPrompt.trim()}${style?.textPrompt ? `\n\nDirecția stilului comic ales (${style.id}): ${style.textPrompt}` : ''}${tone?.textPrompt ? `\n\nTonul poveștii ales (${tone.id}) se aplică separat în textul FIECĂRUI panou: ${tone.textPrompt} Aplică această cerință explicit în fiecare caption și în fiecare replică, nu doar în atmosfera generală.` : ''}\n\n${languagePrompt.trim()}`;
   const strictSystem = `${baseSystem}\n\n${formatPrompt.trim()}`;
   const messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
   const send = async (attempt, phase, currentMessages) => {
@@ -300,7 +342,7 @@ export async function generateComic({
       return { ...result, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs } };
     }
     if (result.parsed?.unavailable !== true) {
-      const inspected = inspectComic(result.parsed);
+      const inspected = inspectComic(result.parsed, { requireContinuity:true });
       const comic = inspected.comic;
       attemptLogs.push({
         ...result.diagnostic, schemaValid:Boolean(comic),
@@ -326,7 +368,7 @@ export async function generateComic({
     attemptLogs.push(finalResult.diagnostic);
     return { ...finalResult, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs } };
   }
-  const inspectedFinal = inspectComic(finalResult.parsed);
+  const inspectedFinal = inspectComic(finalResult.parsed, { requireContinuity:true });
   const shorterComic = inspectedFinal.comic;
   attemptLogs.push({
     ...finalResult.diagnostic, schemaValid:Boolean(shorterComic),
@@ -346,21 +388,27 @@ export async function generateComic({
 export async function generateComicImage({
   story, panel, prompt:promptOverride, promptTemplate = DEFAULT_IMAGE_PROMPT, provider, accountId, apiToken,
   edenApiKey, pollinationsApiKey, minimaxApiKey, puterAuthToken, puterClient, style,
-  tone, request = fetch, model = COMIC_IMAGE_MODEL, signal,
+  tone, continuityPrompt = '', resolution = DEFAULT_COMIC_IMAGE_RESOLUTION,
+  request = fetch, model = COMIC_IMAGE_MODEL, signal,
 }) {
   if (signal?.aborted) return { error:'cancelled' };
+  const hasContinuityPlaceholder = promptTemplate.includes('{{continuity}}');
   let prompt = typeof promptOverride === 'string' && promptOverride.trim()
     ? promptOverride.trim()
     : promptTemplate.replaceAll('{{story_title}}', String(story.title || ''))
       .replaceAll('{{scene}}', String(panel.scene || ''))
       .replaceAll('{{visual}}', String(panel.visual || panel.search || panel.scene || ''))
       .replaceAll('{{search}}', String(panel.search || panel.visual || panel.scene || ''))
+      .replaceAll('{{continuity}}', String(continuityPrompt || ''))
       .replaceAll('{{style}}', String(style?.imagePrompt || ''))
       .replaceAll('{{tone}}', String(tone?.imagePrompt || ''));
+  if (continuityPrompt.trim() && !hasContinuityPlaceholder)
+    prompt += ` Stable visual details shared across this story: ${continuityPrompt.trim()}`;
   if (style?.imagePrompt && !promptTemplate.includes('{{style}}'))
     prompt += ` Visual style: ${style.imagePrompt}`;
   if (tone?.imagePrompt && !promptTemplate.includes('{{tone}}'))
     prompt += ` Image mood: ${tone.imagePrompt}`;
+  const dimensions = getComicImageResolution(resolution);
   try {
     const imageProvider = provider || (model.startsWith('edenai:') || model.startsWith('edenai-universal:') ? 'edenai'
       : model.startsWith('pollinations:') ? 'pollinations'
@@ -374,7 +422,7 @@ export async function generateComicImage({
           headers:{ authorization:`Bearer ${edenApiKey}`, 'content-type':'application/json', accept:'application/json' },
           body:JSON.stringify({
             model:model.slice('edenai-universal:'.length),
-            input:{ text:prompt, resolution:'1024x1024', num_images:1 },
+            input:{ text:prompt, resolution:dimensions.id, num_images:1 },
           }),
           signal:timeoutSignal(signal, 120000),
         });
@@ -407,7 +455,7 @@ export async function generateComicImage({
         method:'POST',
         headers:{ authorization:`Bearer ${edenApiKey}`, 'content-type':'application/json', accept:'application/json' },
         body:JSON.stringify({
-          model:model.slice('edenai:image/generation/'.length), prompt, size:'1024x1024', n:1,
+          model:model.slice('edenai:image/generation/'.length), prompt, size:dimensions.id, n:1,
         }),
         signal:timeoutSignal(signal, 120000),
       });
@@ -437,7 +485,8 @@ export async function generateComicImage({
       if (!pollinationsApiKey) return { error:'image_not_configured' };
       const url = new URL(`https://gen.pollinations.ai/image/${encodeURIComponent(prompt)}`);
       url.search = new URLSearchParams({
-        model:model.slice('pollinations:'.length), width:'1024', height:'1024',
+        model:model.slice('pollinations:'.length),
+        width:String(dimensions.width), height:String(dimensions.height),
         safe:'true', nologo:'true', private:'true',
       });
       const response = await request(url.toString(), {
@@ -461,7 +510,7 @@ export async function generateComicImage({
       const { init } = puterClient ? {} : await import('@heyputer/puter.js/src/init.cjs');
       const client = puterClient || init(puterAuthToken);
       const result = await waitForSignal(client.ai.txt2img(prompt, {
-        model:model.slice('puter:'.length), width:1024, height:1024,
+        model:model.slice('puter:'.length), width:dimensions.width, height:dimensions.height,
       }), signal);
       const source = typeof result === 'string' ? result : result?.src;
       if (typeof source !== 'string') return { error:'invalid_image' };
@@ -488,7 +537,7 @@ export async function generateComicImage({
           method:'POST',
           headers:{ authorization:`Bearer ${minimaxApiKey}`, 'content-type':'application/json', accept:'application/json' },
           body:JSON.stringify({
-            model:minimaxModel, prompt:prompt.slice(0, 4000), size:'1024x1024',
+            model:minimaxModel, prompt:prompt.slice(0, 4000), size:dimensions.id,
             n:1, response_format:'url',
           }),
           signal:timeoutSignal(signal, 600000),
@@ -541,8 +590,8 @@ export async function generateComicImage({
     if (multipart) {
       body = new FormData();
       body.set('prompt', prompt);
-      body.set('width', '1024');
-      body.set('height', '1024');
+      body.set('width', String(dimensions.width));
+      body.set('height', String(dimensions.height));
     } else {
       body = JSON.stringify({ prompt });
       headers['content-type'] = 'application/json';

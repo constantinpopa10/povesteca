@@ -2,6 +2,12 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.70.0] - 2026-12-11
+
+### Added
+- Choose the requested panel-image size in Administration, from 1024 × 1024 down to 256 × 192 pixels.
+- Each comic saves a shared visual sheet for its characters, locations and recurring objects; image prompts include only the references visible in that panel.
+
 ## [1.69.3] - 2026-12-11
 
 ### Fixed
