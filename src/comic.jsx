@@ -13,7 +13,7 @@ import { comicErrorMessage } from './comic-errors.js';
 const COPY = {
     title:'Povestea în imagini', open:'Citește povestea în imagini', close:'Închide',
     intro:'La cerere, înregistrarea este transcrisă cu providerul selectat în Administrare. Textul este apoi trimis modelului ales pentru scenariul comic-ului. Transcrierea se salvează pe server și este disponibilă pe celelalte dispozitive.',
-    start:'Pregătește comic', working:'Pregătim pagina', retry:'Reia panourile lipsă',
+    retry:'Reia panourile lipsă',
     unavailable:'Transcrierea nu oferă destule momente pentru un comic fidel.',
     error:'Nu am putut pregăti povestea în imagini. Încearcă mai târziu.',
     filtered:'Modelul nu a putut crea o imagine pentru acest panou.',
@@ -162,11 +162,7 @@ export function Comic({ story, version, onClose }) {
       if (body.comic?.pages?.length)
         setGeneratedStyleIds(current => current.includes(styleId) ? current : [...current, styleId]);
       setLoading(false);
-      if (!body.comic || body.comic.status !== 'complete') {
-        await start({ styleId });
-      } else {
-        setError(messageFor(body.comic.error, body.comic.diagnostic));
-      }
+      setError(messageFor(body.comic?.error, body.comic?.diagnostic));
     } catch {
       setLoading(false);
       setError(t.error);
@@ -355,15 +351,15 @@ export function Comic({ story, version, onClose }) {
           <small>{selectedTone?.[lang === 'en' ? 'descriptionEn' : 'descriptionRo']}</small>
           {comic?.status === 'complete' && comicToneId !== selectedToneId &&
             <p class="comic-tone-pending">{ui.comicTonePending}</p>}
+          {comic?.status !== 'complete' && comic?.status !== 'generating' &&
+            <button type="button" class="btn primary comic-start" disabled={working} onClick={() => start()}>
+              {comic?.pages?.length ? t.retry : ui.comicGenerateStyle}
+            </button>}
+          {comic?.status === 'complete' && comicToneId !== selectedToneId &&
+            <button type="button" class="btn primary comic-start" disabled={working} onClick={() => start()}>
+              {ui.comicToneGenerate}
+            </button>}
         </div>}
-      {!loading && comic?.status === 'complete' && comicToneId !== selectedToneId &&
-        <button type="button" class="btn primary comic-start" disabled={working} onClick={() => start()}>
-          {ui.comicToneGenerate}
-        </button>}
-      {!loading && comic?.status !== 'complete' && comic?.status !== 'generating' &&
-        <button type="button" class="btn primary comic-start" disabled={working} onClick={start}>
-          {comic?.pages?.length ? t.retry : t.start}
-        </button>}
       {!loading && comic && comic.status !== 'generating' && <div class="comic-actions">
         <button type="button" class="btn ghost" disabled={working} onClick={startRegeneration}>
           {ui.comicRegenerateStyle}

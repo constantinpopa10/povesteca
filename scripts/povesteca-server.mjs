@@ -356,7 +356,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.69.0' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.69.1' });
   if (url.pathname.startsWith('/api/comic-images/')) {
     if (req.method !== 'GET' && req.method !== 'HEAD')
       return send(res, 405, { error:'method' }, { allow:'GET, HEAD' });

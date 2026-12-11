@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.69.1] - 2026-12-11
+
+### Changed
+- Selecting a style shows its saved comic and sample without starting generation; generation begins only when you press the dedicated button.
+
 ## [1.69.0] - 2026-12-11
 
 ### Added

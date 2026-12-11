@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.69.1] - 2026-12-11
+
+### Changed
+- Alegerea unui stil afișează banda salvată și mostra fără să pornească generarea; generarea începe doar la apăsarea butonului dedicat.
+
 ## [1.69.0] - 2026-12-11
 
 ### Added
