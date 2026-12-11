@@ -12,6 +12,7 @@ export const IMAGE_PROVIDERS = Object.freeze([
   { id:'edenai', name:'EdenAI' },
   { id:'pollinations', name:'Pollinations AI' },
   { id:'minimax', name:'MiniMax' },
+  { id:'puter', name:'Puter.js' },
 ]);
 
 export const TRANSCRIPTION_PROVIDERS = Object.freeze([
@@ -70,6 +71,9 @@ export const IMAGE_MODELS = Object.freeze([
   { id:'edenai-universal:image/generation/ovhcloud/stable-diffusion-xl-base-v10',
     provider:'edenai', name:'OVHcloud · Stable Diffusion XL Base V10', isFree:true },
   { id:'pollinations:black-forest-labs/flux.1-schnell', provider:'pollinations', name:'FLUX.1 Schnell' },
+  { id:'puter:black-forest-labs/flux-schnell', provider:'puter', name:'FLUX Schnell · Puter.js' },
+  { id:'puter:openai/gpt-image-2.6-flare', provider:'puter', name:'GPT Image 2.6 Flare · Puter.js' },
+  { id:'puter:google/gemini-3.1-flash-image', provider:'puter', name:'Gemini 3.1 Flash Image · Puter.js' },
   { id:'minimax:MiniMax-H3-Image', provider:'minimax', name:'H3 Image' },
   { id:'minimax:MiniMax-H3-Image-Highspeed', provider:'minimax', name:'H3 Image Highspeed' },
   { id:'minimax:image-01', provider:'minimax', name:'Image-01 (legacy)' },

@@ -1,7 +1,7 @@
 {
   "name": "povesteca",
   "private": true,
-  "version": "1.68.2",
+  "version": "1.68.3",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -12,6 +12,7 @@
     "fonts": "python3 scripts/subset-fonts.py"
   },
   "dependencies": {
+    "@heyputer/puter.js": "^2.6.5",
     "@vercel/analytics": "^2.0.1",
     "hls.js": "^1.7.4",
     "preact": "^11.2.0",

@@ -26,13 +26,16 @@ try {
     quizPrompt:'Custom question instructions',
     comicPrompt:'Custom comic instructions',
     comicStylePrompts:DEFAULT_AI_SETTINGS.comicStylePrompts,
+    comicStyleOrder:[...DEFAULT_AI_SETTINGS.comicStyleOrder].reverse(),
+    comicEnabledStyles:DEFAULT_AI_SETTINGS.comicEnabledStyles.filter(id => id !== 'balon'),
   };
   assert.deepEqual(validateAISettings(updated), updated);
   assert.deepEqual(await saveAISettings(file, updated), updated);
   assert.deepEqual(await loadAISettings(file), updated);
   assert.deepEqual(Object.keys(JSON.parse(JSON.stringify(updated))).sort(), [
-    'comicPrompt', 'comicRetries', 'comicStylePrompts', 'imageModel', 'imagePrompt', 'imageProvider',
-    'quizPrompt', 'showActivitiesEarly', 'textModel', 'textProvider', 'textTimeoutSeconds',
+    'comicEnabledStyles', 'comicPrompt', 'comicRetries', 'comicStyleOrder', 'comicStylePrompts',
+    'imageModel', 'imagePrompt', 'imageProvider', 'quizPrompt', 'showActivitiesEarly',
+    'textModel', 'textProvider', 'textTimeoutSeconds',
     'transcriptionModel', 'transcriptionProvider',
   ]);
   assert.equal(validateAISettings({ ...updated, comicRetries:6 }), null);
@@ -46,6 +49,8 @@ try {
     ...updated.comicStylePrompts, balon:{ ...updated.comicStylePrompts.balon, image:' ' },
   } }), null);
   assert.equal(validateAISettings({ ...updated, showActivitiesEarly:'yes' }), null);
+  assert.equal(validateAISettings({ ...updated, comicStyleOrder:['acuarela'] }), null);
+  assert.equal(validateAISettings({ ...updated, comicEnabledStyles:[] }), null);
   assert.equal(validateAISettings({
     ...updated, transcriptionProvider:'edenai', transcriptionModel:'edenai:whisper-large-v3-turbo',
   }).transcriptionModel, 'edenai:whisper-large-v3-turbo');
@@ -70,6 +75,8 @@ try {
     imageModel:'edenai-universal:image/generation/ovhcloud/stable-diffusion-xl-base-v10' }));
   assert.ok(validateAISettings({ ...updated, imageProvider:'pollinations', imageModel:'pollinations:black-forest-labs/flux.1-schnell' }));
   assert.ok(validateAISettings({ ...updated, imageProvider:'pollinations', imageModel:'pollinations:community/sharktide/flux-2-pro:azure' }));
+  assert.ok(validateAISettings({ ...updated, imageProvider:'puter', imageModel:'puter:black-forest-labs/flux-schnell' }));
+  assert.ok(validateAISettings({ ...updated, imageProvider:'puter', imageModel:'puter:openai/gpt-image-2.6-flare' }));
   assert.equal(validateAISettings({ ...updated, imageModel:'pollinations:../../external' }), null);
   assert.ok(validateAISettings({ ...updated, textProvider:'cloudflare', textModel:'@cf/meta/llama-3.1-8b-instruct' }));
   assert.ok(validateAISettings({ ...updated, textProvider:'edenai',

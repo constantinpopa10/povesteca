@@ -44,6 +44,7 @@ await writeFile(path.join(dir, 'transcripts.json'), JSON.stringify({
 const port = 19120 + Math.floor(Math.random() * 500);
 const env = {
   ...process.env, NVIDIA_API_KEY:liveText ? process.env.NVIDIA_API_KEY : '',
+  PUTER_AUTH_TOKEN:'', PUTER_JS:'',
   CLOUDFLARE_API_TOKEN:'', CLOUDFLARE_ACCOUNT_ID:'',
   POVESTECA_PORT:String(port), POVESTECA_DATA_DIR:dir,
   POVESTECA_ROOT:path.resolve('dist'), POVESTECA_CATALOG:path.resolve('catalog/versions.json'),
@@ -75,12 +76,18 @@ try {
     showActivitiesEarly:false,
     comicRetries:3,
     textTimeoutSeconds:90,
-     quizPrompt:DEFAULT_AI_SETTINGS.quizPrompt,
-     comicPrompt:DEFAULT_AI_SETTINGS.comicPrompt,
-     comicStylePrompts:DEFAULT_AI_SETTINGS.comicStylePrompts,
+      quizPrompt:DEFAULT_AI_SETTINGS.quizPrompt,
+      comicPrompt:DEFAULT_AI_SETTINGS.comicPrompt,
+      comicStylePrompts:DEFAULT_AI_SETTINGS.comicStylePrompts,
+      comicStyleOrder:DEFAULT_AI_SETTINGS.comicStyleOrder,
+      comicEnabledStyles:DEFAULT_AI_SETTINGS.comicEnabledStyles,
   });
   const publicSettings = await fetch(base + '/api/app-settings');
-  assert.deepEqual(await publicSettings.json(), { showActivitiesEarly:false });
+  assert.deepEqual(await publicSettings.json(), {
+    showActivitiesEarly:false,
+    comicStyleOrder:DEFAULT_AI_SETTINGS.comicStyleOrder,
+    comicEnabledStyles:DEFAULT_AI_SETTINGS.comicEnabledStyles,
+  });
   const reusedTranscriptResponse = await fetch(base + '/api/transcribe', {
     method:'POST', headers:{ 'content-type':'application/json' },
     body:JSON.stringify({ versionId:storedVersion.id }),
@@ -109,6 +116,13 @@ try {
   assert.equal(unconfiguredImageTest.status, 503);
   assert.equal((await unconfiguredImageTest.json()).error, 'image_not_configured',
     'mock server reports missing credentials without calling an image provider');
+  const unconfiguredPuterTest = await fetch(base + '/api/admin/test-image', {
+    method:'POST', headers:{ 'content-type':'application/json' },
+    body:JSON.stringify({ provider:'puter', model:'puter:black-forest-labs/flux-schnell', prompt:'A test image prompt' }),
+  });
+  assert.equal(unconfiguredPuterTest.status, 503);
+  assert.equal((await unconfiguredPuterTest.json()).error, 'image_not_configured',
+    'Puter is listed in Admin but does not call the SDK without the server auth token');
   const customSettings = {
     textModel:TEXT_MODELS[1].id,
     textProvider:TEXT_MODELS[1].provider,
@@ -123,6 +137,8 @@ try {
     quizPrompt:DEFAULT_AI_SETTINGS.quizPrompt,
     comicPrompt:DEFAULT_AI_SETTINGS.comicPrompt,
     comicStylePrompts:DEFAULT_AI_SETTINGS.comicStylePrompts,
+    comicStyleOrder:[...DEFAULT_AI_SETTINGS.comicStyleOrder].reverse(),
+    comicEnabledStyles:DEFAULT_AI_SETTINGS.comicEnabledStyles.filter(id => id !== 'balon'),
   };
   const saveSettingsResponse = await fetch(base + '/api/admin/ai-settings', {
     method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify(customSettings),
@@ -131,6 +147,10 @@ try {
   assert.deepEqual((await saveSettingsResponse.json()).settings, customSettings);
   const savedSettingsResponse = await fetch(base + '/api/admin/ai-settings');
   assert.deepEqual((await savedSettingsResponse.json()).settings, customSettings);
+  assert.deepEqual(await (await fetch(base + '/api/app-settings')).json(), {
+    showActivitiesEarly:true, comicStyleOrder:customSettings.comicStyleOrder,
+    comicEnabledStyles:customSettings.comicEnabledStyles,
+  });
   const storedQuizResponse = await fetch(base + '/api/quiz?versionId=' + encodeURIComponent(storedVersion.id));
   assert.equal(storedQuizResponse.status, 200);
   assert.deepEqual((await storedQuizResponse.json()).quiz, savedQuiz, 'quiz file loads for reuse after restart');
@@ -139,6 +159,8 @@ try {
   assert.equal((await storedComicResponse.json()).comic.status, 'complete', 'completed comic loads from disk');
   assert.equal((await (await fetch(base + '/api/comics?story=' + encodeURIComponent(storedStoryId))).json()).comic.styleId,
     'acuarela', 'older saved comics receive the current default style');
+  const missingStyleResponse = await fetch(base + '/api/comics?story=' + encodeURIComponent(storedStoryId) + '&style=retro');
+  assert.equal((await missingStyleResponse.json()).comic, null, 'an ungenerated style is distinct from the existing comic');
   const storedDiagnostic = (await (await fetch(base + '/api/comics?story=' + encodeURIComponent(storedStoryId))).json()).comic.diagnostic;
   assert.equal(storedDiagnostic.error, 'invalid_response');
   assert.equal(storedDiagnostic.phase, 'shorter-comic');
@@ -169,15 +191,16 @@ try {
   assert.equal(regenerateResponse.status, 202, 'regeneration starts a new model job');
   let regeneratedComic;
   for (let i = 0; i < 30; i++) {
-    regeneratedComic = (await (await fetch(base + '/api/comics?story=' + encodeURIComponent(storedStoryId))).json()).comic;
+    regeneratedComic = (await (await fetch(base + '/api/comics?story=' + encodeURIComponent(storedStoryId) + '&style=retro')).json()).comic;
     if (regeneratedComic.status !== 'generating') break;
     await wait(100);
   }
-  assert.equal(regeneratedComic.status, 'complete');
+  assert.equal(regeneratedComic.status, 'failed');
   assert.equal(regeneratedComic.error, 'not_configured', 'mock environment blocks actual provider calls');
-  assert.equal(regeneratedComic.styleId, 'acuarela',
-    'a failed regeneration leaves the old comic and its style intact');
-  assert.equal(regeneratedComic.pages[0].panels[0].caption, 'Un ghiocel înflorește.');
+  assert.equal(regeneratedComic.styleId, 'retro');
+  const defaultComicAfterStyleJob = (await (await fetch(base + '/api/comics?story=' + encodeURIComponent(storedStoryId) + '&style=acuarela')).json()).comic;
+  assert.equal(defaultComicAfterStyleJob.pages[0].panels[0].caption, 'Un ghiocel înflorește.',
+    'generating another style does not overwrite the saved comic');
   const invalidSettingsResponse = await fetch(base + '/api/admin/ai-settings', {
     method:'POST', headers:{ 'content-type':'application/json' },
     body:JSON.stringify({ ...customSettings, comicRetries:99 }),
@@ -264,7 +287,7 @@ try {
     assert.equal(images[0], 'data:image/jpeg;base64,/9j/AAAA');
   }
   const saved = JSON.parse(await readFile(path.join(dir, 'comics.json'), 'utf8'));
-  assert.equal(saved[storyId].status, 'failed');
+  assert.equal(saved[storyId].acuarela.status, 'failed');
   assert.ok((await (await fetch(base + '/api/comics')).json()).comics.some(item => item.storyId === storedStoryId));
   console.log('Comic server: duplicate requests, saved panels, and missing-configuration error passed.');
   if (liveText || resumeFile) console.log(JSON.stringify({ file:path.join(dir, 'comics.json'), images:images.map(image => ({ title:image.title, source:image.source })) }));

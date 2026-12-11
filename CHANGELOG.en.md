@@ -2,6 +2,16 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.68.3] - 2026-12-11
+
+### Added
+- Each comic style is saved separately; switching styles opens the saved comic or prepares a new one.
+- Reorder and hide comic styles in Admin.
+- Choose Puter.js for image generation.
+
+### Fixed
+- NVIDIA quiz generation gets more output tokens and no longer retries with an empty reply.
+
 ## [1.68.2] - 2026-12-11
 
 ### Fixed

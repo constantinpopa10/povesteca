@@ -20,7 +20,7 @@ const COPY = {
     invalidResponse:'Modelul de text nu a returnat un scenariu de comic valid după mai multe încercări. Transcrierea este salvată; poți încerca din nou mai târziu.',
     regenerate:'Regenerează povestea', deleteImages:'Șterge imaginile generate',
     confirmRegenerate:'Se vor face apeluri noi către modelele AI pentru poveste și imagini, care pot costa. Continui?',
-    confirmDeleteImages:'Ștergi definitiv de pe server toate imaginile generate pentru această poveste? Textul și panourile vor rămâne.',
+    confirmDeleteImages:'Ștergi definitiv de pe server imaginile generate pentru acest stil? Textul și panourile vor rămâne.',
     deleteImagesError:'Nu am putut șterge imaginile. Încearcă din nou.',
     viewLogs:'Vezi logurile reale', hideLogs:'Ascunde logurile',
     sourceUnavailable:'Nu am putut accesa audio-ul acestei înregistrări pentru transcriere. Înregistrările disponibile doar pe YouTube nu se transcriu automat.',
@@ -36,6 +36,7 @@ export function Comic({ story, version, onClose }) {
   const ref = useRef();
   const [comic, setComic] = useState(null);
   const [selectedStyleId, setSelectedStyleId] = useState(DEFAULT_COMIC_STYLE);
+  const [availableStyles, setAvailableStyles] = useState(COMIC_STYLES);
   const [loading, setLoading] = useState(true);
   const [working, setWorking] = useState(false);
   const [preparingPhase, setPreparingPhase] = useState('starting');
@@ -60,27 +61,38 @@ export function Comic({ story, version, onClose }) {
     let active = true, timer;
     const load = async () => {
       try {
-        const r = await fetch(`/api/comics?story=${encodeURIComponent(story.id)}`);
+        const [r, settingsResponse] = await Promise.all([
+          fetch(`/api/comics?story=${encodeURIComponent(story.id)}&style=${DEFAULT_COMIC_STYLE}`),
+          fetch('/api/app-settings'),
+        ]);
         const body = await r.json().catch(() => ({}));
+        const settings = await settingsResponse.json().catch(() => ({}));
         if (!active) return;
         if (!r.ok) throw new Error('request');
-        setComic(body.comic || null);
-        setSelectedStyleId(body.comic?.styleId || DEFAULT_COMIC_STYLE);
+        const enabled = new Set(settings.comicEnabledStyles || COMIC_STYLES.map(style => style.id));
+        const order = settings.comicStyleOrder || COMIC_STYLES.map(style => style.id);
+        const ordered = order.map(id => COMIC_STYLES.find(style => style.id === id)).filter(style => style && enabled.has(style.id));
+        const styles = ordered.length ? ordered : COMIC_STYLES.filter(style => enabled.has(style.id));
+        const initialStyle = styles.some(style => style.id === DEFAULT_COMIC_STYLE) ? DEFAULT_COMIC_STYLE : styles[0]?.id || DEFAULT_COMIC_STYLE;
+        const initialComic = body.comics?.[initialStyle] || (initialStyle === DEFAULT_COMIC_STYLE ? body.comic : null);
+        setAvailableStyles(styles);
+        setSelectedStyleId(initialStyle);
+        setComic(initialComic);
         setLoading(false);
-        setError(messageFor(body.comic?.error, body.comic?.diagnostic));
-        if (body.comic?.status === 'generating') timer = setTimeout(load, 1200);
+        setError(messageFor(initialComic?.error, initialComic?.diagnostic));
+        if (initialComic?.status === 'generating') timer = setTimeout(load, 1200);
       } catch { if (active) { setLoading(false); setError(t.error); } }
     };
     load();
     return () => { active = false; clearTimeout(timer); dialog?.close(); };
   }, [story.id]);
 
-  async function start({ regenerate = false } = {}) {
+  async function start({ regenerate = false, styleId = selectedStyleId } = {}) {
     setError('');
     setWorking(true);
     setPreparingPhase('starting');
     let transcript = getTranscript(sourceVersion?.id)?.text || '';
-    if (regenerate || !comic?.pages?.length) {
+    if (regenerate || comic?.styleId !== styleId || !comic?.pages?.length) {
       if (!sourceVersion) {
         setError(t.sourceUnavailable); setWorking(false); setPreparingPhase('starting'); return;
       }
@@ -102,8 +114,7 @@ export function Comic({ story, version, onClose }) {
         method:'POST', headers:{ 'content-type':'application/json' },
         body:JSON.stringify({
           storyId:story.id, versionId:sourceVersion?.id, transcript,
-          styleId:regenerate || !comic?.pages?.length
-            ? selectedStyleId : (comic?.styleId || selectedStyleId),
+          styleId,
           ...(regenerate ? { action:'regenerate' } : {}),
         }),
       });
@@ -119,6 +130,28 @@ export function Comic({ story, version, onClose }) {
     finally { setWorking(false); setPreparingPhase('starting'); }
   }
 
+  async function selectStyle(styleId) {
+    setSelectedStyleId(styleId);
+    setPage(0);
+    setError('');
+    setLoading(true);
+    try {
+      const response = await fetch(`/api/comics?story=${encodeURIComponent(story.id)}&style=${encodeURIComponent(styleId)}`);
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error('request');
+      setComic(body.comic || null);
+      setLoading(false);
+      if (!body.comic || body.comic.status !== 'complete') {
+        await start({ styleId });
+      } else {
+        setError(messageFor(body.comic.error, body.comic.diagnostic));
+      }
+    } catch {
+      setLoading(false);
+      setError(t.error);
+    }
+  }
+
   async function startRegeneration() {
     if (working || !window.confirm(lang === 'en'
       ? 'This makes new AI calls for the story and illustrations, which may cost money. Continue?'
@@ -128,14 +161,14 @@ export function Comic({ story, version, onClose }) {
 
   async function removeGeneratedImages() {
     if (working || !window.confirm(lang === 'en'
-      ? 'Permanently delete all generated images for this story from the server? The story text and panels will remain.'
+      ? 'Permanently delete the generated images for this style from the server? The story text and panels will remain.'
       : t.confirmDeleteImages)) return;
     setWorking(true);
     setError('');
     try {
       const response = await fetch('/api/comics', {
         method:'POST', headers:{ 'content-type':'application/json' },
-        body:JSON.stringify({ storyId:story.id, versionId:sourceVersion?.id, action:'delete-images' }),
+        body:JSON.stringify({ storyId:story.id, versionId:sourceVersion?.id, styleId:selectedStyleId, action:'delete-images' }),
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok || !body.comic) throw new Error('delete-images');
@@ -159,7 +192,7 @@ export function Comic({ story, version, onClose }) {
     let active = true, timer;
     const poll = async () => {
       try {
-        const r = await fetch(`/api/comics?story=${encodeURIComponent(story.id)}`);
+        const r = await fetch(`/api/comics?story=${encodeURIComponent(story.id)}&style=${encodeURIComponent(selectedStyleId)}`);
         const body = await r.json();
         if (!active) return;
         setComic(body.comic || null);
@@ -171,7 +204,7 @@ export function Comic({ story, version, onClose }) {
     };
     timer = setTimeout(poll, 800);
     return () => { active = false; clearTimeout(timer); };
-  }, [comic?.status, story.id]);
+  }, [comic?.status, story.id, selectedStyleId]);
 
   const pageData = comic?.pages?.[page];
   const imageProgress = getComicImageProgress(comic);
@@ -234,30 +267,21 @@ export function Comic({ story, version, onClose }) {
         </pre>}
       </>}
       {loading && <p role="status">Se încarcă…</p>}
-      {!loading && comic?.status !== 'complete' && comic?.status !== 'generating' &&
+      {!loading && comic?.status !== 'generating' &&
         <label class="comic-style-select">
           <strong>{ui.comicStyleLabel}</strong>
           <select value={selectedStyleId} disabled={working}
-            onChange={event => setSelectedStyleId(event.currentTarget.value)}>
-            {COMIC_STYLES.map(style =>
+            onChange={event => selectStyle(event.currentTarget.value)}>
+            {availableStyles.map(style =>
               <option value={style.id} key={style.id}>{lang === 'en' ? style.en : style.ro}</option>)}
           </select>
-          <small>{COMIC_STYLES.find(style => style.id === selectedStyleId)?.[lang === 'en' ? 'descriptionEn' : 'descriptionRo']}</small>
+          <small>{availableStyles.find(style => style.id === selectedStyleId)?.[lang === 'en' ? 'descriptionEn' : 'descriptionRo']}</small>
         </label>}
       {!loading && comic?.status !== 'complete' && comic?.status !== 'generating' &&
         <button type="button" class="btn primary comic-start" disabled={working} onClick={start}>
           {comic?.pages?.length ? t.retry : t.start}
         </button>}
       {!loading && comic && comic.status !== 'generating' && <div class="comic-actions">
-        {comic.status === 'complete' && <label class="comic-style-select">
-          <strong>{ui.comicStyleRegenerate}</strong>
-          <select value={selectedStyleId} disabled={working}
-            onChange={event => setSelectedStyleId(event.currentTarget.value)}>
-            {COMIC_STYLES.map(style =>
-              <option value={style.id} key={style.id}>{lang === 'en' ? style.en : style.ro}</option>)}
-          </select>
-          <small>{COMIC_STYLES.find(style => style.id === selectedStyleId)?.[lang === 'en' ? 'descriptionEn' : 'descriptionRo']}</small>
-        </label>}
         <button type="button" class="btn ghost" disabled={working} onClick={startRegeneration}>
           {ui.comicRegenerateStyle}
         </button>
@@ -302,7 +326,8 @@ export function SavedComics({ showEmpty = false }) {
     }).catch(() => { if (active) setStatus('error'); });
     return () => { active = false; };
   }, []);
-  const available = items.map(item => storyById.get(item.storyId)).filter(story => story && storyFits(story));
+  const available = [...new Set(items.map(item => item.storyId))]
+    .map(id => storyById.get(id)).filter(story => story && storyFits(story));
   if (!available.length) return showEmpty ? <p role="status">{status === 'loading' ? 'Se încarcă…'
     : status === 'error' ? 'Nu am putut încărca benzile desenate. Verifică legătura cu serverul Povesteca.'
       : 'Nu ai încă benzi desenate salvate.'}</p> : null;

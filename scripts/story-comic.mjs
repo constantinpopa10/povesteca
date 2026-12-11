@@ -261,7 +261,7 @@ export async function generateComic({
 }
 export async function generateComicImage({
   story, panel, prompt:promptOverride, promptTemplate = DEFAULT_IMAGE_PROMPT, provider, accountId, apiToken,
-  edenApiKey, pollinationsApiKey, minimaxApiKey, style,
+  edenApiKey, pollinationsApiKey, minimaxApiKey, puterAuthToken, puterClient, style,
   request = fetch, model = COMIC_IMAGE_MODEL,
 }) {
   let prompt = typeof promptOverride === 'string' && promptOverride.trim()
@@ -276,7 +276,8 @@ export async function generateComicImage({
   try {
     const imageProvider = provider || (model.startsWith('edenai:') || model.startsWith('edenai-universal:') ? 'edenai'
       : model.startsWith('pollinations:') ? 'pollinations'
-        : model.startsWith('minimax:') ? 'minimax' : 'cloudflare');
+        : model.startsWith('minimax:') ? 'minimax'
+          : model.startsWith('puter:') ? 'puter' : 'cloudflare');
     if (imageProvider === 'edenai') {
       if (!edenApiKey) return { error:'image_not_configured' };
       if (model.startsWith('edenai-universal:')) {
@@ -365,6 +366,30 @@ export async function generateComicImage({
       }
       const bytes = Buffer.from(await response.arrayBuffer());
       return artworkFromBytes(bytes);
+    }
+
+    if (imageProvider === 'puter') {
+      if (!puterAuthToken && !puterClient) return { error:'image_not_configured' };
+      const { init } = puterClient ? {} : await import('@heyputer/puter.js/src/init.cjs');
+      const client = puterClient || init(puterAuthToken);
+      const result = await client.ai.txt2img(prompt, {
+        model:model.slice('puter:'.length), width:1024, height:1024,
+      });
+      const source = typeof result === 'string' ? result : result?.src;
+      if (typeof source !== 'string') return { error:'invalid_image' };
+      const dataUri = source.match(/^data:image\/(?:jpeg|png|webp);base64,([a-z0-9+/=]+)$/i);
+      if (dataUri) return artworkFromBase64(dataUri[1]);
+      let imageUrl;
+      try { imageUrl = new URL(source); } catch { return { error:'invalid_image' }; }
+      const trustedHosts = ['puter.com', 'puter.site', 'puterusercontent.com'];
+      if (imageUrl.protocol !== 'https:' || !trustedHosts.some(host =>
+        imageUrl.hostname === host || imageUrl.hostname.endsWith(`.${host}`)))
+        return { error:'invalid_image' };
+      const response = await request(imageUrl.toString(), {
+        signal:AbortSignal.timeout(30000), redirect:'error',
+      });
+      if (!response.ok) return { error:'image_provider_unavailable', httpStatus:response.status };
+      return artworkFromBytes(Buffer.from(await response.arrayBuffer()));
     }
 
     if (imageProvider === 'minimax') {

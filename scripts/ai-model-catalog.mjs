@@ -364,7 +364,7 @@ export async function fetchAIModelCatalog({
   return {
     text:[...nvidiaText, ...cloudflareText, ...edenaiText, ...minimaxText],
     image:[...cloudflareImage, ...edenai, ...edenaiUniversal, ...pollinations,
-      ...IMAGE_MODELS.filter(model => model.provider === 'minimax')],
+      ...IMAGE_MODELS.filter(model => model.provider === 'minimax' || model.provider === 'puter')],
     transcription:[...cloudflareTranscription, ...edenaiTranscription, ...pollinationsTranscription,
       ...TRANSCRIPTION_MODELS.filter(model => model.provider === 'minimax')],
   };

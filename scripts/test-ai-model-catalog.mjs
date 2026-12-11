@@ -151,6 +151,8 @@ assert.ok(!catalog.image.some(model => model.id.includes('image/object_detection
 assert.ok(!catalog.image.some(model => model.id.includes('gemini-pro')));
 assert.ok(catalog.image.some(model => model.id === 'pollinations:black-forest-labs/flux.2-klein-4b'));
 assert.ok(catalog.image.some(model => model.id === 'pollinations:community/sharktide/flux-2-pro:azure'));
+assert.ok(catalog.image.some(model => model.id === 'puter:black-forest-labs/flux-schnell'));
+assert.ok(catalog.image.some(model => model.id === 'puter:openai/gpt-image-2.6-flare'));
 assert.ok(!catalog.image.some(model => /veo|gpt-5/i.test(model.id)));
 assert.ok(catalog.transcription.some(model => model.id === '@cf/openai/whisper-large-v3-turbo'));
 assert.ok(catalog.transcription.some(model => model.id === 'edenai:whisper-large-v3-turbo'));

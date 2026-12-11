@@ -5,7 +5,7 @@ import {
 } from './story-comic.mjs';
 import { DEFAULT_QUIZ_PROMPT, QUIZ_MODEL } from './story-quiz.mjs';
 import { DEFAULT_TEXT_TIMEOUT_SECONDS } from './ai-text-provider.mjs';
-import { COMIC_STYLES, DEFAULT_COMIC_STYLE_PROMPTS } from '../src/comic-styles.js';
+import { COMIC_STYLES, DEFAULT_COMIC_STYLE_PROMPTS, isComicStyle } from '../src/comic-styles.js';
 
 export const DEFAULT_AI_SETTINGS = Object.freeze({
   textModel:QUIZ_MODEL || COMIC_MODEL,
@@ -21,6 +21,8 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
   quizPrompt:DEFAULT_QUIZ_PROMPT,
   comicPrompt:DEFAULT_COMIC_PROMPT,
   comicStylePrompts:DEFAULT_COMIC_STYLE_PROMPTS,
+  comicStyleOrder:COMIC_STYLES.map(style => style.id),
+  comicEnabledStyles:COMIC_STYLES.map(style => style.id),
 });
 
 const validTextModel = (provider, value) => typeof value === 'string' && ({
@@ -34,6 +36,7 @@ const validImageModel = (provider, value) => typeof value === 'string' && ({
   edenai:/^(?:edenai:image\/generation\/|edenai-universal:image\/generation\/)[a-z0-9][a-z0-9 ._/-]{1,250}$/i,
   pollinations:/^pollinations:[a-z0-9][a-z0-9._:/-]{1,200}$/i,
   minimax:/^minimax:(?:MiniMax-H3-Image(?:-Highspeed)?|image-01)$/i,
+  puter:/^puter:(?:[a-z0-9][a-z0-9._-]*\/){1,2}[a-z0-9][a-z0-9._-]*$/i,
 }[provider]?.test(value) || false);
 const validTranscriptionModel = (provider, value) => typeof value === 'string' && ({
   cloudflare:/^@cf\/[a-z0-9][a-z0-9._/-]*$/i,
@@ -51,14 +54,15 @@ export function validateAISettings(value) {
     : textModel.startsWith('edenai:') ? 'edenai' : 'nvidia');
   let imageProvider = value?.imageProvider ?? (imageModel.startsWith('edenai') ? 'edenai'
     : imageModel.startsWith('pollinations:') ? 'pollinations'
-      : imageModel.startsWith('minimax:') ? 'minimax' : 'cloudflare');
+      : imageModel.startsWith('minimax:') ? 'minimax'
+        : imageModel.startsWith('puter:') ? 'puter' : 'cloudflare');
   if (!['nvidia', 'cloudflare', 'edenai', 'minimax-coding-plan'].includes(textProvider)
       && /^[a-z0-9][a-z0-9-]{0,80}$/i.test(textProvider || '')
       && typeof textModel === 'string' && /^[a-z0-9][a-z0-9._/-]{1,250}$/i.test(textModel)) {
     textProvider = DEFAULT_AI_SETTINGS.textProvider;
     textModel = DEFAULT_AI_SETTINGS.textModel;
   }
-  if (!['cloudflare', 'edenai', 'pollinations', 'minimax'].includes(imageProvider)
+  if (!['cloudflare', 'edenai', 'pollinations', 'minimax', 'puter'].includes(imageProvider)
       && /^[a-z0-9][a-z0-9-]{0,80}$/i.test(imageProvider || '')
       && typeof imageModel === 'string' && /^[a-z0-9][a-z0-9._:/-]{1,250}$/i.test(imageModel)) {
     imageProvider = DEFAULT_AI_SETTINGS.imageProvider;
@@ -70,6 +74,14 @@ export function validateAISettings(value) {
   const quizPrompt = value?.quizPrompt ?? DEFAULT_QUIZ_PROMPT;
   const comicPrompt = value?.comicPrompt ?? DEFAULT_COMIC_PROMPT;
   const comicStylePrompts = value?.comicStylePrompts ?? DEFAULT_COMIC_STYLE_PROMPTS;
+  const comicStyleOrder = value?.comicStyleOrder ?? COMIC_STYLES.map(style => style.id);
+  const comicEnabledStyles = value?.comicEnabledStyles ?? COMIC_STYLES.map(style => style.id);
+  const validStyleList = list => Array.isArray(list) && list.every(isComicStyle)
+    && new Set(list).size === list.length;
+  const validComicStyleOrder = validStyleList(comicStyleOrder)
+    && comicStyleOrder.length === COMIC_STYLES.length
+    && COMIC_STYLES.every(style => comicStyleOrder.includes(style.id));
+  const validComicEnabledStyles = validStyleList(comicEnabledStyles) && comicEnabledStyles.length > 0;
   const validComicStylePrompts = comicStylePrompts && typeof comicStylePrompts === 'object'
     && !Array.isArray(comicStylePrompts)
     && COMIC_STYLES.every(style => {
@@ -89,6 +101,7 @@ export function validateAISettings(value) {
       || typeof quizPrompt !== 'string' || !quizPrompt.trim() || quizPrompt.length > 8000
       || typeof comicPrompt !== 'string' || !comicPrompt.trim() || comicPrompt.length > 8000
       || !validComicStylePrompts
+      || !validComicStyleOrder || !validComicEnabledStyles
       || typeof showActivitiesEarly !== 'boolean')
     return null;
   return {
@@ -105,6 +118,8 @@ export function validateAISettings(value) {
     quizPrompt,
     comicPrompt,
     comicStylePrompts,
+    comicStyleOrder,
+    comicEnabledStyles,
   };
 }
 

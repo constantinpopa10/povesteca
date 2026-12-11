@@ -81,6 +81,19 @@ async function loadState() {
   catch (e) { if (e.code !== 'ENOENT') throw e; }
   try { comics = JSON.parse(await fs.readFile(COMICS_FILE, 'utf8')); }
   catch (e) { if (e.code !== 'ENOENT') console.error('Comics data unreadable:', e.message); }
+  // Upgrade the original one-comic-per-story file in place, retaining each saved comic.
+  for (const [storyId, value] of Object.entries(comics)) {
+    if (!value || Array.isArray(value)) continue;
+    if (value.pages || value.status) {
+      value.styleId = isComicStyle(value.styleId) ? value.styleId : DEFAULT_COMIC_STYLE;
+      comics[storyId] = { [value.styleId]:value };
+    } else {
+      for (const [styleId, comic] of Object.entries(value)) {
+        if (comic && typeof comic === 'object' && !isComicStyle(comic.styleId))
+          comic.styleId = isComicStyle(styleId) ? styleId : DEFAULT_COMIC_STYLE;
+      }
+    }
+  }
   try { quizzes = JSON.parse(await fs.readFile(QUIZZES_FILE, 'utf8')); }
   catch (e) { if (e.code !== 'ENOENT') console.error('Quiz data unreadable:', e.message); }
   try {
@@ -91,13 +104,13 @@ async function loadState() {
         && item.transcript.length <= 100000 && typeof item.source === 'string'));
     }
   } catch (e) { if (e.code !== 'ENOENT') console.error('Transcripts unreadable:', e.message); }
-  for (const comic of Object.values(comics)) {
-    if (comic.status === 'generating') {
-      comic.status = 'failed';
-      comic.error = 'interrupted';
-      comic.updatedAt = Date.now();
-    }
-  }
+  for (const variants of Object.values(comics))
+    for (const comic of Object.values(variants || {}))
+      if (comic?.status === 'generating') {
+        comic.status = 'failed';
+        comic.error = 'interrupted';
+        comic.updatedAt = Date.now();
+      }
 }
 function persist() {
   const snapshot = JSON.stringify(state);
@@ -189,6 +202,7 @@ function providerForModel(model, provider) {
   if (model?.startsWith('edenai:') || model?.startsWith('edenai-universal:')) return 'edenai';
   if (model?.startsWith('pollinations:')) return 'pollinations';
   if (model?.startsWith('minimax:')) return 'minimax';
+  if (model?.startsWith('puter:')) return 'puter';
   if (model?.startsWith('@cf/')) return 'cloudflare';
   return 'nvidia';
 }
@@ -209,6 +223,7 @@ function comicView(comic) {
     },
   };
 }
+const comicKey = (storyId, styleId) => `${storyId}:${styleId}`;
 function appendComicLog(comic, event) {
   comic.logs ||= [];
   comic.logs.push({ at:Date.now(), ...event });
@@ -316,7 +331,7 @@ async function readCastSession(device) {
   return castSession(device, JSON.parse(output));
 }
 async function api(req, res, url) {
-  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.68.2' });
+  if (url.pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok:true, version:'1.68.3' });
   if (url.pathname === '/api/admin/ai-settings') {
     if (req.method === 'GET') return send(res, 200, { settings:aiSettings });
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
@@ -337,7 +352,11 @@ async function api(req, res, url) {
     }
   }
   if (url.pathname === '/api/app-settings' && req.method === 'GET') {
-    return send(res, 200, { showActivitiesEarly:aiSettings.showActivitiesEarly });
+    return send(res, 200, {
+      showActivitiesEarly:aiSettings.showActivitiesEarly,
+      comicStyleOrder:aiSettings.comicStyleOrder,
+      comicEnabledStyles:aiSettings.comicEnabledStyles,
+    });
   }
   if (url.pathname === '/api/admin/ai-models' && req.method === 'GET') {
     return send(res, 200, { models:await getAIModelCatalog() });
@@ -424,6 +443,7 @@ async function api(req, res, url) {
       model:body.model, provider, accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
       apiToken:process.env.CLOUDFLARE_API_TOKEN, edenApiKey:process.env.EDEN_AI,
       pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
+      puterAuthToken:process.env.PUTER_AUTH_TOKEN || process.env.PUTER_JS,
     });
     if (!result.artwork) {
       const status = result.error === 'image_not_configured' ? 503
@@ -462,6 +482,7 @@ async function api(req, res, url) {
           accountId:process.env.CLOUDFLARE_ACCOUNT_ID, apiToken:process.env.CLOUDFLARE_API_TOKEN,
           edenApiKey:process.env.EDEN_AI,
           pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
+          puterAuthToken:process.env.PUTER_AUTH_TOKEN || process.env.PUTER_JS,
         })
         : getYouTubeTranscript({ version });
       transcriptionPending.set(version.id, pending);
@@ -573,12 +594,19 @@ async function api(req, res, url) {
   if (url.pathname === '/api/comics') {
     if (req.method === 'GET') {
       const storyId = url.searchParams.get('story');
-      return send(res, 200, storyId ? { comic:comicView(comics[storyId] || null) } : {
-        comics:Object.values(comics).filter(item => item.status === 'complete').map(item => ({
+      const styleId = url.searchParams.get('style');
+      if (storyId) return send(res, 200, {
+        comic:comicView(styleId && isComicStyle(styleId)
+          ? comics[storyId]?.[styleId] || null
+          : Object.values(comics[storyId] || {}).find(item => item.status === 'complete')
+            || Object.values(comics[storyId] || {})[0] || null),
+        comics:Object.fromEntries(Object.entries(comics[storyId] || {}).map(([style, item]) => [style, comicView(item)])),
+      });
+      return send(res, 200, { comics:Object.values(comics).flatMap(variants =>
+        Object.values(variants || {}).filter(item => item.status === 'complete').map(item => ({
           storyId:item.storyId, storyTitle:item.storyTitle, styleId:item.styleId || DEFAULT_COMIC_STYLE,
           updatedAt:item.updatedAt,
-        })),
-      });
+        }))) });
     }
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
     const origin = req.headers.origin;
@@ -594,7 +622,7 @@ async function api(req, res, url) {
     if (!version || version.storyId !== story.id) return send(res, 404, { error:'not_found' });
     if (body.styleId !== undefined && !isComicStyle(body.styleId)) return send(res, 400, { error:'bad_style' });
     if (body.action === 'delete-images') {
-      const comic = comics[body.storyId];
+      const comic = comics[body.storyId]?.[body.styleId || DEFAULT_COMIC_STYLE];
       if (!comic) return send(res, 404, { error:'not_found' });
       if (comic.status === 'generating') return send(res, 409, { error:'comic_generating' });
       for (const page of comic.pages || []) {
@@ -620,13 +648,15 @@ async function api(req, res, url) {
         return send(res, 500, { error:'transcript_storage_unavailable' });
       }
     }
-    const existing = comics[body.storyId];
+    const targetStyleId = body.styleId || DEFAULT_COMIC_STYLE;
+    const existing = comics[body.storyId]?.[targetStyleId];
     if (existing?.status === 'complete' && !regenerate) return send(res, 200, { comic:comicView(existing) });
     if (regenerate && existing?.status === 'generating') return send(res, 409, { error:'comic_generating' });
     if (!existing?.pages?.length && (typeof body.transcript !== 'string'
         || body.transcript.length < 40 || body.transcript.length > 100000))
       return send(res, 422, { error:'transcription_required' });
-    if (comicPending.has(body.storyId)) {
+    const pendingKey = comicKey(body.storyId, targetStyleId);
+    if (comicPending.has(pendingKey)) {
       return send(res, 202, { comic:existing });
     }
     const who = ipKey(req), now = Date.now();
@@ -636,15 +666,12 @@ async function api(req, res, url) {
     const jobSettings = { ...aiSettings };
     const hadCompleteComic = existing?.status === 'complete';
     const pending = (async () => {
-      let comic = comics[body.storyId] || {
-        storyId:body.storyId, storyTitle:story.title, sourceVersionId:version.id, status:'generating', pages:[],
-        createdAt:Date.now(), updatedAt:Date.now(),
+      let comic = comics[body.storyId]?.[targetStyleId] || {
+        storyId:body.storyId, storyTitle:story.title, sourceVersionId:version.id,
+        styleId:targetStyleId, status:'generating', pages:[], createdAt:Date.now(), updatedAt:Date.now(),
       };
       comic.sourceVersionId ||= version.id;
-      const targetStyleId = regenerate
-        ? (body.styleId || comic.styleId || DEFAULT_COMIC_STYLE)
-        : (comic.styleId || body.styleId || DEFAULT_COMIC_STYLE);
-      if (!regenerate) comic.styleId = targetStyleId;
+      comic.styleId = targetStyleId;
       comic.textModel = jobSettings.textModel;
       comic.textProvider = jobSettings.textProvider;
       comic.imageModel = jobSettings.imageModel;
@@ -652,7 +679,8 @@ async function api(req, res, url) {
       if (regenerate) comic.logs = [];
       comic.diagnostic = null;
       comic.status = 'generating'; comic.error = null;
-      comics[body.storyId] = comic;
+      comics[body.storyId] ||= {};
+      comics[body.storyId][targetStyleId] = comic;
       await persistComics();
       if (regenerate || !comic.pages.length) {
         const result = await generateComic({
@@ -713,6 +741,7 @@ async function api(req, res, url) {
               story, panel, provider:jobSettings.imageProvider, accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
               apiToken:process.env.CLOUDFLARE_API_TOKEN, edenApiKey:process.env.EDEN_AI,
               pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
+              puterAuthToken:process.env.PUTER_AUTH_TOKEN || process.env.PUTER_JS,
               model:jobSettings.imageModel, promptTemplate:jobSettings.imagePrompt,
               style:{
                 ...getComicStyle(targetStyleId),
@@ -743,7 +772,7 @@ async function api(req, res, url) {
       await persistComics();
       return comic;
     })().catch(async e => {
-      const comic = comics[body.storyId];
+      const comic = comics[body.storyId]?.[targetStyleId];
       if (comic && comic.status === 'generating') {
         comic.status = 'failed'; comic.error = 'provider_unavailable'; comic.updatedAt = Date.now();
         comic.diagnostic = {
@@ -759,10 +788,10 @@ async function api(req, res, url) {
       }
       throw e;
     });
-    comicPending.set(body.storyId, pending);
-    pending.finally(() => comicPending.delete(body.storyId)).catch(() => {});
+    comicPending.set(pendingKey, pending);
+    pending.finally(() => comicPending.delete(pendingKey)).catch(() => {});
     pending.catch(e => console.error('Comic generation failed:', e.message));
-    return send(res, 202, { comic:comics[body.storyId] });
+    return send(res, 202, { comic:comics[body.storyId]?.[targetStyleId] });
   }
   if (url.pathname === '/api/shared') {
     if (req.method === 'GET') return send(res, 200, shared);

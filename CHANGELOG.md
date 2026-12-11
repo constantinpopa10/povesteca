@@ -2,6 +2,16 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.68.3] - 2026-12-11
+
+### Added
+- Fiecare stil de comic se păstrează separat; schimbarea stilului încarcă banda salvată sau o pregătește pe cea nouă.
+- În Administrare poți reordona și ascunde stilurile de comic.
+- Poți alege Puter.js pentru generarea imaginilor.
+
+### Fixed
+- Generarea întrebărilor cu NVIDIA primește mai mulți tokeni și nu mai retrimite un răspuns gol.
+
 ## [1.68.2] - 2026-12-11
 
 ### Fixed

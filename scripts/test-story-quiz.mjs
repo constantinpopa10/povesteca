@@ -22,6 +22,7 @@ const request = async (url, opts) => {
   const body = JSON.parse(opts.body);
   assert.equal(body.model, 'nvidia/nemotron-3.5-bolt-e4b');
   assert.equal(body.response_format.type, 'json_object');
+  assert.equal(body.max_tokens, 2500, 'NVIDIA quiz requests have room for a complete JSON response');
   assert.ok(JSON.stringify(body.messages).includes(transcript));
   assert.ok(!JSON.stringify(body.messages).includes('Rezumatul vechi'));
   assert.ok(body.messages.length >= 2);
@@ -152,6 +153,24 @@ const retry = async () => ({
 });
 assert.deepEqual(await generateQuiz({ story, version, transcript, apiKey:'x', request:retry }), { quiz });
 assert.equal(retryCalls, 2);
+const retryBodies = [];
+let truncatedRetryCalls = 0;
+assert.deepEqual(await generateQuiz({
+  story, version, transcript, apiKey:'x',
+  request:async (url, options) => {
+    const body = JSON.parse(options.body);
+    retryBodies.push(body);
+    truncatedRetryCalls++;
+    return {
+      ok:true,
+      json:async () => ({ choices:[{ finish_reason:truncatedRetryCalls === 1 ? 'length' : 'stop',
+        message:{ content:truncatedRetryCalls === 1 ? '' : JSON.stringify(quiz) } }] }),
+    };
+  },
+}), { quiz });
+assert.equal(retryBodies[1].max_tokens, 2500);
+assert.ok(!retryBodies[1].messages.some(message => message.role === 'assistant' && !message.content),
+  'retry does not submit an empty assistant turn that NVIDIA may reject with HTTP 400');
 let invalidCalls = 0;
 const invalidResult = await generateQuiz({
   story, version, transcript, apiKey:'x',

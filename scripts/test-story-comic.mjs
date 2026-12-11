@@ -171,6 +171,22 @@ assert.deepEqual(await generateComicImage({
 assert.equal(pollinationsUrl.hostname, 'gen.pollinations.ai');
 assert.equal(pollinationsUrl.searchParams.get('model'), 'black-forest-labs/flux.1-schnell');
 assert.equal(pollinationsUrl.searchParams.get('private'), 'true');
+let puterCall;
+assert.deepEqual(await generateComicImage({
+  story:{ title:'Test' }, panel:comic.pages[0].panels[0],
+  model:'puter:black-forest-labs/flux-schnell', puterAuthToken:'mock-puter-token',
+  puterClient:{ ai:{ txt2img:async (prompt, options) => {
+    puterCall = { prompt, options };
+    return { src:`data:image/jpeg;base64,${Buffer.from([0xff, 0xd8, 0xff, 0x00]).toString('base64')}` };
+  } } },
+}), { artwork:`data:image/jpeg;base64,${Buffer.from([0xff, 0xd8, 0xff, 0x00]).toString('base64')}` });
+assert.equal(puterCall.options.model, 'black-forest-labs/flux-schnell');
+assert.equal(puterCall.options.width, 1024);
+assert.match(puterCall.prompt, /A child sees a small flower/);
+assert.deepEqual(await generateComicImage({
+  story:{ title:'Test' }, panel:comic.pages[0].panels[0],
+  model:'puter:black-forest-labs/flux-schnell',
+}), { error:'image_not_configured' });
 assert.deepEqual(await generateComicImage({
   story:{ title:'Test' }, panel:comic.pages[0].panels[0], model:edenImageModel,
 }), { error:'image_not_configured' });

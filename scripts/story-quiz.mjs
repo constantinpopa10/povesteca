@@ -109,7 +109,7 @@ export async function generateQuiz({
           provider, model, apiKey, edenApiKey, minimaxApiKey,
           cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds,
           body:{
-            stream:false, temperature:0.1, max_tokens:1000,
+             stream:false, temperature:0.1, max_tokens:provider === 'nvidia' ? 2500 : 1000,
             ...(provider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:false } } : {}),
             response_format:{ type:'json_object' }, messages,
         },
@@ -174,7 +174,7 @@ export async function generateQuiz({
           : 'Răspunsul anterior nu respectă schema. Corectează-l: exact 3 întrebări factuale cu 3 opțiuni fiecare și answer între 0 și 2, plus o a patra întrebare deschisă fără variante. Folosește doar faptele din transcriere. Returnează JSON valid.';
       messages = [
         ...messages,
-        ...(provider === 'edenai' ? [] : [{ role:'assistant', content }]),
+        ...(provider === 'edenai' || !content ? [] : [{ role:'assistant', content }]),
         { role:'user', content:retryInstruction },
       ];
     }

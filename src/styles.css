@@ -784,6 +784,9 @@ body:has(.night) .dock-bar { display: none; }
 .admin-comic-style { padding: .7rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
 .admin-comic-style summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 800; }
 .admin-comic-style > p { margin-block: .25rem .6rem; }
+.admin-comic-style-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; margin-block: .4rem .65rem; }
+.admin-comic-style-controls .admin-checkbox { margin-right: auto; }
+.admin-save-bar { position: sticky; top: .5rem; z-index: 20; display: flex; align-items: center; gap: .75rem; padding: .6rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--shadow); }
 .admin-comic-style label { margin-block: .5rem; }
 
 .admin-settings { display: grid; gap: .75rem; width: min(100%, 42rem); padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }

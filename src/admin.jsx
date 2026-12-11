@@ -36,6 +36,8 @@ export function AdminPage() {
         setSettings({
           ...body.settings,
           comicStylePrompts:body.settings.comicStylePrompts || DEFAULT_COMIC_STYLE_PROMPTS,
+          comicStyleOrder:body.settings.comicStyleOrder || COMIC_STYLES.map(style => style.id),
+          comicEnabledStyles:body.settings.comicEnabledStyles || COMIC_STYLES.map(style => style.id),
         });
         setTextTestProvider(body.settings.textProvider);
         setTextTestModel(body.settings.textModel);
@@ -167,6 +169,21 @@ export function AdminPage() {
     } finally { setTestingText(false); }
   }
 
+  function moveComicStyle(id, delta) {
+    const order = [...settings.comicStyleOrder];
+    const index = order.indexOf(id), target = index + delta;
+    if (target < 0 || target >= order.length) return;
+    [order[index], order[target]] = [order[target], order[index]];
+    setSettings({ ...settings, comicStyleOrder:order });
+  }
+
+  function toggleComicStyle(id, enabled) {
+    const current = settings.comicEnabledStyles;
+    const next = enabled ? [...current, id] : current.filter(item => item !== id);
+    if (!next.length) return;
+    setSettings({ ...settings, comicEnabledStyles:next });
+  }
+
   return (
     <main id="main" tabIndex="-1" class="wrap page admin-page">
       <header class="page-head">
@@ -176,6 +193,12 @@ export function AdminPage() {
       </header>
       {!settings && !failed && <p role="status">{t.adminLoading}</p>}
       {settings && <form class="admin-settings" onSubmit={save}>
+        <div class="admin-save-bar">
+          <button type="submit" class="btn primary" disabled={busy}>{busy ? t.adminSaving : t.adminSave}</button>
+          {message && <span role={failed ? 'alert' : 'status'}>
+            {message === 'saved' ? t.adminSaved : message === 'load-error' ? t.adminLoadError : t.adminSaveError}
+          </span>}
+        </div>
         <label>
           <strong>{t.adminTextProvider}</strong>
           <select value={settings.textProvider}
@@ -265,12 +288,27 @@ export function AdminPage() {
         <section class="admin-comic-styles" aria-labelledby="admin-comic-styles-title">
           <h2 id="admin-comic-styles-title">{t.adminComicStyleTitle}</h2>
           <p class="muted">{t.adminComicStyleHint}</p>
-          {COMIC_STYLES.map(style => {
+          {settings.comicStyleOrder.map((styleId, index) => {
+            const style = COMIC_STYLES.find(item => item.id === styleId);
+            if (!style) return null;
             const prompts = settings.comicStylePrompts?.[style.id]
               || DEFAULT_COMIC_STYLE_PROMPTS[style.id];
             return <details class="admin-comic-style" key={style.id}>
-              <summary>{lang === 'en' ? style.en : style.ro}{style.id === 'acuarela'
-              ? ` · ${t.comicStyleDefault}` : ''}</summary>
+              <summary><span>{lang === 'en' ? style.en : style.ro}{style.id === 'acuarela'
+              ? ` · ${t.comicStyleDefault}` : ''}</span></summary>
+              <div class="admin-comic-style-controls">
+                <label class="admin-checkbox">
+                  <input type="checkbox" checked={settings.comicEnabledStyles.includes(style.id)}
+                    onChange={event => toggleComicStyle(style.id, event.currentTarget.checked)} />
+                  <span>{lang === 'en' ? 'Show in comic style menu' : 'Afișează în lista de stiluri'}</span>
+                </label>
+                <button type="button" class="btn ghost small" disabled={index === 0}
+                  aria-label={lang === 'en' ? `Move ${style.en} up` : `Mută ${style.ro} mai sus`}
+                  onClick={() => moveComicStyle(style.id, -1)}>↑</button>
+                <button type="button" class="btn ghost small" disabled={index === settings.comicStyleOrder.length - 1}
+                  aria-label={lang === 'en' ? `Move ${style.en} down` : `Mută ${style.ro} mai jos`}
+                  onClick={() => moveComicStyle(style.id, 1)}>↓</button>
+              </div>
               <p class="muted">{lang === 'en' ? style.descriptionEn : style.descriptionRo}</p>
               <label>
                 <strong>{t.adminComicStyleText}</strong>
@@ -300,10 +338,6 @@ export function AdminPage() {
         <p class="muted">{lang === 'en'
           ? 'These prompts are sent to the selected text model. The output format and child-safety checks remain enforced by the app.'
           : 'Aceste prompturi sunt trimise modelului text selectat. Aplicația păstrează verificările de format și siguranță pentru copii.'}</p>
-        <button type="submit" class="btn primary" disabled={busy}>{busy ? t.adminSaving : t.adminSave}</button>
-        {message && <p role={failed ? 'alert' : 'status'}>
-          {message === 'saved' ? t.adminSaved : message === 'load-error' ? t.adminLoadError : t.adminSaveError}
-        </p>}
       </form>}
       {settings && <section class="admin-image-chat admin-text-chat" aria-labelledby="admin-text-chat-title">
         <h2 id="admin-text-chat-title">{t.adminTextTestTitle}</h2>
