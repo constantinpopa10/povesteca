@@ -120,10 +120,10 @@ try {
     DEFAULT_AI_SETTINGS.imagePrompt, 'the built-in old image prompt migrates to the scene-focused prompt');
   const savedContinuityDefaults = validateAISettings({
     ...updated,
-    imagePrompt:'Depict this exact action as the main subject: {{visual}}. Stable story continuity: {{continuity}}.',
-    comicContinuityPrompt:'Pe lângă scenariu, creează o fișă vizuală comună pentru toate cele 16 panouri.',
-    comicFormatPrompt:'Returnează JSON cu "continuityRefs" și fișa vizuală comună.',
-    comicRetryPrompt:'Fișa trebuie să aibă cel puțin un reper world.',
+    imagePrompt:'Depict the scene using the exact recurring character designs in the visual continuity notes: {{continuity}}.',
+    comicContinuityPrompt:'Creează o fișă de design vizual canonică, unică pentru toate cele 16 panouri.',
+    comicFormatPrompt:'Returnează JSON cu "continuityRefs". Pentru fiecare personaj recurent fixează aspectul.',
+    comicRetryPrompt:'Răspunsul anterior nu a trecut validarea. Păstrează identic pentru fiecare personaj recurent specia.',
   });
   assert.equal(savedContinuityDefaults.imagePrompt, DEFAULT_AI_SETTINGS.imagePrompt,
     'saved built-in image prompts are upgraded to the stronger character-design instructions');

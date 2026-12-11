@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {
   validateComic, generateComic, generateComicImage, searchComicImage,
-  comicContinuityPrompt, COMIC_MODEL,
+  comicContinuityPrompt, COMIC_MODEL, DEFAULT_IMAGE_PROMPT,
+  DEFAULT_COMIC_CONTINUITY_PROMPT, DEFAULT_COMIC_FORMAT_PROMPT, DEFAULT_COMIC_RETRY_PROMPT,
 } from './story-comic.mjs';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE } from '../src/comic-styles.js';
 import { COMIC_TONES, DEFAULT_COMIC_TONE } from '../src/comic-tones.js';
@@ -18,6 +19,11 @@ assert.equal(COMIC_TONES.length, 10, 'the story tone picker offers ten options')
 assert.ok(COMIC_TONES.every(tone => tone.textPrompt && tone.imagePrompt),
   'each tone guides both comic text and illustrations');
 assert.equal(DEFAULT_COMIC_TONE, 'bland');
+assert.match(DEFAULT_IMAGE_PROMPT, /recurring character, object, and setting/);
+assert.match(DEFAULT_IMAGE_PROMPT, /Keep each recurring object's shape, size, color, material/);
+assert.match(DEFAULT_COMIC_CONTINUITY_PROMPT, /personaj, obiect și loc recurent/);
+assert.match(DEFAULT_COMIC_FORMAT_PROMPT, /personajele, obiectele și locurile recurente/);
+assert.match(DEFAULT_COMIC_RETRY_PROMPT, /personajele .* obiectele .* locurile/);
 
 const continuity = [
   { id:'story-world', kind:'world', description:'Warm illustrated European village, soft green and ochre palette.' },

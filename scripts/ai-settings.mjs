@@ -71,8 +71,9 @@ export function validateAISettings(value) {
   const savedImagePrompt = value?.imagePrompt;
   const imagePrompt = savedImagePrompt === LEGACY_DEFAULT_IMAGE_PROMPT
     || (typeof savedImagePrompt === 'string'
-      && savedImagePrompt.startsWith('Depict this exact action as the main subject:')
-      && savedImagePrompt.includes('Stable story continuity: {{continuity}}'))
+      && ((savedImagePrompt.startsWith('Depict this exact action as the main subject:')
+        && savedImagePrompt.includes('Stable story continuity: {{continuity}}'))
+        || savedImagePrompt.startsWith('Depict the scene using the exact recurring character designs')))
     ? DEFAULT_IMAGE_PROMPT : savedImagePrompt ?? DEFAULT_IMAGE_PROMPT;
   const comicImageResolution = value?.comicImageResolution ?? DEFAULT_COMIC_IMAGE_RESOLUTION;
   const comicContinuityEnabled = value?.comicContinuityEnabled ?? true;
@@ -102,18 +103,22 @@ export function validateAISettings(value) {
   const comicPrompt = value?.comicPrompt ?? DEFAULT_COMIC_PROMPT;
   const savedContinuityPrompt = value?.comicContinuityPrompt;
   const comicContinuityPrompt = typeof savedContinuityPrompt === 'string'
-    && savedContinuityPrompt.startsWith('Pe lângă scenariu, creează o fișă vizuală comună')
+    && (savedContinuityPrompt.startsWith('Pe lângă scenariu, creează o fișă vizuală comună')
+      || savedContinuityPrompt.startsWith('Creează o fișă de design vizual canonică, unică'))
     ? DEFAULT_COMIC_CONTINUITY_PROMPT : savedContinuityPrompt ?? DEFAULT_COMIC_CONTINUITY_PROMPT;
   const comicRulesPrompt = value?.comicRulesPrompt ?? DEFAULT_COMIC_RULES_PROMPT;
   const comicLanguagePrompt = value?.comicLanguagePrompt ?? DEFAULT_COMIC_LANGUAGE_PROMPT;
   const savedFormatPrompt = value?.comicFormatPrompt;
   const comicFormatPrompt = typeof savedFormatPrompt === 'string'
-    && savedFormatPrompt.includes('fișa vizuală comună')
-    && savedFormatPrompt.includes('"continuityRefs"')
+    && ((savedFormatPrompt.includes('fișa vizuală comună')
+      && savedFormatPrompt.includes('"continuityRefs"'))
+      || savedFormatPrompt.includes('Pentru fiecare personaj recurent fixează'))
     ? DEFAULT_COMIC_FORMAT_PROMPT : savedFormatPrompt ?? DEFAULT_COMIC_FORMAT_PROMPT;
   const savedRetryPrompt = value?.comicRetryPrompt;
   const comicRetryPrompt = typeof savedRetryPrompt === 'string'
-    && savedRetryPrompt.includes('Fișa trebuie să aibă cel puțin un reper world')
+    && (savedRetryPrompt.includes('Fișa trebuie să aibă cel puțin un reper world')
+      || savedRetryPrompt.startsWith('Răspunsul anterior nu a trecut validarea.')
+        && savedRetryPrompt.includes('Păstrează identic pentru fiecare personaj recurent specia'))
     ? DEFAULT_COMIC_RETRY_PROMPT : savedRetryPrompt ?? DEFAULT_COMIC_RETRY_PROMPT;
   const comicFinalPrompt = value?.comicFinalPrompt ?? DEFAULT_COMIC_FINAL_PROMPT;
   const comicProofreadingPrompt = value?.comicProofreadingPrompt ?? DEFAULT_COMIC_PROOFREADING_PROMPT;
