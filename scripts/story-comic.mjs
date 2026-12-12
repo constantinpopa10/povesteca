@@ -219,7 +219,8 @@ export async function generateComic({
   const totalAttempts = fullAttempts + 1;
   const providerName = provider;
   const attemptLogs = [];
-  const context = JSON.stringify({ title:story.title, transcript:transcript.trim() });
+  const storyContext = { title:story.title, transcript:transcript.trim() };
+  const context = JSON.stringify(storyContext);
   const activeContinuityPrompt = continuityEnabled ? continuityPrompt : '';
   const activeFormatPrompt = !continuityEnabled && (formatPrompt === DEFAULT_COMIC_FORMAT_PROMPT
     || formatPrompt.includes('"continuity"') || formatPrompt.includes('continuityRefs'))
@@ -228,8 +229,12 @@ export async function generateComic({
     || retryPrompt.includes('continuityRefs') || retryPrompt.includes('fișa vizuală'))
     ? LEGACY_COMIC_RETRY_PROMPT : retryPrompt;
   const baseSystem = `${systemPrompt.trim()}\n\n${rulesPrompt.trim()}${activeContinuityPrompt.trim() ? `\n\n${activeContinuityPrompt.trim()}` : ''}${style?.textPrompt ? `\n\nDirecția stilului comic ales (${style.id}): ${style.textPrompt}` : ''}${tone?.textPrompt ? `\n\nTonul poveștii ales (${tone.id}) se aplică separat în textul FIECĂRUI panou: ${tone.textPrompt} Aplică această cerință explicit în fiecare caption și în fiecare replică, nu doar în atmosfera generală.` : ''}\n\n${languagePrompt.trim()}`;
-  const strictSystem = `${baseSystem}\n\n${activeFormatPrompt.trim()}`;
-  const messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
+  const validationRules = 'Condiții de validare: returnează exact 16 panouri distincte; scene are cel mult 400 de caractere, caption cel mult 240, iar dialogue cel mult 2 replici de maximum 120 de caractere fiecare. Scrie scene, visual și caption concis și verifică numărul de panouri înainte de răspuns.';
+  const continuityRules = continuityEnabled
+    ? ' Fișa continuity are maximum 40 de repere, cu description de cel mult 320 de caractere. Fiecare id începe cu o literă mică ASCII și conține numai litere mici ASCII, cifre, cratimă sau underscore; id-urile sunt unice. Fiecare continuityRefs conține cel mult 12 id-uri distincte, care există în fișă.'
+    : '';
+  const strictSystem = `${baseSystem}\n\n${activeFormatPrompt.trim()}\n\n${validationRules}${continuityRules}`;
+  let messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
   const send = async (attempt, phase, currentMessages) => {
     await onProgress({ phase, attempt, totalAttempts });
     const diagnostic = { stage:'text_generation', provider:providerName, model, phase, attempt, totalAttempts };
@@ -239,7 +244,7 @@ export async function generateComic({
         cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds, signal,
         body:{
           stream:false, temperature:0.2,
-          ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:6000 } : { max_tokens:3500 }),
+          ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:12000 } : { max_tokens:3500 }),
           ...(provider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:false } } : {}),
           ...(provider === 'minimax-coding-plan' ? {
             reasoning_split:true,
@@ -271,7 +276,7 @@ export async function generateComic({
       let parsed;
       try { parsed = JSON.parse(content); } catch { parsed = null; }
       diagnostic.jsonParsed = parsed !== null;
-      if (diagnostic.finishReason === 'length' && !parsed) {
+      if (diagnostic.finishReason === 'length') {
         diagnostic.reason = 'response_truncated';
         Object.assign(diagnostic, responseExcerpt(content, transcript));
       } else if (!parsed) Object.assign(diagnostic, responseExcerpt(content, transcript));
@@ -313,7 +318,8 @@ export async function generateComic({
     }
     const correctedPanels = proofread.parsed?.panels;
     const originalPanels = comic.pages.flatMap(page => page.panels);
-    const validCorrection = Array.isArray(correctedPanels) && correctedPanels.length === originalPanels.length
+    const validCorrection = proofread.diagnostic.reason !== 'response_truncated'
+      && Array.isArray(correctedPanels) && correctedPanels.length === originalPanels.length
       && correctedPanels.every(panel =>
         panel && typeof panel.caption === 'string' && panel.caption.trim().length > 0
         && panel.caption.length <= 240
@@ -321,7 +327,7 @@ export async function generateComic({
         && panel.dialogue.every(line => typeof line === 'string' && line.trim().length > 0 && line.length <= 120));
     attemptLogs.push({
       ...proofread.diagnostic, schemaValid:validCorrection,
-      ...(!validCorrection ? { reason:'invalid_proofreading_response' } : {}),
+      ...(!validCorrection ? { reason:proofread.diagnostic.reason || 'invalid_proofreading_response' } : {}),
     });
     if (!validCorrection) {
       return {
@@ -353,7 +359,9 @@ export async function generateComic({
       attemptLogs.push(result.diagnostic);
       return { ...result, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs } };
     }
-    if (result.parsed?.unavailable !== true) {
+    if (result.diagnostic.reason === 'response_truncated') {
+      attemptLogs.push({ ...result.diagnostic, schemaValid:false });
+    } else if (result.parsed?.unavailable !== true) {
       const inspected = inspectComic(result.parsed, { requireContinuity:continuityEnabled });
       const comic = inspected.comic;
       attemptLogs.push({
@@ -364,16 +372,23 @@ export async function generateComic({
     } else {
       attemptLogs.push({ ...result.diagnostic, schemaValid:false, reason:'model_declined' });
     }
-    if (attempt < fullAttempts) {
-      messages.push(
-        { role:'assistant', content:result.content || '{"unavailable":true}' },
-        { role:'user', content:`${activeRetryPrompt.trim()} Motivul validării: ${attemptLogs.at(-1)?.validation?.reason || 'răspuns incomplet'}` },
-      );
-    }
+    const validation = attemptLogs.at(-1)?.validation;
+    const reason = validation?.reason === 'too_few_panels'
+      ? `Răspunsul avea ${validation.totalPanelCount} panouri; trebuie exact ${validation.minimumPanels}.`
+      : result.diagnostic.reason === 'response_truncated'
+        ? 'Răspunsul anterior a fost trunchiat înainte de sfârșitul JSON-ului.'
+        : !result.diagnostic.jsonParsed
+          ? 'Răspunsul anterior nu a fost un JSON valid; returnează numai obiectul JSON complet, fără text suplimentar.'
+          : `Motivul validării: ${validation?.reason || 'răspuns incomplet'}.`;
+    const feedback = `${activeRetryPrompt.trim()} ${reason} Reia de la început și verifică numărul de panouri înainte de a răspunde.`;
+    messages = [
+      { role:'system', content:strictSystem },
+      { role:'user', content:JSON.stringify({ ...storyContext, feedback }) },
+    ];
   }
   const finalMessages = [
     { role:'system', content:`${strictSystem} ${finalPrompt.trim()}` },
-    { role:'user', content:context },
+    messages[1],
   ];
   const finalResult = await send(totalAttempts, 'final-attempt', finalMessages);
   if (finalResult.error) {
@@ -381,19 +396,20 @@ export async function generateComic({
     return { ...finalResult, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs } };
   }
   const inspectedFinal = inspectComic(finalResult.parsed, { requireContinuity:continuityEnabled });
-  const shorterComic = inspectedFinal.comic;
+  const shorterComic = finalResult.diagnostic.reason === 'response_truncated' ? null : inspectedFinal.comic;
   attemptLogs.push({
     ...finalResult.diagnostic, schemaValid:Boolean(shorterComic),
     ...(!shorterComic ? { validation:inspectedFinal.validation, ...responseExcerpt(finalResult.content, transcript) } : {}),
   });
   if (shorterComic) return proofreadComic(shorterComic);
-  const error = finalResult.parsed?.unavailable === true ? 'insufficient_context' : 'invalid_response';
+  const declined = finalResult.diagnostic.reason !== 'response_truncated' && finalResult.parsed?.unavailable === true;
+  const error = declined ? 'insufficient_context' : 'invalid_response';
   return {
     error,
     diagnostic:{
       stage:'text_generation', provider:providerName, model, error,
       phase:'final-attempt', attempt:totalAttempts, totalAttempts, attempts:attemptLogs,
-      reason:finalResult.parsed?.unavailable === true ? 'model_declined' : 'invalid_json_or_comic_schema',
+      reason:declined ? 'model_declined' : 'invalid_json_or_comic_schema',
     },
   };
 }
@@ -407,8 +423,9 @@ export async function generateComicImage({
   if (!continuityEnabled && promptTemplate === DEFAULT_IMAGE_PROMPT)
     promptTemplate = LEGACY_CONTINUITY_IMAGE_PROMPT;
   if (!continuityEnabled) continuityPrompt = '';
-  const hasContinuityPlaceholder = promptTemplate.includes('{{continuity}}');
-  let prompt = typeof promptOverride === 'string' && promptOverride.trim()
+  const hasPromptOverride = typeof promptOverride === 'string' && Boolean(promptOverride.trim());
+  const hasContinuityPlaceholder = !hasPromptOverride && promptTemplate.includes('{{continuity}}');
+  let prompt = hasPromptOverride
     ? promptOverride.trim()
     : promptTemplate.replaceAll('{{story_title}}', String(story.title || ''))
       .replaceAll('{{scene}}', String(panel.scene || ''))
@@ -419,10 +436,13 @@ export async function generateComicImage({
       .replaceAll('{{tone}}', String(tone?.imagePrompt || ''));
   if (continuityPrompt.trim() && !hasContinuityPlaceholder)
     prompt += ` Stable visual details shared across this story: ${continuityPrompt.trim()}`;
-  if (style?.imagePrompt && !promptTemplate.includes('{{style}}'))
-    prompt += ` Visual style: ${style.imagePrompt}`;
-  if (tone?.imagePrompt && !promptTemplate.includes('{{tone}}'))
+  if (tone?.imagePrompt && (hasPromptOverride || !promptTemplate.includes('{{tone}}')))
     prompt += ` Image mood: ${tone.imagePrompt}`;
+  if (style?.imagePrompt) {
+    const visual = String(panel.visual || panel.scene || panel.search || '').trim();
+    const sceneFirst = !hasPromptOverride && visual ? ` Scene: ${visual}.` : '';
+    prompt = `Visual style: ${style.imagePrompt.trim()}${sceneFirst} ${prompt}`;
+  }
   const dimensions = getComicImageResolution(resolution);
   try {
     const imageProvider = provider || (model.startsWith('edenai:') || model.startsWith('edenai-universal:') ? 'edenai'

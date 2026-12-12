@@ -2,6 +2,12 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.70.7] - 2026-12-12
+
+### Fixed
+- Scenariile de comic au mai mult spațiu de răspuns în MiniMax, iar reîncercările precizează câte panouri lipsesc.
+- Stilul ales și scena apar acum la începutul instrucțiunilor pentru fiecare imagine, înaintea fișei de continuitate.
+
 ## [1.70.6] - 2026-12-11
 
 ### Fixed

@@ -445,7 +445,7 @@ const miniMaxComic = await generateComic({
     assert.equal(url, 'https://api.minimax.io/v1/chat/completions');
     assert.equal(opts.headers.authorization, 'Bearer test-minimax-key');
     const body = JSON.parse(opts.body);
-    assert.equal(body.max_completion_tokens, 6000);
+    assert.equal(body.max_completion_tokens, 12000);
     assert.equal(body.max_tokens, undefined);
     assert.deepEqual(body.thinking, { type:'disabled' });
     assert.equal(body.reasoning_split, true);

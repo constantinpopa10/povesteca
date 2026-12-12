@@ -2,6 +2,12 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.70.7] - 2026-12-12
+
+### Fixed
+- Comic scripts have more MiniMax response space, and retries state how many panels are missing.
+- The chosen style and scene now lead each image request, ahead of the continuity notes.
+
 ## [1.70.6] - 2026-12-11
 
 ### Fixed
