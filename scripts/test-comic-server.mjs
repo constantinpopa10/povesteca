@@ -61,7 +61,7 @@ const env = {
   ...process.env, NVIDIA_API_KEY:liveText ? process.env.NVIDIA_API_KEY : '',
   PUTER_AUTH_TOKEN:'', PUTER_JS:'',
   CLOUDFLARE_API_TOKEN:'', CLOUDFLARE_ACCOUNT_ID:'',
-  POVESTECA_PORT:String(port), POVESTECA_DATA_DIR:dir,
+  POVESTECA_PORT:String(port), POVESTECA_DATA_DIR:dir, POVESTECA_ADMIN_PASSWORD:'test-password',
   POVESTECA_ROOT:path.resolve('dist'), POVESTECA_CATALOG:path.resolve('catalog/versions.json'),
   POVESTECA_STORIES:path.resolve('catalog/stories.json') };
 const server = spawn(process.execPath, ['scripts/povesteca-server.mjs'], { env, stdio:['ignore','pipe','pipe'] });
@@ -81,7 +81,24 @@ try {
   const styleSample = await fetch(base + '/comic-style-samples/acuarela.jpg');
   assert.equal(styleSample.status, 200, 'style samples ship in the application build');
   assert.equal(styleSample.headers.get('content-type'), 'image/jpeg');
-  const defaultSettingsResponse = await fetch(base + '/api/admin/ai-settings');
+  assert.deepEqual(await (await fetch(base + '/api/admin/session')).json(),
+    { configured:true, authenticated:false });
+  const unauthorizedSettings = await fetch(base + '/api/admin/ai-settings');
+  assert.equal(unauthorizedSettings.status, 401, 'administration data requires authentication');
+  const wrongLogin = await fetch(base + '/api/admin/login', {
+    method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ password:'wrong' }),
+  });
+  assert.equal(wrongLogin.status, 401);
+  const login = await fetch(base + '/api/admin/login', {
+    method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ password:'test-password' }),
+  });
+  assert.equal(login.status, 200);
+  const adminToken = (await login.json()).token;
+  assert.match(adminToken, /^[a-f0-9]{64}$/);
+  const adminHeaders = (headers = {}) => ({ authorization:`Bearer ${adminToken}`, ...headers });
+  assert.deepEqual(await (await fetch(base + '/api/admin/session', { headers:adminHeaders() })).json(),
+    { configured:true, authenticated:true });
+  const defaultSettingsResponse = await fetch(base + '/api/admin/ai-settings', { headers:adminHeaders() });
   assert.equal(defaultSettingsResponse.status, 200);
   assert.deepEqual((await defaultSettingsResponse.json()).settings, {
     textModel:'nvidia/nemotron-3.5-bolt-e4b',
@@ -142,19 +159,19 @@ try {
   assert.equal((await unavailableQuizResponse.json()).error, 'not_configured',
     'quiz preparation reports missing text configuration after reusing the saved transcript');
   const invalidImageTest = await fetch(base + '/api/admin/test-image', {
-    method:'POST', headers:{ 'content-type':'application/json' },
+    method:'POST', headers:adminHeaders({ 'content-type':'application/json' }),
     body:JSON.stringify({ model:'https://example.test/anything', prompt:'test prompt' }),
   });
   assert.equal(invalidImageTest.status, 422, 'image test only accepts listed model IDs');
   const unconfiguredImageTest = await fetch(base + '/api/admin/test-image', {
-    method:'POST', headers:{ 'content-type':'application/json' },
+    method:'POST', headers:adminHeaders({ 'content-type':'application/json' }),
     body:JSON.stringify({ model:IMAGE_MODELS[0].id, prompt:'A test image prompt' }),
   });
   assert.equal(unconfiguredImageTest.status, 503);
   assert.equal((await unconfiguredImageTest.json()).error, 'image_not_configured',
     'mock server reports missing credentials without calling an image provider');
   const unconfiguredPuterTest = await fetch(base + '/api/admin/test-image', {
-    method:'POST', headers:{ 'content-type':'application/json' },
+    method:'POST', headers:adminHeaders({ 'content-type':'application/json' }),
     body:JSON.stringify({ provider:'puter', model:'puter:black-forest-labs/flux-schnell', prompt:'A test image prompt' }),
   });
   assert.equal(unconfiguredPuterTest.status, 503);
@@ -182,11 +199,11 @@ try {
     comicEnabledStoryFreedoms:['faithful', 'unrelated'],
   };
   const saveSettingsResponse = await fetch(base + '/api/admin/ai-settings', {
-    method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify(customSettings),
+    method:'POST', headers:adminHeaders({ 'content-type':'application/json' }), body:JSON.stringify(customSettings),
   });
   assert.equal(saveSettingsResponse.status, 200);
   assert.deepEqual((await saveSettingsResponse.json()).settings, customSettings);
-  const savedSettingsResponse = await fetch(base + '/api/admin/ai-settings');
+  const savedSettingsResponse = await fetch(base + '/api/admin/ai-settings', { headers:adminHeaders() });
   assert.deepEqual((await savedSettingsResponse.json()).settings, customSettings);
   assert.deepEqual(await (await fetch(base + '/api/app-settings')).json(), {
     showActivitiesEarly:true, comicStyleOrder:customSettings.comicStyleOrder,
@@ -313,7 +330,7 @@ try {
   assert.equal(defaultComicAfterStyleJob.pages[0].panels[0].caption, 'Un ghiocel înflorește.',
     'generating another style does not overwrite the saved comic');
   const invalidSettingsResponse = await fetch(base + '/api/admin/ai-settings', {
-    method:'POST', headers:{ 'content-type':'application/json' },
+    method:'POST', headers:adminHeaders({ 'content-type':'application/json' }),
     body:JSON.stringify({ ...customSettings, comicRetries:99 }),
   });
   assert.equal(invalidSettingsResponse.status, 422);
@@ -438,6 +455,20 @@ try {
   assert.ok(comicLibrary.comics.some(item => item.storyId === storedStoryId));
   assert.ok(comicLibrary.comics.every(item => item.sourceVersionId),
     'the saved-comic list includes a recording ID so its story can be replayed');
+  const logout = await fetch(base + '/api/admin/logout', { method:'POST', headers:adminHeaders() });
+  assert.equal(logout.status, 200);
+  assert.equal((await fetch(base + '/api/admin/ai-settings', { headers:adminHeaders() })).status, 401,
+    'logout invalidates the administration token');
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const failedLogin = await fetch(base + '/api/admin/login', {
+      method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ password:'wrong' }),
+    });
+    assert.equal(failedLogin.status, 401);
+  }
+  const limitedLogin = await fetch(base + '/api/admin/login', {
+    method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ password:'test-password' }),
+  });
+  assert.equal(limitedLogin.status, 429, 'repeated failures temporarily block further attempts');
   console.log('Comic server: duplicate requests, saved panels, and missing-configuration error passed.');
   if (liveText || resumeFile) console.log(JSON.stringify({ file:path.join(dir, 'comics.json'), images:images.map(image => ({ title:image.title, source:image.source })) }));
 } finally {

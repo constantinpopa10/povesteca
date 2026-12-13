@@ -14,6 +14,7 @@ import { getYouTubeTranscript } from './youtube-captions.mjs';
 import { DEFAULT_AI_SETTINGS, loadAISettings, saveAISettings, validateAISettings } from './ai-settings.mjs';
 import { fetchAIModelCatalog } from './ai-model-catalog.mjs';
 import { requestTextCompletion } from './ai-text-provider.mjs';
+import { loadAdminPassword, verifyAdminPassword } from './admin-auth.mjs';
 import { IMAGE_MODELS } from '../src/ai-models.js';
 import { DEFAULT_COMIC_STYLE, getComicStyle, isComicStyle } from '../src/comic-styles.js';
 import { DEFAULT_COMIC_TONE, getComicTone, isComicTone } from '../src/comic-tones.js';
@@ -36,6 +37,7 @@ const SHARED_FILE = path.join(DATA_DIR, 'shared-library.json');
 const COMICS_FILE = path.join(DATA_DIR, 'comics.json');
 const QUIZZES_FILE = path.join(DATA_DIR, 'quizzes.json');
 const TRANSCRIPTS_FILE = path.join(DATA_DIR, 'transcripts.json');
+const ADMIN_AUTH_FILE = path.join(DATA_DIR, 'admin-auth.json');
 const COMIC_IMAGES_DIR = path.join(DATA_DIR, 'comic-images');
 const HOST = '0.0.0.0';
 const PREFIX = process.env.PREFIX || '/data/data/com.termux/files/usr';
@@ -53,6 +55,8 @@ const transcriptionPending = new Map(), transcriptionRates = new Map();
 const comicPending = new Map();
 const comicControllers = new Map();
 const imageTestRates = new Map(), textTestRates = new Map();
+const adminSessions = new Map(), adminLoginRates = new Map();
+let adminAuth = null;
 let castSessions = {};
 let castDeviceCache = new Map();
 let castDeviceCacheAt = 0;
@@ -69,6 +73,7 @@ let sharedWriteQueue = Promise.resolve();
 async function loadState() {
   await fs.mkdir(DATA_DIR, { recursive: true });
   aiSettings = await loadAISettings(AI_SETTINGS_FILE);
+  adminAuth = await loadAdminPassword(ADMIN_AUTH_FILE);
   try {
     const saved = JSON.parse(await fs.readFile(DATA_FILE, 'utf8'));
     if (saved && saved.ratings && saved.votes && saved.lastVote && saved.salt) state = saved;
@@ -202,6 +207,20 @@ function pruneExpiredVotes() {
 function ipKey(req) {
   const raw = req.socket.remoteAddress || 'unknown';
   return createHash('sha256').update(state.salt + ':' + raw).digest('hex');
+}
+function adminToken(req) {
+  const match = /^Bearer ([a-f0-9]{64})$/.exec(req.headers.authorization || '');
+  return match?.[1] || '';
+}
+function adminAuthenticated(req) {
+  const token = adminToken(req), now = Date.now();
+  for (const [savedToken, expires] of adminSessions) if (expires <= now) adminSessions.delete(savedToken);
+  return Boolean(token && adminSessions.has(token));
+}
+function requireAdmin(req, res) {
+  if (!adminAuth) { send(res, 503, { error:'admin_not_configured' }); return false; }
+  if (!adminAuthenticated(req)) { send(res, 401, { error:'admin_authentication_required' }); return false; }
+  return true;
 }
 function textModelConfigured(provider) {
   if (provider === 'cloudflare')
@@ -376,6 +395,39 @@ async function api(req, res, url) {
     });
     return res.end(req.method === 'HEAD' ? undefined : image);
   }
+  if (url.pathname === '/api/admin/session' && req.method === 'GET')
+    return send(res, 200, { configured:Boolean(adminAuth), authenticated:adminAuthenticated(req) });
+  if (url.pathname === '/api/admin/login') {
+    if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'POST' });
+    const origin = req.headers.origin;
+    if ((origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`)
+        || !/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || ''))
+      return send(res, 403, { error:'origin' });
+    let body;
+    try { body = await requestBody(req); } catch { return send(res, 400, { error:'bad' }); }
+    if (!adminAuth) return send(res, 503, { error:'admin_not_configured' });
+    if (typeof body.password !== 'string' || !body.password.length || body.password.length > 256)
+      return send(res, 400, { error:'bad' });
+    const who = ipKey(req), now = Date.now();
+    const failures = (adminLoginRates.get(who) || []).filter(t => t > now - 15 * 60 * 1000);
+    if (failures.length >= 5) return send(res, 429, { error:'admin_rate_limit' });
+    if (!await verifyAdminPassword(adminAuth, body.password)) {
+      adminLoginRates.set(who, [...failures, now]);
+      return send(res, 401, { error:'invalid_credentials' });
+    }
+    adminLoginRates.delete(who);
+    const token = randomBytes(32).toString('hex');
+    const expiresAt = now + 8 * 60 * 60 * 1000;
+    adminSessions.set(token, expiresAt);
+    if (adminSessions.size > 100) adminSessions.delete(adminSessions.keys().next().value);
+    return send(res, 200, { token, expiresAt });
+  }
+  if (url.pathname === '/api/admin/logout') {
+    if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'POST' });
+    adminSessions.delete(adminToken(req));
+    return send(res, 200, { ok:true });
+  }
+  if (url.pathname.startsWith('/api/admin/') && !requireAdmin(req, res)) return;
   if (url.pathname === '/api/admin/ai-settings') {
     if (req.method === 'GET') return send(res, 200, { settings:aiSettings });
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });

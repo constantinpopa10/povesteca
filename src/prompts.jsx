@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { useT } from './store.js';
+import { adminFetch } from './admin-auth.js';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE_PROMPTS } from './comic-styles.js';
 import { COMIC_TONES } from './comic-tones.js';
 
@@ -28,7 +29,7 @@ export function PromptSettingsPage() {
   useEffect(() => {
     document.title = `${english ? 'AI prompts' : 'Prompturi AI'} · Povesteca`;
     let active = true;
-    fetch('/api/admin/ai-settings').then(async response => {
+    adminFetch('/api/admin/ai-settings').then(async response => {
       const body = await response.json().catch(() => ({}));
       if (!response.ok || !body.settings) throw new Error('settings');
       if (active) setSettings(body.settings);
@@ -45,7 +46,7 @@ export function PromptSettingsPage() {
     setMessage('');
     setFailed(false);
     try {
-      const response = await fetch('/api/admin/ai-settings', {
+      const response = await adminFetch('/api/admin/ai-settings', {
         method:'POST',
         headers:{ 'content-type':'application/json' },
         body:JSON.stringify(settings),

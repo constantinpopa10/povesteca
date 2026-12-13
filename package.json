@@ -1,12 +1,12 @@
 {
   "name": "povesteca",
   "private": true,
-  "version": "1.74.1",
+  "version": "1.75.0",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "check": "node scripts/check-catalog.js && node scripts/check-changelog.js && node scripts/test-comic-style-samples.mjs && node scripts/test-comic-library.mjs && node scripts/test-comic-text-recovery.mjs && node scripts/test-comic-dialogue-recovery.mjs && node scripts/test-comic-proofreading-recovery.mjs && node scripts/test-comic-image-style.mjs",
+    "check": "node scripts/check-catalog.js && node scripts/check-changelog.js && node scripts/test-admin-auth.mjs && node scripts/test-admin-ui.mjs && node scripts/test-comic-style-samples.mjs && node scripts/test-comic-library.mjs && node scripts/test-comic-text-recovery.mjs && node scripts/test-comic-dialogue-recovery.mjs && node scripts/test-comic-proofreading-recovery.mjs && node scripts/test-comic-image-style.mjs",
     "build": "npm run check && vite build && node scripts/sitemap.js",
     "preview": "vite preview",
     "fonts": "python3 scripts/subset-fonts.py"

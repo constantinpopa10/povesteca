@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { set, useT } from './store.js';
+import { adminFetch } from './admin-auth.js';
 import {
   IMAGE_MODELS, IMAGE_PROVIDERS, TEXT_MODELS, TEXT_PROVIDERS,
   TRANSCRIPTION_MODELS, TRANSCRIPTION_PROVIDERS,
@@ -32,7 +33,7 @@ export function AdminPage() {
   useEffect(() => {
     document.title = `${t.adminTitle} · Povesteca`;
     let active = true;
-    fetch('/api/admin/ai-settings').then(async response => {
+    adminFetch('/api/admin/ai-settings').then(async response => {
       const body = await response.json().catch(() => ({}));
       if (!response.ok || !body.settings) throw new Error('settings');
       if (active) {
@@ -54,7 +55,7 @@ export function AdminPage() {
     }).catch(() => {
       if (active) { setFailed(true); setMessage('load-error'); }
     });
-    fetch('/api/admin/ai-models').then(async response => {
+    adminFetch('/api/admin/ai-models').then(async response => {
       const body = await response.json().catch(() => ({}));
       if (!response.ok || !Array.isArray(body.models?.text) || !Array.isArray(body.models?.image))
         throw new Error('models');
@@ -70,7 +71,7 @@ export function AdminPage() {
     setMessage('');
     setFailed(false);
     try {
-      const response = await fetch('/api/admin/ai-settings', {
+      const response = await adminFetch('/api/admin/ai-settings', {
         method:'POST',
         headers:{ 'content-type':'application/json' },
         body:JSON.stringify({ ...settings, comicRetries:Number(settings.comicRetries) }),
@@ -96,7 +97,7 @@ export function AdminPage() {
     setTestingImage(true);
     setImageChat(items => [...items, { prompt:text, model, provider, pending:true }]);
     try {
-      const response = await fetch('/api/admin/test-image', {
+      const response = await adminFetch('/api/admin/test-image', {
         method:'POST', headers:{ 'content-type':'application/json' },
         body:JSON.stringify({ provider, model, prompt:text }),
       });
@@ -158,7 +159,7 @@ export function AdminPage() {
     setTextChat(messages);
     setTestingText(true);
     try {
-      const response = await fetch('/api/admin/test-text', {
+      const response = await adminFetch('/api/admin/test-text', {
         method:'POST', headers:{ 'content-type':'application/json' },
         body:JSON.stringify({ provider:textTestProvider, model:textTestModel, messages }),
       });

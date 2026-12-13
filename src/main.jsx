@@ -9,6 +9,7 @@ import { Changelog } from './changelog.jsx';
 import { ComicLibrary } from './comic.jsx';
 import { AdminPage } from './admin.jsx';
 import { PromptSettingsPage } from './prompts.jsx';
+import { AdminGate } from './admin-login.jsx';
 import { REPO, loadDetails, loadError, setMaxAge, stories, versions, allStories, allVersions, allVersionsByStory } from './data.js';
 import { version } from '../package.json';
 import './styles.css';
@@ -176,9 +177,9 @@ function Footer({ path }) {
   const [adminAvailable, setAdminAvailable] = useState(false);
   useEffect(() => {
     let active = true;
-    fetch('/api/admin/ai-settings').then(response => {
-      if (active && response.ok) setAdminAvailable(true);
-    }).catch(() => {});
+    fetch('/api/admin/session').then(response => response.ok ? response.json() : null)
+      .then(session => { if (active && session?.configured) setAdminAvailable(true); })
+      .catch(() => {});
     return () => { active = false; };
   }, []);
   return (
@@ -237,8 +238,8 @@ function App() {
     : seg[0] === 'colectie' && seg[1] ? <CollectionPage id={seg[1]} />
     : seg[0] === 'ale-mele' ? <Mine />
     : seg[0] === 'benzi-desenate' && !seg[1] ? <ComicLibrary />
-    : seg[0] === 'admin' && seg[1] === 'prompts' ? <PromptSettingsPage />
-    : seg[0] === 'admin' && !seg[1] ? <AdminPage />
+    : seg[0] === 'admin' && seg[1] === 'prompts' ? <AdminGate><PromptSettingsPage /></AdminGate>
+    : seg[0] === 'admin' && !seg[1] ? <AdminGate><AdminPage /></AdminGate>
     : seg[0] === 'despre' && !seg[1] ? <AboutPage />
     : <NotFound />;
   return (
