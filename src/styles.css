@@ -783,8 +783,9 @@ body:has(.night) .dock-bar { display: none; }
 .comic-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: .8rem; }
 .comic-nav button { min-width: 44px; min-height: 44px; }
 .comic-saved-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .6rem; padding: 0; list-style: none; }
-.comic-saved-list li { display: grid; gap: .35rem; }
+.comic-saved-list li { display: grid; gap: .5rem; align-content: start; padding: .6rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--shadow); }
 .comic-saved-list .btn { min-height: 44px; width: 100%; justify-content: flex-start; white-space: normal; }
+.comic-saved-list .comic-saved-view { width: auto; justify-self: start; font-weight: 800; }
 .comic-entry { display: flex; justify-content: flex-end; padding-top: .5rem; }
 .comic-entry .btn { min-height: 44px; }
 .comic-entry a[aria-current="page"] { border-color: var(--primary); }

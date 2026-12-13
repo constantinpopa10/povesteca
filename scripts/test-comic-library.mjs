@@ -13,5 +13,9 @@ assert.match(savedComics, /ui\.comicReplayAudio/,
   'the saved-comic replay label is localized');
 assert.match(savedComics, /ui\.comicViewSaved/,
   'the saved-comic view label is localized');
+assert.match(savedComics, /aria-label=\{`\$\{story\.title\}: \$\{ui\.comicViewSaved\}`\}/,
+  'each repeated view action names its story for assistive technology');
+assert.match(savedComics, /class="btn ghost comic-saved-view"[\s\S]*?\{ui\.comicViewShort\}/,
+  'the visible action is short instead of repeating the full label in every card');
 
 console.log('Comic library: localized saved-comic labels have a UI context.');

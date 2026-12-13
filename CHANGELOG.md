@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.74.1] - 2026-12-13
+
+### Fixed
+- Fiecare bandă desenată salvată are acum propriul card, iar butonul de vizualizare nu se mai repetă identic.
+
 ## [1.74.0] - 2026-12-13
 
 ### Added

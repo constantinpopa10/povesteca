@@ -457,7 +457,9 @@ export function SavedComics({ showEmpty = false }) {
         <button type="button" class="btn ghost" disabled={!replayByStory.has(story.id)}
           aria-label={`${story.title}: ${ui.comicReplayAudio}`}
           onClick={() => play(replayByStory.get(story.id), 'start')}>{story.title}</button>
-        <button type="button" class="btn ghost" onClick={() => setSelected(story)}>{ui.comicViewSaved}</button>
+        <button type="button" class="btn ghost comic-saved-view"
+          aria-label={`${story.title}: ${ui.comicViewSaved}`}
+          onClick={() => setSelected(story)}>{ui.comicViewShort}</button>
       </li>)}</ul>
     </section>
     {selected && <Comic story={selected} onClose={() => setSelected(null)} />}

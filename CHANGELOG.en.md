@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.74.1] - 2026-12-13
+
+### Fixed
+- Each saved comic now has its own card, and the view button is no longer repeated identically.
+
 ## [1.74.0] - 2026-12-13
 
 ### Added
