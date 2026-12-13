@@ -1,5 +1,6 @@
 import { requestTextCompletion } from './ai-text-provider.mjs';
 import { DEFAULT_COMIC_IMAGE_RESOLUTION, getComicImageResolution } from '../src/comic-image-resolutions.js';
+import { DEFAULT_COMIC_STORY_FREEDOM, isComicStoryFreedom } from '../src/comic-story-freedom.js';
 
 // Comic text is generated from catalogue metadata only. Artwork stays a separate,
 // replaceable provider so dialogue is always rendered as accessible HTML.
@@ -19,6 +20,28 @@ export const DEFAULT_COMIC_RETRY_PROMPT = 'Răspunsul anterior nu a trecut valid
 export const DEFAULT_COMIC_FINAL_PROMPT = 'Dacă nu poți susține toate cele 16 momente fără să inventezi, returnează {"unavailable":true}.';
 export const LEGACY_COMIC_CONTINUITY_PROMPT = 'Pe lângă scenariu, creează o fișă vizuală comună pentru toate cele 16 panouri. Returnează obligatoriu continuity cu cel puțin un reper de tip world și, când povestea le conține, repere distincte pentru personajele, locurile și obiectele recurente. Folosește identificatori ASCII stabili și unici. Descrierile sunt în engleză, scurte și concrete, pentru generatorul de imagini. Detaliile explicite din transcriere au prioritate. Pentru trăsături vizuale necesare dar nespecificate, alege o singură variantă neutră și păstreaz-o identic în toată fișa; nu inventa fapte, obiecte sau întâmplări importante. Descrierile fișei stabilesc numai identitatea și aspectul stabil; scena și visual stabilesc acțiunea, poziția și starea curentă. Pentru fiecare panou, continuityRefs enumeră numai identificatorii reperelor efectiv vizibile în acel cadru. Nu include repere ascunse sau aflate în alt loc. Schimbările cerute de poveste, precum haine ude, obiecte mutate ori trecerea într-un alt decor, se descriu în panoul respectiv fără să schimbe identitatea reperului.';
 export const DEFAULT_COMIC_CONTINUITY_PROMPT = 'Creează o fișă de continuitate vizuală canonică pentru toate cele 16 panouri. Este referința obligatorie pentru generatorul de imagini, nu o inspirație. Include cel puțin un reper world și repere distincte pentru fiecare personaj, obiect și loc recurent. Scrie în engleză descrieri concise, concrete și recognoscibile: stabilește paleta și aspectul lumii; pentru personaje, specia, silueta, proporțiile, fața, culorile, coarnele, hainele și accesoriile; pentru obiecte, forma, mărimea, culoarea, materialul, marcajele și ornamentele; pentru locuri, planul, reperele, culorile și detaliile distinctive. Folosește detaliile explicite din transcriere. Când trăsături secundare lipsesc, alege o singură variantă neutră și păstreaz-o în toate panourile; nu inventa fapte, personaje sau obiecte importante. Aspectul fiecărui reper recurent rămâne stabil: nu îl redesena, recolora, înlocui, muta fără motiv în scenă sau omite. Schimbările temporare de stare, poziție ori decor apar numai când povestea le cere explicit. continuityRefs enumeră toate reperele vizibile în cadru — personaje, obiecte și locuri — inclusiv cele parțiale sau la distanță; nu include repere ascunse ori aflate în alt loc.';
+const CREATIVE_FREEDOM_PROMPTS = Object.freeze({
+  light:'ABATERE UȘOARĂ: păstrează firul principal, personajele și finalul poveștii, dar poți inventa mici scene, reacții și replici care se potrivesc tonului.',
+  medium:'ABATERE MEDIE: păstrează câteva personaje și ideea centrală, dar sunt permise schimbări semnificative ale întâmplărilor, scene noi și replici inventate.',
+  high:'ABATERE MARE: poate schimba intriga, personajele, locurile și finalul; folosește povestea sursă doar ca punct de plecare vag și inventează o aventură nouă.',
+  unrelated:'ABATERE FOARTE MARE: creează o poveste complet nouă, independentă de orice poveste sau înregistrare deschisă, cu personaje, locuri și întâmplări inventate.',
+});
+const CREATIVE_TONE_PROMPTS = Object.freeze({
+  bland:'calm, cald, liniștitor și încurajator',
+  amuzant:'foarte amuzant, cu umor prietenos, situații comice și replici jucăușe',
+  aventuros:'plin de aventură, descoperiri și obstacole potrivite copiilor',
+  misterios:'misterios, cu indicii, curiozitate și suspans blând',
+  poetic:'poetic, cu ritm și imagini expresive potrivite copiilor',
+  jucaus:'foarte jucăuș, plin de energie și surprize amuzante',
+  duios:'duios, cald și emoționant, cu relații apropiate',
+  curajos:'curajos, cu inițiativă, provocări și gesturi pline de încredere',
+  fermecat:'fermecat, cu magie și atmosferă de basm',
+  intelept:'înțelept și reflexiv, cu alegeri și observații potrivite copiilor',
+});
+const CREATIVE_FORMAT_PROMPT = 'Returnează numai JSON valid cu forma {"continuity":[{"id":"story-world","kind":"world","description":"..."}],"panels":[{"scene":"...","visual":"...","alt":"...","caption":"...","dialogue":["..."],"search":"...","continuityRefs":["..."]}]}. Creează exact 16 momente vizuale distincte în ordinea poveștii noi. Scrie scene, visual și alt concis în engleză, caption și dialogue în română, search ca o căutare în engleză. continuity este fișa vizuală comună a lumii și a tuturor personajelor, obiectelor și locurilor recurente; include un reper world și descrieri vizuale concrete în engleză. În continuityRefs enumeră reperele vizibile din fiecare panou; lumea se aplică automat. Păstrează aspectul reperelor consecvent în toate panourile.';
+const CREATIVE_NO_CONTINUITY_FORMAT_PROMPT = 'Returnează numai JSON valid cu forma {"panels":[{"scene":"...","visual":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}]}. Creează exact 16 momente vizuale distincte în ordinea poveștii noi. Scrie scene, visual și alt concis în engleză, caption și dialogue în română, search ca o căutare în engleză.';
+const CREATIVE_RETRY_PROMPT = 'Reia povestea creativă cu tonul ales și returnează exact 16 panouri distincte în JSON valid. Păstrează consecvența personajelor, obiectelor și locurilor.';
+const CREATIVE_PROOFREADING_PROMPT = 'Ești corector de limbă română pentru un comic pentru copii. Corectează ortografia, gramatica și formulările nenaturale ale scenariului primit, fără a schimba întâmplările inventate, personajele, ordinea sau tonul ales. Nu adăuga și nu elimina panouri ori replici. Returnează numai JSON cu forma {"panels":[{"caption":"...","dialogue":["..."]}]}, cu exact 16 panouri în aceeași ordine.';
 const clean = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
 const timeoutSignal = (signal, ms) => {
   const timeout = AbortSignal.timeout(ms);
@@ -187,7 +210,8 @@ export function comicContinuityPrompt(continuity, panel) {
 
 function responseExcerpt(content, transcript) {
   const redacted = typeof content === 'string'
-    ? content.split(transcript).join('[transcript omitted]') : '';
+    ? typeof transcript === 'string' && transcript.length > 0
+      ? content.split(transcript).join('[transcript omitted]') : content : '';
   const max = 1800;
   return {
     responseExcerpt:redacted.length <= max ? redacted : `${redacted.slice(0, 900)}\n[…]\n${redacted.slice(-900)}`,
@@ -197,7 +221,7 @@ function responseExcerpt(content, transcript) {
 export async function generateComic({
   story, transcript, provider, apiKey, edenApiKey, minimaxApiKey, cloudflareAccountId, cloudflareApiToken,
   request = fetch, model = COMIC_MODEL, retries = 3, timeoutSeconds,
-  continuityEnabled = true,
+  continuityEnabled = true, storyFreedom = DEFAULT_COMIC_STORY_FREEDOM,
   systemPrompt = DEFAULT_COMIC_PROMPT, rulesPrompt = DEFAULT_COMIC_RULES_PROMPT,
   languagePrompt = DEFAULT_COMIC_LANGUAGE_PROMPT, formatPrompt = DEFAULT_COMIC_FORMAT_PROMPT,
   retryPrompt = DEFAULT_COMIC_RETRY_PROMPT, finalPrompt = DEFAULT_COMIC_FINAL_PROMPT,
@@ -206,7 +230,11 @@ export async function generateComic({
   style, tone, signal,
   onProgress = async () => {},
 }) {
-  if (!clean(transcript, 100000) || transcript.trim().length < 40) return { error:'insufficient_context' };
+  if (!isComicStoryFreedom(storyFreedom)) return { error:'invalid_story_freedom' };
+  const creative = storyFreedom !== 'faithful';
+  const unrelated = storyFreedom === 'unrelated';
+  if (!unrelated && (!clean(transcript, 100000) || transcript.trim().length < 40))
+    return { error:'insufficient_context' };
   provider ||= model.startsWith('@cf/') ? 'cloudflare'
     : model.startsWith('edenai:') ? 'edenai' : 'nvidia';
   const configured = provider === 'cloudflare' ? Boolean(cloudflareAccountId && cloudflareApiToken)
@@ -219,21 +247,26 @@ export async function generateComic({
   const totalAttempts = fullAttempts + 1;
   const providerName = provider;
   const attemptLogs = [];
-  const storyContext = { title:story.title, transcript:transcript.trim() };
+  const storyContext = unrelated ? {} : { title:story.title, transcript:transcript.trim() };
   const context = JSON.stringify(storyContext);
   const activeContinuityPrompt = continuityEnabled ? continuityPrompt : '';
   const activeFormatPrompt = !continuityEnabled && (formatPrompt === DEFAULT_COMIC_FORMAT_PROMPT
     || formatPrompt.includes('"continuity"') || formatPrompt.includes('continuityRefs'))
     ? LEGACY_COMIC_FORMAT_PROMPT : formatPrompt;
-  const activeRetryPrompt = !continuityEnabled && (retryPrompt === DEFAULT_COMIC_RETRY_PROMPT
+  const faithfulRetryPrompt = !continuityEnabled && (retryPrompt === DEFAULT_COMIC_RETRY_PROMPT
     || retryPrompt.includes('continuityRefs') || retryPrompt.includes('fișa vizuală'))
     ? LEGACY_COMIC_RETRY_PROMPT : retryPrompt;
-  const baseSystem = `${systemPrompt.trim()}\n\n${rulesPrompt.trim()}${activeContinuityPrompt.trim() ? `\n\n${activeContinuityPrompt.trim()}` : ''}${style?.textPrompt ? `\n\nDirecția stilului comic ales (${style.id}): ${style.textPrompt}` : ''}${tone?.textPrompt ? `\n\nTonul poveștii ales (${tone.id}) se aplică separat în textul FIECĂRUI panou: ${tone.textPrompt} Aplică această cerință explicit în fiecare caption și în fiecare replică, nu doar în atmosfera generală.` : ''}\n\n${languagePrompt.trim()}`;
+  const activeRetryPrompt = creative ? CREATIVE_RETRY_PROMPT : faithfulRetryPrompt;
+  const baseSystem = creative
+    ? `Scrii un comic original pentru copii, în limba română. Conținutul trebuie să fie sigur și potrivit copiilor, fără violență grafică sau date personale. ${CREATIVE_FREEDOM_PROMPTS[storyFreedom]}\n\nTonul ales (${tone?.id || 'bland'}) este esențial și foarte pronunțat în fiecare panou, în fiecare caption și în fiecare replică: ${CREATIVE_TONE_PROMPTS[tone?.id] || CREATIVE_TONE_PROMPTS.bland}. Tonul influențează activ situațiile și replicile, nu doar atmosfera. Scrie corect și firesc în română.`
+    : `${systemPrompt.trim()}\n\n${rulesPrompt.trim()}${activeContinuityPrompt.trim() ? `\n\n${activeContinuityPrompt.trim()}` : ''}${style?.textPrompt ? `\n\nDirecția stilului comic ales (${style.id}): ${style.textPrompt}` : ''}${tone?.textPrompt ? `\n\nTonul poveștii ales (${tone.id}) se aplică separat în textul FIECĂRUI panou: ${tone.textPrompt} Aplică această cerință explicit în fiecare caption și în fiecare replică, nu doar în atmosfera generală.` : ''}\n\n${languagePrompt.trim()}`;
   const validationRules = 'Condiții de validare: returnează exact 16 panouri distincte; scene are cel mult 400 de caractere, caption cel mult 240, iar dialogue cel mult 2 replici de maximum 120 de caractere fiecare. Scrie scene, visual și caption concis și verifică numărul de panouri înainte de răspuns.';
   const continuityRules = continuityEnabled
     ? ' Fișa continuity are maximum 40 de repere, cu description de cel mult 320 de caractere. Fiecare id începe cu o literă mică ASCII și conține numai litere mici ASCII, cifre, cratimă sau underscore; id-urile sunt unice. Fiecare continuityRefs conține cel mult 12 id-uri distincte, care există în fișă.'
     : '';
-  const strictSystem = `${baseSystem}\n\n${activeFormatPrompt.trim()}\n\n${validationRules}${continuityRules}`;
+  const format = creative ? (continuityEnabled ? CREATIVE_FORMAT_PROMPT : CREATIVE_NO_CONTINUITY_FORMAT_PROMPT)
+    : activeFormatPrompt;
+  const strictSystem = `${baseSystem}\n\n${format.trim()}\n\n${validationRules}${continuityRules}`;
   let messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
   const send = async (attempt, phase, currentMessages) => {
     await onProgress({ phase, attempt, totalAttempts });
@@ -297,13 +330,12 @@ export async function generateComic({
     const proofread = await send(totalAttempts + 1, 'proofreading', [
       {
         role:'system',
-        content:proofreadingPrompt.trim()
+        content:creative ? CREATIVE_PROOFREADING_PROMPT : proofreadingPrompt.trim()
       },
       {
         role:'user',
         content:JSON.stringify({
-          title:story.title,
-          transcript:transcript.trim(),
+          ...(!creative ? { title:story.title, transcript:transcript.trim() } : {}),
           panels:comic.pages.flatMap(page => page.panels)
             .map(({ caption, dialogue }) => ({ caption, dialogue })),
         }),
@@ -387,7 +419,7 @@ export async function generateComic({
     ];
   }
   const finalMessages = [
-    { role:'system', content:`${strictSystem} ${finalPrompt.trim()}` },
+    { role:'system', content:creative ? strictSystem : `${strictSystem} ${finalPrompt.trim()}` },
     messages[1],
   ];
   const finalResult = await send(totalAttempts, 'final-attempt', finalMessages);

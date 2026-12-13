@@ -15,6 +15,11 @@ const legacyFile = path.join(dir, 'legacy-ai-settings.json');
 const legacyQuizFile = path.join(dir, 'legacy-quiz-settings.json');
 try {
   assert.deepEqual(await loadAISettings(file), DEFAULT_AI_SETTINGS);
+  assert.equal(DEFAULT_AI_SETTINGS.comicStoryFreedom, 'faithful',
+    'existing stories remain faithful unless creative freedom is explicitly enabled');
+  for (const level of ['faithful', 'light', 'medium', 'high', 'unrelated'])
+    assert.equal(validateAISettings({ ...DEFAULT_AI_SETTINGS, comicStoryFreedom:level })?.comicStoryFreedom, level);
+  assert.equal(validateAISettings({ ...DEFAULT_AI_SETTINGS, comicStoryFreedom:'unknown' }), null);
   const updated = {
     ...DEFAULT_AI_SETTINGS,
     textModel:TEXT_MODELS[1].id,
@@ -82,11 +87,35 @@ try {
   assert.deepEqual(migratedGames.comicEnabledStyles, [...previousSettings.comicEnabledStyles, 'minecraft', 'super-mario']);
   assert.deepEqual(migratedGames.comicStylePrompts.minecraft, DEFAULT_AI_SETTINGS.comicStylePrompts.minecraft);
   assert.deepEqual(migratedGames.comicStylePrompts['super-mario'], DEFAULT_AI_SETTINGS.comicStylePrompts['super-mario']);
+  const oldGamePrompts = {
+    minecraft:"Minecraft-inspired 3D voxel art: render the entire scene, characters and scenery as recognizable blocky cubic forms with crisp pixelated textures and bright natural lighting. Preserve the story’s exact characters, objects and action; do not add game characters, interface or lettering.",
+    'super-mario':'Super Mario-inspired colorful 3D platform-game illustration: rounded forms, expressive friendly characters, bright saturated colors, playful lighting and clean readable shapes. Preserve the story’s exact characters, objects, setting and action; do not add Mario, game characters, interface, lettering or unrelated props.',
+  };
+  for (const id of Object.keys(oldGamePrompts))
+    assert.notEqual(oldGamePrompts[id], DEFAULT_AI_SETTINGS.comicStylePrompts[id].image,
+      `${id} must use a more specific visual instruction`);
+  await writeFile(legacyFile, JSON.stringify({
+    ...updated, comicStylePrompts:{
+      ...updated.comicStylePrompts,
+      minecraft:{ ...updated.comicStylePrompts.minecraft, image:oldGamePrompts.minecraft },
+      'super-mario':{ ...updated.comicStylePrompts['super-mario'], image:oldGamePrompts['super-mario'] },
+    },
+  }));
+  const updatedGames = await loadAISettings(legacyFile);
+  for (const id of Object.keys(oldGamePrompts))
+    assert.equal(updatedGames.comicStylePrompts[id].image, DEFAULT_AI_SETTINGS.comicStylePrompts[id].image);
+  await writeFile(legacyFile, JSON.stringify({
+    ...updated, comicStylePrompts:{
+      ...updated.comicStylePrompts, minecraft:{ text:'Custom text', image:'Custom visual style' },
+    },
+  }));
+  assert.deepEqual((await loadAISettings(legacyFile)).comicStylePrompts.minecraft,
+    { text:'Custom text', image:'Custom visual style' }, 'custom styles must not be overwritten');
   assert.deepEqual(Object.keys(JSON.parse(JSON.stringify(updated))).sort(), [
     'comicContinuityEnabled', 'comicContinuityPrompt', 'comicEnabledStyles', 'comicFinalPrompt', 'comicFormatPrompt',
     'comicImageResolution', 'comicLanguagePrompt',
     'comicPrompt', 'comicProofreadingPrompt', 'comicRetries', 'comicRetryPrompt', 'comicRulesPrompt',
-    'comicStyleOrder', 'comicStylePrompts', 'comicToneOrder', 'comicTonePrompts', 'defaultComicTone',
+    'comicStoryFreedom', 'comicStyleOrder', 'comicStylePrompts', 'comicToneOrder', 'comicTonePrompts', 'defaultComicTone',
     'imageModel', 'imagePrompt', 'imageProvider', 'quizPrompt', 'quizRulesPrompt', 'showActivitiesEarly',
     'textModel', 'textProvider', 'textTimeoutSeconds',
     'transcriptionModel', 'transcriptionProvider',

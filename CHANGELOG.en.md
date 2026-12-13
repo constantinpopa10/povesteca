@@ -2,6 +2,14 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.72.0] - 2026-12-13
+
+### Added
+- Choose how far a comic can stray from the original, up to a completely new story.
+
+### Changed
+- More specific visual instructions for Minecraft and Super Mario comic styles.
+
 ## [1.71.0] - 2026-12-13
 
 ### Added

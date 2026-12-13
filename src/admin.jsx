@@ -7,6 +7,7 @@ import {
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE_PROMPTS } from './comic-styles.js';
 import { COMIC_TONES } from './comic-tones.js';
 import { COMIC_IMAGE_RESOLUTIONS } from './comic-image-resolutions.js';
+import { COMIC_STORY_FREEDOM_LEVELS, DEFAULT_COMIC_STORY_FREEDOM, isComicStoryFreedom } from './comic-story-freedom.js';
 
 export function AdminPage() {
   const [t, lang] = useT();
@@ -37,6 +38,8 @@ export function AdminPage() {
       if (active) {
         setSettings({
           ...body.settings,
+          comicStoryFreedom:isComicStoryFreedom(body.settings.comicStoryFreedom)
+            ? body.settings.comicStoryFreedom : DEFAULT_COMIC_STORY_FREEDOM,
           comicStylePrompts:body.settings.comicStylePrompts || DEFAULT_COMIC_STYLE_PROMPTS,
           comicStyleOrder:body.settings.comicStyleOrder || COMIC_STYLES.map(style => style.id),
           comicEnabledStyles:body.settings.comicEnabledStyles || COMIC_STYLES.map(style => style.id),
@@ -251,6 +254,16 @@ export function AdminPage() {
           </select>
         </label>
         <p class="muted">{t.adminComicImageResolutionHint}</p>
+        <label>
+          <strong>{t.adminComicStoryFreedom}</strong>
+          <select value={settings.comicStoryFreedom || DEFAULT_COMIC_STORY_FREEDOM}
+            aria-describedby="admin-comic-story-freedom-hint"
+            onChange={event => setSettings({ ...settings, comicStoryFreedom:event.currentTarget.value })}>
+            {COMIC_STORY_FREEDOM_LEVELS.map(level =>
+              <option value={level.id} key={level.id}>{t[level.labelKey]}</option>)}
+          </select>
+        </label>
+        <p class="muted" id="admin-comic-story-freedom-hint">{t.adminComicStoryFreedomHint}</p>
         <label class="admin-checkbox">
           <input type="checkbox" checked={settings.comicContinuityEnabled}
             onChange={event => setSettings({ ...settings, comicContinuityEnabled:event.currentTarget.checked })} />

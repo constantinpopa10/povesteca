@@ -401,6 +401,7 @@ async function api(req, res, url) {
       comicEnabledStyles:aiSettings.comicEnabledStyles,
       comicToneOrder:aiSettings.comicToneOrder,
       defaultComicTone:aiSettings.defaultComicTone,
+      comicStoryFreedom:aiSettings.comicStoryFreedom,
     });
   }
   if (url.pathname === '/api/admin/ai-models' && req.method === 'GET') {
@@ -718,7 +719,8 @@ async function api(req, res, url) {
     if (body.action && !['regenerate', 'retone'].includes(body.action)) return send(res, 400, { error:'bad' });
     const retone = body.action === 'retone';
     const regenerate = body.action === 'regenerate' || retone;
-    if (typeof body.transcript === 'string') {
+    const jobSettings = { ...aiSettings };
+    if (jobSettings.comicStoryFreedom !== 'unrelated' && typeof body.transcript === 'string') {
       try {
         await saveTranscript(version, body.transcript, version.links.some(link => link.type === 'youtube')
           && !version.links.some(link => link.type === 'audio' || link.type === 'archive')
@@ -731,14 +733,14 @@ async function api(req, res, url) {
     const existing = comics[body.storyId]?.[targetStyleId];
     if (existing?.status === 'complete' && !regenerate) return send(res, 200, { comic:comicView(existing) });
     if (regenerate && existing?.status === 'generating') return send(res, 409, { error:'comic_generating' });
-    if (!existing?.pages?.length && (typeof body.transcript !== 'string'
+    if (jobSettings.comicStoryFreedom !== 'unrelated' && (regenerate || !existing?.pages?.length)
+        && (typeof body.transcript !== 'string'
         || body.transcript.length < 40 || body.transcript.length > 100000))
       return send(res, 422, { error:'transcription_required' });
     const pendingKey = comicKey(body.storyId, targetStyleId);
     if (comicPending.has(pendingKey)) {
       return send(res, 202, { comic:comicView(existing) });
     }
-    const jobSettings = { ...aiSettings };
     const hadCompleteComic = existing?.status === 'complete';
     const replacedArtworks = regenerate && !retone ? comicArtworks(existing) : [];
     const controller = new AbortController();
@@ -769,7 +771,8 @@ async function api(req, res, url) {
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
             model:jobSettings.textModel, retries:jobSettings.comicRetries,
             timeoutSeconds:jobSettings.textTimeoutSeconds, systemPrompt:jobSettings.comicPrompt,
-            continuityEnabled:jobSettings.comicContinuityEnabled,
+             continuityEnabled:jobSettings.comicContinuityEnabled,
+             storyFreedom:jobSettings.comicStoryFreedom,
             continuityPrompt:jobSettings.comicContinuityPrompt,
            rulesPrompt:jobSettings.comicRulesPrompt,
            languagePrompt:jobSettings.comicLanguagePrompt,
@@ -782,9 +785,10 @@ async function api(req, res, url) {
             textPrompt:jobSettings.comicStylePrompts[targetStyleId].text,
             imagePrompt:jobSettings.comicStylePrompts[targetStyleId].image,
           } },
-          tone:{
-            ...getComicTone(targetToneId),
-            ...jobSettings.comicTonePrompts[targetToneId],
+           tone:{
+             ...getComicTone(targetToneId),
+             textPrompt:jobSettings.comicTonePrompts[targetToneId].text,
+             imagePrompt:jobSettings.comicTonePrompts[targetToneId].image,
           },
           onProgress:async progress => {
             comic.phase = progress.phase;
@@ -814,7 +818,7 @@ async function api(req, res, url) {
         }
         comic.styleId = targetStyleId;
         comic.toneId = targetToneId;
-        const existingPanels = retone
+         const existingPanels = retone && jobSettings.comicStoryFreedom === 'faithful'
           ? (comic.pages || []).flatMap(page => page.panels || []) : [];
         let panelIndex = 0;
         comic.pages = result.comic.pages.map(page => ({
@@ -845,7 +849,8 @@ async function api(req, res, url) {
             comic.updatedAt = Date.now();
             await persistComics();
             const result = await generateComicImage({
-              story, panel, provider:jobSettings.imageProvider, accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
+              story:jobSettings.comicStoryFreedom === 'unrelated' ? { title:'' } : story,
+              panel, provider:jobSettings.imageProvider, accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
               apiToken:process.env.CLOUDFLARE_API_TOKEN, edenApiKey:process.env.EDEN_AI,
               pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
               puterAuthToken:process.env.PUTER_AUTH_TOKEN || process.env.PUTER_JS,
@@ -855,7 +860,8 @@ async function api(req, res, url) {
               continuityPrompt:comicContinuityPrompt(comic.continuity, panel),
               tone:{
                 ...getComicTone(targetToneId),
-                ...jobSettings.comicTonePrompts[targetToneId],
+                textPrompt:jobSettings.comicTonePrompts[targetToneId].text,
+                imagePrompt:jobSettings.comicTonePrompts[targetToneId].image,
               },
               signal:controller.signal,
               style:{

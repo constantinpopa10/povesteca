@@ -90,7 +90,8 @@ try {
     imageProvider:'cloudflare',
       imagePrompt:DEFAULT_AI_SETTINGS.imagePrompt,
       comicImageResolution:DEFAULT_AI_SETTINGS.comicImageResolution,
-      comicContinuityEnabled:DEFAULT_AI_SETTINGS.comicContinuityEnabled,
+       comicContinuityEnabled:DEFAULT_AI_SETTINGS.comicContinuityEnabled,
+       comicStoryFreedom:DEFAULT_AI_SETTINGS.comicStoryFreedom,
     transcriptionModel:'@cf/openai/whisper-large-v3-turbo',
     transcriptionProvider:'cloudflare',
     showActivitiesEarly:false,
@@ -116,6 +117,7 @@ try {
   const publicSettings = await fetch(base + '/api/app-settings');
   assert.deepEqual(await publicSettings.json(), {
     showActivitiesEarly:false,
+    comicStoryFreedom:DEFAULT_AI_SETTINGS.comicStoryFreedom,
     comicStyleOrder:DEFAULT_AI_SETTINGS.comicStyleOrder,
     comicEnabledStyles:DEFAULT_AI_SETTINGS.comicEnabledStyles,
     comicToneOrder:DEFAULT_AI_SETTINGS.comicToneOrder,
@@ -188,6 +190,7 @@ try {
     comicEnabledStyles:customSettings.comicEnabledStyles,
     comicToneOrder:customSettings.comicToneOrder,
     defaultComicTone:customSettings.defaultComicTone,
+    comicStoryFreedom:customSettings.comicStoryFreedom,
   });
   const storedQuizResponse = await fetch(base + '/api/quiz?versionId=' + encodeURIComponent(storedVersion.id));
   assert.equal(storedQuizResponse.status, 200);

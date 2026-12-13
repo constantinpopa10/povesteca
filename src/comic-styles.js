@@ -147,14 +147,14 @@ export const COMIC_STYLES = [
     descriptionRo:'Personaje și decoruri din cuburi, cu texturi pixelate.',
     descriptionEn:'Blocky characters and scenery with pixelated textures.',
     textPrompt:'Povestește clar, cu propoziții scurte și acțiuni din transcriere. Nu adăuga personaje, obiecte sau întâmplări din joc.',
-    imagePrompt:'Minecraft-inspired 3D voxel art: render the entire scene, characters and scenery as recognizable blocky cubic forms with crisp pixelated textures and bright natural lighting. Preserve the story’s exact characters, objects and action; do not add game characters, interface or lettering.',
+    imagePrompt:'Minecraft video game screenshot aesthetic: the WHOLE image is a 3D world built from hard-edged cubes and rectangular blocks with low-resolution square pixel textures. Every character has a cubic head, flat pixel face, rectangular torso, straight cuboid arms and legs; animals, clothing, objects, plants, buildings and ground are also visibly block-shaped and pixel-textured. Orthogonal edges, simple block geometry, no smooth curved 3D cartoon characters, no rounded faces or limbs, no realistic textures. Convert the scene and continuity descriptions into these block shapes while preserving the original identities, colors, clothing, objects and action. No game characters, interface, lettering or unrelated props.',
   },
   {
     id:'super-mario', ro:'Stil Super Mario', en:'Super Mario style',
     descriptionRo:'Forme rotunjite, culori vesele și aspect de joc 3D.',
     descriptionEn:'Rounded shapes, cheerful colors and a 3D game look.',
     textPrompt:'Folosește propoziții scurte și vesele, urmărind întâmplările din transcriere. Nu adăuga personaje, obiecte sau aventuri din joc.',
-    imagePrompt:'Super Mario-inspired colorful 3D platform-game illustration: rounded forms, expressive friendly characters, bright saturated colors, playful lighting and clean readable shapes. Preserve the story’s exact characters, objects, setting and action; do not add Mario, game characters, interface, lettering or unrelated props.',
+    imagePrompt:'Super Mario 3D platform video game screenshot aesthetic: the entire scene uses polished Nintendo-style 3D game graphics, bright saturated primary colors, soft rounded sculpted forms, simple smooth materials, big expressive eyes, playful proportions, crisp silhouettes, cheerful daylight and clear colorful game-world scenery. Characters, objects and environment all share this cohesive stylized 3D game look; no pixels, voxel blocks, realistic photography, painterly brushwork or generic storybook illustration. Adapt the story’s own characters, clothing, objects, setting and action to this visual style without adding Mario, game characters, game interface, lettering or unrelated props.',
   },
 ];
 

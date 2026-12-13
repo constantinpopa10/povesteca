@@ -14,6 +14,7 @@ import { COMIC_STYLES, DEFAULT_COMIC_STYLE_PROMPTS, isComicStyle } from '../src/
 import { COMIC_TONES, DEFAULT_COMIC_TONE, isComicTone } from '../src/comic-tones.js';
 import { DEFAULT_COMIC_PROOFREADING_PROMPT } from './story-comic.mjs';
 import { DEFAULT_COMIC_IMAGE_RESOLUTION, isComicImageResolution } from '../src/comic-image-resolutions.js';
+import { DEFAULT_COMIC_STORY_FREEDOM, isComicStoryFreedom } from '../src/comic-story-freedom.js';
 
 export const DEFAULT_AI_SETTINGS = Object.freeze({
   textModel:QUIZ_MODEL || COMIC_MODEL,
@@ -23,6 +24,7 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
   imagePrompt:DEFAULT_IMAGE_PROMPT,
   comicImageResolution:DEFAULT_COMIC_IMAGE_RESOLUTION,
   comicContinuityEnabled:true,
+  comicStoryFreedom:DEFAULT_COMIC_STORY_FREEDOM,
   transcriptionModel:'@cf/openai/whisper-large-v3-turbo',
   transcriptionProvider:'cloudflare',
   showActivitiesEarly:false,
@@ -81,6 +83,7 @@ export function validateAISettings(value) {
     ? DEFAULT_IMAGE_PROMPT : savedImagePrompt ?? DEFAULT_IMAGE_PROMPT;
   const comicImageResolution = value?.comicImageResolution ?? DEFAULT_COMIC_IMAGE_RESOLUTION;
   const comicContinuityEnabled = value?.comicContinuityEnabled ?? true;
+  const comicStoryFreedom = value?.comicStoryFreedom ?? DEFAULT_COMIC_STORY_FREEDOM;
   let textProvider = value?.textProvider ?? (textModel.startsWith('@cf/') ? 'cloudflare'
     : textModel.startsWith('edenai:') ? 'edenai' : 'nvidia');
   let imageProvider = value?.imageProvider ?? (imageModel.startsWith('edenai') ? 'edenai'
@@ -167,6 +170,7 @@ export function validateAISettings(value) {
       || typeof imagePrompt !== 'string' || !imagePrompt.trim() || imagePrompt.length > 8000
       || !isComicImageResolution(comicImageResolution)
       || typeof comicContinuityEnabled !== 'boolean'
+      || !isComicStoryFreedom(comicStoryFreedom)
       || !validTranscriptionModel(transcriptionProvider, transcriptionModel)
       || !Number.isInteger(value.comicRetries) || value.comicRetries < 0 || value.comicRetries > 5
       || !Number.isInteger(textTimeoutSeconds) || textTimeoutSeconds < 15 || textTimeoutSeconds > 300
@@ -192,6 +196,7 @@ export function validateAISettings(value) {
     imagePrompt,
     comicImageResolution,
     comicContinuityEnabled,
+    comicStoryFreedom,
     transcriptionModel,
     transcriptionProvider,
     showActivitiesEarly,
@@ -217,6 +222,10 @@ export function validateAISettings(value) {
 }
 
 function migrateComicStyleSettings(value) {
+  const formerGameImagePrompts = {
+    minecraft:'Minecraft-inspired 3D voxel art: render the entire scene, characters and scenery as recognizable blocky cubic forms with crisp pixelated textures and bright natural lighting. Preserve the story’s exact characters, objects and action; do not add game characters, interface or lettering.',
+    'super-mario':'Super Mario-inspired colorful 3D platform-game illustration: rounded forms, expressive friendly characters, bright saturated colors, playful lighting and clean readable shapes. Preserve the story’s exact characters, objects, setting and action; do not add Mario, game characters, interface, lettering or unrelated props.',
+  };
   const savedOrder = Array.isArray(value.comicStyleOrder)
     ? [...new Set(value.comicStyleOrder.filter(isComicStyle))] : [];
   const savedStyleIds = new Set(savedOrder);
@@ -238,6 +247,7 @@ function migrateComicStyleSettings(value) {
       text:typeof saved?.text === 'string' && saved.text.trim() && saved.text.length <= 2000
         ? saved.text : defaults.text,
       image:typeof saved?.image === 'string' && saved.image.trim() && saved.image.length <= 2000
+        && saved.image !== formerGameImagePrompts[style.id]
         ? saved.image : defaults.image,
     }];
   }));

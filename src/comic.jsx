@@ -44,6 +44,7 @@ export function Comic({ story, version, onClose }) {
   const [selectedToneId, setSelectedToneId] = useState(DEFAULT_COMIC_TONE);
   const [availableStyles, setAvailableStyles] = useState(COMIC_STYLES);
   const [availableTones, setAvailableTones] = useState(COMIC_TONES);
+  const [storyFreedom, setStoryFreedom] = useState('faithful');
   const [generatedStyleIds, setGeneratedStyleIds] = useState([]);
   const [loading, setLoading] = useState(true);
   const [working, setWorking] = useState(false);
@@ -98,6 +99,7 @@ export function Comic({ story, version, onClose }) {
         const initialComic = body.comics?.[initialStyle] || (initialStyle === DEFAULT_COMIC_STYLE ? body.comic : null);
         setAvailableStyles(styles);
         setAvailableTones(tones);
+        setStoryFreedom(settings.comicStoryFreedom || 'faithful');
         setGeneratedStyleIds(Object.entries(body.comics || {})
           .filter(([, savedComic]) => savedComic?.pages?.length).map(([styleId]) => styleId));
         setSelectedStyleId(initialStyle);
@@ -117,8 +119,8 @@ export function Comic({ story, version, onClose }) {
     setError('');
     setWorking(true);
     setPreparingPhase('starting');
-    let transcript = getTranscript(sourceVersion?.id)?.text || '';
-    if (regenerate || comic?.styleId !== styleId || comicToneId !== toneId || !comic?.pages?.length) {
+    let transcript = storyFreedom === 'unrelated' ? '' : getTranscript(sourceVersion?.id)?.text || '';
+    if (storyFreedom !== 'unrelated' && (regenerate || comic?.styleId !== styleId || comicToneId !== toneId || !comic?.pages?.length)) {
       if (!sourceVersion) {
         setError(t.sourceUnavailable); setWorking(false); setPreparingPhase('starting'); return;
       }
@@ -301,7 +303,9 @@ export function Comic({ story, version, onClose }) {
         <div><h2 id="comic-title">{t.title}</h2><p>{story.title}</p></div>
         <button type="button" class="btn ghost" onClick={onClose}>{t.close}</button>
       </header>
-      <p class="comic-note">{t.intro}</p>
+      <p class="comic-note">{storyFreedom === 'unrelated'
+        ? (lang === 'en' ? 'Ultra mode creates a new story without using the recording or its transcript.' : 'Modul Ultra creează o poveste nouă fără să folosească înregistrarea sau transcrierea ei.')
+        : t.intro}</p>
       {working && !comic?.pages?.length && <section class="comic-progress" role="status" aria-live="polite">
         <p>{preparingPhase === 'transcribing' ? ui.comicTranscribing : ui.comicPreparing}</p>
         <progress class="comic-progress-bar" max="1" aria-label={ui.comicPreparing} />

@@ -2,6 +2,14 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.72.0] - 2026-12-13
+
+### Added
+- Alege cât de mult se poate îndepărta banda desenată de poveste, până la o poveste complet nouă.
+
+### Changed
+- Indicații vizuale mai precise pentru benzile desenate în stil Minecraft și Super Mario.
+
 ## [1.71.0] - 2026-12-13
 
 ### Added
