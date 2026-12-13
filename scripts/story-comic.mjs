@@ -340,7 +340,7 @@ export async function generateComic({
     }
   };
   const proofreadComic = async comic => {
-    const proofread = await send(totalAttempts + 1, 'proofreading', [
+    const proofreadMessages = [
       {
         role:'system',
         content:creative ? CREATIVE_PROOFREADING_PROMPT : proofreadingPrompt.trim()
@@ -353,33 +353,44 @@ export async function generateComic({
             .map(({ caption, dialogue }) => ({ caption, dialogue })),
         }),
       },
-    ]);
-    if (proofread.error) {
-      attemptLogs.push({ ...proofread.diagnostic, schemaValid:false, reason:'proofreading_failed' });
-      return {
-        error:proofread.error,
-        diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs },
-      };
-    }
-    const correctedPanels = proofread.parsed?.panels;
+    ];
     const originalPanels = comic.pages.flatMap(page => page.panels);
-    const validCorrection = proofread.diagnostic.reason !== 'response_truncated'
-      && Array.isArray(correctedPanels) && correctedPanels.length === originalPanels.length
-      && correctedPanels.every((panel, index) =>
-        panel && typeof panel.caption === 'string' && panel.caption.trim().length > 0
-        && panel.caption.length <= 240
-        && Array.isArray(panel.dialogue) && panel.dialogue.length === originalPanels[index].dialogue.length
-        && panel.dialogue.every(line => typeof line === 'string' && line.trim().length > 0 && line.length <= 120));
-    attemptLogs.push({
-      ...proofread.diagnostic, schemaValid:validCorrection,
-      ...(!validCorrection ? { reason:proofread.diagnostic.reason || 'invalid_proofreading_response' } : {}),
-    });
-    if (!validCorrection) {
-      return {
-        error:'invalid_response',
-        diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs },
-      };
+    let correctedPanels;
+    for (let correctionAttempt = 0; correctionAttempt < 2; correctionAttempt++) {
+      if (signal?.aborted) return { error:'cancelled' };
+      const proofread = await send(totalAttempts + 1, 'proofreading', proofreadMessages);
+      if (signal?.aborted) return { error:'cancelled' };
+      if (proofread.error) {
+        attemptLogs.push({ ...proofread.diagnostic, schemaValid:false, reason:'proofreading_failed' });
+        return {
+          error:proofread.error,
+          diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs },
+        };
+      }
+      correctedPanels = proofread.parsed?.panels;
+      const validCorrection = proofread.diagnostic.reason !== 'response_truncated'
+        && Array.isArray(correctedPanels) && correctedPanels.length === originalPanels.length
+        && correctedPanels.every((panel, index) =>
+          panel && typeof panel.caption === 'string' && panel.caption.trim().length > 0
+          && panel.caption.length <= 240
+          && Array.isArray(panel.dialogue) && panel.dialogue.length === originalPanels[index].dialogue.length
+          && panel.dialogue.every(line => typeof line === 'string' && line.trim().length > 0 && line.length <= 120));
+      attemptLogs.push({
+        ...proofread.diagnostic, schemaValid:validCorrection,
+        ...(!validCorrection ? { reason:proofread.diagnostic.reason || 'invalid_proofreading_response' } : {}),
+      });
+      if (validCorrection) break;
+      correctedPanels = null;
+      if (correctionAttempt === 0) {
+        const content = JSON.parse(proofreadMessages[1].content);
+        proofreadMessages[1] = {
+          role:'user',
+          content:JSON.stringify({ ...content, feedback:'Răspunsul anterior nu a trecut validarea. Returnează JSON valid, cu exact 16 panouri și același număr de replici în fiecare panou; nu elimina, adăuga sau reordona texte.' }),
+        };
+      }
     }
+    if (signal?.aborted) return { error:'cancelled' };
+    if (!correctedPanels) return { comic:{ ...comic, proofreadingSkipped:true } };
     let correctedIndex = 0;
     return {
       comic:{

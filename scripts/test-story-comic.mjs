@@ -7,14 +7,18 @@ import {
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE } from '../src/comic-styles.js';
 import { COMIC_TONES, DEFAULT_COMIC_TONE } from '../src/comic-tones.js';
 
-assert.equal(COMIC_STYLES.length, 22, 'the style selector has twenty-two distinct choices');
+assert.equal(COMIC_STYLES.length, 23, 'the style selector has twenty-three distinct choices');
 assert.deepEqual(COMIC_STYLES.slice(10).map(style => style.id), [
   'gouasa', 'plastilina', 'miniaturi', 'pixel', 'cerate',
-  'vitraliu', 'pasla', 'popup', 'animatie', 'art-nouveau', 'minecraft', 'super-mario',
+  'vitraliu', 'pasla', 'popup', 'animatie', 'art-nouveau', 'minecraft', 'super-mario', 'real-world',
 ], 'new styles appear after the existing styles');
 assert.ok(COMIC_STYLES.every(style => style.ro && style.en && style.descriptionRo && style.descriptionEn
   && style.textPrompt && style.imagePrompt), 'each style has localized copy and both generation prompts');
 assert.equal(DEFAULT_COMIC_STYLE, 'acuarela', 'watercolor remains the current default style');
+const realWorld = COMIC_STYLES.find(style => style.id === 'real-world');
+assert.match(realWorld.imagePrompt, /Photorealistic live-action photograph/i);
+assert.match(realWorld.imagePrompt, /No cartoons, animation/i);
+assert.match(realWorld.imagePrompt, /species/i);
 assert.equal(COMIC_TONES.length, 10, 'the story tone picker offers ten options');
 assert.ok(COMIC_TONES.every(tone => tone.textPrompt && tone.imagePrompt),
   'each tone guides both comic text and illustrations');

@@ -156,6 +156,13 @@ export const COMIC_STYLES = [
     textPrompt:'Folosește propoziții scurte și vesele, urmărind întâmplările din transcriere. Nu adăuga personaje, obiecte sau aventuri din joc.',
     imagePrompt:'Super Mario 3D platform video game screenshot aesthetic: the entire scene uses polished Nintendo-style 3D game graphics, bright saturated primary colors, soft rounded sculpted forms, simple smooth materials, big expressive eyes, playful proportions, crisp silhouettes, cheerful daylight and clear colorful game-world scenery. Characters, objects and environment all share this cohesive stylized 3D game look; no pixels, voxel blocks, realistic photography, painterly brushwork or generic storybook illustration. Adapt the story’s own characters, clothing, objects, setting and action to this visual style without adding Mario, game characters, game interface, lettering or unrelated props.',
   },
+  {
+    id:'real-world', ro:'Lumea reală', en:'Real world',
+    descriptionRo:'Imagini generate cu aspect de fotografie, cu oameni și decoruri realiste.',
+    descriptionEn:'AI-generated images with a photographic look and realistic people and settings.',
+    textPrompt:'Povestește clar și natural, păstrând personajele și întâmplările. Nu transforma personajele fantastice în oameni și nu adăuga fapte.',
+    imagePrompt:'Photorealistic live-action photograph of the exact story scene, with natural light, realistic materials, lifelike faces, authentic textures and believable physical surroundings. Render every character, animal, object and setting as if photographed in the real world, with appropriate realistic practical effects for fantastical elements. Preserve each character’s identity, species, clothing, colors and action, including imaginary creatures; do not replace them with humans or invent unrelated objects or events. Child-friendly, no graphic violence. No cartoons, animation, illustration, painting, anime, doll-like characters, 3D render, text or watermark.',
+  },
 ];
 
 export const comicStyleById = new Map(COMIC_STYLES.map(style => [style.id, style]));

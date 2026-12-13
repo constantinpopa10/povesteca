@@ -2,6 +2,14 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.74.0] - 2026-12-13
+
+### Added
+- Poți ilustra banda desenată în stilul „Lumea reală”, cu imagini generate care seamănă cu fotografii.
+
+### Fixed
+- Scenariul benzii desenate nu mai este pierdut dacă răspunsul corectorului este invalid.
+
 ## [1.73.0] - 2026-12-13
 
 ### Added

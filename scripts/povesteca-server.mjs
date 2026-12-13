@@ -821,8 +821,9 @@ async function api(req, res, url) {
           await persistComics();
           throw new Error(result.error);
         }
-        comic.styleId = targetStyleId;
-        comic.toneId = targetToneId;
+         comic.styleId = targetStyleId;
+         comic.toneId = targetToneId;
+         comic.proofreadingSkipped = result.comic.proofreadingSkipped === true;
          const existingPanels = retone && jobSettings.comicStoryFreedom === 'faithful'
           ? (comic.pages || []).flatMap(page => page.panels || []) : [];
         let panelIndex = 0;

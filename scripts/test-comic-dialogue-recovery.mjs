@@ -57,7 +57,10 @@ const missingLine = await generateComic({
     }] }) };
   },
 });
-assert.equal(missingLine.error, 'invalid_response', 'proofreading may not silently delete dialogue');
+assert.equal(missingLine.comic?.proofreadingSkipped, true, 'invalid proofreading is disclosed');
+for (const line of extraLines)
+  assert.ok(missingLine.comic.pages.flatMap(page => page.panels)[10].dialogue.join(' ').includes(line),
+    'proofreading may not silently delete dialogue');
 
 const badContinuity = [...continuity, { id:'cloud', kind:'place', description:'A white cloud.' }];
 let feedback = '';

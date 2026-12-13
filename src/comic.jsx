@@ -327,6 +327,7 @@ export function Comic({ story, version, onClose }) {
         </button>
       </section>}
       {error && <p role="alert">{error}</p>}
+      {comic?.proofreadingSkipped && <p role="status">{ui.comicProofreadingSkipped}</p>}
       {error && comic?.diagnostic && <>
         <button type="button" class="btn ghost comic-log-toggle" aria-expanded={logsOpen}
           onClick={() => setLogsOpen(!logsOpen)}>
@@ -360,8 +361,9 @@ export function Comic({ story, version, onClose }) {
             <img src={comicStyleSampleSrc(selectedStyle.id)} width="1024" height="1024"
               alt={`${lang === 'en' ? 'Style sample' : 'Exemplu de stil'}: ${lang === 'en' ? selectedStyle.en : selectedStyle.ro}`}
               loading="lazy" decoding="async" />
-            <figcaption>{['minecraft', 'super-mario'].includes(selectedStyle.id)
-              ? ui.comicStyleEditedSampleCaption : ui.comicStyleSampleCaption}</figcaption>
+            <figcaption>{selectedStyle.id === 'real-world' ? ui.comicStyleGeneratedSampleCaption
+              : ['minecraft', 'super-mario'].includes(selectedStyle.id)
+                ? ui.comicStyleEditedSampleCaption : ui.comicStyleSampleCaption}</figcaption>
           </figure>}
           <label for="comic-tone-choice"><strong>{ui.comicToneLabel}</strong></label>
           <div class="comic-style-picker comic-tone-picker">

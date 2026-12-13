@@ -71,7 +71,7 @@ try {
   await writeFile(legacyFile, JSON.stringify(legacySettings));
   const migratedStyles = await loadAISettings(legacyFile);
   const addedStyleIds = DEFAULT_AI_SETTINGS.comicStyleOrder.filter(id => !legacyStyleIds.includes(id));
-  assert.equal(addedStyleIds.length, 12, 'twelve styles are added after the original ten');
+  assert.equal(addedStyleIds.length, 13, 'thirteen styles are added after the original ten');
   assert.equal(migratedStyles.textModel, legacySettings.textModel,
     'adding styles preserves the saved text model');
   assert.equal(migratedStyles.textProvider, legacySettings.textProvider,
@@ -88,7 +88,7 @@ try {
   assert.deepEqual(addedStyleIds.map(id => migratedStyles.comicStylePrompts[id]),
     addedStyleIds.map(id => DEFAULT_AI_SETTINGS.comicStylePrompts[id]),
     'new styles receive their built-in prompts');
-  const previousStyles = DEFAULT_AI_SETTINGS.comicStyleOrder.filter(id => !['minecraft', 'super-mario'].includes(id));
+  const previousStyles = DEFAULT_AI_SETTINGS.comicStyleOrder.filter(id => !['minecraft', 'super-mario', 'real-world'].includes(id));
   const previousSettings = {
     ...updated,
     comicStyleOrder:[...previousStyles].reverse(),
@@ -97,10 +97,21 @@ try {
   };
   await writeFile(legacyFile, JSON.stringify(previousSettings));
   const migratedGames = await loadAISettings(legacyFile);
-  assert.deepEqual(migratedGames.comicStyleOrder, [...previousSettings.comicStyleOrder, 'minecraft', 'super-mario']);
-  assert.deepEqual(migratedGames.comicEnabledStyles, [...previousSettings.comicEnabledStyles, 'minecraft', 'super-mario']);
+  assert.deepEqual(migratedGames.comicStyleOrder, [...previousSettings.comicStyleOrder, 'minecraft', 'super-mario', 'real-world']);
+  assert.deepEqual(migratedGames.comicEnabledStyles, [...previousSettings.comicEnabledStyles, 'minecraft', 'super-mario', 'real-world']);
   assert.deepEqual(migratedGames.comicStylePrompts.minecraft, DEFAULT_AI_SETTINGS.comicStylePrompts.minecraft);
   assert.deepEqual(migratedGames.comicStylePrompts['super-mario'], DEFAULT_AI_SETTINGS.comicStylePrompts['super-mario']);
+  const formerStyles = DEFAULT_AI_SETTINGS.comicStyleOrder.filter(id => id !== 'real-world');
+  await writeFile(legacyFile, JSON.stringify({
+    ...updated,
+    comicStyleOrder:formerStyles,
+    comicEnabledStyles:formerStyles.filter(id => id !== 'balon'),
+    comicStylePrompts:Object.fromEntries(formerStyles.map(id => [id, updated.comicStylePrompts[id]])),
+  }));
+  const migratedRealWorld = await loadAISettings(legacyFile);
+  assert.deepEqual(migratedRealWorld.comicStyleOrder, [...formerStyles, 'real-world']);
+  assert.deepEqual(migratedRealWorld.comicEnabledStyles, [...formerStyles.filter(id => id !== 'balon'), 'real-world']);
+  assert.deepEqual(migratedRealWorld.comicStylePrompts['real-world'], DEFAULT_AI_SETTINGS.comicStylePrompts['real-world']);
   const oldGamePrompts = {
     minecraft:"Minecraft-inspired 3D voxel art: render the entire scene, characters and scenery as recognizable blocky cubic forms with crisp pixelated textures and bright natural lighting. Preserve the story’s exact characters, objects and action; do not add game characters, interface or lettering.",
     'super-mario':'Super Mario-inspired colorful 3D platform-game illustration: rounded forms, expressive friendly characters, bright saturated colors, playful lighting and clean readable shapes. Preserve the story’s exact characters, objects, setting and action; do not add Mario, game characters, interface, lettering or unrelated props.',
