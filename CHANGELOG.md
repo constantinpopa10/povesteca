@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.71.0] - 2026-12-13
+
+### Added
+- Poți ilustra banda desenată în stil Minecraft sau Super Mario.
+
 ## [1.70.7] - 2026-12-12
 
 ### Fixed

@@ -7,11 +7,11 @@ import {
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE } from '../src/comic-styles.js';
 import { COMIC_TONES, DEFAULT_COMIC_TONE } from '../src/comic-tones.js';
 
-assert.equal(COMIC_STYLES.length, 20, 'the style selector has twenty distinct choices');
+assert.equal(COMIC_STYLES.length, 22, 'the style selector has twenty-two distinct choices');
 assert.deepEqual(COMIC_STYLES.slice(10).map(style => style.id), [
   'gouasa', 'plastilina', 'miniaturi', 'pixel', 'cerate',
-  'vitraliu', 'pasla', 'popup', 'animatie', 'art-nouveau',
-], 'the ten added styles appear after the existing styles');
+  'vitraliu', 'pasla', 'popup', 'animatie', 'art-nouveau', 'minecraft', 'super-mario',
+], 'new styles appear after the existing styles');
 assert.ok(COMIC_STYLES.every(style => style.ro && style.en && style.descriptionRo && style.descriptionEn
   && style.textPrompt && style.imagePrompt), 'each style has localized copy and both generation prompts');
 assert.equal(DEFAULT_COMIC_STYLE, 'acuarela', 'watercolor remains the current default style');

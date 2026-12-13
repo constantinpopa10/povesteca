@@ -52,7 +52,7 @@ try {
   await writeFile(legacyFile, JSON.stringify(legacySettings));
   const migratedStyles = await loadAISettings(legacyFile);
   const addedStyleIds = DEFAULT_AI_SETTINGS.comicStyleOrder.filter(id => !legacyStyleIds.includes(id));
-  assert.equal(addedStyleIds.length, 10, 'ten new comic styles are available');
+  assert.equal(addedStyleIds.length, 12, 'twelve styles are added after the original ten');
   assert.equal(migratedStyles.textModel, legacySettings.textModel,
     'adding styles preserves the saved text model');
   assert.equal(migratedStyles.textProvider, legacySettings.textProvider,
@@ -69,6 +69,19 @@ try {
   assert.deepEqual(addedStyleIds.map(id => migratedStyles.comicStylePrompts[id]),
     addedStyleIds.map(id => DEFAULT_AI_SETTINGS.comicStylePrompts[id]),
     'new styles receive their built-in prompts');
+  const previousStyles = DEFAULT_AI_SETTINGS.comicStyleOrder.filter(id => !['minecraft', 'super-mario'].includes(id));
+  const previousSettings = {
+    ...updated,
+    comicStyleOrder:[...previousStyles].reverse(),
+    comicEnabledStyles:previousStyles.filter(id => id !== 'balon'),
+    comicStylePrompts:Object.fromEntries(previousStyles.map(id => [id, updated.comicStylePrompts[id]])),
+  };
+  await writeFile(legacyFile, JSON.stringify(previousSettings));
+  const migratedGames = await loadAISettings(legacyFile);
+  assert.deepEqual(migratedGames.comicStyleOrder, [...previousSettings.comicStyleOrder, 'minecraft', 'super-mario']);
+  assert.deepEqual(migratedGames.comicEnabledStyles, [...previousSettings.comicEnabledStyles, 'minecraft', 'super-mario']);
+  assert.deepEqual(migratedGames.comicStylePrompts.minecraft, DEFAULT_AI_SETTINGS.comicStylePrompts.minecraft);
+  assert.deepEqual(migratedGames.comicStylePrompts['super-mario'], DEFAULT_AI_SETTINGS.comicStylePrompts['super-mario']);
   assert.deepEqual(Object.keys(JSON.parse(JSON.stringify(updated))).sort(), [
     'comicContinuityEnabled', 'comicContinuityPrompt', 'comicEnabledStyles', 'comicFinalPrompt', 'comicFormatPrompt',
     'comicImageResolution', 'comicLanguagePrompt',

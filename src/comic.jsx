@@ -350,7 +350,8 @@ export function Comic({ story, version, onClose }) {
             <img src={comicStyleSampleSrc(selectedStyle.id)} width="1024" height="1024"
               alt={`${lang === 'en' ? 'Style sample' : 'Exemplu de stil'}: ${lang === 'en' ? selectedStyle.en : selectedStyle.ro}`}
               loading="lazy" decoding="async" />
-            <figcaption>{ui.comicStyleSampleCaption}</figcaption>
+            <figcaption>{['minecraft', 'super-mario'].includes(selectedStyle.id)
+              ? ui.comicStyleEditedSampleCaption : ui.comicStyleSampleCaption}</figcaption>
           </figure>}
           <label for="comic-tone-choice"><strong>{ui.comicToneLabel}</strong></label>
           <div class="comic-style-picker comic-tone-picker">

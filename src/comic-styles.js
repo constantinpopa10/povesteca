@@ -142,6 +142,20 @@ export const COMIC_STYLES = [
     textPrompt:'Alege fraze line și imagini concrete, cu o muzicalitate discretă. Nu adăuga simboluri sau detalii care lipsesc din poveste.',
     imagePrompt:'Children’s storybook illustration with Art Nouveau flowing outlines, graceful curves and restrained decorative framing. Keep the story’s exact characters, setting and action central; avoid added motifs, text or unrelated plants and objects.',
   },
+  {
+    id:'minecraft', ro:'Stil Minecraft', en:'Minecraft style',
+    descriptionRo:'Personaje și decoruri din cuburi, cu texturi pixelate.',
+    descriptionEn:'Blocky characters and scenery with pixelated textures.',
+    textPrompt:'Povestește clar, cu propoziții scurte și acțiuni din transcriere. Nu adăuga personaje, obiecte sau întâmplări din joc.',
+    imagePrompt:'Minecraft-inspired 3D voxel art: render the entire scene, characters and scenery as recognizable blocky cubic forms with crisp pixelated textures and bright natural lighting. Preserve the story’s exact characters, objects and action; do not add game characters, interface or lettering.',
+  },
+  {
+    id:'super-mario', ro:'Stil Super Mario', en:'Super Mario style',
+    descriptionRo:'Forme rotunjite, culori vesele și aspect de joc 3D.',
+    descriptionEn:'Rounded shapes, cheerful colors and a 3D game look.',
+    textPrompt:'Folosește propoziții scurte și vesele, urmărind întâmplările din transcriere. Nu adăuga personaje, obiecte sau aventuri din joc.',
+    imagePrompt:'Super Mario-inspired colorful 3D platform-game illustration: rounded forms, expressive friendly characters, bright saturated colors, playful lighting and clean readable shapes. Preserve the story’s exact characters, objects, setting and action; do not add Mario, game characters, interface, lettering or unrelated props.',
+  },
 ];
 
 export const comicStyleById = new Map(COMIC_STYLES.map(style => [style.id, style]));

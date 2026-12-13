@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.71.0] - 2026-12-13
+
+### Added
+- Illustrate your comic in Minecraft or Super Mario style.
+
 ## [1.70.7] - 2026-12-12
 
 ### Fixed
