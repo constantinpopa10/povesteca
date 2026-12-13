@@ -9,6 +9,7 @@ import { COMIC_TONES, DEFAULT_COMIC_TONE } from './comic-tones.js';
 import { orderComicStylesByLikes, toggleComicStyleLike } from './comic-style-likes.js';
 import { comicStyleSampleSrc } from './comic-style-samples.js';
 import { comicErrorMessage } from './comic-errors.js';
+import { COMIC_STORY_FREEDOM_LEVELS, DEFAULT_COMIC_STORY_FREEDOM } from './comic-story-freedom.js';
 
 const COPY = {
     title:'Povestea în imagini', open:'Citește povestea în imagini', close:'Închide',
@@ -44,7 +45,8 @@ export function Comic({ story, version, onClose }) {
   const [selectedToneId, setSelectedToneId] = useState(DEFAULT_COMIC_TONE);
   const [availableStyles, setAvailableStyles] = useState(COMIC_STYLES);
   const [availableTones, setAvailableTones] = useState(COMIC_TONES);
-  const [storyFreedom, setStoryFreedom] = useState('faithful');
+  const [storyFreedom, setStoryFreedom] = useState(DEFAULT_COMIC_STORY_FREEDOM);
+  const [availableStoryFreedoms, setAvailableStoryFreedoms] = useState(COMIC_STORY_FREEDOM_LEVELS);
   const [generatedStyleIds, setGeneratedStyleIds] = useState([]);
   const [loading, setLoading] = useState(true);
   const [working, setWorking] = useState(false);
@@ -75,7 +77,7 @@ export function Comic({ story, version, onClose }) {
   useEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
-    let active = true, timer;
+    let active = true;
     const load = async () => {
       try {
         const [r, settingsResponse] = await Promise.all([
@@ -93,13 +95,18 @@ export function Comic({ story, version, onClose }) {
         const orderedTones = toneOrder.map(id => COMIC_TONES.find(tone => tone.id === id)).filter(Boolean);
         const styles = ordered.length ? ordered : COMIC_STYLES.filter(style => enabled.has(style.id));
         const tones = orderedTones.length ? orderedTones : COMIC_TONES;
+        const enabledFreedoms = new Set(Array.isArray(settings.comicEnabledStoryFreedoms)
+          ? settings.comicEnabledStoryFreedoms : COMIC_STORY_FREEDOM_LEVELS.map(level => level.id));
+        const freedoms = COMIC_STORY_FREEDOM_LEVELS.filter(level => enabledFreedoms.has(level.id));
         const configuredDefaultTone = COMIC_TONES.some(tone => tone.id === settings.defaultComicTone)
           ? settings.defaultComicTone : DEFAULT_COMIC_TONE;
         const initialStyle = styles.some(style => style.id === DEFAULT_COMIC_STYLE) ? DEFAULT_COMIC_STYLE : styles[0]?.id || DEFAULT_COMIC_STYLE;
         const initialComic = body.comics?.[initialStyle] || (initialStyle === DEFAULT_COMIC_STYLE ? body.comic : null);
         setAvailableStyles(styles);
         setAvailableTones(tones);
-        setStoryFreedom(settings.comicStoryFreedom || 'faithful');
+        setAvailableStoryFreedoms(freedoms);
+        setStoryFreedom(freedoms.some(level => level.id === settings.comicStoryFreedom)
+          ? settings.comicStoryFreedom : freedoms[0]?.id || DEFAULT_COMIC_STORY_FREEDOM);
         setGeneratedStyleIds(Object.entries(body.comics || {})
           .filter(([, savedComic]) => savedComic?.pages?.length).map(([styleId]) => styleId));
         setSelectedStyleId(initialStyle);
@@ -107,11 +114,10 @@ export function Comic({ story, version, onClose }) {
         setSelectedToneId(initialComic?.toneId || configuredDefaultTone);
         setLoading(false);
         setError(messageFor(initialComic?.error, initialComic?.diagnostic));
-        if (initialComic?.status === 'generating') timer = setTimeout(load, 1200);
       } catch { if (active) { setLoading(false); setError(t.error); } }
     };
     load();
-    return () => { active = false; clearTimeout(timer); dialog?.close(); };
+    return () => { active = false; dialog?.close(); };
   }, [story.id]);
 
   async function start({ regenerate = false, styleId = selectedStyleId, toneId = selectedToneId } = {}) {
@@ -142,7 +148,7 @@ export function Comic({ story, version, onClose }) {
         method:'POST', headers:{ 'content-type':'application/json' },
         body:JSON.stringify({
           storyId:story.id, versionId:sourceVersion?.id, transcript,
-          styleId, toneId,
+          styleId, toneId, storyFreedom,
           ...(regenerate ? { action:'regenerate' } : retone ? { action:'retone' } : {}),
         }),
       });
@@ -366,6 +372,15 @@ export function Comic({ story, version, onClose }) {
             </select>
           </div>
           <small>{selectedTone?.[lang === 'en' ? 'descriptionEn' : 'descriptionRo']}</small>
+          <label for="comic-story-freedom-choice"><strong>{ui.adminComicStoryFreedom}</strong></label>
+          <div class="comic-style-picker">
+            <select id="comic-story-freedom-choice" value={storyFreedom} disabled={working || !availableStoryFreedoms.length}
+              onChange={event => setStoryFreedom(event.currentTarget.value)}>
+              {availableStoryFreedoms.map(level =>
+                <option value={level.id} key={level.id}>{ui[level.labelKey]}</option>)}
+            </select>
+          </div>
+          <small>{ui.adminComicStoryFreedomHint} {ui.comicStoryFreedomSavedHint}</small>
           {comic?.status === 'complete' && comicToneId !== selectedToneId &&
             <p class="comic-tone-pending">{ui.comicTonePending}</p>}
           {comic?.status !== 'complete' && comic?.status !== 'generating' &&

@@ -17,6 +17,7 @@ import { requestTextCompletion } from './ai-text-provider.mjs';
 import { IMAGE_MODELS } from '../src/ai-models.js';
 import { DEFAULT_COMIC_STYLE, getComicStyle, isComicStyle } from '../src/comic-styles.js';
 import { DEFAULT_COMIC_TONE, getComicTone, isComicTone } from '../src/comic-tones.js';
+import { isComicStoryFreedom } from '../src/comic-story-freedom.js';
 import {
   comicImageMime, comicImageUrl, migrateComicImages,
   readComicImage, removeUnreferencedComicImages, storeComicImage,
@@ -402,6 +403,7 @@ async function api(req, res, url) {
       comicToneOrder:aiSettings.comicToneOrder,
       defaultComicTone:aiSettings.defaultComicTone,
       comicStoryFreedom:aiSettings.comicStoryFreedom,
+      comicEnabledStoryFreedoms:aiSettings.comicEnabledStoryFreedoms,
     });
   }
   if (url.pathname === '/api/admin/ai-models' && req.method === 'GET') {
@@ -717,9 +719,12 @@ async function api(req, res, url) {
       return send(res, 200, { comic:comicView(comic) });
     }
     if (body.action && !['regenerate', 'retone'].includes(body.action)) return send(res, 400, { error:'bad' });
+    const storyFreedom = body.storyFreedom === undefined ? aiSettings.comicStoryFreedom : body.storyFreedom;
+    if (!isComicStoryFreedom(storyFreedom) || !aiSettings.comicEnabledStoryFreedoms.includes(storyFreedom))
+      return send(res, 400, { error:'bad_story_freedom' });
     const retone = body.action === 'retone';
     const regenerate = body.action === 'regenerate' || retone;
-    const jobSettings = { ...aiSettings };
+    const jobSettings = { ...aiSettings, comicStoryFreedom:storyFreedom };
     if (jobSettings.comicStoryFreedom !== 'unrelated' && typeof body.transcript === 'string') {
       try {
         await saveTranscript(version, body.transcript, version.links.some(link => link.type === 'youtube')

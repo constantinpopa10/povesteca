@@ -20,6 +20,20 @@ try {
   for (const level of ['faithful', 'light', 'medium', 'high', 'unrelated'])
     assert.equal(validateAISettings({ ...DEFAULT_AI_SETTINGS, comicStoryFreedom:level })?.comicStoryFreedom, level);
   assert.equal(validateAISettings({ ...DEFAULT_AI_SETTINGS, comicStoryFreedom:'unknown' }), null);
+  const enabledLevels = ['faithful', 'high'];
+  assert.deepEqual(validateAISettings({ ...DEFAULT_AI_SETTINGS,
+    comicStoryFreedom:'high', comicEnabledStoryFreedoms:enabledLevels }).comicEnabledStoryFreedoms, enabledLevels);
+  for (const disabled of [[], ['high', 'high'], ['missing']])
+    assert.equal(validateAISettings({ ...DEFAULT_AI_SETTINGS, comicEnabledStoryFreedoms:disabled }), null);
+  assert.equal(validateAISettings({ ...DEFAULT_AI_SETTINGS, comicStoryFreedom:'medium',
+    comicEnabledStoryFreedoms:enabledLevels }), null, 'the default must be available');
+  const oldFreedomSettings = { ...DEFAULT_AI_SETTINGS, comicStoryFreedom:'unrelated' };
+  delete oldFreedomSettings.comicEnabledStoryFreedoms;
+  await writeFile(legacyFile, JSON.stringify(oldFreedomSettings));
+  const migratedFreedom = await loadAISettings(legacyFile);
+  assert.equal(migratedFreedom.comicStoryFreedom, 'unrelated', 'preserve the existing default');
+  assert.deepEqual(migratedFreedom.comicEnabledStoryFreedoms,
+    DEFAULT_AI_SETTINGS.comicEnabledStoryFreedoms, 'existing installations receive all choices');
   const updated = {
     ...DEFAULT_AI_SETTINGS,
     textModel:TEXT_MODELS[1].id,
@@ -112,7 +126,7 @@ try {
   assert.deepEqual((await loadAISettings(legacyFile)).comicStylePrompts.minecraft,
     { text:'Custom text', image:'Custom visual style' }, 'custom styles must not be overwritten');
   assert.deepEqual(Object.keys(JSON.parse(JSON.stringify(updated))).sort(), [
-    'comicContinuityEnabled', 'comicContinuityPrompt', 'comicEnabledStyles', 'comicFinalPrompt', 'comicFormatPrompt',
+    'comicContinuityEnabled', 'comicContinuityPrompt', 'comicEnabledStoryFreedoms', 'comicEnabledStyles', 'comicFinalPrompt', 'comicFormatPrompt',
     'comicImageResolution', 'comicLanguagePrompt',
     'comicPrompt', 'comicProofreadingPrompt', 'comicRetries', 'comicRetryPrompt', 'comicRulesPrompt',
     'comicStoryFreedom', 'comicStyleOrder', 'comicStylePrompts', 'comicToneOrder', 'comicTonePrompts', 'defaultComicTone',

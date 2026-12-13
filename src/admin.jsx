@@ -40,6 +40,8 @@ export function AdminPage() {
           ...body.settings,
           comicStoryFreedom:isComicStoryFreedom(body.settings.comicStoryFreedom)
             ? body.settings.comicStoryFreedom : DEFAULT_COMIC_STORY_FREEDOM,
+          comicEnabledStoryFreedoms:body.settings.comicEnabledStoryFreedoms
+            || COMIC_STORY_FREEDOM_LEVELS.map(level => level.id),
           comicStylePrompts:body.settings.comicStylePrompts || DEFAULT_COMIC_STYLE_PROMPTS,
           comicStyleOrder:body.settings.comicStyleOrder || COMIC_STYLES.map(style => style.id),
           comicEnabledStyles:body.settings.comicEnabledStyles || COMIC_STYLES.map(style => style.id),
@@ -189,6 +191,16 @@ export function AdminPage() {
     setSettings({ ...settings, comicEnabledStyles:next });
   }
 
+  function toggleStoryFreedom(id, enabled) {
+    const current = settings.comicEnabledStoryFreedoms;
+    const next = enabled ? [...current, id] : current.filter(item => item !== id);
+    if (!next.length) return;
+    setSettings({
+      ...settings, comicEnabledStoryFreedoms:next,
+      comicStoryFreedom:next.includes(settings.comicStoryFreedom) ? settings.comicStoryFreedom : next[0],
+    });
+  }
+
   function moveComicTone(id, delta) {
     const order = [...settings.comicToneOrder];
     const index = order.indexOf(id), target = index + delta;
@@ -254,16 +266,29 @@ export function AdminPage() {
           </select>
         </label>
         <p class="muted">{t.adminComicImageResolutionHint}</p>
+        <h2>{t.adminComicStoryFreedom}</h2>
         <label>
-          <strong>{t.adminComicStoryFreedom}</strong>
+          <strong>{t.adminComicStoryFreedomDefault}</strong>
           <select value={settings.comicStoryFreedom || DEFAULT_COMIC_STORY_FREEDOM}
             aria-describedby="admin-comic-story-freedom-hint"
             onChange={event => setSettings({ ...settings, comicStoryFreedom:event.currentTarget.value })}>
-            {COMIC_STORY_FREEDOM_LEVELS.map(level =>
+            {COMIC_STORY_FREEDOM_LEVELS.filter(level => settings.comicEnabledStoryFreedoms.includes(level.id)).map(level =>
               <option value={level.id} key={level.id}>{t[level.labelKey]}</option>)}
           </select>
         </label>
         <p class="muted" id="admin-comic-story-freedom-hint">{t.adminComicStoryFreedomHint}</p>
+        <fieldset class="admin-freedom-levels">
+          <legend>{t.adminComicStoryFreedomEnabled}</legend>
+          {COMIC_STORY_FREEDOM_LEVELS.map(level => {
+            const enabled = settings.comicEnabledStoryFreedoms.includes(level.id);
+            return <label class="admin-checkbox" key={level.id}>
+              <input type="checkbox" checked={enabled}
+                disabled={enabled && settings.comicEnabledStoryFreedoms.length === 1}
+                onChange={event => toggleStoryFreedom(level.id, event.currentTarget.checked)} />
+              <span>{t[level.labelKey]}</span>
+            </label>;
+          })}
+        </fieldset>
         <label class="admin-checkbox">
           <input type="checkbox" checked={settings.comicContinuityEnabled}
             onChange={event => setSettings({ ...settings, comicContinuityEnabled:event.currentTarget.checked })} />

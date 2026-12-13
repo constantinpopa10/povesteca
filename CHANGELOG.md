@@ -2,6 +2,12 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.73.0] - 2026-12-13
+
+### Added
+- Alege cât de mult se îndepărtează banda desenată de poveste direct din fereastra de generare.
+- În Administrare poți alege nivelul implicit și variantele disponibile.
+
 ## [1.72.1] - 2026-12-13
 
 ### Fixed

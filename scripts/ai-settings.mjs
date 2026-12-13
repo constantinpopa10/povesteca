@@ -14,7 +14,7 @@ import { COMIC_STYLES, DEFAULT_COMIC_STYLE_PROMPTS, isComicStyle } from '../src/
 import { COMIC_TONES, DEFAULT_COMIC_TONE, isComicTone } from '../src/comic-tones.js';
 import { DEFAULT_COMIC_PROOFREADING_PROMPT } from './story-comic.mjs';
 import { DEFAULT_COMIC_IMAGE_RESOLUTION, isComicImageResolution } from '../src/comic-image-resolutions.js';
-import { DEFAULT_COMIC_STORY_FREEDOM, isComicStoryFreedom } from '../src/comic-story-freedom.js';
+import { COMIC_STORY_FREEDOM_LEVELS, DEFAULT_COMIC_STORY_FREEDOM, isComicStoryFreedom } from '../src/comic-story-freedom.js';
 
 export const DEFAULT_AI_SETTINGS = Object.freeze({
   textModel:QUIZ_MODEL || COMIC_MODEL,
@@ -25,6 +25,7 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
   comicImageResolution:DEFAULT_COMIC_IMAGE_RESOLUTION,
   comicContinuityEnabled:true,
   comicStoryFreedom:DEFAULT_COMIC_STORY_FREEDOM,
+  comicEnabledStoryFreedoms:COMIC_STORY_FREEDOM_LEVELS.map(level => level.id),
   transcriptionModel:'@cf/openai/whisper-large-v3-turbo',
   transcriptionProvider:'cloudflare',
   showActivitiesEarly:false,
@@ -84,6 +85,8 @@ export function validateAISettings(value) {
   const comicImageResolution = value?.comicImageResolution ?? DEFAULT_COMIC_IMAGE_RESOLUTION;
   const comicContinuityEnabled = value?.comicContinuityEnabled ?? true;
   const comicStoryFreedom = value?.comicStoryFreedom ?? DEFAULT_COMIC_STORY_FREEDOM;
+  const comicEnabledStoryFreedoms = value?.comicEnabledStoryFreedoms
+    ?? COMIC_STORY_FREEDOM_LEVELS.map(level => level.id);
   let textProvider = value?.textProvider ?? (textModel.startsWith('@cf/') ? 'cloudflare'
     : textModel.startsWith('edenai:') ? 'edenai' : 'nvidia');
   let imageProvider = value?.imageProvider ?? (imageModel.startsWith('edenai') ? 'edenai'
@@ -171,6 +174,10 @@ export function validateAISettings(value) {
       || !isComicImageResolution(comicImageResolution)
       || typeof comicContinuityEnabled !== 'boolean'
       || !isComicStoryFreedom(comicStoryFreedom)
+      || !Array.isArray(comicEnabledStoryFreedoms) || !comicEnabledStoryFreedoms.length
+      || !comicEnabledStoryFreedoms.every(isComicStoryFreedom)
+      || new Set(comicEnabledStoryFreedoms).size !== comicEnabledStoryFreedoms.length
+      || !comicEnabledStoryFreedoms.includes(comicStoryFreedom)
       || !validTranscriptionModel(transcriptionProvider, transcriptionModel)
       || !Number.isInteger(value.comicRetries) || value.comicRetries < 0 || value.comicRetries > 5
       || !Number.isInteger(textTimeoutSeconds) || textTimeoutSeconds < 15 || textTimeoutSeconds > 300
@@ -197,6 +204,7 @@ export function validateAISettings(value) {
     comicImageResolution,
     comicContinuityEnabled,
     comicStoryFreedom,
+    comicEnabledStoryFreedoms,
     transcriptionModel,
     transcriptionProvider,
     showActivitiesEarly,

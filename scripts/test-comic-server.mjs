@@ -91,7 +91,8 @@ try {
       imagePrompt:DEFAULT_AI_SETTINGS.imagePrompt,
       comicImageResolution:DEFAULT_AI_SETTINGS.comicImageResolution,
        comicContinuityEnabled:DEFAULT_AI_SETTINGS.comicContinuityEnabled,
-       comicStoryFreedom:DEFAULT_AI_SETTINGS.comicStoryFreedom,
+        comicStoryFreedom:DEFAULT_AI_SETTINGS.comicStoryFreedom,
+        comicEnabledStoryFreedoms:DEFAULT_AI_SETTINGS.comicEnabledStoryFreedoms,
     transcriptionModel:'@cf/openai/whisper-large-v3-turbo',
     transcriptionProvider:'cloudflare',
     showActivitiesEarly:false,
@@ -118,6 +119,7 @@ try {
   assert.deepEqual(await publicSettings.json(), {
     showActivitiesEarly:false,
     comicStoryFreedom:DEFAULT_AI_SETTINGS.comicStoryFreedom,
+    comicEnabledStoryFreedoms:DEFAULT_AI_SETTINGS.comicEnabledStoryFreedoms,
     comicStyleOrder:DEFAULT_AI_SETTINGS.comicStyleOrder,
     comicEnabledStyles:DEFAULT_AI_SETTINGS.comicEnabledStyles,
     comicToneOrder:DEFAULT_AI_SETTINGS.comicToneOrder,
@@ -177,6 +179,7 @@ try {
     comicEnabledStyles:DEFAULT_AI_SETTINGS.comicEnabledStyles.filter(id => id !== 'balon'),
     comicToneOrder:[...DEFAULT_AI_SETTINGS.comicToneOrder].reverse(),
     defaultComicTone:'jucaus',
+    comicEnabledStoryFreedoms:['faithful', 'unrelated'],
   };
   const saveSettingsResponse = await fetch(base + '/api/admin/ai-settings', {
     method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify(customSettings),
@@ -191,7 +194,34 @@ try {
     comicToneOrder:customSettings.comicToneOrder,
     defaultComicTone:customSettings.defaultComicTone,
     comicStoryFreedom:customSettings.comicStoryFreedom,
+    comicEnabledStoryFreedoms:customSettings.comicEnabledStoryFreedoms,
   });
+  const disabledFreedom = await fetch(base + '/api/comics', {
+    method:'POST', headers:{ 'content-type':'application/json' },
+    body:JSON.stringify({ storyId, versionId, storyFreedom:'high' }),
+  });
+  assert.equal(disabledFreedom.status, 400);
+  assert.equal((await disabledFreedom.json()).error, 'bad_story_freedom');
+  const invalidFreedom = await fetch(base + '/api/comics', {
+    method:'POST', headers:{ 'content-type':'application/json' },
+    body:JSON.stringify({ storyId, versionId, storyFreedom:'invalid' }),
+  });
+  assert.equal(invalidFreedom.status, 400);
+  if (!liveText && !resumeFile) {
+    const faithfulWithoutTranscript = await fetch(base + '/api/comics', {
+      method:'POST', headers:{ 'content-type':'application/json' },
+      body:JSON.stringify({ storyId, versionId, styleId:'minecraft', storyFreedom:'faithful' }),
+    });
+    assert.equal(faithfulWithoutTranscript.status, 422, 'faithful still needs the transcript');
+    const unrelatedWithoutTranscript = await fetch(base + '/api/comics', {
+      method:'POST', headers:{ 'content-type':'application/json' },
+      body:JSON.stringify({ storyId, versionId, styleId:'minecraft', storyFreedom:'unrelated' }),
+    });
+    assert.equal(unrelatedWithoutTranscript.status, 202,
+      'per-generation Ultra selection skips transcription even when the default is faithful');
+    assert.equal((await (await fetch(base + '/api/app-settings')).json()).comicStoryFreedom, 'faithful',
+      'a per-comic selection does not modify the admin default');
+  }
   const storedQuizResponse = await fetch(base + '/api/quiz?versionId=' + encodeURIComponent(storedVersion.id));
   assert.equal(storedQuizResponse.status, 200);
   assert.deepEqual((await storedQuizResponse.json()).quiz, savedQuiz, 'quiz file loads for reuse after restart');
