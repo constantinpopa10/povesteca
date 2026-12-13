@@ -38,7 +38,7 @@ const CREATIVE_TONE_PROMPTS = Object.freeze({
   fermecat:'fermecat, cu magie și atmosferă de basm',
   intelept:'înțelept și reflexiv, cu alegeri și observații potrivite copiilor',
 });
-const CREATIVE_FORMAT_PROMPT = 'Returnează numai JSON valid cu forma {"continuity":[{"id":"story-world","kind":"world","description":"..."}],"panels":[{"scene":"...","visual":"...","alt":"...","caption":"...","dialogue":["..."],"search":"...","continuityRefs":["..."]}]}. Creează exact 16 momente vizuale distincte în ordinea poveștii noi. Scrie scene, visual și alt concis în engleză, caption și dialogue în română, search ca o căutare în engleză. continuity este fișa vizuală comună a lumii și a tuturor personajelor, obiectelor și locurilor recurente; include un reper world și descrieri vizuale concrete în engleză. În continuityRefs enumeră reperele vizibile din fiecare panou; lumea se aplică automat. Păstrează aspectul reperelor consecvent în toate panourile.';
+const CREATIVE_FORMAT_PROMPT = 'Returnează numai JSON valid cu forma {"continuity":[{"id":"story-world","kind":"world","description":"..."}],"panels":[{"scene":"...","visual":"...","alt":"...","caption":"...","dialogue":["..."],"search":"...","continuityRefs":["..."]}]}. Creează exact 16 momente vizuale distincte în ordinea poveștii noi. Scrie scene, visual și alt concis în engleză, caption și dialogue în română, search ca o căutare în engleză. continuity este fișa vizuală comună a lumii și a tuturor personajelor, obiectelor și locurilor recurente; include un reper world și descrieri vizuale concrete în engleză. Pentru fiecare reper, kind este exact unul dintre world, character, location, object. În continuityRefs enumeră reperele vizibile din fiecare panou; lumea se aplică automat. Păstrează aspectul reperelor consecvent în toate panourile.';
 const CREATIVE_NO_CONTINUITY_FORMAT_PROMPT = 'Returnează numai JSON valid cu forma {"panels":[{"scene":"...","visual":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}]}. Creează exact 16 momente vizuale distincte în ordinea poveștii noi. Scrie scene, visual și alt concis în engleză, caption și dialogue în română, search ca o căutare în engleză.';
 const CREATIVE_RETRY_PROMPT = 'Reia povestea creativă cu tonul ales și returnează exact 16 panouri distincte în JSON valid. Păstrează consecvența personajelor, obiectelor și locurilor.';
 const CREATIVE_PROOFREADING_PROMPT = 'Ești corector de limbă română pentru un comic pentru copii. Corectează ortografia, gramatica și formulările nenaturale ale scenariului primit, fără a schimba întâmplările inventate, personajele, ordinea sau tonul ales. Nu adăuga și nu elimina panouri ori replici. Returnează numai JSON cu forma {"panels":[{"caption":"...","dialogue":["..."]}]}, cu exact 16 panouri în aceeași ordine.';
@@ -73,6 +73,18 @@ function removeThinkBlocks(content) {
     return '';
   }).replace(/<\/think\s*>/gi, '').trim();
   return { content:cleaned, removed };
+}
+
+// Keep every line in order when a model returns three short lines for two bubbles.
+// If they cannot fit without truncation, leave validation to reject the panel.
+function fitDialogue(lines) {
+  if (!Array.isArray(lines) || lines.length <= 2 || lines.length > 10
+      || !lines.every(line => clean(line, 120))) return lines;
+  for (let split = 1; split < lines.length; split++) {
+    const groups = [lines.slice(0, split).join(' '), lines.slice(split).join(' ')];
+    if (groups.every(group => clean(group, 120))) return groups;
+  }
+  return lines;
 }
 
 function inspectComic(value, { requireContinuity = false } = {}) {
@@ -147,6 +159,7 @@ function inspectComic(value, { requireContinuity = false } = {}) {
     const { panel } = item;
     let reason = '';
     const continuityRefs = Array.isArray(panel?.continuityRefs) ? panel.continuityRefs : [];
+    const dialogue = fitDialogue(panel?.dialogue);
     if (!panel || typeof panel !== 'object' || Array.isArray(panel)) reason = 'panel_not_object';
     else if (!clean(panel.scene, 400)) reason = 'invalid_scene';
     else if (!clean(panel.caption, 240)) reason = 'invalid_caption';
@@ -156,8 +169,8 @@ function inspectComic(value, { requireContinuity = false } = {}) {
           || (validateContinuityRefs && !continuityIds.has(id)))
         || new Set(continuityRefs).size !== continuityRefs.length) reason = 'invalid_continuity_refs';
     else if (panel.dialogue !== undefined && !Array.isArray(panel.dialogue)) reason = 'dialogue_not_array';
-    else if (Array.isArray(panel.dialogue) && panel.dialogue.length > 2) reason = 'too_many_dialogue_lines';
-    else if (Array.isArray(panel.dialogue) && !panel.dialogue.every(line => clean(line, 120)))
+    else if (Array.isArray(dialogue) && dialogue.length > 2) reason = 'too_many_dialogue_lines';
+    else if (Array.isArray(dialogue) && !dialogue.every(line => clean(line, 120)))
       reason = 'invalid_dialogue_line';
     if (reason) {
       failureReason ||= reason;
@@ -167,7 +180,7 @@ function inspectComic(value, { requireContinuity = false } = {}) {
     }
     normalizedPanels.push({
       scene:panel.scene.trim(), alt:clean(panel.alt, 240) ? panel.alt.trim() : panel.scene.trim(), caption:panel.caption.trim(),
-      dialogue:(panel.dialogue || []).map(line => line.trim())
+      dialogue:(dialogue || []).map(line => line.trim())
         .filter((line, index, lines) => {
           const normalize = text => text.toLocaleLowerCase('ro')
             .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -352,10 +365,10 @@ export async function generateComic({
     const originalPanels = comic.pages.flatMap(page => page.panels);
     const validCorrection = proofread.diagnostic.reason !== 'response_truncated'
       && Array.isArray(correctedPanels) && correctedPanels.length === originalPanels.length
-      && correctedPanels.every(panel =>
+      && correctedPanels.every((panel, index) =>
         panel && typeof panel.caption === 'string' && panel.caption.trim().length > 0
         && panel.caption.length <= 240
-        && Array.isArray(panel.dialogue) && panel.dialogue.length <= 2
+        && Array.isArray(panel.dialogue) && panel.dialogue.length === originalPanels[index].dialogue.length
         && panel.dialogue.every(line => typeof line === 'string' && line.trim().length > 0 && line.length <= 120));
     attemptLogs.push({
       ...proofread.diagnostic, schemaValid:validCorrection,
@@ -409,6 +422,10 @@ export async function generateComic({
       ? `Răspunsul avea ${validation.totalPanelCount} panouri; trebuie exact ${validation.minimumPanels}.`
       : result.diagnostic.reason === 'response_truncated'
         ? 'Răspunsul anterior a fost trunchiat înainte de sfârșitul JSON-ului.'
+        : validation?.reason === 'invalid_continuity_item'
+          ? `Reperul ${validation.continuityIndex + 1} din continuity este invalid. Fiecare id trebuie să fie unic și să înceapă cu literă mică ASCII, description să aibă 1–320 de caractere, iar kind să fie exact world, character, location sau object.`
+        : validation?.reason === 'too_many_dialogue_lines'
+          ? 'Un panou are prea multe replici pentru cele două baloane; scrie cel mult două replici scurte pe panou fără a pierde informații importante.'
         : !result.diagnostic.jsonParsed
           ? 'Răspunsul anterior nu a fost un JSON valid; returnează numai obiectul JSON complet, fără text suplimentar.'
           : `Motivul validării: ${validation?.reason || 'răspuns incomplet'}.`;

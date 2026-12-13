@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.72.1] - 2026-12-13
+
+### Fixed
+- Benzile desenate pot păstra replicile scurte când modelul scrie prea multe într-un panou.
+
 ## [1.72.0] - 2026-12-13
 
 ### Added
