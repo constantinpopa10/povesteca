@@ -268,6 +268,27 @@ function comicView(comic) {
   };
 }
 const comicKey = (storyId, styleId) => `${storyId}:${styleId}`;
+function currentSavedQuiz(version) {
+  const promptHash = createHash('sha256')
+    .update(JSON.stringify([aiSettings.quizPrompt, aiSettings.quizRulesPrompt])).digest('hex');
+  return Object.values(quizzes)
+    .filter(item => item.versionId === version.id && item.model === aiSettings.textModel
+      && (item.provider || 'nvidia') === aiSettings.textProvider
+      && (item.promptHash === promptHash
+        || (!item.promptHash && aiSettings.quizPrompt === DEFAULT_QUIZ_PROMPT
+          && aiSettings.quizRulesPrompt === DEFAULT_QUIZ_RULES_PROMPT)))
+    .sort((a, b) => b.updatedAt - a.updatedAt)[0] || null;
+}
+function quizRewardImagePrompt(story, quiz) {
+  const outline = quiz.questions.map((question, index) =>
+    `${index + 1}. ${question.question} — ${question.options[question.answer]}`).join('\n');
+  return [
+    'Create one single child-friendly storybook illustration that summarizes the whole story as one coherent scene, not a comic strip or a collage.',
+    `Story: ${story.title}.`,
+    `Main events and ideas, taken from the quiz questions and correct answers:\n${outline}`,
+    'Bring the main characters, setting, central action, important objects, and resolution together. Use only the story facts above. Make the scene readable and warm, with no text, lettering, numbers, speech bubbles, panels, or watermark.',
+  ].join('\n\n');
+}
 function appendComicLog(comic, event) {
   comic.logs ||= [];
   comic.logs.push({ at:Date.now(), ...event });
@@ -611,15 +632,7 @@ async function api(req, res, url) {
       const versionId = url.searchParams.get('versionId');
       const version = typeof versionId === 'string' ? castVersions.get(versionId) : null;
       if (!version) return send(res, 404, { error:'not_found' });
-      const currentPromptHash = createHash('sha256')
-        .update(JSON.stringify([aiSettings.quizPrompt, aiSettings.quizRulesPrompt])).digest('hex');
-      const saved = Object.values(quizzes)
-        .filter(item => item.versionId === version.id && item.model === aiSettings.textModel
-          && (item.provider || 'nvidia') === aiSettings.textProvider
-          && (item.promptHash === currentPromptHash
-            || (!item.promptHash && aiSettings.quizPrompt === DEFAULT_QUIZ_PROMPT
-              && aiSettings.quizRulesPrompt === DEFAULT_QUIZ_RULES_PROMPT)))
-        .sort((a, b) => b.updatedAt - a.updatedAt)[0];
+      const saved = currentSavedQuiz(version);
       return send(res, 200, {
         quiz:Array.isArray(saved?.quiz?.questions) && saved.quiz.questions.length === 10
           ? saved.quiz : null,
@@ -692,6 +705,59 @@ async function api(req, res, url) {
       console.error('Quiz generation failed:', e.name);
       return send(res, 502, { error:'provider_unavailable' });
     }
+  }
+  if (url.pathname === '/api/quiz-reward-image') {
+    if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'POST' });
+    const origin = req.headers.origin;
+    if ((origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`)
+        || !/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || ''))
+      return send(res, 403, { error:'origin' });
+    let body;
+    try { body = await requestBody(req); } catch { return send(res, 400, { error:'bad' }); }
+    if (!body || typeof body.versionId !== 'string') return send(res, 400, { error:'bad' });
+    const version = castVersions.get(body.versionId);
+    const story = version && quizStories.get(version.storyId);
+    if (!version || !story) return send(res, 404, { error:'not_found' });
+    const saved = currentSavedQuiz(version);
+    const questions = saved?.quiz?.questions;
+    if (!Array.isArray(questions) || questions.length !== 10)
+      return send(res, 409, { error:'quiz_not_ready' });
+    if (!Array.isArray(body.answers) || body.answers.length !== 10
+        || !questions.every((question, index) => body.answers[index] === question.answer))
+      return send(res, 422, { error:'quiz_not_perfect' });
+    const style = getComicStyle(DEFAULT_COMIC_STYLE);
+    const toneId = aiSettings.defaultComicTone || DEFAULT_COMIC_TONE;
+    const tone = getComicTone(toneId);
+    const outline = quizRewardImagePrompt(story, saved.quiz);
+    const result = await generateComicImage({
+      story,
+      panel:{ scene:outline, visual:outline, search:outline },
+      promptTemplate:aiSettings.imagePrompt,
+      provider:aiSettings.imageProvider,
+      accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
+      apiToken:process.env.CLOUDFLARE_API_TOKEN,
+      edenApiKey:process.env.EDEN_AI,
+      pollinationsApiKey:process.env.POLLINATIONS_AI,
+      minimaxApiKey:process.env.MINIMAX_API_KEY,
+      puterAuthToken:process.env.PUTER_AUTH_TOKEN || process.env.PUTER_JS,
+      model:aiSettings.imageModel,
+      resolution:aiSettings.comicImageResolution,
+      continuityEnabled:false,
+      style:{
+        ...style,
+        imagePrompt:aiSettings.comicStylePrompts[DEFAULT_COMIC_STYLE]?.image || style.imagePrompt,
+      },
+      tone:{
+        ...tone,
+        imagePrompt:aiSettings.comicTonePrompts[toneId]?.image || tone.imagePrompt,
+      },
+    });
+    if (!result.artwork) {
+      const status = result.error === 'image_not_configured' ? 503
+        : result.error === 'image_rate_limit' ? 429 : 502;
+      return send(res, status, result);
+    }
+    return send(res, 200, { artwork:result.artwork });
   }
   if (url.pathname === '/api/comics') {
     if (req.method === 'GET') {

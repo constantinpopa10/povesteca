@@ -14,6 +14,11 @@ export function Quiz({ version, onClose }) {
   const [working, setWorking] = useState(false);
   const [workingStatus, setWorkingStatus] = useState('');
   const [answers, setAnswers] = useState({});
+  const [rewardImage, setRewardImage] = useState('');
+  const [rewardLoading, setRewardLoading] = useState(false);
+  const [rewardError, setRewardError] = useState(false);
+  const rewardRequested = useRef(false);
+  const rewardInFlight = useRef(false);
   useEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
@@ -59,8 +64,38 @@ export function Quiz({ version, onClose }) {
     finally { setWorking(false); setWorkingStatus(''); }
   }
 
+  async function createRewardImage() {
+    if (rewardInFlight.current) return;
+    rewardInFlight.current = true;
+    setRewardLoading(true);
+    setRewardError(false);
+    setRewardImage('');
+    try {
+      const response = await fetch('/api/quiz-reward-image', {
+        method:'POST',
+        headers:{ 'content-type':'application/json' },
+        body:JSON.stringify({ versionId:version.id, answers:quiz.questions.map((_, index) => answers[index]) }),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok || typeof body.artwork !== 'string') {
+        setRewardError(true);
+        return;
+      }
+      setRewardImage(body.artwork);
+    } catch { setRewardError(true); }
+    finally {
+      rewardInFlight.current = false;
+      setRewardLoading(false);
+    }
+  }
+
   const allCorrect = quiz?.questions?.length === 10
     && quiz.questions.every((question, index) => answers[index] === question.answer);
+  useEffect(() => {
+    if (!allCorrect || rewardRequested.current) return;
+    rewardRequested.current = true;
+    void createRewardImage();
+  }, [allCorrect]);
 
   return (
     <dialog ref={ref} class="quiz-dialog" aria-labelledby="quiz-title" onCancel={(e) => { e.preventDefault(); onClose(); }}>
@@ -71,6 +106,7 @@ export function Quiz({ version, onClose }) {
       <p class="quiz-disclaimer">{usesYouTubeCaptions(version)
         ? ui.quizYoutubeTranscriptHint
         : ui.quizTranscriptReuseHint}</p>
+      <p class="quiz-disclaimer">{ui.quizRewardDisclosure}</p>
       {!quiz && !working && lookupDone && <button type="button" class="btn primary" onClick={prepare}>{ui.quizPrepare}</button>}
       {!quiz && !lookupDone && <p role="status">Verificăm dacă întrebările sunt deja pregătite…</p>}
       {working && <p role="status">{workingStatus}</p>}
@@ -101,8 +137,15 @@ export function Quiz({ version, onClose }) {
         <div class="quiz-question"><h3>De vorbit împreună</h3><p>{quiz.openQuestion}</p></div>
         {allCorrect && <figure class="quiz-surprise">
           <figcaption>{ui.quizPerfectReward}</figcaption>
-          <img src="/quiz-surprise.jpg" width="1024" height="1024"
-            alt={ui.quizPerfectRewardAlt} loading="eager" decoding="async" />
+          {rewardLoading && <p role="status">{ui.quizRewardGenerating}</p>}
+          {rewardImage && <img src={rewardImage} width="1024" height="1024"
+            alt={ui.quizRewardImageAlt} loading="eager" decoding="async" />}
+          {rewardError && <>
+            <p role="alert">{ui.quizRewardFailed}</p>
+            <button type="button" class="btn ghost" onClick={createRewardImage} disabled={rewardLoading}>
+              {ui.quizRewardRetry}
+            </button>
+          </>}
         </figure>}
       </>}
     </dialog>
