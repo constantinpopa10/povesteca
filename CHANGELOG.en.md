@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.4] - 2026-12-14
+
+### Fixed
+- Transcription checks every YouTube video linked to a recording for Romanian captions.
+
 ## [1.75.3] - 2026-12-14
 
 ### Changed
