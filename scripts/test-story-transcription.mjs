@@ -18,10 +18,11 @@ const request = async (url, options) => {
   return Response.json({ success:true, result:{ text:'Povestea transcrisă în limba română.' } });
 };
 
-assert.deepEqual(await transcribeRecording({ version, accountId, apiToken, request }), {
+assert.deepEqual(await transcribeRecording({ version, accountId, apiToken, request, model:'@cf/openai/whisper-large-v3-turbo' }), {
   transcript:'Povestea transcrisă în limba română.',
 });
 assert.equal(calls.length, 2);
+assert.equal(calls[1].url, `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/@cf/openai/whisper-large-v3-turbo`);
 const payload = JSON.parse(calls[1].options.body);
 assert.equal(payload.language, 'ro');
 assert.equal(payload.task, 'transcribe');

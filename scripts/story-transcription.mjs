@@ -128,7 +128,8 @@ async function requestTranscription({
   }
   if (!accountId || !/^[a-f0-9]{32}$/i.test(accountId || '') || !apiToken)
     return { error:'transcription_not_configured' };
-  const response = await request(`${CLOUDFLARE_TRANSCRIPTION_URL(accountId)}${encodeURIComponent(model)}`, {
+  const modelPath = model.split('/').map(part => encodeURIComponent(part).replace(/^%40/i, '@')).join('/');
+  const response = await request(`${CLOUDFLARE_TRANSCRIPTION_URL(accountId)}${modelPath}`, {
     method:'POST',
     headers:{ authorization:`Bearer ${apiToken}`, 'content-type':'application/json', accept:'application/json' },
     body:JSON.stringify({ audio:audio.toString('base64'), language:'ro', task:'transcribe', vad_filter:true }),

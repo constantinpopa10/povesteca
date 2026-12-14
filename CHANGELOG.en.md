@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.2] - 2026-12-14
+
+### Fixed
+- Cloudflare transcription uses the correct model address.
+
 ## [1.75.1] - 2026-12-14
 
 ### Fixed
