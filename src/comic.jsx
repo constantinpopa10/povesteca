@@ -33,7 +33,6 @@ const COPY = {
     audioTooLong:'Înregistrarea depășește durata maximă acceptată de modelul de transcriere selectat.',
     transcriptionNotConfigured:'Transcrierea nu este configurată pe server.',
     transcriptionUnavailable:'Nu am putut transcrie înregistrarea. Încearcă mai târziu.',
-    rateLimit:'Ai cerut prea multe transcrieri. Încearcă mai târziu.',
 };
 
 export function Comic({ story, version, onClose }) {
@@ -243,7 +242,7 @@ export function Comic({ story, version, onClose }) {
     if (code === 'transcription_audio_too_large') return t.audioTooLarge;
     if (code === 'transcription_audio_too_long') return t.audioTooLong;
     if (code === 'transcription_not_configured') return t.transcriptionNotConfigured;
-    if (code === 'transcription_rate_limit' || code === 'rate_limit') return t.rateLimit;
+    if (code === 'transcription_rate_limit') return ui.quizTranscriptionRateLimit;
     return t.transcriptionUnavailable;
   }
 

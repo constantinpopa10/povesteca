@@ -12,7 +12,6 @@ export function quizErrorMessage(code, lang = 'ro', providerStatus, youtube = fa
   }
   if (code === 'invalid_response') return t.quizInvalidResponse;
   if (code === 'insufficient_context') return t.quizInsufficientContext;
-  if (code === 'rate_limit') return t.quizRateLimit;
   if (code === 'transcription_source_unavailable')
     return youtube ? t.quizNoYoutubeCaptions : t.quizNoAudio;
   if (code === 'transcription_audio_too_large') return t.quizAudioTooLarge;

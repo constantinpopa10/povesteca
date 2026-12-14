@@ -7,7 +7,7 @@ function transcriptionError(code, t, youtube) {
   if (code === 'transcription_audio_too_large') return t.transcriptTooLarge;
   if (code === 'transcription_audio_too_long') return t.transcriptTooLong;
   if (code === 'transcription_not_configured') return t.transcriptNotConfigured;
-  if (code === 'transcription_rate_limit' || code === 'rate_limit') return t.transcriptRateLimit;
+  if (code === 'transcription_rate_limit') return t.transcriptRateLimit;
   return t.transcriptError;
 }
 

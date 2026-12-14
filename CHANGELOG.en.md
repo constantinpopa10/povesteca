@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.3] - 2026-12-14
+
+### Changed
+- The app no longer caps transcription or question requests; providers may still enforce their own quotas.
+
 ## [1.75.2] - 2026-12-14
 
 ### Fixed

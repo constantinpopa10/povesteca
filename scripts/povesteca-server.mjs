@@ -50,8 +50,8 @@ let quizStories = new Map();
 let aiSettings = { ...DEFAULT_AI_SETTINGS };
 let aiModelCatalog = null;
 let aiModelCatalogUntil = 0;
-const quizPending = new Map(), quizRates = new Map();
-const transcriptionPending = new Map(), transcriptionRates = new Map();
+const quizPending = new Map();
+const transcriptionPending = new Map();
 const comicPending = new Map();
 const comicControllers = new Map();
 const imageTestRates = new Map(), textTestRates = new Map();
@@ -572,10 +572,6 @@ async function api(req, res, url) {
     if (savedTranscript) return send(res, 200, savedTranscript);
     let pending = transcriptionPending.get(version.id);
     if (!pending) {
-      const who = ipKey(req), now = Date.now();
-      const recent = (transcriptionRates.get(who) || []).filter(t => t > now - 60 * 60 * 1000);
-      if (recent.length >= 5) return send(res, 429, { error:'rate_limit' });
-      recent.push(now); transcriptionRates.set(who, recent);
       pending = !usesYouTubeCaptions
         ? transcribeRecording({
           version, provider:aiSettings.transcriptionProvider, model:aiSettings.transcriptionModel,
@@ -668,10 +664,6 @@ async function api(req, res, url) {
     try {
       let pending = quizPending.get(cacheKey);
       if (!pending) {
-        const who = ipKey(req), now = Date.now();
-        const recent = (quizRates.get(who) || []).filter(t => t > now - 60 * 60 * 1000);
-        if (recent.length >= 10) return send(res, 429, { error:'rate_limit' });
-        recent.push(now); quizRates.set(who, recent);
         pending = generateQuiz({
           story, version, transcript:body.transcript, provider:aiSettings.textProvider,
           apiKey:process.env.NVIDIA_API_KEY, edenApiKey:process.env.EDEN_AI,
