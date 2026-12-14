@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.1] - 2026-12-14
+
+### Fixed
+- Large audio recordings can be transcribed in parts for comics.
+
 ## [1.75.0] - 2026-12-13
 
 ### Added

@@ -26,4 +26,15 @@ assert.equal(calls, 1, 'a cached transcript is reused without another request');
 clearTranscript('recording-1');
 assert.equal(getTranscript('recording-1'), null);
 
+let attempts = 0;
+globalThis.fetch = async () => {
+  attempts++;
+  return attempts === 1
+    ? Response.json({ error:'transcription_audio_too_large' }, { status:413 })
+    : Response.json({ transcript:'Text recuperat.' });
+};
+assert.deepEqual(await transcribeVersion('recording-retry'), { error:'transcription_audio_too_large' });
+assert.deepEqual(await transcribeVersion('recording-retry'), { transcript:'Text recuperat.' });
+assert.equal(attempts, 2, 'a failed request must not block a later retry');
+
 console.log('client transcription: request deduplication and in-memory cleanup passed');
