@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.12] - 2026-12-15
+
+### Fixed
+- Verse without matching rhyme endings is rejected; tone logs show the panel, text and reason for problems.
+
 ## [1.75.11] - 2026-12-15
 
 ### Changed

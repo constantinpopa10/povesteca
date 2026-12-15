@@ -334,15 +334,37 @@ export function Comic({ story, version, onClose }) {
       {error && <p role="alert">{error}</p>}
       {comic?.proofreadingSkipped && <p role="status">{ui.comicProofreadingSkipped}</p>}
       {comic?.toneRewriteSkipped && <p role="status">{ui.comicToneRewriteSkipped}</p>}
-      {error && comic?.diagnostic && <>
+      {((error && comic?.diagnostic) || comic?.toneRewriteSkipped || comic?.proofreadingSkipped) && <>
         <button type="button" class="btn ghost comic-log-toggle" aria-expanded={logsOpen}
           onClick={() => setLogsOpen(!logsOpen)}>
           {lang === 'en' ? (logsOpen ? 'Hide technical logs' : 'Show technical logs')
             : (logsOpen ? t.hideLogs : t.viewLogs)}
         </button>
-        {logsOpen && <pre class="comic-logs" role="region" aria-label={lang === 'en' ? 'Comic generation logs' : 'Loguri de generare comic'}>
-          {JSON.stringify({ diagnostic:comic.diagnostic, events:comic.logs || [] }, null, 2)}
-        </pre>}
+        {logsOpen && <div role="region" aria-label={lang === 'en' ? 'Comic generation logs' : 'Loguri de generare comic'}>
+          {comic.toneRewriteSkipped && !comic.toneRewriteDiagnostic &&
+            <p>{lang === 'en'
+              ? 'Details were not saved for this older attempt. They cannot be recovered.'
+              : 'Detaliile nu au fost salvate pentru această încercare mai veche și nu pot fi recuperate.'}</p>}
+          {comic.toneRewriteDiagnostic?.attempts?.map((attempt, index) =>
+            <section key={index}>
+              <p>{lang === 'en'
+                ? `Attempt ${attempt.attempt}, panels ${attempt.firstPanel}–${attempt.lastPanel}: ${attempt.reason}`
+                : `Încercarea ${attempt.attempt}, panourile ${attempt.firstPanel}–${attempt.lastPanel}: ${attempt.reason}`}</p>
+              {attempt.issues?.map((issue, j) => <p key={j}>
+                {issue.panel ? (lang === 'en' ? `Panel ${issue.panel}` : `Panoul ${issue.panel}`) : ''}
+                {issue.field ? ` · ${issue.field}` : ''}: {({
+                  rhyme_mismatch:lang === 'en' ? 'the verse endings do not rhyme' : 'finalurile versurilor nu rimează',
+                  missing_verse_lines:lang === 'en' ? 'at least two lines are required' : 'sunt necesare cel puțin două versuri',
+                  invalid_tone_evidence:lang === 'en' ? 'the quoted evidence does not match the text' : 'fragmentul de verificare nu corespunde textului',
+                  dialogue_count_mismatch:lang === 'en' ? 'the number of dialogue lines changed' : 'numărul replicilor s-a schimbat',
+                  invalid_panel_count:lang === 'en' ? 'incorrect number of panels' : 'număr incorect de panouri',
+                  invalid_panel:lang === 'en' ? 'invalid panel format' : 'format invalid al panoului',
+                })[issue.reason] || issue.reason}
+                {issue.text && <span> — {issue.text}</span>}
+              </p>)}
+            </section>)}
+          <pre class="comic-logs">{JSON.stringify({ diagnostic:comic.diagnostic, toneRewriteDiagnostic:comic.toneRewriteDiagnostic || null, events:comic.logs || [] }, null, 2)}</pre>
+        </div>}
       </>}
       {loading && <p role="status">Se încarcă…</p>}
       {!loading && comic?.status !== 'generating' &&

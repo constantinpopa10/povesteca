@@ -935,6 +935,7 @@ async function api(req, res, url) {
          comic.toneId = targetToneId;
          comic.proofreadingSkipped = result.comic.proofreadingSkipped === true;
          comic.toneRewriteSkipped = result.comic.toneRewriteSkipped === true;
+         comic.toneRewriteDiagnostic = result.comic.toneRewriteDiagnostic || null;
         comic.pages = result.comic.pages.map(page => ({
           panels:page.panels.map(panel => {
             return { ...panel };

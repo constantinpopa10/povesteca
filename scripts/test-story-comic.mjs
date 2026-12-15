@@ -538,6 +538,30 @@ const poeticRejected = await generateComic({
 assert.equal(poeticInvalidAttempts, 2);
 assert.equal(poeticRejected.comic.toneRewriteSkipped, true,
   'single-line prose must not be accepted as rhyming verse');
+let badRhymeAttempts = 0;
+const badRhymeResult = await generateComic({
+  story, transcript, apiKey:'test', tone:poeticTone,
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (!body.messages[0].content.includes('Ești autor român de benzi desenate'))
+      return mockedTextResponse(body);
+    badRhymeAttempts++;
+    const panels = JSON.parse(body.messages[1].content).panels.map(panel => ({
+      caption:'Păsările zboară spre soare,\nCopilul privește un copac.',
+      dialogue:panel.dialogue.map(() => rhymingDialogue),
+      toneEvidence:{
+        caption:'Păsările zboară spre soare,\nCopilul privește un copac.',
+        dialogue:panel.dialogue.map(() => rhymingDialogue),
+      },
+    }));
+    return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify({ panels }) } }] }) };
+  },
+});
+assert.equal(badRhymeAttempts, 2, 'non-rhyming lines must be retried');
+assert.equal(badRhymeResult.comic.toneRewriteSkipped, true, 'non-rhyming text must not pass as poetry');
+assert.ok(badRhymeResult.comic.toneRewriteDiagnostic?.attempts?.some(attempt =>
+  attempt.issues?.some(issue => issue.panel === 1 && issue.field === 'caption' && issue.reason === 'rhyme_mismatch')),
+  'a failed poem records which panel and field did not rhyme');
 let creativeTonePrompt = '';
 const creativeTonedComic = await generateComic({
   story, transcript, storyFreedom:'light', apiKey:'test',
