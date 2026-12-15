@@ -270,9 +270,20 @@ export async function generateComic({
     || retryPrompt.includes('continuityRefs') || retryPrompt.includes('fișa vizuală'))
     ? LEGACY_COMIC_RETRY_PROMPT : retryPrompt;
   const activeRetryPrompt = creative ? CREATIVE_RETRY_PROMPT : faithfulRetryPrompt;
+  const toneWritingPrompt = tone?.textPrompt
+    ? `\n\n### CERINȚĂ OBLIGATORIE, NU SUGESTIE: TONUL ${tone.id.toUpperCase()} TREBUIE SĂ SE SIMTĂ ÎN FIECARE PANOU.
+Indicația exactă a tonului: ${tone.textPrompt}
+Aplică această indicație puternic și vizibil în caption-ul FIECĂRUI panou și în FIECARE replică. Tonul trebuie să se audă în formulare, vocabular și ritm, nu doar în atmosfera scenei. Formulările neutre sau doar descriptive nu sunt acceptate: rescrie-le până când cititorul poate recunoaște imediat tonul ales. Înainte de răspuns, verifică separat toate cele 16 caption-uri și fiecare replică; întărește orice text care nu exprimă limpede tonul.
+Păstrează sensul replicilor, faptele și ordinea poveștii. Nu inventa întâmplări, reacții, glume, indicii sau replici atribuite personajelor ca să obții tonul. Tonul schimbă felul în care sunt spuse lucrurile, nu ce s-a întâmplat.`
+    : '';
+  const toneProofreadingPrompt = tone?.textPrompt
+    ? `\n\n### TON OBLIGATORIU LA CORECTURĂ: ${tone.id.toUpperCase()}.
+Indicația exactă: ${tone.textPrompt}
+Verifică separat caption-ul FIECĂRUI panou și FIECARE replică. Dacă vreunul este neutru ori doar descriptiv și nu exprimă clar tonul ales, reformulează-l pentru a-l face pregnant și recognoscibil; nu păstra o formulare neutră doar fiindcă este corectă gramatical. Păstrează sensul, faptele, ordinea și numărul replicilor. Nu schimba faptele și nu inventa replici sau întâmplări ca să forțezi tonul.`
+    : '';
   const baseSystem = creative
-    ? `Scrii un comic original pentru copii, în limba română. Conținutul trebuie să fie sigur și potrivit copiilor, fără violență grafică sau date personale. ${CREATIVE_FREEDOM_PROMPTS[storyFreedom]}\n\nTonul ales (${tone?.id || 'bland'}) este esențial și foarte pronunțat în fiecare panou, în fiecare caption și în fiecare replică: ${CREATIVE_TONE_PROMPTS[tone?.id] || CREATIVE_TONE_PROMPTS.bland}. Tonul influențează activ situațiile și replicile, nu doar atmosfera. Scrie corect și firesc în română.`
-    : `${systemPrompt.trim()}\n\n${rulesPrompt.trim()}${activeContinuityPrompt.trim() ? `\n\n${activeContinuityPrompt.trim()}` : ''}${style?.textPrompt ? `\n\nDirecția stilului comic ales (${style.id}): ${style.textPrompt}` : ''}${tone?.textPrompt ? `\n\nTonul poveștii ales (${tone.id}) se aplică separat în textul FIECĂRUI panou: ${tone.textPrompt} Aplică această cerință explicit în fiecare caption și în fiecare replică, nu doar în atmosfera generală.` : ''}\n\n${languagePrompt.trim()}`;
+    ? `Scrii un comic original pentru copii, în limba română. Conținutul trebuie să fie sigur și potrivit copiilor, fără violență grafică sau date personale. ${CREATIVE_FREEDOM_PROMPTS[storyFreedom]}\n\nTonul ales (${tone?.id || 'bland'}) este esențial și foarte pronunțat în fiecare panou, în fiecare caption și în fiecare replică: ${CREATIVE_TONE_PROMPTS[tone?.id] || CREATIVE_TONE_PROMPTS.bland}. Tonul influențează activ situațiile și replicile, nu doar atmosfera. Scrie corect și firesc în română.${toneWritingPrompt}`
+    : `${systemPrompt.trim()}\n\n${rulesPrompt.trim()}${activeContinuityPrompt.trim() ? `\n\n${activeContinuityPrompt.trim()}` : ''}${style?.textPrompt ? `\n\nDirecția stilului comic ales (${style.id}): ${style.textPrompt}` : ''}${toneWritingPrompt}\n\n${languagePrompt.trim()}`;
   const validationRules = 'Condiții de validare: returnează exact 16 panouri distincte; scene are cel mult 400 de caractere, caption cel mult 240, iar dialogue cel mult 2 replici de maximum 120 de caractere fiecare. Scrie scene, visual și caption concis și verifică numărul de panouri înainte de răspuns.';
   const continuityRules = continuityEnabled
     ? ' Fișa continuity are maximum 40 de repere, cu description de cel mult 320 de caractere. Fiecare id începe cu o literă mică ASCII și conține numai litere mici ASCII, cifre, cratimă sau underscore; id-urile sunt unice. Fiecare continuityRefs conține cel mult 12 id-uri distincte, care există în fișă.'
@@ -343,7 +354,7 @@ export async function generateComic({
     const proofreadMessages = [
       {
         role:'system',
-        content:creative ? CREATIVE_PROOFREADING_PROMPT : proofreadingPrompt.trim()
+        content:`${creative ? CREATIVE_PROOFREADING_PROMPT : proofreadingPrompt.trim()}${toneProofreadingPrompt}`
       },
       {
         role:'user',

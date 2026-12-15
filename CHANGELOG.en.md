@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.6] - 2026-12-15
+
+### Changed
+- One button regenerates the story and every illustration in the selected style and tone; the tone guides every panel caption and line of dialogue.
+
 ## [1.75.5] - 2026-12-14
 
 ### Added

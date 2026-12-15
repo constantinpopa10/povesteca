@@ -404,20 +404,47 @@ const withoutContinuity = await generateComic({
 assert.ok(withoutContinuity.comic, 'comics can be generated without continuity data when disabled');
 assert.doesNotMatch(disabledContinuitySystem, /fișă vizuală canonică|continuityRefs/,
   'disabled continuity restores the old text-generation format');
-let toneSystemPrompt = '';
+let toneSystemPrompt = '', toneProofreadingPrompt = '';
 const tonedComic = await generateComic({
   story, transcript, apiKey:'test', tone:COMIC_TONES.find(tone => tone.id === 'amuzant'),
   request:async (_url, opts) => {
     const body = JSON.parse(opts.body);
-    if (body.messages[0].content.includes('TON AMUZANT')) toneSystemPrompt = body.messages[0].content;
+    if (body.messages[0].content.includes('Ești corector de limbă română'))
+      toneProofreadingPrompt = body.messages[0].content;
+    else if (body.messages[0].content.includes('TON AMUZANT'))
+      toneSystemPrompt = body.messages[0].content;
     return mockedTextResponse(body);
   },
 });
 assert.deepEqual(tonedComic, { comic });
 assert.match(toneSystemPrompt, /TON AMUZANT/);
 assert.match(toneSystemPrompt, /FIECĂRUI panou/);
+assert.match(toneSystemPrompt, /CERINȚĂ OBLIGATORIE, NU SUGESTIE/,
+  'the selected tone must be an enforceable writing requirement, not a mild suggestion');
+assert.match(toneSystemPrompt, /Formulările neutre sau doar descriptive nu sunt acceptate/);
 assert.match(toneSystemPrompt, /română firească și corectă gramatical/);
 assert.match(toneSystemPrompt, /„i se spunea”, nu „îi se spunea”/);
+assert.match(toneProofreadingPrompt, /TON AMUZANT/,
+  'the proofreader must receive the selected tone instead of only being told to preserve it');
+assert.match(toneProofreadingPrompt, /FIECĂRUI panou/);
+assert.match(toneProofreadingPrompt, /reformulează-l pentru a-l face pregnant și recognoscibil/i,
+  'the proofreader must strengthen panels whose tone became weak');
+assert.match(toneProofreadingPrompt, /Nu schimba faptele/);
+let creativeTonePrompt = '';
+const creativeTonedComic = await generateComic({
+  story, transcript, storyFreedom:'light', apiKey:'test',
+  tone:COMIC_TONES.find(tone => tone.id === 'amuzant'),
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (!body.messages[0].content.includes('Ești corector de limbă română'))
+      creativeTonePrompt = body.messages[0].content;
+    return mockedTextResponse(body);
+  },
+});
+assert.deepEqual(creativeTonedComic, { comic });
+assert.match(creativeTonePrompt, /TON AMUZANT/);
+assert.match(creativeTonePrompt, /CERINȚĂ OBLIGATORIE, NU SUGESTIE/,
+  'creative stories must obey the same strong selected-tone requirement');
 const typoComic = structuredClone(comic);
 typoComic.pages[0].panels[0].caption = 'La cuptorul cu microonde.';
 let correctionPrompt = '';

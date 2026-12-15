@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.6] - 2026-12-15
+
+### Changed
+- Un singur buton regenerează povestea și toate ilustrațiile în stilul și tonul alese; tonul se aplică fiecărui text de panou și fiecărei replici.
+
 ## [1.75.5] - 2026-12-14
 
 ### Added

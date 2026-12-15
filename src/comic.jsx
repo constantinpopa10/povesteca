@@ -14,7 +14,6 @@ import { COMIC_STORY_FREEDOM_LEVELS, DEFAULT_COMIC_STORY_FREEDOM } from './comic
 const COPY = {
     title:'Povestea în imagini', open:'Citește povestea în imagini', close:'Închide',
     intro:'La cerere, înregistrarea este transcrisă cu providerul selectat în Administrare. Textul este apoi trimis modelului ales pentru scenariul comic-ului. Transcrierea se salvează pe server și este disponibilă pe celelalte dispozitive.',
-    retry:'Reia panourile lipsă',
     unavailable:'Transcrierea nu oferă destule momente pentru un comic fidel.',
     error:'Nu am putut pregăti povestea în imagini. Încearcă mai târziu.',
     filtered:'Modelul nu a putut crea o imagine pentru acest panou.',
@@ -23,8 +22,8 @@ const COPY = {
     prev:'Pagina anterioară', next:'Pagina următoare', page:(n) => `Pagina ${n} din 4`,
     unavailableKey:'Generarea de text nu este configurată pe server.',
     invalidResponse:'Modelul de text nu a returnat un scenariu de comic valid după mai multe încercări. Transcrierea este salvată; poți încerca din nou mai târziu.',
-    regenerate:'Regenerează povestea', deleteImages:'Șterge imaginile generate',
-    confirmRegenerate:'Se vor face apeluri noi către modelele AI pentru poveste și imagini, care pot costa. Continui?',
+    deleteImages:'Șterge imaginile generate',
+    confirmRegenerate:'Se vor regenera scenariul și toate ilustrațiile în stilul și tonul alese. Se vor face apeluri noi către modelele AI, care pot costa. Continui?',
     confirmDeleteImages:'Ștergi definitiv de pe server imaginile generate pentru acest stil? Textul și panourile vor rămâne.',
     deleteImagesError:'Nu am putut șterge imaginile. Încearcă din nou.',
     viewLogs:'Vezi logurile reale', hideLogs:'Ascunde logurile',
@@ -120,7 +119,6 @@ export function Comic({ story, version, onClose }) {
   }, [story.id]);
 
   async function start({ regenerate = false, styleId = selectedStyleId, toneId = selectedToneId } = {}) {
-    const retone = !regenerate && Boolean(comic?.pages?.length && comicToneId !== toneId);
     setError('');
     setWorking(true);
     setPreparingPhase('starting');
@@ -148,7 +146,7 @@ export function Comic({ story, version, onClose }) {
         body:JSON.stringify({
           storyId:story.id, versionId:sourceVersion?.id, transcript,
           styleId, toneId, storyFreedom,
-          ...(regenerate ? { action:'regenerate' } : retone ? { action:'retone' } : {}),
+          ...(regenerate ? { action:'regenerate' } : {}),
         }),
       });
       const body = await r.json().catch(() => ({}));
@@ -213,9 +211,14 @@ export function Comic({ story, version, onClose }) {
 
   async function startRegeneration() {
     if (working || !window.confirm(lang === 'en'
-      ? 'This makes new AI calls for the story and illustrations, which may cost money. Continue?'
+      ? 'The script and all illustrations will be regenerated in the selected style and tone. This makes new AI calls, which may cost money. Continue?'
       : t.confirmRegenerate)) return;
     await start({ regenerate:true });
+  }
+
+  async function generateSelectedComic() {
+    if (comic?.pages?.length) await startRegeneration();
+    else await start();
   }
 
   async function removeGeneratedImages() {
@@ -382,21 +385,12 @@ export function Comic({ story, version, onClose }) {
             </select>
           </div>
           <small>{ui.adminComicStoryFreedomHint} {ui.comicStoryFreedomSavedHint}</small>
-          {comic?.status === 'complete' && comicToneId !== selectedToneId &&
-            <p class="comic-tone-pending">{ui.comicTonePending}</p>}
-          {comic?.status !== 'complete' && comic?.status !== 'generating' &&
-            <button type="button" class="btn primary comic-start" disabled={working} onClick={() => start()}>
-              {comic?.pages?.length ? t.retry : ui.comicGenerateStyle}
-            </button>}
-          {comic?.status === 'complete' && comicToneId !== selectedToneId &&
-            <button type="button" class="btn primary comic-start" disabled={working} onClick={() => start()}>
-              {ui.comicToneGenerate}
+          {comic?.status !== 'generating' &&
+            <button type="button" class="btn primary comic-start" disabled={working} onClick={generateSelectedComic}>
+              {ui.comicGenerateStyleTone}
             </button>}
         </div>}
       {!loading && comic && comic.status !== 'generating' && <div class="comic-actions">
-        <button type="button" class="btn ghost" disabled={working} onClick={startRegeneration}>
-          {ui.comicRegenerateStyle}
-        </button>
         {imageProgress.generated > 0 && <button type="button" class="btn ghost" disabled={working} onClick={removeGeneratedImages}>
           {lang === 'en' ? 'Delete generated images' : t.deleteImages}
         </button>}

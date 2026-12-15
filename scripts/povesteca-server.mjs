@@ -832,8 +832,8 @@ async function api(req, res, url) {
     const storyFreedom = body.storyFreedom === undefined ? aiSettings.comicStoryFreedom : body.storyFreedom;
     if (!isComicStoryFreedom(storyFreedom) || !aiSettings.comicEnabledStoryFreedoms.includes(storyFreedom))
       return send(res, 400, { error:'bad_story_freedom' });
-    const retone = body.action === 'retone';
-    const regenerate = body.action === 'regenerate' || retone;
+    // Keep retone as an alias for older clients, but always regenerate all artwork.
+    const regenerate = body.action === 'regenerate' || body.action === 'retone';
     const jobSettings = { ...aiSettings, comicStoryFreedom:storyFreedom };
     if (jobSettings.comicStoryFreedom !== 'unrelated' && typeof body.transcript === 'string') {
       try {
@@ -857,7 +857,7 @@ async function api(req, res, url) {
       return send(res, 202, { comic:comicView(existing) });
     }
     const hadCompleteComic = existing?.status === 'complete';
-    const replacedArtworks = regenerate && !retone ? comicArtworks(existing) : [];
+    const replacedArtworks = regenerate ? comicArtworks(existing) : [];
     const controller = new AbortController();
     const pending = (async () => {
       let comic = comics[body.storyId]?.[targetStyleId] || {
@@ -934,13 +934,9 @@ async function api(req, res, url) {
          comic.styleId = targetStyleId;
          comic.toneId = targetToneId;
          comic.proofreadingSkipped = result.comic.proofreadingSkipped === true;
-         const existingPanels = retone && jobSettings.comicStoryFreedom === 'faithful'
-          ? (comic.pages || []).flatMap(page => page.panels || []) : [];
-        let panelIndex = 0;
         comic.pages = result.comic.pages.map(page => ({
           panels:page.panels.map(panel => {
-            const existingArtwork = existingPanels[panelIndex++]?.artwork;
-            return { ...panel, ...(existingArtwork ? { artwork:existingArtwork } : {}) };
+            return { ...panel };
           }),
         }));
         comic.continuity = jobSettings.comicContinuityEnabled ? result.comic.continuity || [] : [];
