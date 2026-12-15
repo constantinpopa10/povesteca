@@ -31,9 +31,9 @@ export const COMIC_TONES = [
   },
   {
     id:'poetic', ro:'Poetic', en:'Poetic',
-    descriptionRo:'Ritm și imagini expresive, legate numai de detaliile din transcriere.',
-    descriptionEn:'Expressive rhythm and imagery grounded only in the transcript.',
-    textPrompt:'TON POETIC: caption-ul fiecărui panou folosește ritm atent și formulări expresive, ancorate în obiecte, sunete, culori sau gesturi menționate efectiv în transcriere. Replicile rămân firești. Nu inventa comparații bazate pe fapte inexistente, simboluri sau morală.',
+    descriptionRo:'Narațiunea și replicile sunt scrise în versuri cu rimă.',
+    descriptionEn:'Narration and dialogue are written as rhyming verse.',
+    textPrompt:'TON POETIC: scrie fiecare caption și fiecare replică existentă în cel puțin două versuri scurte, separate prin \\n în JSON, cu rimă firească între ultimele cuvinte ale versurilor. Fiecare caption și fiecare replică trebuie să rimeze de sine stătător. Păstrează înțelesul, faptele și vocea personajelor, cu română corectă și firească; nu inventa fapte doar pentru rimă.',
     imagePrompt:'Use a lyrical, gentle mood with expressive but natural light and color. Convey only emotions and details supported by the scene; add no symbolic objects.',
   },
   {

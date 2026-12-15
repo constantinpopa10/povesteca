@@ -495,6 +495,49 @@ assert.equal(rejectedToneRewrite.comic.toneRewriteSkipped, true,
   'a rewrite without humorous evidence is not silently treated as a successful tone pass');
 assert.equal(rejectedToneRewrite.comic.pages[0].panels[0].caption, comic.pages[0].panels[0].caption,
   'a failed batch does not partially replace the original script');
+const poeticTone = COMIC_TONES.find(tone => tone.id === 'poetic');
+assert.match(poeticTone.textPrompt, /versuri scurte/);
+assert.match(poeticTone.textPrompt, /rimă/);
+const poeticPrompts = [];
+const rhymingCaption = 'Pe drum pornește ușor,\nCu pasul lui călător.';
+const rhymingDialogue = 'Ce floare minunată,\nCu rouă presărată!';
+const poeticResult = await generateComic({
+  story, transcript, apiKey:'test', tone:{ ...poeticTone, textPrompt:'Instrucțiune personalizată.' },
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    poeticPrompts.push(body.messages[0].content);
+    if (body.messages[0].content.includes('Ești autor român de benzi desenate')) {
+      const panels = JSON.parse(body.messages[1].content).panels.map(panel => ({
+        caption:rhymingCaption,
+        dialogue:panel.dialogue.map(() => rhymingDialogue),
+        toneEvidence:{
+          caption:rhymingCaption,
+          dialogue:panel.dialogue.map(() => rhymingDialogue),
+        },
+      }));
+      return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify({ panels }) } }] }) };
+    }
+    return mockedTextResponse(body);
+  },
+});
+assert.ok(poeticResult.comic);
+assert.ok(poeticPrompts.some(prompt => /ultimele cuvinte ale versurilor trebuie să rimeze/i.test(prompt)),
+  'poetry instructions remain mandatory even with a customized tone prompt');
+assert.ok(poeticPrompts.some(prompt => /nu baza rima pe alte panouri/i.test(prompt)));
+assert.equal(poeticResult.comic.pages[0].panels[0].caption, rhymingCaption);
+assert.equal(poeticResult.comic.pages[0].panels[0].dialogue[0], rhymingDialogue);
+let poeticInvalidAttempts = 0;
+const poeticRejected = await generateComic({
+  story, transcript, apiKey:'test', tone:poeticTone,
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (body.messages[0].content.includes('Ești autor român de benzi desenate')) poeticInvalidAttempts++;
+    return mockedTextResponse(body);
+  },
+});
+assert.equal(poeticInvalidAttempts, 2);
+assert.equal(poeticRejected.comic.toneRewriteSkipped, true,
+  'single-line prose must not be accepted as rhyming verse');
 let creativeTonePrompt = '';
 const creativeTonedComic = await generateComic({
   story, transcript, storyFreedom:'light', apiKey:'test',

@@ -766,6 +766,7 @@ body:has(.night) .dock-bar { display: none; }
 .comic-panel img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .comic-copy { padding: .65rem .8rem; }
 .comic-copy p { margin: .2rem 0; }
+.comic-copy p { white-space: pre-line; }
 .comic-dialogue { font-weight: 800; }
 .comic-style--balon .comic-dialogue { position: relative; width: fit-content; max-width: 90%; margin: .55rem .25rem .25rem auto; padding: .55rem .75rem; border: 2px solid var(--ink); border-radius: 48% 48% 42% 42%; background: var(--surface); text-align: center; }
 .comic-style--balon .comic-dialogue::after { position: absolute; right: 1rem; bottom: -.48rem; width: .65rem; height: .65rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--surface); content: ''; }

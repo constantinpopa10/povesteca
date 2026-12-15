@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.11] - 2026-12-15
+
+### Changed
+- Tonul „Poetic” scrie narațiunea și replicile în versuri cu rimă.
+
 ## [1.75.10] - 2026-12-15
 
 ### Changed

@@ -31,7 +31,7 @@ const CREATIVE_TONE_PROMPTS = Object.freeze({
   amuzant:'foarte amuzant, cu umor prietenos, situații comice și replici jucăușe',
   aventuros:'plin de aventură, descoperiri și obstacole potrivite copiilor',
   misterios:'misterios, cu indicii, curiozitate și suspans blând',
-  poetic:'poetic, cu ritm și imagini expresive potrivite copiilor',
+  poetic:'în versuri scurte cu rimă în fiecare caption și replică, potrivite copiilor',
   jucaus:'foarte jucăuș, plin de energie și surprize amuzante',
   duios:'duios, cald și emoționant, cu relații apropiate',
   curajos:'curajos, cu inițiativă, provocări și gesturi pline de încredere',
@@ -278,7 +278,7 @@ export async function generateComic({
 Indicația exactă a tonului: ${tone.textPrompt}
 Aplică această indicație puternic și vizibil în caption-ul FIECĂRUI panou și în FIECARE replică existentă. Tonul trebuie să se audă în formulare, vocabular și ritm, nu doar în atmosfera scenei. Formulările neutre sau doar descriptive nu sunt acceptate: rescrie-le până când cititorul poate recunoaște imediat tonul ales.
 Nu păstra verbatim replici neutre din transcriere: reformulează fiecare replică pentru a exprima tonul, păstrând sensul comunicat și faptele. Reformularea unei replici existente nu este o replică nouă. Păstrează exact numărul și ordinea replicilor; nu adăuga personaje, întâmplări, reacții sau informații ca să forțezi tonul. Nu sacrifica româna firească și corectă pentru efect.
-Înainte de răspuns, verifică separat toate cele 16 caption-uri și fiecare replică; întărește orice text care nu exprimă limpede tonul.${toneRewriteExample}`
+Înainte de răspuns, verifică separat toate cele 16 caption-uri și fiecare replică; întărește orice text care nu exprimă limpede tonul.${tone?.id === 'poetic' ? '\nFiecare caption și fiecare replică trebuie să conțină cel puțin două versuri separate prin \\n în JSON; ultimele cuvinte ale versurilor trebuie să rimeze. Nu înlocui delimitarea versurilor cu spații.' : ''}${toneRewriteExample}`
     : '';
   const toneProofreadingPrompt = tone?.textPrompt
     ? `\n\n### TON OBLIGATORIU LA CORECTURĂ: ${tone.id.toUpperCase()}.
@@ -362,6 +362,8 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
       && evidence.dialogue.every((phrase, line) => typeof phrase === 'string'
         && phrase.trim().length >= 2 && panel.dialogue[line].includes(phrase.trim())));
   };
+  const hasVerseLines = text => typeof text === 'string'
+    && text.split(/\r?\n/).filter(line => line.trim()).length >= 2;
   const proofreadComic = async (comic, {
     attemptStart = totalAttempts + 1,
     progressTotal = totalAttempts,
@@ -410,7 +412,9 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
           && panel.caption.length <= 240
           && Array.isArray(panel.dialogue) && panel.dialogue.length === originalPanels[index].dialogue.length
           && panel.dialogue.every(line => typeof line === 'string' && line.trim().length > 0 && line.length <= 120)
-          && (!requireToneEvidence || hasToneEvidence(panel)));
+          && (!requireToneEvidence || hasToneEvidence(panel))
+          && (!requireToneEvidence || tone?.id !== 'poetic'
+            || (hasVerseLines(panel.caption) && panel.dialogue.every(hasVerseLines))));
       attemptLogs.push({
         ...proofread.diagnostic, schemaValid:validCorrection,
         ...(!validCorrection ? { reason:proofread.diagnostic.reason || 'invalid_proofreading_response' } : {}),
@@ -453,16 +457,22 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
     const progressTotal = totalAttempts + 1 + batchCount * 2 + 1;
     let nextAttempt = totalAttempts + 2;
     const rewrittenPanels = [];
-    const toneSpecificRule = tone.id === 'amuzant'
+    const toneSpecificRule = tone.id === 'poetic'
+      ? 'Scrie FIECARE caption și FIECARE replică în cel puțin două versuri scurte, separate prin \\n în JSON. Ultimele cuvinte ale versurilor din fiecare text trebuie să rimeze între ele. Nu scrie proză, nu baza rima pe alte panouri sau pe alte replici. Păstrează sensul și faptele fără completări inventate.'
+      : tone.id === 'amuzant'
       ? 'FIECARE text, citit singur, trebuie să conțină o formulare clar amuzantă, nu doar veselă, surprinsă, poetică ori descriptivă. Folosește umor prietenos și potrivit copiilor: o comparație isteață, o exagerare blândă, un contrast sau un joc de cuvinte bazat pe detaliul real din scenă. O întrebare neutră, o exclamație simplă sau „cam neașteptat” nu sunt glume.'
       : `FIECARE text, citit singur, trebuie să exprime limpede tonul ${tone.id} prin formulare și ritm; nu lăsa replici neutre sau doar descriptive. Respectă indicația exactă a tonului și nu exagera dincolo de faptele scenei.`;
-    const evidenceRule = tone.id === 'amuzant'
+    const evidenceRule = tone.id === 'poetic'
+      ? 'Pentru fiecare caption și fiecare replică, toneEvidence trebuie să citeze exact din textul respectiv o expresie care cuprinde ambele cuvinte de la sfârșitul versurilor ce rimează.'
+      : tone.id === 'amuzant'
       ? 'Pentru FIECARE caption și FIECARE replică, adaugă în toneEvidence o expresie scurtă copiată exact din acel text, care arată de ce este amuzant. Dacă nu poți cita o expresie amuzantă dintr-o linie, rescrie linia.'
       : 'Pentru FIECARE caption și FIECARE replică, adaugă în toneEvidence o expresie scurtă copiată exact din acel text, care arată tonul selectat. Dacă expresia nu arată tonul limpede, rescrie linia.';
     const naturalTextRule = tone.id === 'amuzant'
       ? 'Preferă o glumă scurtă și firească în locul unei metafore complicate.'
       : 'Preferă formulări scurte, firești și potrivite tonului în locul unei metafore complicate.';
-    const revisionFeedback = tone.id === 'amuzant'
+    const revisionFeedback = tone.id === 'poetic'
+      ? 'Fiecare caption și fiecare replică trebuie să aibă cel puțin două versuri separate prin \\n în JSON, cu rimă între ultimele cuvinte. toneEvidence trebuie să fie un fragment exact din text. Păstrează faptele și numărul replicilor.'
+      : tone.id === 'amuzant'
       ? 'Răspunsul precedent a eșuat: fiecare caption și fiecare replică trebuie să aibă umor limpede și firesc, iar toneEvidence trebuie să citeze exact o expresie amuzantă din fiecare linie. Corectează toate liniile acestei serii, păstrând faptele și numărul replicilor.'
       : `Răspunsul precedent a eșuat: fiecare caption și fiecare replică trebuie să exprime limpede tonul ${tone.id}, iar toneEvidence trebuie să citeze exact o expresie care îl arată. Corectează toate liniile acestei serii, păstrând faptele și numărul replicilor.`;
     for (let start = 0; start < originalPanels.length; start += batchSize) {
@@ -504,7 +514,8 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
               || !panel.dialogue.every(line => typeof line === 'string' && line.trim() && line.length <= 120))
               return false;
             const evidence = panel.toneEvidence;
-            return evidence && typeof evidence.caption === 'string'
+            return (tone.id !== 'poetic' || (hasVerseLines(panel.caption) && panel.dialogue.every(hasVerseLines)))
+              && evidence && typeof evidence.caption === 'string'
               && evidence.caption.trim().length >= 2 && panel.caption.includes(evidence.caption.trim())
               && Array.isArray(evidence.dialogue) && evidence.dialogue.length === panel.dialogue.length
               && evidence.dialogue.every((phrase, line) => typeof phrase === 'string'
