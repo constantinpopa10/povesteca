@@ -271,7 +271,7 @@ export async function generateComic({
     ? LEGACY_COMIC_RETRY_PROMPT : retryPrompt;
   const activeRetryPrompt = creative ? CREATIVE_RETRY_PROMPT : faithfulRetryPrompt;
   const toneRewriteExample = tone?.id === 'amuzant'
-    ? '\nExemplu de reformulare: „Nu, nu am timbre.” → „Nu am timbre; colecția mea e campioană la lipsuri!” Păstrează aceeași informație, dar fă umorul audibil chiar în replică; nu adăuga o întâmplare.'
+    ? '\nExemplu: „Nu am timbre.” este neutru. „Nu am timbre. Colecția mea e atât de mică, încât încape într-un punct.” păstrează ideea și adaugă o comparație comică firească. Folosește dispozitivul potrivit scenei; nu copia exemplul ca fapt nou.'
     : '';
   const toneWritingPrompt = tone?.textPrompt
     ? `\n\n### CERINȚĂ OBLIGATORIE, NU SUGESTIE: TONUL ${tone.id.toUpperCase()} TREBUIE SĂ SE SIMTĂ ÎN FIECARE PANOU.
@@ -283,7 +283,7 @@ Nu păstra verbatim replici neutre din transcriere: reformulează fiecare replic
   const toneProofreadingPrompt = tone?.textPrompt
     ? `\n\n### TON OBLIGATORIU LA CORECTURĂ: ${tone.id.toUpperCase()}.
 Indicația exactă: ${tone.textPrompt}
-Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramaticală. Pentru această sarcină, cerința de mai sus „nu rescrie ce este deja corect” NU se aplică textelor neutre: tonul ales trebuie făcut vizibil chiar dacă formularea este corectă. Verifică separat caption-ul FIECĂRUI panou și FIECARE replică, inclusiv citatele. Dacă textul nu exprimă clar tonul ales, reformulează-l; nu păstra verbatim o replică neutră și nu te limita la schimbarea punctuației. Păstrează sensul comunicat și faptele, dar nu cuvintele exacte. Păstrează numărul și ordinea panourilor și replicilor. Nu adăuga replici, personaje, întâmplări sau informații. Corectează în același timp gramatica și folosește numai română firească, fără cuvinte inventate sau formulări fără sens.${toneRewriteExample}`
+Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramaticală. Pentru această sarcină, cerința de mai sus „nu rescrie ce este deja corect” NU se aplică textelor neutre: tonul ales trebuie făcut vizibil chiar dacă formularea este corectă. Verifică separat caption-ul FIECĂRUI panou și FIECARE replică, inclusiv citatele. Dacă textul nu exprimă clar tonul ales, reformulează-l; nu păstra verbatim o replică neutră și nu te limita la schimbarea punctuației. Păstrează sensul comunicat și faptele, dar nu cuvintele exacte. Păstrează numărul și ordinea panourilor și replicilor. Nu adăuga replici, personaje, întâmplări sau informații. Corectează în același timp gramatica și folosește numai română firească, fără cuvinte inventate sau formulări fără sens. Repară acordurile, calcurile și formulările nenaturale fără să elimini poanta ori comparația. Dacă o glumă sună nenatural, înlocuiește-o cu una scurtă și firească, păstrând sensul.${toneRewriteExample}`
     : '';
   const baseSystem = creative
     ? `Scrii un comic original pentru copii, în limba română. Conținutul trebuie să fie sigur și potrivit copiilor, fără violență grafică sau date personale. ${CREATIVE_FREEDOM_PROMPTS[storyFreedom]}\n\nTonul ales (${tone?.id || 'bland'}) este esențial și foarte pronunțat în fiecare panou, în fiecare caption și în fiecare replică: ${CREATIVE_TONE_PROMPTS[tone?.id] || CREATIVE_TONE_PROMPTS.bland}. Tonul influențează activ situațiile și replicile, nu doar atmosfera. Scrie corect și firesc în română.${languagePrompt.trim()}`
@@ -296,9 +296,9 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
     : activeFormatPrompt;
   const strictSystem = `${baseSystem}\n\n${format.trim()}\n\n${validationRules}${continuityRules}${toneWritingPrompt}`;
   let messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
-  const send = async (attempt, phase, currentMessages) => {
-    await onProgress({ phase, attempt, totalAttempts });
-    const diagnostic = { stage:'text_generation', provider:providerName, model, phase, attempt, totalAttempts };
+  const send = async (attempt, phase, currentMessages, progressTotal = totalAttempts) => {
+    await onProgress({ phase, attempt, totalAttempts:progressTotal });
+    const diagnostic = { stage:'text_generation', provider:providerName, model, phase, attempt, totalAttempts:progressTotal };
     try {
       const providerRequest = await requestTextCompletion({
         provider, model, apiKey, edenApiKey, minimaxApiKey,
@@ -354,29 +354,49 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
       };
     }
   };
-  const proofreadComic = async comic => {
+  const hasToneEvidence = panel => {
+    const evidence = panel?.toneEvidence;
+    return Boolean(evidence && typeof evidence.caption === 'string'
+      && evidence.caption.trim().length >= 2 && panel.caption.includes(evidence.caption.trim())
+      && Array.isArray(evidence.dialogue) && evidence.dialogue.length === panel.dialogue.length
+      && evidence.dialogue.every((phrase, line) => typeof phrase === 'string'
+        && phrase.trim().length >= 2 && panel.dialogue[line].includes(phrase.trim())));
+  };
+  const proofreadComic = async (comic, {
+    attemptStart = totalAttempts + 1,
+    progressTotal = totalAttempts,
+    optional = false,
+    requireToneEvidence = false,
+    toneEvidence = [],
+  } = {}) => {
+    const originalPanels = comic.pages.flatMap(page => page.panels);
+    const evidencePrompt = requireToneEvidence
+      ? `\n\n### CONTROL FINAL AL TONUL ${tone.id.toUpperCase()}.\nCorectează gramatica și firescul fără să slăbești tonul. Fiecare caption și replică trebuie să păstreze un semn clar al tonului ales. Pentru fiecare, returnează toneEvidence: o expresie scurtă copiată exact din textul corectat, care arată acel ton. ${tone.id === 'amuzant' ? 'Fiecare expresie trebuie să dovedească umorul, nu doar emoția sau energia.' : ''} Răspunsul final trebuie să aibă forma {"panels":[{"caption":"...","dialogue":["..."],"toneEvidence":{"caption":"expresie exactă","dialogue":["expresie exactă"]}}]}.`
+      : '';
     const proofreadMessages = [
       {
         role:'system',
-        content:`${creative ? CREATIVE_PROOFREADING_PROMPT : proofreadingPrompt.trim()}${toneProofreadingPrompt}`
+        content:`${creative ? CREATIVE_PROOFREADING_PROMPT : proofreadingPrompt.trim()}${toneProofreadingPrompt}${evidencePrompt}`
       },
       {
         role:'user',
         content:JSON.stringify({
           ...(!creative ? { title:story.title, transcript:transcript.trim() } : {}),
-          panels:comic.pages.flatMap(page => page.panels)
-            .map(({ scene, caption, dialogue }) => ({ scene, caption, dialogue })),
+          panels:originalPanels.map(({ scene, caption, dialogue }, index) => ({
+            scene, caption, dialogue,
+            ...(requireToneEvidence ? { toneEvidence:toneEvidence[index] } : {}),
+          })),
         }),
       },
     ];
-    const originalPanels = comic.pages.flatMap(page => page.panels);
     let correctedPanels;
     for (let correctionAttempt = 0; correctionAttempt < 2; correctionAttempt++) {
       if (signal?.aborted) return { error:'cancelled' };
-      const proofread = await send(totalAttempts + 1, 'proofreading', proofreadMessages);
+      const proofread = await send(attemptStart + correctionAttempt, 'proofreading', proofreadMessages, progressTotal);
       if (signal?.aborted) return { error:'cancelled' };
       if (proofread.error) {
         attemptLogs.push({ ...proofread.diagnostic, schemaValid:false, reason:'proofreading_failed' });
+        if (optional) return { comic:{ ...comic, proofreadingSkipped:true } };
         return {
           error:proofread.error,
           diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs },
@@ -389,7 +409,8 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
           panel && typeof panel.caption === 'string' && panel.caption.trim().length > 0
           && panel.caption.length <= 240
           && Array.isArray(panel.dialogue) && panel.dialogue.length === originalPanels[index].dialogue.length
-          && panel.dialogue.every(line => typeof line === 'string' && line.trim().length > 0 && line.length <= 120));
+          && panel.dialogue.every(line => typeof line === 'string' && line.trim().length > 0 && line.length <= 120)
+          && (!requireToneEvidence || hasToneEvidence(panel)));
       attemptLogs.push({
         ...proofread.diagnostic, schemaValid:validCorrection,
         ...(!validCorrection ? { reason:proofread.diagnostic.reason || 'invalid_proofreading_response' } : {}),
@@ -427,72 +448,109 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
   const rewriteComicTone = async comic => {
     if (!tone?.textPrompt) return { comic };
     const originalPanels = comic.pages.flatMap(page => page.panels);
-    const toneMessages = [
-      {
-        role:'system',
-        content:`Ești editorul final de ton pentru un comic pentru copii în limba română. Tonul selectat este ${tone.id.toUpperCase()}: ${tone.textPrompt}
-Rescrie caption-ul fiecărui panou și FIECARE replică existentă astfel încât tonul ales să fie evident chiar când textul este citit singur. O întrebare sau un răspuns literal și neutru nu trece verificarea. Nu schimba numărul sau ordinea replicilor; reformulează-le, nu le copia doar fiindcă sunt citate în transcriere. Păstrează intenția vorbitorului și informațiile din scenă, fără personaje, evenimente, reacții sau fapte noi. Scrie română firească și corectă.
-${toneRewriteExample}
-Verifică final, una câte una, toate cele 16 caption-uri și toate replicile: dacă oricare nu exprimă limpede tonul ${tone.id}, rescrie-o. Returnează numai JSON valid cu forma {"panels":[{"caption":"...","dialogue":["..."]}]}, exact 16 panouri și același număr și aceeași ordine a replicilor ca în intrare.`,
-      },
-      {
-        role:'user',
-        content:JSON.stringify({
-          ...(!creative ? { title:story.title, transcript:transcript.trim() } : {}),
-          panels:originalPanels.map(({ scene, caption, dialogue }) => ({ scene, caption, dialogue })),
-        }),
-      },
-    ];
-    let rewrittenPanels;
-    for (let revisionAttempt = 0; revisionAttempt < 2; revisionAttempt++) {
-      if (signal?.aborted) return { error:'cancelled' };
-      const revised = await send(totalAttempts + 2 + revisionAttempt, 'proofreading', toneMessages);
-      if (signal?.aborted) return { error:'cancelled' };
-      if (revised.error) {
-        attemptLogs.push({ ...revised.diagnostic, schemaValid:false, reason:'tone_revision_failed' });
-        return { comic:{ ...comic, toneRewriteSkipped:true } };
-      }
-      rewrittenPanels = revised.parsed?.panels;
-      const validRevision = revised.diagnostic.reason !== 'response_truncated'
-        && Array.isArray(rewrittenPanels) && rewrittenPanels.length === originalPanels.length
-        && rewrittenPanels.every((panel, index) =>
-          panel && typeof panel.caption === 'string' && panel.caption.trim().length > 0
-          && panel.caption.length <= 240
-          && Array.isArray(panel.dialogue) && panel.dialogue.length === originalPanels[index].dialogue.length
-          && panel.dialogue.every(line => typeof line === 'string' && line.trim().length > 0 && line.length <= 120));
-      attemptLogs.push({
-        ...revised.diagnostic, schemaValid:validRevision,
-        ...(!validRevision ? { reason:revised.diagnostic.reason || 'invalid_tone_revision' } : {}),
-      });
-      if (validRevision) break;
-      rewrittenPanels = null;
-      if (revisionAttempt === 0) {
-        const content = JSON.parse(toneMessages[1].content);
-        toneMessages[1] = {
+    const batchSize = 4;
+    const batchCount = Math.ceil(originalPanels.length / batchSize);
+    const progressTotal = totalAttempts + 1 + batchCount * 2 + 1;
+    let nextAttempt = totalAttempts + 2;
+    const rewrittenPanels = [];
+    const toneSpecificRule = tone.id === 'amuzant'
+      ? 'FIECARE text, citit singur, trebuie să conțină o formulare clar amuzantă, nu doar veselă, surprinsă, poetică ori descriptivă. Folosește umor prietenos și potrivit copiilor: o comparație isteață, o exagerare blândă, un contrast sau un joc de cuvinte bazat pe detaliul real din scenă. O întrebare neutră, o exclamație simplă sau „cam neașteptat” nu sunt glume.'
+      : `FIECARE text, citit singur, trebuie să exprime limpede tonul ${tone.id} prin formulare și ritm; nu lăsa replici neutre sau doar descriptive. Respectă indicația exactă a tonului și nu exagera dincolo de faptele scenei.`;
+    const evidenceRule = tone.id === 'amuzant'
+      ? 'Pentru FIECARE caption și FIECARE replică, adaugă în toneEvidence o expresie scurtă copiată exact din acel text, care arată de ce este amuzant. Dacă nu poți cita o expresie amuzantă dintr-o linie, rescrie linia.'
+      : 'Pentru FIECARE caption și FIECARE replică, adaugă în toneEvidence o expresie scurtă copiată exact din acel text, care arată tonul selectat. Dacă expresia nu arată tonul limpede, rescrie linia.';
+    const naturalTextRule = tone.id === 'amuzant'
+      ? 'Preferă o glumă scurtă și firească în locul unei metafore complicate.'
+      : 'Preferă formulări scurte, firești și potrivite tonului în locul unei metafore complicate.';
+    const revisionFeedback = tone.id === 'amuzant'
+      ? 'Răspunsul precedent a eșuat: fiecare caption și fiecare replică trebuie să aibă umor limpede și firesc, iar toneEvidence trebuie să citeze exact o expresie amuzantă din fiecare linie. Corectează toate liniile acestei serii, păstrând faptele și numărul replicilor.'
+      : `Răspunsul precedent a eșuat: fiecare caption și fiecare replică trebuie să exprime limpede tonul ${tone.id}, iar toneEvidence trebuie să citeze exact o expresie care îl arată. Corectează toate liniile acestei serii, păstrând faptele și numărul replicilor.`;
+    for (let start = 0; start < originalPanels.length; start += batchSize) {
+      const batch = originalPanels.slice(start, start + batchSize);
+      const toneMessages = [
+        {
+          role:'system',
+          content:`Ești autor român de benzi desenate pentru copii și editor de română. Tonul ales este ${tone.id.toUpperCase()}: ${tone.textPrompt}
+Rescrie fiecare caption și fiecare replică din aceste ${batch.length} panouri. ${toneSpecificRule}
+Scrie română idiomatică, simplă și corectă: fără calcuri din engleză, cuvinte inventate, acorduri greșite sau formulări pe care un vorbitor nativ nu le-ar spune. ${naturalTextRule} ${toneRewriteExample}
+Păstrează intenția fiecărui vorbitor, sensul, faptele și numărul/ordinea replicilor. Nu adăuga personaje, evenimente, reacții, obiecte concrete sau informații noi. Dacă o replică este neutră, reformuleaz-o în tonul selectat fără să schimbi ce comunică.
+${evidenceRule}
+Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["..."],"toneEvidence":{"caption":"expresie exactă","dialogue":["expresie exactă"]}}]}. Returnează exact ${batch.length} panouri și exact același număr și aceeași ordine a replicilor ca în intrare.`,
+        },
+        {
           role:'user',
-          content:JSON.stringify({ ...content, feedback:'Răspunsul anterior nu a trecut validarea. Păstrează exact 16 panouri, caption-uri valide și același număr de replici în aceeași ordine; aplică tonul puternic în fiecare replică și caption.' }),
-        };
-      }
-    }
-    if (signal?.aborted) return { error:'cancelled' };
-    if (!rewrittenPanels) return { comic:{ ...comic, toneRewriteSkipped:true } };
-    let rewrittenIndex = 0;
-    return {
-      comic:{
-        ...comic,
-        pages:comic.pages.map(page => ({
-          ...page,
-          panels:page.panels.map(panel => {
-            const rewrite = rewrittenPanels[rewrittenIndex++];
-            return {
-              ...panel,
-              caption:rewrite.caption.trim(),
-              dialogue:rewrite.dialogue.map(line => line.trim()),
-            };
+          content:JSON.stringify({
+            ...(!creative ? { title:story.title, transcript:transcript.trim() } : {}),
+            panels:batch.map(({ scene, caption, dialogue }) => ({ scene, caption, dialogue })),
           }),
-        })),
-      },
+        },
+      ];
+      let acceptedPanels;
+      for (let revisionAttempt = 0; revisionAttempt < 2; revisionAttempt++) {
+        if (signal?.aborted) return { error:'cancelled' };
+        const revised = await send(nextAttempt++, 'tone-rewrite', toneMessages, progressTotal);
+        if (signal?.aborted) return { error:'cancelled' };
+        if (revised.error) {
+          attemptLogs.push({ ...revised.diagnostic, schemaValid:false, reason:'tone_revision_failed' });
+          return { comic:{ ...comic, toneRewriteSkipped:true } };
+        }
+        const candidate = revised.parsed?.panels;
+        const validRevision = revised.diagnostic.reason !== 'response_truncated'
+          && Array.isArray(candidate) && candidate.length === batch.length
+          && candidate.every((panel, index) => {
+            if (!panel || typeof panel.caption !== 'string' || !panel.caption.trim()
+              || panel.caption.length > 240 || !Array.isArray(panel.dialogue)
+              || panel.dialogue.length !== batch[index].dialogue.length
+              || !panel.dialogue.every(line => typeof line === 'string' && line.trim() && line.length <= 120))
+              return false;
+            const evidence = panel.toneEvidence;
+            return evidence && typeof evidence.caption === 'string'
+              && evidence.caption.trim().length >= 2 && panel.caption.includes(evidence.caption.trim())
+              && Array.isArray(evidence.dialogue) && evidence.dialogue.length === panel.dialogue.length
+              && evidence.dialogue.every((phrase, line) => typeof phrase === 'string'
+                && phrase.trim().length >= 2 && panel.dialogue[line].includes(phrase.trim()));
+          });
+        attemptLogs.push({
+          ...revised.diagnostic, schemaValid:validRevision,
+          ...(!validRevision ? { reason:revised.diagnostic.reason || 'invalid_tone_revision_or_evidence' } : {}),
+        });
+        if (validRevision) {
+          acceptedPanels = candidate;
+          break;
+        }
+        if (revisionAttempt === 0) {
+          const content = JSON.parse(toneMessages[1].content);
+          toneMessages[1] = {
+            role:'user',
+            content:JSON.stringify({ ...content, feedback:revisionFeedback }),
+          };
+        }
+      }
+      if (!acceptedPanels) return { comic:{ ...comic, toneRewriteSkipped:true } };
+      rewrittenPanels.push(...acceptedPanels);
+    }
+    let rewrittenIndex = 0;
+    const rewrittenComic = {
+      ...comic,
+      pages:comic.pages.map(page => ({
+        ...page,
+        panels:page.panels.map(panel => {
+          const rewrite = rewrittenPanels[rewrittenIndex++];
+          return {
+            ...panel,
+            caption:rewrite.caption.trim(),
+            dialogue:rewrite.dialogue.map(line => line.trim()),
+          };
+        }),
+      })),
     };
+    return proofreadComic(rewrittenComic, {
+      attemptStart:nextAttempt,
+      progressTotal,
+      optional:true,
+      requireToneEvidence:true,
+      toneEvidence:rewrittenPanels.map(panel => panel.toneEvidence),
+    });
   };
   const finishComic = async comic => {
     const proofread = await proofreadComic(comic);

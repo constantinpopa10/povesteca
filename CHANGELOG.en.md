@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.10] - 2026-12-15
+
+### Changed
+- Tone rewriting now handles four-panel batches, validates a humorous phrase in every caption and dialogue line, then runs final proofreading.
+
 ## [1.75.9] - 2026-12-15
 
 ### Changed

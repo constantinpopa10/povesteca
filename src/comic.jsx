@@ -276,17 +276,20 @@ export function Comic({ story, version, onClose }) {
   const currentAttempt = Math.min(textAttempts, Math.max(1, comic?.attempt || 1));
   const completedTextAttempts = Math.max(0, currentAttempt - 1);
   const isIllustrating = comic?.phase === 'illustrating';
+  const isToneRewriting = comic?.phase === 'tone-rewrite';
   const isProofreading = comic?.phase === 'proofreading';
   const comicProgress = isIllustrating
     ? imageProgress.currentImage
       ? ui.comicImageCurrent(imageProgress.currentImage, imageProgress.total)
       : ui.comicImageWorking
+    : isToneRewriting ? ui.comicToneRewriting
     : isProofreading ? ui.comicProofreading
     : comic?.phase === 'shorter-comic'
       ? ui.comicFallbackAttempt(currentAttempt, textAttempts)
       : ui.comicAttempt(currentAttempt, textAttempts);
   const comicProgressDetail = isIllustrating
     ? ui.comicImageCount(imageProgress.generated, imageProgress.total, imageProgress.remaining)
+    : isToneRewriting ? ui.comicToneRewritingDetail
     : isProofreading ? ui.comicProofreadingDetail
     : ui.comicTextAttemptsDone(completedTextAttempts, textAttempts);
   function messageFor(code, diagnostic = {}) {

@@ -44,12 +44,31 @@ const comic = { continuity, pages:Array.from({ length:4 }, (_, page) => ({
   })),
 })) };
 function mockedTextResponse(body, generated = comic) {
-  const isTextEditing = body.messages[0].content.includes('Ești corector de limbă română')
-    || body.messages[0].content.includes('Ești editorul final de ton');
-  const content = isTextEditing
-    ? JSON.stringify({ panels:generated.pages.flatMap(page => page.panels)
-      .map(({ caption, dialogue = [] }) => ({ caption, dialogue })) })
-    : JSON.stringify(generated);
+  const isToneRewrite = body.messages[0].content.includes('Ești autor român de benzi desenate');
+  const isProofreading = body.messages[0].content.includes('Ești corector de limbă română');
+  let requestPanels = [];
+  try { requestPanels = JSON.parse(body.messages[1]?.content || '{}').panels || []; } catch {}
+  const generatedPanels = generated.pages.flatMap(page => page.panels);
+  const panels = requestPanels.length ? requestPanels : generatedPanels;
+  const content = isToneRewrite
+    ? JSON.stringify({ panels:panels.map(({ caption, dialogue = [] }) => ({
+      caption, dialogue,
+      toneEvidence:{
+        caption:caption.slice(0, Math.min(20, caption.length)),
+        dialogue:dialogue.map(line => line.slice(0, Math.min(20, line.length))),
+      },
+    })) })
+    : isProofreading
+      ? JSON.stringify({ panels:panels.map(({ caption, dialogue = [], toneEvidence }) => ({
+        caption, dialogue,
+        ...(toneEvidence ? {
+          toneEvidence:{
+            caption:caption.slice(0, Math.min(20, caption.length)),
+            dialogue:dialogue.map(line => line.slice(0, Math.min(20, line.length))),
+          },
+        } : {}),
+      })) })
+      : JSON.stringify(generated);
   return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content } }] }) };
 }
 assert.deepEqual(validateComic(comic), comic);
@@ -405,14 +424,15 @@ const withoutContinuity = await generateComic({
 assert.ok(withoutContinuity.comic, 'comics can be generated without continuity data when disabled');
 assert.doesNotMatch(disabledContinuitySystem, /fișă vizuală canonică|continuityRefs/,
   'disabled continuity restores the old text-generation format');
-let toneSystemPrompt = '', toneProofreadingPrompt = '', toneRewritePrompt = '';
+let toneSystemPrompt = '', toneProofreadingPrompt = '', toneRewritePrompt = '', toneRewriteRequests = 0;
 const tonedComic = await generateComic({
   story, transcript, apiKey:'test', tone:COMIC_TONES.find(tone => tone.id === 'amuzant'),
   request:async (_url, opts) => {
     const body = JSON.parse(opts.body);
-    if (body.messages[0].content.includes('Ești editorul final de ton'))
+    if (body.messages[0].content.includes('Ești autor român de benzi desenate')) {
+      toneRewriteRequests++;
       toneRewritePrompt = body.messages[0].content;
-    else if (body.messages[0].content.includes('Ești corector de limbă română'))
+    } else if (body.messages[0].content.includes('Ești corector de limbă română'))
       toneProofreadingPrompt = body.messages[0].content;
     else if (body.messages[0].content.includes('TON AMUZANT'))
       toneSystemPrompt = body.messages[0].content;
@@ -443,12 +463,38 @@ assert.match(toneProofreadingPrompt, /rescriere obligatorie de stil/,
 assert.match(toneProofreadingPrompt, /nu păstra verbatim o replică neutră/,
   'proofreading must not leave source dialogue neutral just because it is grammatical');
 assert.match(toneProofreadingPrompt, /Păstrează sensul comunicat și faptele/);
-assert.match(toneProofreadingPrompt, /colecția mea e campioană la lipsuri/,
-  'humor proofreading includes a grounded example of a tone-bearing dialogue rewrite');
-assert.match(toneRewritePrompt, /Ești editorul final de ton/);
-assert.match(toneRewritePrompt, /O întrebare sau un răspuns literal și neutru nu trece verificarea/);
-assert.match(toneRewritePrompt, /colecția mea e campioană la lipsuri/);
-assert.match(toneRewritePrompt, /Verifică final, una câte una, toate cele 16 caption-uri și toate replicile/);
+assert.match(toneProofreadingPrompt, /colecția mea e atât de mică, încât încape într-un punct/i,
+  'humor proofreading includes a natural Romanian example of a tone-bearing dialogue rewrite');
+assert.match(toneProofreadingPrompt, /fără să elimini poanta ori comparația/,
+  'final proofreading must preserve the joke while correcting Romanian');
+assert.match(toneRewritePrompt, /Ești autor român de benzi desenate/);
+assert.match(toneRewritePrompt, /FIECARE text, citit singur, trebuie să conțină o formulare clar amuzantă/);
+assert.match(toneRewritePrompt, /română idiomatică, simplă și corectă/);
+assert.match(toneRewritePrompt, /toneEvidence/);
+assert.equal(toneRewriteRequests, 4, 'tone rewriting works in four-panel batches to review each line carefully');
+let invalidToneEvidenceCalls = 0;
+const rejectedToneRewrite = await generateComic({
+  story, transcript, apiKey:'test', tone:COMIC_TONES.find(tone => tone.id === 'amuzant'),
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (!body.messages[0].content.includes('Ești autor român de benzi desenate'))
+      return mockedTextResponse(body);
+    invalidToneEvidenceCalls++;
+    const panels = JSON.parse(body.messages[1].content).panels.map(({ caption, dialogue = [] }) => ({
+      caption, dialogue,
+      toneEvidence:{ caption:'această expresie nu există', dialogue:dialogue.map(() => 'această expresie nu există') },
+    }));
+    return {
+      ok:true,
+      json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify({ panels }) } }] }),
+    };
+  },
+});
+assert.equal(invalidToneEvidenceCalls, 2, 'invalid tone evidence gets one focused retry');
+assert.equal(rejectedToneRewrite.comic.toneRewriteSkipped, true,
+  'a rewrite without humorous evidence is not silently treated as a successful tone pass');
+assert.equal(rejectedToneRewrite.comic.pages[0].panels[0].caption, comic.pages[0].panels[0].caption,
+  'a failed batch does not partially replace the original script');
 let creativeTonePrompt = '';
 const creativeTonedComic = await generateComic({
   story, transcript, storyFreedom:'light', apiKey:'test',
@@ -456,7 +502,7 @@ const creativeTonedComic = await generateComic({
   request:async (_url, opts) => {
     const body = JSON.parse(opts.body);
     if (!body.messages[0].content.includes('Ești corector de limbă română')
-      && !body.messages[0].content.includes('Ești editorul final de ton'))
+      && !body.messages[0].content.includes('Ești autor român de benzi desenate'))
       creativeTonePrompt = body.messages[0].content;
     return mockedTextResponse(body);
   },
