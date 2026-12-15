@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.7] - 2026-12-15
+
+### Changed
+- Tonul ales rescrie și replicile neutre, nu doar caption-urile; corectura verifică separat fiecare text fără să inventeze fapte.
+
 ## [1.75.6] - 2026-12-15
 
 ### Changed

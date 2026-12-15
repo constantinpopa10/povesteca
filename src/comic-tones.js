@@ -12,7 +12,7 @@ export const COMIC_TONES = [
     id:'amuzant', ro:'Amuzant', en:'Funny',
     descriptionRo:'Umor prietenos în textul fiecărui panou, fără întâmplări inventate.',
     descriptionEn:'Friendly humor in every panel’s text, without inventing events.',
-    textPrompt:'TON AMUZANT: scrie caption-ul fiecărui panou și replicile cu umor prietenos, prin observații jucăușe sau formulări neașteptate susținute de scena reală. Nu inventa glume, acțiuni, reacții sau replici atribuite personajelor.',
+    textPrompt:'TON AMUZANT: fiecare caption și fiecare replică existentă trebuie să aibă umor prietenos, recognoscibil în formulare și ritm. Reformulează replicile neutre, inclusiv citatele, păstrând sensul și faptele; nu le copia verbatim. Umorul vine din alegerea cuvintelor și din detaliile reale ale scenei, nu din glume, acțiuni, reacții, fapte sau replici noi.',
     imagePrompt:'Use friendly, bright colors and lightly playful framing. Do not invent jokes, funny expressions, poses, props, or actions.',
   },
   {

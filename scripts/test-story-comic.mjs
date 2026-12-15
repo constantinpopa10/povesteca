@@ -422,14 +422,22 @@ assert.match(toneSystemPrompt, /FIECĂRUI panou/);
 assert.match(toneSystemPrompt, /CERINȚĂ OBLIGATORIE, NU SUGESTIE/,
   'the selected tone must be an enforceable writing requirement, not a mild suggestion');
 assert.match(toneSystemPrompt, /Formulările neutre sau doar descriptive nu sunt acceptate/);
+assert.match(toneSystemPrompt, /Nu păstra verbatim replici neutre din transcriere/,
+  'neutral quoted dialogue must be rephrased to express the selected tone');
+assert.ok(toneSystemPrompt.indexOf('Regulă obligatorie de limbă') < toneSystemPrompt.indexOf('CERINȚĂ OBLIGATORIE'),
+  'the explicit selected-tone requirement must not be subordinated to generic language instructions');
 assert.match(toneSystemPrompt, /română firească și corectă gramatical/);
 assert.match(toneSystemPrompt, /„i se spunea”, nu „îi se spunea”/);
 assert.match(toneProofreadingPrompt, /TON AMUZANT/,
   'the proofreader must receive the selected tone instead of only being told to preserve it');
 assert.match(toneProofreadingPrompt, /FIECĂRUI panou/);
-assert.match(toneProofreadingPrompt, /reformulează-l pentru a-l face pregnant și recognoscibil/i,
+assert.match(toneProofreadingPrompt, /Dacă textul nu exprimă clar tonul ales, reformulează-l/i,
   'the proofreader must strengthen panels whose tone became weak');
-assert.match(toneProofreadingPrompt, /Nu schimba faptele/);
+assert.match(toneProofreadingPrompt, /rescriere obligatorie de stil/,
+  'proofreading must actively rewrite neutral text to express the selected tone');
+assert.match(toneProofreadingPrompt, /nu păstra verbatim o replică neutră/,
+  'proofreading must not leave source dialogue neutral just because it is grammatical');
+assert.match(toneProofreadingPrompt, /Păstrează sensul comunicat și faptele/);
 let creativeTonePrompt = '';
 const creativeTonedComic = await generateComic({
   story, transcript, storyFreedom:'light', apiKey:'test',
