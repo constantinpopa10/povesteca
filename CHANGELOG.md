@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.8] - 2026-12-15
+
+### Changed
+- Cerința de ton apare după regulile de format și include un exemplu concret; corectura primește și scena fiecărui panou.
+
 ## [1.75.7] - 2026-12-15
 
 ### Changed

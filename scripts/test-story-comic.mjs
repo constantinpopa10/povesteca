@@ -426,6 +426,8 @@ assert.match(toneSystemPrompt, /Nu păstra verbatim replici neutre din transcrie
   'neutral quoted dialogue must be rephrased to express the selected tone');
 assert.ok(toneSystemPrompt.indexOf('Regulă obligatorie de limbă') < toneSystemPrompt.indexOf('CERINȚĂ OBLIGATORIE'),
   'the explicit selected-tone requirement must not be subordinated to generic language instructions');
+assert.ok(toneSystemPrompt.lastIndexOf('CERINȚĂ OBLIGATORIE') > toneSystemPrompt.indexOf('Returnează un singur obiect JSON'),
+  'the selected tone must also follow and override generic format instructions');
 assert.match(toneSystemPrompt, /română firească și corectă gramatical/);
 assert.match(toneSystemPrompt, /„i se spunea”, nu „îi se spunea”/);
 assert.match(toneProofreadingPrompt, /TON AMUZANT/,
@@ -438,6 +440,8 @@ assert.match(toneProofreadingPrompt, /rescriere obligatorie de stil/,
 assert.match(toneProofreadingPrompt, /nu păstra verbatim o replică neutră/,
   'proofreading must not leave source dialogue neutral just because it is grammatical');
 assert.match(toneProofreadingPrompt, /Păstrează sensul comunicat și faptele/);
+assert.match(toneProofreadingPrompt, /colecția mea e campioană la lipsuri/,
+  'humor proofreading includes a grounded example of a tone-bearing dialogue rewrite');
 let creativeTonePrompt = '';
 const creativeTonedComic = await generateComic({
   story, transcript, storyFreedom:'light', apiKey:'test',

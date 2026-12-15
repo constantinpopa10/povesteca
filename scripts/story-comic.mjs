@@ -270,28 +270,31 @@ export async function generateComic({
     || retryPrompt.includes('continuityRefs') || retryPrompt.includes('fișa vizuală'))
     ? LEGACY_COMIC_RETRY_PROMPT : retryPrompt;
   const activeRetryPrompt = creative ? CREATIVE_RETRY_PROMPT : faithfulRetryPrompt;
+  const toneRewriteExample = tone?.id === 'amuzant'
+    ? '\nExemplu de reformulare: „Nu, nu am timbre.” → „Nu am timbre; colecția mea e campioană la lipsuri!” Păstrează aceeași informație, dar fă umorul audibil chiar în replică; nu adăuga o întâmplare.'
+    : '';
   const toneWritingPrompt = tone?.textPrompt
     ? `\n\n### CERINȚĂ OBLIGATORIE, NU SUGESTIE: TONUL ${tone.id.toUpperCase()} TREBUIE SĂ SE SIMTĂ ÎN FIECARE PANOU.
 Indicația exactă a tonului: ${tone.textPrompt}
 Aplică această indicație puternic și vizibil în caption-ul FIECĂRUI panou și în FIECARE replică existentă. Tonul trebuie să se audă în formulare, vocabular și ritm, nu doar în atmosfera scenei. Formulările neutre sau doar descriptive nu sunt acceptate: rescrie-le până când cititorul poate recunoaște imediat tonul ales.
 Nu păstra verbatim replici neutre din transcriere: reformulează fiecare replică pentru a exprima tonul, păstrând sensul comunicat și faptele. Reformularea unei replici existente nu este o replică nouă. Păstrează exact numărul și ordinea replicilor; nu adăuga personaje, întâmplări, reacții sau informații ca să forțezi tonul. Nu sacrifica româna firească și corectă pentru efect.
-Înainte de răspuns, verifică separat toate cele 16 caption-uri și fiecare replică; întărește orice text care nu exprimă limpede tonul.`
+Înainte de răspuns, verifică separat toate cele 16 caption-uri și fiecare replică; întărește orice text care nu exprimă limpede tonul.${toneRewriteExample}`
     : '';
   const toneProofreadingPrompt = tone?.textPrompt
     ? `\n\n### TON OBLIGATORIU LA CORECTURĂ: ${tone.id.toUpperCase()}.
 Indicația exactă: ${tone.textPrompt}
-Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramaticală. Pentru această sarcină, cerința de mai sus „nu rescrie ce este deja corect” NU se aplică textelor neutre: tonul ales trebuie făcut vizibil chiar dacă formularea este corectă. Verifică separat caption-ul FIECĂRUI panou și FIECARE replică, inclusiv citatele. Dacă textul nu exprimă clar tonul ales, reformulează-l; nu păstra verbatim o replică neutră și nu te limita la schimbarea punctuației. Păstrează sensul comunicat și faptele, dar nu cuvintele exacte. Păstrează numărul și ordinea panourilor și replicilor. Nu adăuga replici, personaje, întâmplări sau informații. Corectează în același timp gramatica și folosește numai română firească, fără cuvinte inventate sau formulări fără sens.`
+Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramaticală. Pentru această sarcină, cerința de mai sus „nu rescrie ce este deja corect” NU se aplică textelor neutre: tonul ales trebuie făcut vizibil chiar dacă formularea este corectă. Verifică separat caption-ul FIECĂRUI panou și FIECARE replică, inclusiv citatele. Dacă textul nu exprimă clar tonul ales, reformulează-l; nu păstra verbatim o replică neutră și nu te limita la schimbarea punctuației. Păstrează sensul comunicat și faptele, dar nu cuvintele exacte. Păstrează numărul și ordinea panourilor și replicilor. Nu adăuga replici, personaje, întâmplări sau informații. Corectează în același timp gramatica și folosește numai română firească, fără cuvinte inventate sau formulări fără sens.${toneRewriteExample}`
     : '';
   const baseSystem = creative
-    ? `Scrii un comic original pentru copii, în limba română. Conținutul trebuie să fie sigur și potrivit copiilor, fără violență grafică sau date personale. ${CREATIVE_FREEDOM_PROMPTS[storyFreedom]}\n\nTonul ales (${tone?.id || 'bland'}) este esențial și foarte pronunțat în fiecare panou, în fiecare caption și în fiecare replică: ${CREATIVE_TONE_PROMPTS[tone?.id] || CREATIVE_TONE_PROMPTS.bland}. Tonul influențează activ situațiile și replicile, nu doar atmosfera. Scrie corect și firesc în română.${languagePrompt.trim()}${toneWritingPrompt}`
-    : `${systemPrompt.trim()}\n\n${rulesPrompt.trim()}${activeContinuityPrompt.trim() ? `\n\n${activeContinuityPrompt.trim()}` : ''}${style?.textPrompt ? `\n\nDirecția stilului comic ales (${style.id}): ${style.textPrompt}` : ''}\n\n${languagePrompt.trim()}${toneWritingPrompt}`;
+    ? `Scrii un comic original pentru copii, în limba română. Conținutul trebuie să fie sigur și potrivit copiilor, fără violență grafică sau date personale. ${CREATIVE_FREEDOM_PROMPTS[storyFreedom]}\n\nTonul ales (${tone?.id || 'bland'}) este esențial și foarte pronunțat în fiecare panou, în fiecare caption și în fiecare replică: ${CREATIVE_TONE_PROMPTS[tone?.id] || CREATIVE_TONE_PROMPTS.bland}. Tonul influențează activ situațiile și replicile, nu doar atmosfera. Scrie corect și firesc în română.${languagePrompt.trim()}`
+    : `${systemPrompt.trim()}\n\n${rulesPrompt.trim()}${activeContinuityPrompt.trim() ? `\n\n${activeContinuityPrompt.trim()}` : ''}${style?.textPrompt ? `\n\nDirecția stilului comic ales (${style.id}): ${style.textPrompt}` : ''}\n\n${languagePrompt.trim()}`;
   const validationRules = 'Condiții de validare: returnează exact 16 panouri distincte; scene are cel mult 400 de caractere, caption cel mult 240, iar dialogue cel mult 2 replici de maximum 120 de caractere fiecare. Scrie scene, visual și caption concis și verifică numărul de panouri înainte de răspuns.';
   const continuityRules = continuityEnabled
     ? ' Fișa continuity are maximum 40 de repere, cu description de cel mult 320 de caractere. Fiecare id începe cu o literă mică ASCII și conține numai litere mici ASCII, cifre, cratimă sau underscore; id-urile sunt unice. Fiecare continuityRefs conține cel mult 12 id-uri distincte, care există în fișă.'
     : '';
   const format = creative ? (continuityEnabled ? CREATIVE_FORMAT_PROMPT : CREATIVE_NO_CONTINUITY_FORMAT_PROMPT)
     : activeFormatPrompt;
-  const strictSystem = `${baseSystem}\n\n${format.trim()}\n\n${validationRules}${continuityRules}`;
+  const strictSystem = `${baseSystem}\n\n${format.trim()}\n\n${validationRules}${continuityRules}${toneWritingPrompt}`;
   let messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
   const send = async (attempt, phase, currentMessages) => {
     await onProgress({ phase, attempt, totalAttempts });
@@ -362,7 +365,7 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
         content:JSON.stringify({
           ...(!creative ? { title:story.title, transcript:transcript.trim() } : {}),
           panels:comic.pages.flatMap(page => page.panels)
-            .map(({ caption, dialogue }) => ({ caption, dialogue })),
+            .map(({ scene, caption, dialogue }) => ({ scene, caption, dialogue })),
         }),
       },
     ];

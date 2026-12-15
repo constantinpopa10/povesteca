@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.8] - 2026-12-15
+
+### Changed
+- Tone requirements now follow format rules and include a concrete example; proofreading also receives each panel's scene.
+
 ## [1.75.7] - 2026-12-15
 
 ### Changed
