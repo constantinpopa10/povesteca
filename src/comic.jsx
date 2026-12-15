@@ -276,7 +276,7 @@ export function Comic({ story, version, onClose }) {
   const currentAttempt = Math.min(textAttempts, Math.max(1, comic?.attempt || 1));
   const completedTextAttempts = Math.max(0, currentAttempt - 1);
   const isIllustrating = comic?.phase === 'illustrating';
-  const isToneRewriting = comic?.phase === 'tone-rewrite';
+  const isToneRewriting = comic?.phase === 'tone-rewrite' || comic?.phase === 'tone-review';
   const isProofreading = comic?.phase === 'proofreading';
   const comicProgress = isIllustrating
     ? imageProgress.currentImage
@@ -354,12 +354,15 @@ export function Comic({ story, version, onClose }) {
                 {issue.panel ? (lang === 'en' ? `Panel ${issue.panel}` : `Panoul ${issue.panel}`) : ''}
                 {issue.field ? ` · ${issue.field}` : ''}: {({
                   rhyme_mismatch:lang === 'en' ? 'the verse endings do not rhyme' : 'finalurile versurilor nu rimează',
+                  poetry_review_rejected:lang === 'en' ? 'the poetry reviewer rejected this text' : 'verificatorul de poezie a respins textul',
+                  poetry_review_unavailable:lang === 'en' ? 'the poetry review could not be completed' : 'verificarea poeziei nu a putut fi efectuată',
                   missing_verse_lines:lang === 'en' ? 'at least two lines are required' : 'sunt necesare cel puțin două versuri',
                   invalid_tone_evidence:lang === 'en' ? 'the quoted evidence does not match the text' : 'fragmentul de verificare nu corespunde textului',
                   dialogue_count_mismatch:lang === 'en' ? 'the number of dialogue lines changed' : 'numărul replicilor s-a schimbat',
                   invalid_panel_count:lang === 'en' ? 'incorrect number of panels' : 'număr incorect de panouri',
                   invalid_panel:lang === 'en' ? 'invalid panel format' : 'format invalid al panoului',
                 })[issue.reason] || issue.reason}
+                {issue.detail && <span> — {issue.detail}</span>}
                 {issue.text && <span> — {issue.text}</span>}
               </p>)}
             </section>)}

@@ -366,28 +366,6 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
   };
   const hasVerseLines = text => typeof text === 'string'
     && text.split(/\r?\n/).filter(line => line.trim()).length >= 2;
-  // This is a conservative spelling-based approximation, not a phonetic dictionary:
-  // reject clearly different endings and identical repeated words.
-  const hasRhyme = text => {
-    if (!hasVerseLines(text)) return false;
-    const lines = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-    const endings = lines.map(line => line.toLocaleLowerCase('ro').match(/[\p{L}]+(?=[^\p{L}]*$)/u)?.[0] || '');
-    if (endings.some(word => word.length < 2)) return false;
-    const rhymeEnding = word => {
-      const vowels = [...word.matchAll(/[aeiouăâî]/g)].map(match => match.index);
-      if (!vowels.length) return '';
-      // Include the preceding vowel for a final unstressed-looking vowel
-      // (soare/pădure differ), otherwise use the final vowel and coda.
-      const last = vowels.at(-1);
-      const start = last === word.length - 1 && vowels.length > 1 ? vowels.at(-2) : last;
-      return word.slice(start);
-    };
-    for (let i = 0; i + 1 < endings.length; i += 2) {
-      if (endings[i] === endings[i + 1] || !rhymeEnding(endings[i])
-        || rhymeEnding(endings[i]) !== rhymeEnding(endings[i + 1])) return false;
-    }
-    return endings.length % 2 === 0;
-  };
   const proofreadComic = async (comic, {
     attemptStart = totalAttempts + 1,
     progressTotal = totalAttempts,
@@ -438,7 +416,7 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
           && panel.dialogue.every(line => typeof line === 'string' && line.trim().length > 0 && line.length <= 120)
           && (!requireToneEvidence || hasToneEvidence(panel))
           && (!requireToneEvidence || tone?.id !== 'poetic'
-            || (hasRhyme(panel.caption) && panel.dialogue.every(hasRhyme))));
+            || (hasVerseLines(panel.caption) && panel.dialogue.every(hasVerseLines))));
       attemptLogs.push({
         ...proofread.diagnostic, schemaValid:validCorrection,
         ...(!validCorrection ? { reason:proofread.diagnostic.reason || 'invalid_proofreading_response' } : {}),
@@ -478,7 +456,7 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
     const originalPanels = comic.pages.flatMap(page => page.panels);
     const batchSize = 4;
     const batchCount = Math.ceil(originalPanels.length / batchSize);
-    const progressTotal = totalAttempts + 1 + batchCount * 2 + 1;
+    const progressTotal = totalAttempts + 1 + batchCount * (tone.id === 'poetic' ? 4 : 2) + 1;
     let nextAttempt = totalAttempts + 2;
     const rewrittenPanels = [];
     const toneAttempts = [];
@@ -542,8 +520,8 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
           }
           if (tone.id === 'poetic') {
             const check = (text, field) => {
-              if (!hasRhyme(text)) issues.push({
-                panel:start + index + 1, field, reason:hasVerseLines(text) ? 'rhyme_mismatch' : 'missing_verse_lines',
+              if (!hasVerseLines(text)) issues.push({
+                panel:start + index + 1, field, reason:'missing_verse_lines',
                 text:typeof text === 'string' ? text.slice(0, 240) : '',
               });
             };
@@ -557,7 +535,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
           if (!hasToneEvidence(panel))
             issues.push({ panel:start + index + 1, reason:'invalid_tone_evidence' });
         });
-        const validRevision = revised.diagnostic.reason !== 'response_truncated'
+        let validRevision = revised.diagnostic.reason !== 'response_truncated'
           && Array.isArray(candidate) && candidate.length === batch.length
           && issues.length === 0
           && candidate.every((panel, index) => {
@@ -567,13 +545,40 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
               || !panel.dialogue.every(line => typeof line === 'string' && line.trim() && line.length <= 120))
               return false;
             const evidence = panel.toneEvidence;
-            return (tone.id !== 'poetic' || (hasRhyme(panel.caption) && panel.dialogue.every(hasRhyme)))
+            return (tone.id !== 'poetic' || (hasVerseLines(panel.caption) && panel.dialogue.every(hasVerseLines)))
               && evidence && typeof evidence.caption === 'string'
               && evidence.caption.trim().length >= 2 && panel.caption.includes(evidence.caption.trim())
               && Array.isArray(evidence.dialogue) && evidence.dialogue.length === panel.dialogue.length
               && evidence.dialogue.every((phrase, line) => typeof phrase === 'string'
                 && phrase.trim().length >= 2 && panel.dialogue[line].includes(phrase.trim()));
           });
+        if (validRevision && tone.id === 'poetic') {
+          const texts = candidate.flatMap((panel, index) => [
+            { panel:start + index + 1, field:'caption', text:panel.caption },
+            ...panel.dialogue.map((text, line) => ({ panel:start + index + 1, field:`dialogue[${line + 1}]`, text })),
+          ]);
+          const review = await send(nextAttempt++, 'tone-review', [
+            { role:'system', content:`Ești evaluator independent de poezie românească pentru copii. Evaluează fiecare text separat, fără să îl rescrii. Verifică dacă sunt versuri autentice cu rimă clară după pronunție și accent, nu doar litere la final; verifică firescul, gramatica și sensul. Respinge proza doar împărțită pe rânduri, rimele forțate și cuvintele repetate în loc de rimă. Pentru fiecare intrare returnează exact un rezultat cu același panel și field, accepted boolean și reason scurt în română; pentru o respingere explică concret ce nu rimează sau nu este firesc. Returnează numai JSON: {"reviews":[{"panel":1,"field":"caption","accepted":false,"reason":"..."}]}.` },
+            { role:'user', content:JSON.stringify({ texts }) },
+          ], progressTotal);
+          if (signal?.aborted) return { error:'cancelled' };
+          const reviews = review.parsed?.reviews;
+          const complete = !review.error && review.diagnostic.reason !== 'response_truncated'
+            && Array.isArray(reviews) && reviews.length === texts.length
+            && texts.every(text => reviews.filter(item => item && item.panel === text.panel && item.field === text.field
+              && typeof item.accepted === 'boolean' && typeof item.reason === 'string'
+              && item.reason.trim().length > 0 && item.reason.length <= 500).length === 1);
+          if (!complete) {
+            issues.push({ reason:'poetry_review_unavailable', detail:review.diagnostic?.reason || review.error || 'invalid_review_response' });
+          } else {
+            for (const text of texts) {
+              const verdict = reviews.find(item => item.panel === text.panel && item.field === text.field);
+              if (!verdict.accepted) issues.push({ panel:text.panel, field:text.field, reason:'poetry_review_rejected',
+                detail:verdict.reason.trim(), text:text.text.slice(0, 240) });
+            }
+          }
+          validRevision = complete && issues.length === 0;
+        }
         attemptLogs.push({
           ...revised.diagnostic, schemaValid:validRevision,
           ...(!validRevision ? { reason:revised.diagnostic.reason || 'invalid_tone_revision_or_evidence' } : {}),
@@ -612,6 +617,9 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
         }),
       })),
     };
+    // The independent reviewer has checked these exact texts, including grammar.
+    // A later model rewrite could undo the review, so don't alter poetry afterwards.
+    if (tone.id === 'poetic') return { comic:rewrittenComic };
     return proofreadComic(rewrittenComic, {
       attemptStart:nextAttempt,
       progressTotal,

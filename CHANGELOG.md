@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13] - 2026-12-15
+
+### Fixed
+- Versurile sunt evaluate separat de un model AI, care explică problemele de rimă și de exprimare.
+
 ## [1.75.12] - 2026-12-15
 
 ### Fixed
