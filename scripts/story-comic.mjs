@@ -424,6 +424,81 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
       },
     };
   };
+  const rewriteComicTone = async comic => {
+    if (!tone?.textPrompt) return { comic };
+    const originalPanels = comic.pages.flatMap(page => page.panels);
+    const toneMessages = [
+      {
+        role:'system',
+        content:`Ești editorul final de ton pentru un comic pentru copii în limba română. Tonul selectat este ${tone.id.toUpperCase()}: ${tone.textPrompt}
+Rescrie caption-ul fiecărui panou și FIECARE replică existentă astfel încât tonul ales să fie evident chiar când textul este citit singur. O întrebare sau un răspuns literal și neutru nu trece verificarea. Nu schimba numărul sau ordinea replicilor; reformulează-le, nu le copia doar fiindcă sunt citate în transcriere. Păstrează intenția vorbitorului și informațiile din scenă, fără personaje, evenimente, reacții sau fapte noi. Scrie română firească și corectă.
+${toneRewriteExample}
+Verifică final, una câte una, toate cele 16 caption-uri și toate replicile: dacă oricare nu exprimă limpede tonul ${tone.id}, rescrie-o. Returnează numai JSON valid cu forma {"panels":[{"caption":"...","dialogue":["..."]}]}, exact 16 panouri și același număr și aceeași ordine a replicilor ca în intrare.`,
+      },
+      {
+        role:'user',
+        content:JSON.stringify({
+          ...(!creative ? { title:story.title, transcript:transcript.trim() } : {}),
+          panels:originalPanels.map(({ scene, caption, dialogue }) => ({ scene, caption, dialogue })),
+        }),
+      },
+    ];
+    let rewrittenPanels;
+    for (let revisionAttempt = 0; revisionAttempt < 2; revisionAttempt++) {
+      if (signal?.aborted) return { error:'cancelled' };
+      const revised = await send(totalAttempts + 2 + revisionAttempt, 'proofreading', toneMessages);
+      if (signal?.aborted) return { error:'cancelled' };
+      if (revised.error) {
+        attemptLogs.push({ ...revised.diagnostic, schemaValid:false, reason:'tone_revision_failed' });
+        return { comic:{ ...comic, toneRewriteSkipped:true } };
+      }
+      rewrittenPanels = revised.parsed?.panels;
+      const validRevision = revised.diagnostic.reason !== 'response_truncated'
+        && Array.isArray(rewrittenPanels) && rewrittenPanels.length === originalPanels.length
+        && rewrittenPanels.every((panel, index) =>
+          panel && typeof panel.caption === 'string' && panel.caption.trim().length > 0
+          && panel.caption.length <= 240
+          && Array.isArray(panel.dialogue) && panel.dialogue.length === originalPanels[index].dialogue.length
+          && panel.dialogue.every(line => typeof line === 'string' && line.trim().length > 0 && line.length <= 120));
+      attemptLogs.push({
+        ...revised.diagnostic, schemaValid:validRevision,
+        ...(!validRevision ? { reason:revised.diagnostic.reason || 'invalid_tone_revision' } : {}),
+      });
+      if (validRevision) break;
+      rewrittenPanels = null;
+      if (revisionAttempt === 0) {
+        const content = JSON.parse(toneMessages[1].content);
+        toneMessages[1] = {
+          role:'user',
+          content:JSON.stringify({ ...content, feedback:'Răspunsul anterior nu a trecut validarea. Păstrează exact 16 panouri, caption-uri valide și același număr de replici în aceeași ordine; aplică tonul puternic în fiecare replică și caption.' }),
+        };
+      }
+    }
+    if (signal?.aborted) return { error:'cancelled' };
+    if (!rewrittenPanels) return { comic:{ ...comic, toneRewriteSkipped:true } };
+    let rewrittenIndex = 0;
+    return {
+      comic:{
+        ...comic,
+        pages:comic.pages.map(page => ({
+          ...page,
+          panels:page.panels.map(panel => {
+            const rewrite = rewrittenPanels[rewrittenIndex++];
+            return {
+              ...panel,
+              caption:rewrite.caption.trim(),
+              dialogue:rewrite.dialogue.map(line => line.trim()),
+            };
+          }),
+        })),
+      },
+    };
+  };
+  const finishComic = async comic => {
+    const proofread = await proofreadComic(comic);
+    if (!proofread.comic || !tone?.textPrompt) return proofread;
+    return rewriteComicTone(proofread.comic);
+  };
   for (let attempt = 1; attempt <= fullAttempts; attempt++) {
     const result = await send(attempt, 'sixteen-panels', messages);
     if (result.error) {
@@ -439,7 +514,7 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
         ...result.diagnostic, schemaValid:Boolean(comic),
         ...(!comic ? { validation:inspected.validation, ...responseExcerpt(result.content, transcript) } : {}),
       });
-      if (comic) return await proofreadComic(comic);
+      if (comic) return await finishComic(comic);
     } else {
       attemptLogs.push({ ...result.diagnostic, schemaValid:false, reason:'model_declined' });
     }
@@ -476,7 +551,7 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
     ...finalResult.diagnostic, schemaValid:Boolean(shorterComic),
     ...(!shorterComic ? { validation:inspectedFinal.validation, ...responseExcerpt(finalResult.content, transcript) } : {}),
   });
-  if (shorterComic) return proofreadComic(shorterComic);
+  if (shorterComic) return finishComic(shorterComic);
   const declined = finalResult.diagnostic.reason !== 'response_truncated' && finalResult.parsed?.unavailable === true;
   const error = declined ? 'insufficient_context' : 'invalid_response';
   return {

@@ -1,7 +1,7 @@
 {
   "name": "povesteca",
   "private": true,
-  "version": "1.75.8",
+  "version": "1.75.9",
   "license": "MIT",
   "type": "module",
   "scripts": {

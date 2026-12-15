@@ -330,6 +330,7 @@ export function Comic({ story, version, onClose }) {
       </section>}
       {error && <p role="alert">{error}</p>}
       {comic?.proofreadingSkipped && <p role="status">{ui.comicProofreadingSkipped}</p>}
+      {comic?.toneRewriteSkipped && <p role="status">{ui.comicToneRewriteSkipped}</p>}
       {error && comic?.diagnostic && <>
         <button type="button" class="btn ghost comic-log-toggle" aria-expanded={logsOpen}
           onClick={() => setLogsOpen(!logsOpen)}>
