@@ -5,6 +5,56 @@ export const TEXT_PROVIDERS = Object.freeze([
   { id:'cloudflare', name:'Cloudflare Workers AI' },
   { id:'edenai', name:'EdenAI' },
   { id:'minimax-coding-plan', name:'MiniMax Token Plan' },
+  { id:'deepseek', name:'DeepSeek' },
+  { id:'codex-cli', name:'Codex CLI' },
+  { id:'antigravity-cli', name:'Antigravity CLI' },
+  { id:'pollinations', name:'Pollinations AI' },
+]);
+export const POLLINATIONS_TEXT_MODELS = Object.freeze([
+  { id:'openai/gpt-6.1-sol', provider:'pollinations', name:'GPT-6.1 Sol' },
+  { id:'openai/gpt-5.4-nano', provider:'pollinations', name:'GPT-5.4 Nano' },
+  { id:'z-ai/glm-5.3-flash', provider:'pollinations', name:'GLM-5.3 Flash' },
+]);
+export const DEEPSEEK_TEXT_MODELS = Object.freeze([
+  { id:'deepseek-flash', provider:'deepseek', name:'DeepSeek Flash' },
+  { id:'deepseek-v4-pro', provider:'deepseek', name:'DeepSeek V4 Pro' },
+]);
+export const CLI_TEXT_MODELS = Object.freeze([
+  { id:'codex-default', provider:'codex-cli', name:'Codex · model implicit' },
+  { id:'gpt-6.3-astra', provider:'codex-cli', name:'Codex · GPT-6.3 Astra' },
+  { id:'gpt-6.2-astra', provider:'codex-cli', name:'Codex · GPT-6.2 Astra' },
+  { id:'gpt-6.2-sol', provider:'codex-cli', name:'Codex · GPT-6.2 Sol' },
+  { id:'gpt-reserve', provider:'codex-cli', name:'Codex · GPT-Reserve · hidden in CLI' },
+  { id:'gpt-6.1-terra', provider:'codex-cli', name:'Codex · GPT-6.1 Terra' },
+  { id:'gpt-6.1-sol', provider:'codex-cli', name:'Codex · GPT-6.1 Sol' },
+  { id:'gpt-6-astra', provider:'codex-cli', name:'Codex · GPT-6 Astra' },
+  { id:'gpt-6-sol', provider:'codex-cli', name:'Codex · GPT-6 Sol' },
+  { id:'gpt-6-luna', provider:'codex-cli', name:'Codex · GPT-6 Luna' },
+  { id:'gpt-5.6-sol', provider:'codex-cli', name:'Codex · GPT-5.6 Sol · hidden in CLI' },
+  { id:'gpt-5.6-terra', provider:'codex-cli', name:'Codex · GPT-5.6 Terra · hidden in CLI' },
+  { id:'gpt-5.6-luna', provider:'codex-cli', name:'Codex · GPT-5.6 Luna' },
+  { id:'codex-auto-review', provider:'codex-cli', name:'Codex · Auto Review · hidden in CLI' },
+  { id:'antigravity-default', provider:'antigravity-cli', name:'Antigravity · model implicit' },
+  { id:'gemini-4-neon-high', provider:'antigravity-cli', name:'Antigravity · Gemini 4 Neon High' },
+  { id:'gemini-4-neon-xhigh', provider:'antigravity-cli', name:'Antigravity · Gemini 4 Neon XHigh' },
+  { id:'gemini-4-neon-medium', provider:'antigravity-cli', name:'Antigravity · Gemini 4 Neon Medium' },
+  { id:'gemini-4-neon-low', provider:'antigravity-cli', name:'Antigravity · Gemini 4 Neon Low' },
+  { id:'gemini-4-carbon-medium', provider:'antigravity-cli', name:'Antigravity · Gemini 4 Carbon Medium' },
+  { id:'gemini-4-carbon-high', provider:'antigravity-cli', name:'Antigravity · Gemini 4 Carbon High' },
+  { id:'gemini-4-carbon-low', provider:'antigravity-cli', name:'Antigravity · Gemini 4 Carbon Low' },
+  { id:'gemini-4-hydrogen-high', provider:'antigravity-cli', name:'Antigravity · Gemini 4 Hydrogen High' },
+  { id:'gemini-4-hydrogen-xhigh', provider:'antigravity-cli', name:'Antigravity · Gemini 4 Hydrogen XHigh' },
+  { id:'gemini-4-hydrogen-medium', provider:'antigravity-cli', name:'Antigravity · Gemini 4 Hydrogen Medium' },
+  { id:'gemini-4-hydrogen-low', provider:'antigravity-cli', name:'Antigravity · Gemini 4 Hydrogen Low' },
+  { id:'gemini-pro-orchestrator-neon', provider:'antigravity-cli', name:'Antigravity · Orchestrator Neon' },
+  { id:'gemini-pro-orchestrator', provider:'antigravity-cli', name:'Antigravity · Orchestrator Carbon' },
+  { id:'gemini-pro-orchestrator-argon', provider:'antigravity-cli', name:'Antigravity · Orchestrator Argon' },
+  { id:'claude-opus-5-5-low', provider:'antigravity-cli', name:'Antigravity · Claude Opus 5.5 Low' },
+  { id:'claude-opus-5-5-medium', provider:'antigravity-cli', name:'Antigravity · Claude Opus 5.5 Medium' },
+  { id:'claude-opus-5-5-high', provider:'antigravity-cli', name:'Antigravity · Claude Opus 5.5 High' },
+  { id:'claude-sonnet-5-5-low', provider:'antigravity-cli', name:'Antigravity · Claude Sonnet 5.5 Low' },
+  { id:'claude-sonnet-5-5-medium', provider:'antigravity-cli', name:'Antigravity · Claude Sonnet 5.5 Medium' },
+  { id:'claude-sonnet-5-5-high', provider:'antigravity-cli', name:'Antigravity · Claude Sonnet 5.5 High' },
 ]);
 
 export const IMAGE_PROVIDERS = Object.freeze([
@@ -13,6 +63,8 @@ export const IMAGE_PROVIDERS = Object.freeze([
   { id:'pollinations', name:'Pollinations AI' },
   { id:'minimax', name:'MiniMax' },
   { id:'puter', name:'Puter.js' },
+  { id:'codex-cli', name:'Codex CLI' },
+  { id:'antigravity-cli', name:'Antigravity CLI' },
 ]);
 
 export const TRANSCRIPTION_PROVIDERS = Object.freeze([
@@ -77,6 +129,8 @@ export const IMAGE_MODELS = Object.freeze([
   { id:'minimax:MiniMax-H3-Image', provider:'minimax', name:'H3 Image' },
   { id:'minimax:MiniMax-H3-Image-Highspeed', provider:'minimax', name:'H3 Image Highspeed' },
   { id:'minimax:image-01', provider:'minimax', name:'Image-01 (legacy)' },
+  { id:'codex-image-default', provider:'codex-cli', name:'Codex · imagine implicită' },
+  { id:'antigravity-image-default', provider:'antigravity-cli', name:'Antigravity · imagine implicită' },
 ]);
 
 export const MINIMAX_TEXT_MODELS = Object.freeze([

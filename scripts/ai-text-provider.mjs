@@ -1,7 +1,11 @@
+import { requestCliCompletion } from './cli-ai-provider.mjs';
+
 const TEXT_ENDPOINTS = Object.freeze({
   nvidia:'https://integrate.api.nvidia.com/v1/chat/completions',
   edenai:'https://api.edenai.run/v3/chat/completions',
   'minimax-coding-plan':'https://api.minimax.io/v1/chat/completions',
+  deepseek:'https://api.deepseek.com/v1/chat/completions',
+  pollinations:'https://gen.pollinations.ai/v1/chat/completions',
 });
 export const DEFAULT_TEXT_TIMEOUT_SECONDS = 90;
 
@@ -11,12 +15,22 @@ function combinedSignal(signal, timeoutMs) {
 }
 
 export async function requestTextCompletion({
-  provider, model, apiKey, edenApiKey, minimaxApiKey,
+  provider, model, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey,
   cloudflareAccountId, cloudflareApiToken, request = fetch, body,
-  timeoutSeconds = DEFAULT_TEXT_TIMEOUT_SECONDS, signal,
+  timeoutSeconds = DEFAULT_TEXT_TIMEOUT_SECONDS, signal, cliRequest = requestCliCompletion,
 }) {
-  const resolvedProvider = provider || (model.startsWith('@cf/') ? 'cloudflare'
-    : model.startsWith('edenai:') ? 'edenai' : 'nvidia');
+  const resolvedProvider = provider || (model?.startsWith('@cf/') ? 'cloudflare'
+    : model?.startsWith('edenai:') ? 'edenai' : 'nvidia');
+  if (resolvedProvider === 'codex-cli' || resolvedProvider === 'antigravity-cli') {
+    if (!Array.isArray(body?.messages) || !body.messages.length
+        || body.messages.some(message => !['system', 'user', 'assistant'].includes(message?.role)
+          || typeof message.content !== 'string')) return { error:'invalid_request' };
+    const prompt = body.messages.map(message =>
+      `${message.role.toUpperCase()}:\n${message.content}`).join('\n\n');
+    return cliRequest({ provider:resolvedProvider,
+      model:!model || ['codex-default', 'antigravity-default'].includes(model) ? undefined : model, prompt,
+      timeoutMs:timeoutSeconds * 1000, signal });
+  }
   if (resolvedProvider === 'cloudflare') {
     if (!cloudflareAccountId || !/^[a-f0-9]{32}$/i.test(cloudflareAccountId)
         || !cloudflareApiToken) return { error:'not_configured' };
@@ -30,6 +44,8 @@ export async function requestTextCompletion({
     return { response };
   }
   const key = resolvedProvider === 'minimax-coding-plan' ? minimaxApiKey
+    : resolvedProvider === 'deepseek' ? deepseekApiKey
+    : resolvedProvider === 'pollinations' ? pollinationsApiKey
     : resolvedProvider === 'edenai' ? edenApiKey : apiKey;
   const endpoint = TEXT_ENDPOINTS[resolvedProvider];
   if (!endpoint) return { error:'invalid_text_provider' };
@@ -44,3 +60,4 @@ export async function requestTextCompletion({
   });
   return { response };
 }
+

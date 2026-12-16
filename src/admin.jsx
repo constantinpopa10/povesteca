@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { set, useT } from './store.js';
 import { adminFetch } from './admin-auth.js';
 import {
-  IMAGE_MODELS, IMAGE_PROVIDERS, TEXT_MODELS, TEXT_PROVIDERS,
+  IMAGE_MODELS, IMAGE_PROVIDERS, TEXT_MODELS, TEXT_PROVIDERS, CLI_TEXT_MODELS,
   TRANSCRIPTION_MODELS, TRANSCRIPTION_PROVIDERS,
 } from './ai-models.js';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE_PROMPTS } from './comic-styles.js';
@@ -14,7 +14,7 @@ export function AdminPage() {
   const [t, lang] = useT();
   const [settings, setSettings] = useState(null);
   const [models, setModels] = useState({
-    text:TEXT_MODELS, image:IMAGE_MODELS, transcription:TRANSCRIPTION_MODELS,
+    text:[...TEXT_MODELS, ...CLI_TEXT_MODELS], image:IMAGE_MODELS, transcription:TRANSCRIPTION_MODELS,
   });
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');

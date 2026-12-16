@@ -7,6 +7,7 @@ const PROVIDERS = {
   pollinations:'Pollinations AI',
   edenai:'EdenAI',
   minimax:'MiniMax',
+  deepseek:'DeepSeek',
 };
 
 function retryHint(seconds, t) {

@@ -223,6 +223,9 @@ function requireAdmin(req, res) {
   return true;
 }
 function textModelConfigured(provider) {
+  if (['codex-cli', 'antigravity-cli'].includes(provider)) return true;
+  if (provider === 'pollinations') return Boolean(process.env.POLLINATIONS_AI);
+  if (provider === 'deepseek') return Boolean(process.env.DEEPSEEK_API_KEY);
   if (provider === 'cloudflare')
     return Boolean(process.env.CLOUDFLARE_API_TOKEN && /^[a-f0-9]{32}$/i.test(process.env.CLOUDFLARE_ACCOUNT_ID || ''));
   if (provider === 'edenai') return Boolean(process.env.EDEN_AI);
@@ -361,6 +364,7 @@ async function getAIModelCatalog() {
       minimaxApiKey:process.env.MINIMAX_API_KEY,
       edenApiKey:process.env.EDEN_AI,
       pollinationsApiKey:process.env.POLLINATIONS_AI,
+      deepseekApiKey:process.env.DEEPSEEK_API_KEY,
     });
     aiModelCatalogUntil = Date.now() + 60 * 60 * 1000;
   }
@@ -475,6 +479,10 @@ async function api(req, res, url) {
       comicEnabledStyles:aiSettings.comicEnabledStyles,
       comicToneOrder:aiSettings.comicToneOrder,
       defaultComicTone:aiSettings.defaultComicTone,
+      poetryText:process.env.POVESTECA_POETRY_MODEL ? {
+        provider:process.env.POVESTECA_POETRY_PROVIDER || aiSettings.textProvider,
+        model:process.env.POVESTECA_POETRY_MODEL,
+      } : null,
       comicStoryFreedom:aiSettings.comicStoryFreedom,
       comicEnabledStoryFreedoms:aiSettings.comicEnabledStoryFreedoms,
     });
@@ -510,7 +518,8 @@ async function api(req, res, url) {
       const providerRequest = await requestTextCompletion({
         provider:body.provider, model:body.model,
         apiKey:process.env.NVIDIA_API_KEY, edenApiKey:process.env.EDEN_AI,
-        minimaxApiKey:process.env.MINIMAX_API_KEY,
+        minimaxApiKey:process.env.MINIMAX_API_KEY, pollinationsApiKey:process.env.POLLINATIONS_AI,
+        deepseekApiKey:process.env.DEEPSEEK_API_KEY,
         cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
         cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
         timeoutSeconds:aiSettings.textTimeoutSeconds,
@@ -680,7 +689,8 @@ async function api(req, res, url) {
         pending = generateQuiz({
           story, version, transcript:body.transcript, provider:aiSettings.textProvider,
           apiKey:process.env.NVIDIA_API_KEY, edenApiKey:process.env.EDEN_AI,
-          minimaxApiKey:process.env.MINIMAX_API_KEY,
+          minimaxApiKey:process.env.MINIMAX_API_KEY, pollinationsApiKey:process.env.POLLINATIONS_AI,
+          deepseekApiKey:process.env.DEEPSEEK_API_KEY,
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN, model:aiSettings.textModel,
           timeoutSeconds:aiSettings.textTimeoutSeconds, systemPrompt:aiSettings.quizPrompt,
@@ -880,6 +890,10 @@ async function api(req, res, url) {
       if (regenerate || !comic.pages.length) {
         const result = await generateComic({
           story, transcript:body.transcript, provider:jobSettings.textProvider,
+          poetryProvider:process.env.POVESTECA_POETRY_PROVIDER,
+          poetryModel:process.env.POVESTECA_POETRY_MODEL,
+          pollinationsApiKey:process.env.POLLINATIONS_AI,
+          deepseekApiKey:process.env.DEEPSEEK_API_KEY,
           apiKey:process.env.NVIDIA_API_KEY, edenApiKey:process.env.EDEN_AI,
           minimaxApiKey:process.env.MINIMAX_API_KEY,
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
@@ -910,8 +924,8 @@ async function api(req, res, url) {
             comic.attempt = progress.attempt;
             comic.totalAttempts = progress.totalAttempts;
             appendComicLog(comic, {
-              stage:'text_generation', provider:providerForModel(jobSettings.textModel, jobSettings.textProvider),
-              model:jobSettings.textModel, phase:progress.phase,
+              stage:'text_generation', provider:progress.provider || providerForModel(jobSettings.textModel, jobSettings.textProvider),
+               model:progress.model || jobSettings.textModel, phase:progress.phase,
               attempt:progress.attempt, totalAttempts:progress.totalAttempts,
             });
             comic.updatedAt = Date.now();

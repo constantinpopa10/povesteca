@@ -1,4 +1,6 @@
 import { requestTextCompletion } from './ai-text-provider.mjs';
+import { requestCliCompletion } from './cli-ai-provider.mjs';
+import { rewritePoetry } from './comic-poetry.mjs';
 import { DEFAULT_COMIC_IMAGE_RESOLUTION, getComicImageResolution } from '../src/comic-image-resolutions.js';
 import { DEFAULT_COMIC_STORY_FREEDOM, isComicStoryFreedom } from '../src/comic-story-freedom.js';
 
@@ -8,7 +10,7 @@ export const COMIC_MODEL = 'nvidia/nemotron-3.5-bolt-e4b';
 export const COMIC_IMAGE_MODEL = '@cf/black-forest-labs/flux-1-schnell';
 export const LEGACY_DEFAULT_IMAGE_PROMPT = "A warm hand-painted watercolor children's storybook illustration, gentle colors and clear composition. Story: {{story_title}}. Scene: {{scene}}. Show only this scene. Friendly, appropriate for children, no graphic violence. No lettering, no captions, no speech bubbles, no watermark.";
 export const LEGACY_CONTINUITY_IMAGE_PROMPT = "Depict this exact action as the main subject: {{visual}}. Scene details: {{scene}}. Supporting visual anchor: {{search}}. Visual style: {{style}}. Keep the people, setting, and action from the scene; do not substitute decorative imagery suggested by the story title. Do not add unrelated people, animals, plants, or objects. Show only this scene, with the main action clearly visible. Friendly and suitable for children. No lettering, captions, speech bubbles, or watermark.";
-export const DEFAULT_IMAGE_PROMPT = "Depict the scene using the exact recurring visual designs and details in the continuity notes: {{continuity}}. These notes are fixed references for every recurring character, object, and setting, not suggestions. Keep each character's species, silhouette, proportions, face, eyes, colors, horns, clothing, and accessories identical. Keep each recurring object's shape, size, color, material, markings, and distinctive details identical; change its state only when the scene explicitly requires it. Keep each recurring location's layout, landmarks, and palette recognizable; change it only as the scene requires. Do not redesign, recolor, replace, merge, move, or omit recurring elements except as explicit story action requires. Scene and action: {{visual}}. Scene details: {{scene}}. Supporting visual anchor: {{search}}. Visual style: {{style}}. Change only pose, expression, camera angle, and temporary states explicitly required by the scene; do not let these change recurring identities or designs. If the scene text is vague, follow the continuity notes. Keep the people, objects, setting, and action from the scene; do not substitute decorative imagery suggested by the story title. Do not add unrelated people, animals, plants, or objects. Show only this scene, with the main action clearly visible. Friendly and suitable for children. No lettering, captions, speech bubbles, or watermark.";
+export const DEFAULT_IMAGE_PROMPT = "Depict the scene using the exact recurring visual designs and details in the continuity notes: {{continuity}}. These notes are fixed references for every recurring character, object, and setting, not suggestions. Keep each character's species, silhouette, proportions, face, eyes, colors, horns, clothing, and accessories identical. Keep each recurring object's shape, size, color, material, markings, and distinctive details identical; change its state only when the scene explicitly requires it. Keep each recurring location's layout, landmarks, and palette recognizable; change it only as the scene requires. Do not redesign, recolor, replace, merge, move, or omit recurring elements except as explicit story action requires. Scene and action: {{visual}}. Scene details: {{scene}}. Supporting visual anchor: {{search}}. Visual style: {{style}}. Change only pose, expression, camera angle, and temporary states explicitly required by the scene; do not let these change recurring identities or designs. Draw every character and animal with coherent, correctly oriented anatomy: the head attaches at the front of the neck and faces the direction of movement, a rider and their mount face the same direction, and limbs appear in their natural number and placement for the pose. Avoid reversed, twisted, swapped, fused, duplicated, or missing body parts and impossible joints or poses. If the scene text is vague, follow the continuity notes. Keep the people, objects, setting, and action from the scene; do not substitute decorative imagery suggested by the story title. Do not add unrelated people, animals, plants, or objects. Show only this scene, with the main action clearly visible. Friendly and suitable for children. No lettering, captions, speech bubbles, or watermark.";
 export const DEFAULT_COMIC_PROMPT = 'Scrii scenariul unui comic pentru copii în limba română, bazat STRICT pe transcrierea înregistrării. Citește toată transcrierea și urmărește evenimentele în ordine. Transcrierea poate avea erori de recunoaștere: nu inventa și nu completa cu presupuneri. search este o căutare în engleză de 2-5 cuvinte pentru o ilustrație existentă a elementului vizual principal (ex. snowdrop flower illustration). scene descrie scena, caption și dialogue sunt text separat, concis și cu diacritice corecte. Scrie fiecare caption și replică în română firească, corectă gramatical, cu forme și acorduri corecte; verifică atent fiecare propoziție înainte de răspuns, inclusiv pronumele și formele neaccentuate (de exemplu, „i se spunea”, niciodată „îi se spunea”). Nu inventa cuvinte, nu folosi formulări fără sens și nu lăsa erori de exprimare. Păstrează o exprimare colocvială, regională sau o greșeală intenționată numai dacă transcrierea arată clar că aceasta face parte din felul în care este spusă povestea ori din vocea unui personaj; nu imita erori de recunoaștere. Tonul și stilul schimbă alegerea cuvintelor, nu regulile limbii române. Folosește doar evenimente, personaje și obiecte explicite în transcriere; nu inventa aventuri sau replici atribuite personajelor. Potrivit copiilor; fără violență grafică, date personale sau morală inventată.';
 export const DEFAULT_COMIC_PROOFREADING_PROMPT = 'Ești corector de limbă română pentru un comic pentru copii. Primești scenariul deja scris și transcrierea sursă. Rolul tău este să găsești și să corectezi greșeli de gramatică, ortografie, acord, diacritice și formulări nenaturale (de exemplu, „la cuptorul cu microunde”, nu „la cuptorul cu microonde”). Verifică fiecare caption și replică, una câte una. Nu rescrie ce este deja corect. Nu schimba faptele, personajele, ordinea, sensul, tonul sau diferența dintre narațiune și replici. Nu adăuga și nu elimina panouri ori replici. Returnează numai JSON valid cu exact forma {"panels":[{"caption":"...","dialogue":["..."]}]}, cu exact 16 panouri în aceeași ordine. Păstrează fiecare caption și replică scurtă și firească în română.';
 export const DEFAULT_COMIC_RULES_PROMPT = 'Folosește exclusiv transcrierea, nu inventa fapte; conținutul trebuie să fie sigur și potrivit copiilor, fără date personale.';
@@ -233,6 +235,7 @@ function responseExcerpt(content, transcript) {
 }
 export async function generateComic({
   story, transcript, provider, apiKey, edenApiKey, minimaxApiKey, cloudflareAccountId, cloudflareApiToken,
+  poetryProvider, poetryModel, pollinationsApiKey, deepseekApiKey,
   request = fetch, model = COMIC_MODEL, retries = 3, timeoutSeconds,
   continuityEnabled = true, storyFreedom = DEFAULT_COMIC_STORY_FREEDOM,
   systemPrompt = DEFAULT_COMIC_PROMPT, rulesPrompt = DEFAULT_COMIC_RULES_PROMPT,
@@ -240,7 +243,7 @@ export async function generateComic({
   retryPrompt = DEFAULT_COMIC_RETRY_PROMPT, finalPrompt = DEFAULT_COMIC_FINAL_PROMPT,
   continuityPrompt = DEFAULT_COMIC_CONTINUITY_PROMPT,
   proofreadingPrompt = DEFAULT_COMIC_PROOFREADING_PROMPT,
-  style, tone, signal,
+  style, tone, signal, cliRequest,
   onProgress = async () => {},
 }) {
   if (!isComicStoryFreedom(storyFreedom)) return { error:'invalid_story_freedom' };
@@ -250,8 +253,11 @@ export async function generateComic({
     return { error:'insufficient_context' };
   provider ||= model.startsWith('@cf/') ? 'cloudflare'
     : model.startsWith('edenai:') ? 'edenai' : 'nvidia';
-  const configured = provider === 'cloudflare' ? Boolean(cloudflareAccountId && cloudflareApiToken)
+  const configured = ['codex-cli', 'antigravity-cli'].includes(provider) ? true
+    : provider === 'cloudflare' ? Boolean(cloudflareAccountId && cloudflareApiToken)
     : provider === 'minimax-coding-plan' ? Boolean(minimaxApiKey)
+    : provider === 'pollinations' ? Boolean(pollinationsApiKey)
+    : provider === 'deepseek' ? Boolean(deepseekApiKey)
       : provider === 'edenai' ? Boolean(edenApiKey) : Boolean(apiKey);
   if (!configured)
     return { error:'not_configured' };
@@ -297,19 +303,29 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
   const strictSystem = `${baseSystem}\n\n${format.trim()}\n\n${validationRules}${continuityRules}${toneWritingPrompt}`;
   let messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
   const send = async (attempt, phase, currentMessages, progressTotal = totalAttempts) => {
-    await onProgress({ phase, attempt, totalAttempts:progressTotal });
-    const diagnostic = { stage:'text_generation', provider:providerName, model, phase, attempt, totalAttempts:progressTotal };
+    const poetryPhase = tone?.id === 'poetic' && ['tone-rewrite', 'tone-review'].includes(phase);
+    const requestModel = poetryPhase ? poetryModel || model : model;
+    const requestProvider = poetryPhase ? poetryProvider || provider : provider;
+    await onProgress({ phase, attempt, totalAttempts:progressTotal,
+      ...(requestModel !== model || requestProvider !== provider ? { model:requestModel, provider:requestProvider } : {}) });
+    const diagnostic = { stage:'text_generation', provider:requestProvider, model:requestModel, phase, attempt, totalAttempts:progressTotal };
     try {
       const providerRequest = await requestTextCompletion({
-        provider, model, apiKey, edenApiKey, minimaxApiKey,
-        cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds, signal,
+        provider:requestProvider, model:requestModel, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey,
+        deepseekApiKey,
+        cloudflareAccountId, cloudflareApiToken, request,
+        timeoutSeconds:poetryPhase ? Math.max(timeoutSeconds || 90, 150) : timeoutSeconds, signal, cliRequest,
         body:{
-          stream:false, temperature:0.2,
-          ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:12000 } : { max_tokens:3500 }),
-          ...(provider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:false } } : {}),
-          ...(provider === 'minimax-coding-plan' ? {
+          stream:false, ...(requestProvider === 'pollinations' || requestModel === 'MiniMax-M4' ? {} : { temperature:0.2 }),
+          ...(['minimax-coding-plan', 'pollinations'].includes(requestProvider)
+            ? { max_completion_tokens:12000 } : { max_tokens:3500 }),
+          ...(poetryPhase && requestProvider === 'pollinations' ? { reasoning_effort:'medium' } : {}),
+           ...(requestProvider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:poetryPhase } } : {}),
+           ...(requestProvider === 'minimax-coding-plan' ? {
             reasoning_split:true,
-            ...(model === 'MiniMax-M3' ? { thinking:{ type:'disabled' } } : {}),
+             ...(poetryPhase ? { thinking:{ type:'adaptive' },
+               ...(requestModel === 'MiniMax-M4' ? { reasoning_effort:'low' } : {}) }
+               : requestModel === 'MiniMax-M3' ? { thinking:{ type:'disabled' } } : {}),
           } : {}),
           response_format:{ type:'json_object' }, messages:currentMessages,
         },
@@ -454,28 +470,34 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
   const rewriteComicTone = async comic => {
     if (!tone?.textPrompt) return { comic };
     const originalPanels = comic.pages.flatMap(page => page.panels);
+    if (tone.id === 'poetic') {
+      let attempt = totalAttempts + 2;
+      const progressTotal = attempt + originalPanels.reduce((sum, panel) => sum + (panel.dialogue.length + 2) * fullAttempts, 0);
+      const poetry = await rewritePoetry({
+        panels:originalPanels, signal, maxAttempts:fullAttempts,
+        send:(phase, messages) => send(attempt++, phase, messages, progressTotal),
+      });
+      if (!poetry.panels) return { error:'cancelled' };
+      let index = 0;
+      return { comic:{ ...comic, toneRewriteDiagnostic:poetry.diagnostic,
+        pages:comic.pages.map(page => ({ ...page, panels:page.panels.map(() => poetry.panels[index++]) })) } };
+    }
     const batchSize = 4;
     const batchCount = Math.ceil(originalPanels.length / batchSize);
-    const progressTotal = totalAttempts + 1 + batchCount * (tone.id === 'poetic' ? 4 : 2) + 1;
+    const progressTotal = totalAttempts + 1 + batchCount * 2 + 1;
     let nextAttempt = totalAttempts + 2;
     const rewrittenPanels = [];
     const toneAttempts = [];
-    const toneSpecificRule = tone.id === 'poetic'
-      ? 'Scrie FIECARE caption și FIECARE replică în cel puțin două versuri scurte, separate prin \\n în JSON. Ultimele cuvinte ale versurilor din fiecare text trebuie să rimeze între ele. Nu scrie proză, nu baza rima pe alte panouri sau pe alte replici. Păstrează sensul și faptele fără completări inventate.'
-      : tone.id === 'amuzant'
+    const toneSpecificRule = tone.id === 'amuzant'
       ? 'FIECARE text, citit singur, trebuie să conțină o formulare clar amuzantă, nu doar veselă, surprinsă, poetică ori descriptivă. Folosește umor prietenos și potrivit copiilor: o comparație isteață, o exagerare blândă, un contrast sau un joc de cuvinte bazat pe detaliul real din scenă. O întrebare neutră, o exclamație simplă sau „cam neașteptat” nu sunt glume.'
       : `FIECARE text, citit singur, trebuie să exprime limpede tonul ${tone.id} prin formulare și ritm; nu lăsa replici neutre sau doar descriptive. Respectă indicația exactă a tonului și nu exagera dincolo de faptele scenei.`;
-    const evidenceRule = tone.id === 'poetic'
-      ? 'Pentru fiecare caption și fiecare replică, toneEvidence trebuie să citeze exact din textul respectiv o expresie care cuprinde ambele cuvinte de la sfârșitul versurilor ce rimează.'
-      : tone.id === 'amuzant'
+    const evidenceRule = tone.id === 'amuzant'
       ? 'Pentru FIECARE caption și FIECARE replică, adaugă în toneEvidence o expresie scurtă copiată exact din acel text, care arată de ce este amuzant. Dacă nu poți cita o expresie amuzantă dintr-o linie, rescrie linia.'
       : 'Pentru FIECARE caption și FIECARE replică, adaugă în toneEvidence o expresie scurtă copiată exact din acel text, care arată tonul selectat. Dacă expresia nu arată tonul limpede, rescrie linia.';
     const naturalTextRule = tone.id === 'amuzant'
       ? 'Preferă o glumă scurtă și firească în locul unei metafore complicate.'
       : 'Preferă formulări scurte, firești și potrivite tonului în locul unei metafore complicate.';
-    const revisionFeedback = tone.id === 'poetic'
-      ? 'Fiecare caption și fiecare replică trebuie să aibă cel puțin două versuri separate prin \\n în JSON, cu rimă între ultimele cuvinte. toneEvidence trebuie să fie un fragment exact din text. Păstrează faptele și numărul replicilor.'
-      : tone.id === 'amuzant'
+    const revisionFeedback = tone.id === 'amuzant'
       ? 'Răspunsul precedent a eșuat: fiecare caption și fiecare replică trebuie să aibă umor limpede și firesc, iar toneEvidence trebuie să citeze exact o expresie amuzantă din fiecare linie. Corectează toate liniile acestei serii, păstrând faptele și numărul replicilor.'
       : `Răspunsul precedent a eșuat: fiecare caption și fiecare replică trebuie să exprime limpede tonul ${tone.id}, iar toneEvidence trebuie să citeze exact o expresie care îl arată. Corectează toate liniile acestei serii, păstrând faptele și numărul replicilor.`;
     for (let start = 0; start < originalPanels.length; start += batchSize) {
@@ -518,16 +540,6 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
             issues.push({ panel:start + index + 1, reason:'invalid_panel' });
             return;
           }
-          if (tone.id === 'poetic') {
-            const check = (text, field) => {
-              if (!hasVerseLines(text)) issues.push({
-                panel:start + index + 1, field, reason:'missing_verse_lines',
-                text:typeof text === 'string' ? text.slice(0, 240) : '',
-              });
-            };
-            check(panel.caption, 'caption');
-            panel.dialogue.forEach((text, line) => check(text, `dialogue[${line + 1}]`));
-          }
           if (panel.dialogue.length !== batch[index].dialogue.length)
             issues.push({ panel:start + index + 1, field:'dialogue', reason:'dialogue_count_mismatch' });
           if (!panel.dialogue.every(line => typeof line === 'string'))
@@ -535,7 +547,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
           if (!hasToneEvidence(panel))
             issues.push({ panel:start + index + 1, reason:'invalid_tone_evidence' });
         });
-        let validRevision = revised.diagnostic.reason !== 'response_truncated'
+        const validRevision = revised.diagnostic.reason !== 'response_truncated'
           && Array.isArray(candidate) && candidate.length === batch.length
           && issues.length === 0
           && candidate.every((panel, index) => {
@@ -545,40 +557,12 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
               || !panel.dialogue.every(line => typeof line === 'string' && line.trim() && line.length <= 120))
               return false;
             const evidence = panel.toneEvidence;
-            return (tone.id !== 'poetic' || (hasVerseLines(panel.caption) && panel.dialogue.every(hasVerseLines)))
-              && evidence && typeof evidence.caption === 'string'
+            return evidence && typeof evidence.caption === 'string'
               && evidence.caption.trim().length >= 2 && panel.caption.includes(evidence.caption.trim())
               && Array.isArray(evidence.dialogue) && evidence.dialogue.length === panel.dialogue.length
               && evidence.dialogue.every((phrase, line) => typeof phrase === 'string'
                 && phrase.trim().length >= 2 && panel.dialogue[line].includes(phrase.trim()));
           });
-        if (validRevision && tone.id === 'poetic') {
-          const texts = candidate.flatMap((panel, index) => [
-            { panel:start + index + 1, field:'caption', text:panel.caption },
-            ...panel.dialogue.map((text, line) => ({ panel:start + index + 1, field:`dialogue[${line + 1}]`, text })),
-          ]);
-          const review = await send(nextAttempt++, 'tone-review', [
-            { role:'system', content:`Ești evaluator independent de poezie românească pentru copii. Evaluează fiecare text separat, fără să îl rescrii. Verifică dacă sunt versuri autentice cu rimă clară după pronunție și accent, nu doar litere la final; verifică firescul, gramatica și sensul. Respinge proza doar împărțită pe rânduri, rimele forțate și cuvintele repetate în loc de rimă. Pentru fiecare intrare returnează exact un rezultat cu același panel și field, accepted boolean și reason scurt în română; pentru o respingere explică concret ce nu rimează sau nu este firesc. Returnează numai JSON: {"reviews":[{"panel":1,"field":"caption","accepted":false,"reason":"..."}]}.` },
-            { role:'user', content:JSON.stringify({ texts }) },
-          ], progressTotal);
-          if (signal?.aborted) return { error:'cancelled' };
-          const reviews = review.parsed?.reviews;
-          const complete = !review.error && review.diagnostic.reason !== 'response_truncated'
-            && Array.isArray(reviews) && reviews.length === texts.length
-            && texts.every(text => reviews.filter(item => item && item.panel === text.panel && item.field === text.field
-              && typeof item.accepted === 'boolean' && typeof item.reason === 'string'
-              && item.reason.trim().length > 0 && item.reason.length <= 500).length === 1);
-          if (!complete) {
-            issues.push({ reason:'poetry_review_unavailable', detail:review.diagnostic?.reason || review.error || 'invalid_review_response' });
-          } else {
-            for (const text of texts) {
-              const verdict = reviews.find(item => item.panel === text.panel && item.field === text.field);
-              if (!verdict.accepted) issues.push({ panel:text.panel, field:text.field, reason:'poetry_review_rejected',
-                detail:verdict.reason.trim(), text:text.text.slice(0, 240) });
-            }
-          }
-          validRevision = complete && issues.length === 0;
-        }
         attemptLogs.push({
           ...revised.diagnostic, schemaValid:validRevision,
           ...(!validRevision ? { reason:revised.diagnostic.reason || 'invalid_tone_revision_or_evidence' } : {}),
@@ -617,9 +601,6 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
         }),
       })),
     };
-    // The independent reviewer has checked these exact texts, including grammar.
-    // A later model rewrite could undo the review, so don't alter poetry afterwards.
-    if (tone.id === 'poetic') return { comic:rewrittenComic };
     return proofreadComic(rewrittenComic, {
       attemptStart:nextAttempt,
       progressTotal,
@@ -701,7 +682,7 @@ export async function generateComicImage({
   story, panel, prompt:promptOverride, promptTemplate = DEFAULT_IMAGE_PROMPT, provider, accountId, apiToken,
   edenApiKey, pollinationsApiKey, minimaxApiKey, puterAuthToken, puterClient, style,
   tone, continuityPrompt = '', continuityEnabled = true, resolution = DEFAULT_COMIC_IMAGE_RESOLUTION,
-  request = fetch, model = COMIC_IMAGE_MODEL, signal,
+  request = fetch, model = COMIC_IMAGE_MODEL, signal, cliRequest = requestCliCompletion,
 }) {
   if (signal?.aborted) return { error:'cancelled' };
   if (!continuityEnabled && promptTemplate === DEFAULT_IMAGE_PROMPT)
@@ -733,6 +714,10 @@ export async function generateComicImage({
       : model.startsWith('pollinations:') ? 'pollinations'
         : model.startsWith('minimax:') ? 'minimax'
           : model.startsWith('puter:') ? 'puter' : 'cloudflare');
+    if (['codex-cli', 'antigravity-cli'].includes(imageProvider)) {
+      return await cliRequest({ provider:imageProvider, kind:'image', prompt,
+        timeoutMs:300000, signal });
+    }
     if (imageProvider === 'edenai') {
       if (!edenApiKey) return { error:'image_not_configured' };
       if (model.startsWith('edenai-universal:')) {

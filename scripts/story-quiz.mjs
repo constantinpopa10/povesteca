@@ -81,15 +81,19 @@ function removeThinkBlocks(content) {
   return { content:cleaned, removed };
 }
 export async function generateQuiz({
-  story, version, transcript, provider, apiKey, edenApiKey, minimaxApiKey, cloudflareAccountId, cloudflareApiToken,
+  story, version, transcript, provider, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey,
+  cloudflareAccountId, cloudflareApiToken,
   request = fetch, model = QUIZ_MODEL, timeoutSeconds, systemPrompt = DEFAULT_QUIZ_PROMPT,
-  rulesPrompt = DEFAULT_QUIZ_RULES_PROMPT,
+  rulesPrompt = DEFAULT_QUIZ_RULES_PROMPT, cliRequest,
 }) {
   if (!clean(transcript, 100000) || transcript.trim().length < 40) return { error:'insufficient_context' };
   provider ||= model.startsWith('@cf/') ? 'cloudflare'
     : model.startsWith('edenai:') ? 'edenai' : 'nvidia';
-  const configured = provider === 'cloudflare' ? Boolean(cloudflareAccountId && cloudflareApiToken)
+  const configured = ['codex-cli', 'antigravity-cli'].includes(provider) ? true
+    : provider === 'cloudflare' ? Boolean(cloudflareAccountId && cloudflareApiToken)
     : provider === 'minimax-coding-plan' ? Boolean(minimaxApiKey)
+    : provider === 'pollinations' ? Boolean(pollinationsApiKey)
+    : provider === 'deepseek' ? Boolean(deepseekApiKey)
       : provider === 'edenai' ? Boolean(edenApiKey) : Boolean(apiKey);
   if (!configured)
     return { error:'not_configured' };
@@ -109,8 +113,8 @@ export async function generateQuiz({
     let providerRequest;
     try {
       providerRequest = await requestTextCompletion({
-        provider, model, apiKey, edenApiKey, minimaxApiKey,
-        cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds,
+        provider, model, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey,
+        cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds, cliRequest,
         body:{
           stream:false, temperature:0.1,
           ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:6000 } : {

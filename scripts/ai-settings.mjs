@@ -56,6 +56,10 @@ const validTextModel = (provider, value) => typeof value === 'string' && ({
   cloudflare:/^@cf\/[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i,
   edenai:/^edenai:[a-z0-9][a-z0-9._-]{0,80}\/[a-z0-9@][a-z0-9@._:/-]{0,250}$/i,
   'minimax-coding-plan':/^[a-z0-9][a-z0-9._-]{0,120}$/i,
+  'codex-cli':/^[a-z0-9][a-z0-9._:/-]{0,200}$/i,
+  'antigravity-cli':/^[a-z0-9][a-z0-9._:/-]{0,200}$/i,
+  pollinations:/^[a-z0-9][a-z0-9.:/_-]{1,200}$/i,
+  deepseek:/^[a-z0-9][a-z0-9._-]{0,120}$/i,
 }[provider]?.test(value) || false);
 const validImageModel = (provider, value) => typeof value === 'string' && ({
   cloudflare:/^@cf\/[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i,
@@ -63,6 +67,8 @@ const validImageModel = (provider, value) => typeof value === 'string' && ({
   pollinations:/^pollinations:[a-z0-9][a-z0-9._:/-]{1,200}$/i,
   minimax:/^minimax:(?:MiniMax-H3-Image(?:-Highspeed)?|image-01)$/i,
   puter:/^puter:(?:[a-z0-9][a-z0-9._-]*\/){1,2}[a-z0-9][a-z0-9._-]*$/i,
+  'codex-cli':/^codex-image-default$/,
+  'antigravity-cli':/^antigravity-image-default$/,
 }[provider]?.test(value) || false);
 const validTranscriptionModel = (provider, value) => typeof value === 'string' && ({
   cloudflare:/^@cf\/[a-z0-9][a-z0-9._/-]*$/i,
@@ -80,7 +86,8 @@ export function validateAISettings(value) {
     || (typeof savedImagePrompt === 'string'
       && ((savedImagePrompt.startsWith('Depict this exact action as the main subject:')
         && savedImagePrompt.includes('Stable story continuity: {{continuity}}'))
-        || savedImagePrompt.startsWith('Depict the scene using the exact recurring character designs')))
+        || savedImagePrompt.startsWith('Depict the scene using the exact recurring character designs')
+        || savedImagePrompt.startsWith('Depict the scene using the exact recurring visual designs')))
     ? DEFAULT_IMAGE_PROMPT : savedImagePrompt ?? DEFAULT_IMAGE_PROMPT;
   const comicImageResolution = value?.comicImageResolution ?? DEFAULT_COMIC_IMAGE_RESOLUTION;
   const comicContinuityEnabled = value?.comicContinuityEnabled ?? true;
@@ -93,13 +100,13 @@ export function validateAISettings(value) {
     : imageModel.startsWith('pollinations:') ? 'pollinations'
       : imageModel.startsWith('minimax:') ? 'minimax'
         : imageModel.startsWith('puter:') ? 'puter' : 'cloudflare');
-  if (!['nvidia', 'cloudflare', 'edenai', 'minimax-coding-plan'].includes(textProvider)
+  if (!['nvidia', 'cloudflare', 'edenai', 'minimax-coding-plan', 'codex-cli', 'antigravity-cli', 'pollinations', 'deepseek'].includes(textProvider)
       && /^[a-z0-9][a-z0-9-]{0,80}$/i.test(textProvider || '')
       && typeof textModel === 'string' && /^[a-z0-9][a-z0-9._/-]{1,250}$/i.test(textModel)) {
     textProvider = DEFAULT_AI_SETTINGS.textProvider;
     textModel = DEFAULT_AI_SETTINGS.textModel;
   }
-  if (!['cloudflare', 'edenai', 'pollinations', 'minimax', 'puter'].includes(imageProvider)
+  if (!['cloudflare', 'edenai', 'pollinations', 'minimax', 'puter', 'codex-cli', 'antigravity-cli'].includes(imageProvider)
       && /^[a-z0-9][a-z0-9-]{0,80}$/i.test(imageProvider || '')
       && typeof imageModel === 'string' && /^[a-z0-9][a-z0-9._:/-]{1,250}$/i.test(imageModel)) {
     imageProvider = DEFAULT_AI_SETTINGS.imageProvider;

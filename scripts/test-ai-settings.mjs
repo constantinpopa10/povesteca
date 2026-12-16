@@ -15,6 +15,25 @@ const legacyFile = path.join(dir, 'legacy-ai-settings.json');
 const legacyQuizFile = path.join(dir, 'legacy-quiz-settings.json');
 try {
   assert.deepEqual(await loadAISettings(file), DEFAULT_AI_SETTINGS);
+  assert.equal(validateAISettings({ ...DEFAULT_AI_SETTINGS, textProvider:'codex-cli',
+    textModel:'codex-default' })?.textProvider, 'codex-cli');
+  assert.equal(validateAISettings({ ...DEFAULT_AI_SETTINGS, textProvider:'pollinations',
+    textModel:'openai/gpt-6.1-sol' })?.textProvider, 'pollinations');
+  assert.equal(validateAISettings({ ...DEFAULT_AI_SETTINGS, textProvider:'pollinations',
+    textModel:'google/gemma-4-31b-it:turbo' })?.textModel, 'google/gemma-4-31b-it:turbo');
+  assert.equal(validateAISettings({ ...DEFAULT_AI_SETTINGS, textProvider:'deepseek',
+    textModel:'deepseek-flash' })?.textProvider, 'deepseek');
+  assert.equal(validateAISettings({ ...DEFAULT_AI_SETTINGS, textProvider:'deepseek',
+    textModel:'not/deepseek' }), null);
+  for (const [textProvider, textModel, imageModel] of [
+    ['codex-cli', 'gpt-6.1-terra', 'codex-image-default'],
+    ['antigravity-cli', 'gemini-4-neon-high', 'antigravity-image-default'],
+  ]) {
+    const settings = validateAISettings({ ...DEFAULT_AI_SETTINGS, textProvider, textModel,
+      imageProvider:textProvider, imageModel });
+    assert.equal(settings?.textProvider, textProvider);
+    assert.equal(settings?.imageProvider, textProvider);
+  }
   assert.equal(DEFAULT_AI_SETTINGS.comicStoryFreedom, 'faithful',
     'existing stories remain faithful unless creative freedom is explicitly enabled');
   for (const level of ['faithful', 'light', 'medium', 'high', 'unrelated'])
@@ -208,6 +227,13 @@ try {
   });
   assert.equal(savedContinuityDefaults.imagePrompt, DEFAULT_AI_SETTINGS.imagePrompt,
     'saved built-in image prompts are upgraded to the stronger character-design instructions');
+  const savedVisualDefaults = validateAISettings({
+    ...updated,
+    imagePrompt:'Depict the scene using the exact recurring visual designs and details in the continuity notes: {{continuity}}.',
+  });
+  assert.equal(savedVisualDefaults.imagePrompt, DEFAULT_AI_SETTINGS.imagePrompt,
+    'the saved prompt without anatomy rules migrates to the coherent-anatomy default');
+  assert.match(DEFAULT_AI_SETTINGS.imagePrompt, /head attaches at the front of the neck/);
   assert.equal(savedContinuityDefaults.comicContinuityPrompt, DEFAULT_AI_SETTINGS.comicContinuityPrompt);
   assert.equal(savedContinuityDefaults.comicFormatPrompt, DEFAULT_AI_SETTINGS.comicFormatPrompt);
   assert.equal(savedContinuityDefaults.comicRetryPrompt, DEFAULT_AI_SETTINGS.comicRetryPrompt);

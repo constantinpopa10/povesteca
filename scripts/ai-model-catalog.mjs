@@ -1,7 +1,8 @@
 import {
   CLOUDFLARE_TEXT_MODELS, IMAGE_MODELS, MINIMAX_TEXT_MODELS, TEXT_MODELS,
-  TRANSCRIPTION_MODELS,
+  TRANSCRIPTION_MODELS, POLLINATIONS_TEXT_MODELS, DEEPSEEK_TEXT_MODELS,
 } from '../src/ai-models.js';
+import { fetchCliTextModels } from './cli-model-catalog.mjs';
 
 const NVIDIA_MODELS_URL = 'https://integrate.api.nvidia.com/v1/models';
 const CLOUDFLARE_MODELS_URL = 'https://api.cloudflare.com/client/v4/accounts';
@@ -9,13 +10,19 @@ const EDENAI_MODELS_URL = 'https://api.edenai.run/v3/images/models?view=models';
 const EDENAI_UNIVERSAL_IMAGE_MODELS_URL = 'https://api.edenai.run/v3/info/image/generation';
 const EDENAI_TRANSCRIPTION_MODELS_URL = 'https://api.edenai.run/v3/audio/transcriptions/models?view=models';
 const POLLINATIONS_MODELS_URL = 'https://gen.pollinations.ai/image/models';
+const POLLINATIONS_TEXT_MODELS_URL = 'https://gen.pollinations.ai/v1/models';
 const MINIMAX_MODELS_URL = 'https://api.minimax.io/v1/models';
+const DEEPSEEK_MODELS_URL = 'https://api.deepseek.com/models';
 const EDENAI_TEXT_MODELS_URL = 'https://api.edenai.run/v3/models?view=endpoints&input_modalities=text&output_modalities=text&max_input_price=0&max_output_price=0';
 const NON_CHAT_MODEL = /(?:gliner|embed|nemoguard|safety-guard|content-safety|synthetic-video-detector|nvclip|pplx-decider)/i;
 const validNvidiaId = value => typeof value === 'string'
   && /^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i.test(value);
 const validCloudflareId = value => typeof value === 'string'
   && /^@cf\/[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i.test(value);
+const validPollinationsTextId = value => typeof value === 'string'
+  && /^[a-z0-9][a-z0-9.:/_-]{1,200}$/i.test(value);
+const validDeepSeekTextId = value => typeof value === 'string'
+  && /^[a-z0-9][a-z0-9._-]{0,120}$/i.test(value);
 
 function modelName(id) {
   const found = TEXT_MODELS.find(model => model.id === id);
@@ -344,11 +351,59 @@ export async function fetchPollinationsImageModels({ request = fetch } = {}) {
   }
 }
 
+// Pollinations text models come from the official catalog; keep every entry that
+// genuinely serves chat completions, excluding ones the provider reports as down.
+function normalizePollinationsTextModels(data) {
+  if (!Array.isArray(data?.data)) return [];
+  return data.data.flatMap(model => {
+    const id = model?.id;
+    if (!validPollinationsTextId(id) || model?.category !== 'text'
+        || !model.output_modalities?.includes('text')
+        || !model.supported_endpoints?.includes('/v1/chat/completions')
+        || model.health?.status === 'down')
+      return [];
+    return [{ id, provider:'pollinations', name:model.title || id }];
+  }).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export async function fetchPollinationsTextModels({ request = fetch } = {}) {
+  try {
+    const data = await getJson(request, POLLINATIONS_TEXT_MODELS_URL, { headers:{ accept:'application/json' } });
+    const models = normalizePollinationsTextModels(data);
+    return models.length ? models : [...POLLINATIONS_TEXT_MODELS];
+  } catch {
+    return [...POLLINATIONS_TEXT_MODELS];
+  }
+}
+
+function normalizeDeepSeekTextModels(data) {
+  if (!Array.isArray(data?.data)) return [];
+  return data.data.flatMap(model => {
+    const id = model?.id;
+    if (!validDeepSeekTextId(id)) return [];
+    return [{ id, provider:'deepseek', name:`DeepSeek · ${id}` }];
+  }).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export async function fetchDeepSeekTextModels({ deepseekApiKey, request = fetch } = {}) {
+  if (!deepseekApiKey) return [...DEEPSEEK_TEXT_MODELS];
+  try {
+    const data = await getJson(request, DEEPSEEK_MODELS_URL, {
+      headers:{ accept:'application/json', authorization:`Bearer ${deepseekApiKey}` },
+    });
+    const models = normalizeDeepSeekTextModels(data);
+    return models.length ? models : [...DEEPSEEK_TEXT_MODELS];
+  } catch {
+    return [...DEEPSEEK_TEXT_MODELS];
+  }
+}
+
 export async function fetchAIModelCatalog({
-  accountId, cloudflareToken, minimaxApiKey, edenApiKey, pollinationsApiKey, request = fetch,
+  accountId, cloudflareToken, minimaxApiKey, edenApiKey, pollinationsApiKey, deepseekApiKey, request = fetch,
 } = {}) {
   const [nvidiaText, cloudflareText, edenaiText, cloudflareImage, edenai, edenaiUniversal, pollinations,
-    minimaxText, cloudflareTranscription, edenaiTranscription, pollinationsTranscription] = await Promise.all([
+    minimaxText, cloudflareTranscription, edenaiTranscription, pollinationsTranscription, cliText,
+    pollinationsText, deepseekText] = await Promise.all([
     fetchNvidiaTextModels({ request }),
     fetchCloudflareTextModels({ accountId, apiToken:cloudflareToken, request }),
     fetchEdenAITextModels({ request }),
@@ -360,11 +415,15 @@ export async function fetchAIModelCatalog({
     fetchCloudflareTranscriptionModels({ accountId, apiToken:cloudflareToken, request }),
     fetchEdenAITranscriptionModels({ apiKey:edenApiKey, request }),
     fetchPollinationsTranscriptionModels({ apiKey:pollinationsApiKey, request }),
+    fetchCliTextModels(),
+    fetchPollinationsTextModels({ request }),
+    fetchDeepSeekTextModels({ deepseekApiKey, request }),
   ]);
   return {
-    text:[...nvidiaText, ...cloudflareText, ...edenaiText, ...minimaxText],
+    text:[...nvidiaText, ...cloudflareText, ...edenaiText, ...minimaxText, ...cliText, ...pollinationsText,
+      ...deepseekText],
     image:[...cloudflareImage, ...edenai, ...edenaiUniversal, ...pollinations,
-      ...IMAGE_MODELS.filter(model => model.provider === 'minimax' || model.provider === 'puter')],
+      ...IMAGE_MODELS.filter(model => ['minimax', 'puter', 'codex-cli', 'antigravity-cli'].includes(model.provider))],
     transcription:[...cloudflareTranscription, ...edenaiTranscription, ...pollinationsTranscription,
       ...TRANSCRIPTION_MODELS.filter(model => model.provider === 'minimax')],
   };

@@ -2,6 +2,12 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.14] - 2026-12-15
+
+### Fixed
+- Pentru „Poetic”, fiecare text este scris separat și verificat; se corectează numai textele respinse. Dacă poezia nu trece verificarea, banda anterioară rămâne neschimbată și nu se generează ilustrații noi.
+- Modelul folosit pentru versuri poate fi configurat separat și este afișat lângă tonul „Poetic”.
+
 ## [1.75.13] - 2026-12-15
 
 ### Fixed

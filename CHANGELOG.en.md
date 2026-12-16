@@ -2,6 +2,12 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.14] - 2026-12-15
+
+### Fixed
+- For “Poetic”, each text is written separately and reviewed; only rejected text is rewritten. If review fails, the previous comic is preserved and no new illustrations are generated.
+- The model used for verse can be configured separately and is shown alongside the “Poetic” tone.
+
 ## [1.75.13] - 2026-12-15
 
 ### Fixed
