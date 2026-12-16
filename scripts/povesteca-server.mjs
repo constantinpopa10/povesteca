@@ -479,10 +479,6 @@ async function api(req, res, url) {
       comicEnabledStyles:aiSettings.comicEnabledStyles,
       comicToneOrder:aiSettings.comicToneOrder,
       defaultComicTone:aiSettings.defaultComicTone,
-      poetryText:process.env.POVESTECA_POETRY_MODEL ? {
-        provider:process.env.POVESTECA_POETRY_PROVIDER || aiSettings.textProvider,
-        model:process.env.POVESTECA_POETRY_MODEL,
-      } : null,
       comicStoryFreedom:aiSettings.comicStoryFreedom,
       comicEnabledStoryFreedoms:aiSettings.comicEnabledStoryFreedoms,
     });
@@ -890,12 +886,9 @@ async function api(req, res, url) {
       if (regenerate || !comic.pages.length) {
         const result = await generateComic({
           story, transcript:body.transcript, provider:jobSettings.textProvider,
-          poetryProvider:process.env.POVESTECA_POETRY_PROVIDER,
-          poetryModel:process.env.POVESTECA_POETRY_MODEL,
-          pollinationsApiKey:process.env.POLLINATIONS_AI,
-          deepseekApiKey:process.env.DEEPSEEK_API_KEY,
           apiKey:process.env.NVIDIA_API_KEY, edenApiKey:process.env.EDEN_AI,
-          minimaxApiKey:process.env.MINIMAX_API_KEY,
+          minimaxApiKey:process.env.MINIMAX_API_KEY, pollinationsApiKey:process.env.POLLINATIONS_AI,
+          deepseekApiKey:process.env.DEEPSEEK_API_KEY,
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
             model:jobSettings.textModel, retries:jobSettings.comicRetries,
@@ -924,8 +917,8 @@ async function api(req, res, url) {
             comic.attempt = progress.attempt;
             comic.totalAttempts = progress.totalAttempts;
             appendComicLog(comic, {
-              stage:'text_generation', provider:progress.provider || providerForModel(jobSettings.textModel, jobSettings.textProvider),
-               model:progress.model || jobSettings.textModel, phase:progress.phase,
+              stage:'text_generation', provider:providerForModel(jobSettings.textModel, jobSettings.textProvider),
+              model:jobSettings.textModel, phase:progress.phase,
               attempt:progress.attempt, totalAttempts:progress.totalAttempts,
             });
             comic.updatedAt = Date.now();
@@ -936,6 +929,9 @@ async function api(req, res, url) {
         if (!result.comic) {
           comic.status = hadCompleteComic ? 'complete' : 'failed';
           comic.error = result.error; comic.updatedAt = Date.now();
+          comic.proofreadingSkipped = false;
+          comic.toneRewriteSkipped = false;
+          comic.toneRewriteDiagnostic = null;
           comic.diagnostic = result.diagnostic || {
             stage:'text_generation', provider:providerForModel(jobSettings.textModel, jobSettings.textProvider),
             model:jobSettings.textModel, error:result.error,

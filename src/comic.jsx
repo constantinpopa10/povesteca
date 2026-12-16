@@ -43,7 +43,6 @@ export function Comic({ story, version, onClose }) {
   const [selectedToneId, setSelectedToneId] = useState(DEFAULT_COMIC_TONE);
   const [availableStyles, setAvailableStyles] = useState(COMIC_STYLES);
   const [availableTones, setAvailableTones] = useState(COMIC_TONES);
-  const [poetryText, setPoetryText] = useState(null);
   const [storyFreedom, setStoryFreedom] = useState(DEFAULT_COMIC_STORY_FREEDOM);
   const [availableStoryFreedoms, setAvailableStoryFreedoms] = useState(COMIC_STORY_FREEDOM_LEVELS);
   const [generatedStyleIds, setGeneratedStyleIds] = useState([]);
@@ -103,7 +102,6 @@ export function Comic({ story, version, onClose }) {
         const initialComic = body.comics?.[initialStyle] || (initialStyle === DEFAULT_COMIC_STYLE ? body.comic : null);
         setAvailableStyles(styles);
         setAvailableTones(tones);
-        setPoetryText(settings.poetryText || null);
         setAvailableStoryFreedoms(freedoms);
         setStoryFreedom(freedoms.some(level => level.id === settings.comicStoryFreedom)
           ? settings.comicStoryFreedom : freedoms[0]?.id || DEFAULT_COMIC_STORY_FREEDOM);
@@ -279,8 +277,6 @@ export function Comic({ story, version, onClose }) {
   const completedTextAttempts = Math.max(0, currentAttempt - 1);
   const isIllustrating = comic?.phase === 'illustrating';
   const isToneRewriting = comic?.phase === 'tone-rewrite' || comic?.phase === 'tone-review';
-  const toneReport = error && comic?.diagnostic?.phase === 'tone-review'
-    ? comic.diagnostic : comic?.toneRewriteDiagnostic;
   const isProofreading = comic?.phase === 'proofreading';
   const comicProgress = isIllustrating
     ? imageProgress.currentImage
@@ -300,9 +296,6 @@ export function Comic({ story, version, onClose }) {
     const providerMessage = comicErrorMessage(code, lang, diagnostic, ui);
     if (providerMessage) return providerMessage;
     if (code === 'insufficient_context') return t.unavailable;
-    if (code === 'poetry_validation_failed') return lang === 'en'
-      ? 'The poem did not pass review. The previous comic was kept; no new illustrations were generated. See the logs for the rejected text and reason.'
-      : 'Poezia nu a trecut verificarea. Banda anterioară s-a păstrat; nu s-au generat ilustrații noi. Vezi în loguri textul respins și motivul.';
     if (code === 'invalid_response') return lang === 'en'
       ? 'The text model did not return a valid comic script after several attempts. The transcript is saved; try again later.'
       : t.invalidResponse;
@@ -352,7 +345,7 @@ export function Comic({ story, version, onClose }) {
             <p>{lang === 'en'
               ? 'Details were not saved for this older attempt. They cannot be recovered.'
               : 'Detaliile nu au fost salvate pentru această încercare mai veche și nu pot fi recuperate.'}</p>}
-          {toneReport?.attempts?.map((attempt, index) =>
+          {comic.toneRewriteDiagnostic?.attempts?.map((attempt, index) =>
             <section key={index}>
               <p>{lang === 'en'
                 ? `Attempt ${attempt.attempt}, panels ${attempt.firstPanel}–${attempt.lastPanel}: ${attempt.reason}`
@@ -368,9 +361,6 @@ export function Comic({ story, version, onClose }) {
                   dialogue_count_mismatch:lang === 'en' ? 'the number of dialogue lines changed' : 'numărul replicilor s-a schimbat',
                   invalid_panel_count:lang === 'en' ? 'incorrect number of panels' : 'număr incorect de panouri',
                   invalid_panel:lang === 'en' ? 'invalid panel format' : 'format invalid al panoului',
-                  invalid_verse_structure:lang === 'en' ? 'two short verse lines are required' : 'sunt necesare două versuri scurte, în limitele de lungime',
-                  invalid_panel_or_dialogue_count:lang === 'en' ? 'invalid panel or dialogue count' : 'panou invalid sau număr greșit de replici',
-                  poetry_writer_unavailable:lang === 'en' ? 'the poetry writer could not finish' : 'modelul nu a putut termina versurile',
                 })[issue.reason] || issue.reason}
                 {issue.detail && <span> — {issue.detail}</span>}
                 {issue.text && <span> — {issue.text}</span>}
@@ -415,9 +405,6 @@ export function Comic({ story, version, onClose }) {
             </select>
           </div>
           <small>{selectedTone?.[lang === 'en' ? 'descriptionEn' : 'descriptionRo']}</small>
-          {selectedToneId === 'poetic' && poetryText && <small>{lang === 'en'
-            ? `Verse is written and reviewed using ${poetryText.model} via ${poetryText.provider}.`
-            : `Versurile sunt scrise și verificate cu ${poetryText.model} prin ${poetryText.provider}.`}</small>}
           <label for="comic-story-freedom-choice"><strong>{ui.adminComicStoryFreedom}</strong></label>
           <div class="comic-style-picker">
             <select id="comic-story-freedom-choice" value={storyFreedom} disabled={working || !availableStoryFreedoms.length}

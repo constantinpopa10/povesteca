@@ -2,6 +2,12 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.8] - 2026-12-16
+
+### Changed
+- Codul sursă este sincronizat cu versiunea activă în producție; implementarea poetică din 1.75.14 nu este activă în această versiune.
+- DeepSeek are un buget de ieșire mai mare și afișează numărul de caractere de raționament în diagnostic.
+
 ## [1.75.14] - 2026-12-15
 
 ### Fixed

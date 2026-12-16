@@ -1,6 +1,5 @@
 import { requestTextCompletion } from './ai-text-provider.mjs';
 import { requestCliCompletion } from './cli-ai-provider.mjs';
-import { rewritePoetry } from './comic-poetry.mjs';
 import { DEFAULT_COMIC_IMAGE_RESOLUTION, getComicImageResolution } from '../src/comic-image-resolutions.js';
 import { DEFAULT_COMIC_STORY_FREEDOM, isComicStoryFreedom } from '../src/comic-story-freedom.js';
 
@@ -234,8 +233,8 @@ function responseExcerpt(content, transcript) {
   };
 }
 export async function generateComic({
-  story, transcript, provider, apiKey, edenApiKey, minimaxApiKey, cloudflareAccountId, cloudflareApiToken,
-  poetryProvider, poetryModel, pollinationsApiKey, deepseekApiKey,
+  story, transcript, provider, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey,
+  cloudflareAccountId, cloudflareApiToken,
   request = fetch, model = COMIC_MODEL, retries = 3, timeoutSeconds,
   continuityEnabled = true, storyFreedom = DEFAULT_COMIC_STORY_FREEDOM,
   systemPrompt = DEFAULT_COMIC_PROMPT, rulesPrompt = DEFAULT_COMIC_RULES_PROMPT,
@@ -303,30 +302,20 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
   const strictSystem = `${baseSystem}\n\n${format.trim()}\n\n${validationRules}${continuityRules}${toneWritingPrompt}`;
   let messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
   const send = async (attempt, phase, currentMessages, progressTotal = totalAttempts) => {
-    const poetryPhase = tone?.id === 'poetic' && ['tone-rewrite', 'tone-review'].includes(phase);
-    const requestModel = poetryPhase ? poetryModel || model : model;
-    const requestProvider = poetryPhase ? poetryProvider || provider : provider;
-    await onProgress({ phase, attempt, totalAttempts:progressTotal,
-      ...(requestModel !== model || requestProvider !== provider ? { model:requestModel, provider:requestProvider } : {}) });
-    const diagnostic = { stage:'text_generation', provider:requestProvider, model:requestModel, phase, attempt, totalAttempts:progressTotal };
+    await onProgress({ phase, attempt, totalAttempts:progressTotal });
+    const diagnostic = { stage:'text_generation', provider:providerName, model, phase, attempt, totalAttempts:progressTotal };
     try {
       const providerRequest = await requestTextCompletion({
-        provider:requestProvider, model:requestModel, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey,
-        deepseekApiKey,
-        cloudflareAccountId, cloudflareApiToken, request,
-        timeoutSeconds:poetryPhase ? Math.max(timeoutSeconds || 90, 150) : timeoutSeconds, signal, cliRequest,
+        provider, model, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey,
+        cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds, signal, cliRequest,
         body:{
-          stream:false, ...(requestProvider === 'pollinations' || requestModel === 'MiniMax-M4' ? {} : { temperature:0.2 }),
-          ...(['minimax-coding-plan', 'pollinations'].includes(requestProvider)
-            ? { max_completion_tokens:12000 }
-            : requestProvider === 'deepseek' ? { max_tokens:16000 } : { max_tokens:3500 }),
-          ...(poetryPhase && requestProvider === 'pollinations' ? { reasoning_effort:'medium' } : {}),
-           ...(requestProvider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:poetryPhase } } : {}),
-           ...(requestProvider === 'minimax-coding-plan' ? {
+          stream:false, temperature:0.2,
+          ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:12000 }
+            : provider === 'deepseek' ? { max_tokens:16000 } : { max_tokens:3500 }),
+          ...(provider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:false } } : {}),
+          ...(provider === 'minimax-coding-plan' ? {
             reasoning_split:true,
-             ...(poetryPhase ? { thinking:{ type:'adaptive' },
-               ...(requestModel === 'MiniMax-M4' ? { reasoning_effort:'low' } : {}) }
-               : requestModel === 'MiniMax-M3' ? { thinking:{ type:'disabled' } } : {}),
+            ...(model === 'MiniMax-M3' ? { thinking:{ type:'disabled' } } : {}),
           } : {}),
           response_format:{ type:'json_object' }, messages:currentMessages,
         },
@@ -383,8 +372,6 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
       && evidence.dialogue.every((phrase, line) => typeof phrase === 'string'
         && phrase.trim().length >= 2 && panel.dialogue[line].includes(phrase.trim())));
   };
-  const hasVerseLines = text => typeof text === 'string'
-    && text.split(/\r?\n/).filter(line => line.trim()).length >= 2;
   const proofreadComic = async (comic, {
     attemptStart = totalAttempts + 1,
     progressTotal = totalAttempts,
@@ -433,9 +420,7 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
           && panel.caption.length <= 240
           && Array.isArray(panel.dialogue) && panel.dialogue.length === originalPanels[index].dialogue.length
           && panel.dialogue.every(line => typeof line === 'string' && line.trim().length > 0 && line.length <= 120)
-          && (!requireToneEvidence || hasToneEvidence(panel))
-          && (!requireToneEvidence || tone?.id !== 'poetic'
-            || (hasVerseLines(panel.caption) && panel.dialogue.every(hasVerseLines))));
+          && (!requireToneEvidence || hasToneEvidence(panel)));
       attemptLogs.push({
         ...proofread.diagnostic, schemaValid:validCorrection,
         ...(!validCorrection ? { reason:proofread.diagnostic.reason || 'invalid_proofreading_response' } : {}),
@@ -473,34 +458,29 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
   const rewriteComicTone = async comic => {
     if (!tone?.textPrompt) return { comic };
     const originalPanels = comic.pages.flatMap(page => page.panels);
-    if (tone.id === 'poetic') {
-      let attempt = totalAttempts + 2;
-      const progressTotal = attempt + originalPanels.reduce((sum, panel) => sum + (panel.dialogue.length + 2) * fullAttempts, 0);
-      const poetry = await rewritePoetry({
-        panels:originalPanels, signal, maxAttempts:fullAttempts,
-        send:(phase, messages) => send(attempt++, phase, messages, progressTotal),
-      });
-      if (!poetry.panels) return { error:'cancelled' };
-      let index = 0;
-      return { comic:{ ...comic, toneRewriteDiagnostic:poetry.diagnostic,
-        pages:comic.pages.map(page => ({ ...page, panels:page.panels.map(() => poetry.panels[index++]) })) } };
-    }
     const batchSize = 4;
     const batchCount = Math.ceil(originalPanels.length / batchSize);
-    const progressTotal = totalAttempts + 1 + batchCount * 2 + 1;
+    const toneRevisionAttempts = tone.id === 'poetic' ? fullAttempts : 2;
+    const progressTotal = totalAttempts + 1 + batchCount * (tone.id === 'poetic' ? toneRevisionAttempts : 2) + 1;
     let nextAttempt = totalAttempts + 2;
     const rewrittenPanels = [];
     const toneAttempts = [];
-    const toneSpecificRule = tone.id === 'amuzant'
+    const toneSpecificRule = tone.id === 'poetic'
+      ? 'Scrie FIECARE caption și FIECARE replică în cel puțin două versuri scurte, separate prin \\n în JSON. Ultimele cuvinte ale versurilor din fiecare text trebuie să rimeze între ele. Nu scrie proză, nu baza rima pe alte panouri sau pe alte replici. Păstrează sensul și faptele fără completări inventate.'
+      : tone.id === 'amuzant'
       ? 'FIECARE text, citit singur, trebuie să conțină o formulare clar amuzantă, nu doar veselă, surprinsă, poetică ori descriptivă. Folosește umor prietenos și potrivit copiilor: o comparație isteață, o exagerare blândă, un contrast sau un joc de cuvinte bazat pe detaliul real din scenă. O întrebare neutră, o exclamație simplă sau „cam neașteptat” nu sunt glume.'
       : `FIECARE text, citit singur, trebuie să exprime limpede tonul ${tone.id} prin formulare și ritm; nu lăsa replici neutre sau doar descriptive. Respectă indicația exactă a tonului și nu exagera dincolo de faptele scenei.`;
-    const evidenceRule = tone.id === 'amuzant'
+    const evidenceRule = tone.id === 'poetic'
+      ? 'Pentru fiecare caption și fiecare replică, toneEvidence trebuie să citeze exact din textul respectiv o expresie care cuprinde ambele cuvinte de la sfârșitul versurilor ce rimează.'
+      : tone.id === 'amuzant'
       ? 'Pentru FIECARE caption și FIECARE replică, adaugă în toneEvidence o expresie scurtă copiată exact din acel text, care arată de ce este amuzant. Dacă nu poți cita o expresie amuzantă dintr-o linie, rescrie linia.'
       : 'Pentru FIECARE caption și FIECARE replică, adaugă în toneEvidence o expresie scurtă copiată exact din acel text, care arată tonul selectat. Dacă expresia nu arată tonul limpede, rescrie linia.';
     const naturalTextRule = tone.id === 'amuzant'
       ? 'Preferă o glumă scurtă și firească în locul unei metafore complicate.'
       : 'Preferă formulări scurte, firești și potrivite tonului în locul unei metafore complicate.';
-    const revisionFeedback = tone.id === 'amuzant'
+    const revisionFeedback = tone.id === 'poetic'
+      ? 'Fiecare caption și fiecare replică trebuie să aibă cel puțin două versuri separate prin \\n în JSON, cu rimă între ultimele cuvinte. toneEvidence trebuie să fie un fragment exact din text. Păstrează faptele și numărul replicilor.'
+      : tone.id === 'amuzant'
       ? 'Răspunsul precedent a eșuat: fiecare caption și fiecare replică trebuie să aibă umor limpede și firesc, iar toneEvidence trebuie să citeze exact o expresie amuzantă din fiecare linie. Corectează toate liniile acestei serii, păstrând faptele și numărul replicilor.'
       : `Răspunsul precedent a eșuat: fiecare caption și fiecare replică trebuie să exprime limpede tonul ${tone.id}, iar toneEvidence trebuie să citeze exact o expresie care îl arată. Corectează toate liniile acestei serii, păstrând faptele și numărul replicilor.`;
     for (let start = 0; start < originalPanels.length; start += batchSize) {
@@ -524,7 +504,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
         },
       ];
       let acceptedPanels;
-      for (let revisionAttempt = 0; revisionAttempt < 2; revisionAttempt++) {
+      for (let revisionAttempt = 0; revisionAttempt < toneRevisionAttempts; revisionAttempt++) {
         if (signal?.aborted) return { error:'cancelled' };
         const revised = await send(nextAttempt++, 'tone-rewrite', toneMessages, progressTotal);
         if (signal?.aborted) return { error:'cancelled' };
@@ -550,7 +530,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
           if (!hasToneEvidence(panel))
             issues.push({ panel:start + index + 1, reason:'invalid_tone_evidence' });
         });
-        const validRevision = revised.diagnostic.reason !== 'response_truncated'
+        let validRevision = revised.diagnostic.reason !== 'response_truncated'
           && Array.isArray(candidate) && candidate.length === batch.length
           && issues.length === 0
           && candidate.every((panel, index) => {
@@ -578,7 +558,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
           acceptedPanels = candidate;
           break;
         }
-        if (revisionAttempt === 0) {
+        if (revisionAttempt + 1 < toneRevisionAttempts) {
           const content = JSON.parse(toneMessages[1].content);
           toneMessages[1] = {
             role:'user',
@@ -604,6 +584,9 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
         }),
       })),
     };
+    // The independent reviewer has checked these exact texts, including grammar.
+    // A later model rewrite could undo the review, so don't alter poetry afterwards.
+    if (tone.id === 'poetic') return { comic:rewrittenComic };
     return proofreadComic(rewrittenComic, {
       attemptStart:nextAttempt,
       progressTotal,

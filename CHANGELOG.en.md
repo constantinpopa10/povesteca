@@ -2,6 +2,12 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.13-cli.8] - 2026-12-16
+
+### Changed
+- The source is synchronized with the version running in production; the 1.75.14 poetry implementation is not active in this version.
+- DeepSeek has a larger output budget and reports the number of reasoning characters in diagnostics.
+
 ## [1.75.14] - 2026-12-15
 
 ### Fixed

@@ -512,10 +512,16 @@ const poeticResult = await generateComic({
   request:async (_url, opts) => {
     const body = JSON.parse(opts.body);
     poeticPrompts.push(body.messages[0].content);
-    if (body.messages[0].content.includes('Ești poet român')) {
-      const { field } = JSON.parse(body.messages[1].content);
-      const panel = { text:field === 'caption' ? rhymingCaption : rhymingDialogue };
-      return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(panel) } }] }) };
+    if (body.messages[0].content.includes('Ești autor român de benzi desenate')) {
+      const panels = JSON.parse(body.messages[1].content).panels.map(panel => ({
+        caption:rhymingCaption,
+        dialogue:panel.dialogue.map(() => rhymingDialogue),
+        toneEvidence:{
+          caption:rhymingCaption,
+          dialogue:panel.dialogue.map(() => rhymingDialogue),
+        },
+      }));
+      return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify({ panels }) } }] }) };
     }
     return mockedTextResponse(body);
   },
@@ -525,63 +531,52 @@ assert.ok(!poeticPrompts.some(prompt => prompt.includes('Ești evaluator indepen
   'the poetry verifier is removed entirely');
 assert.ok(poeticPrompts.some(prompt => /ultimele cuvinte ale versurilor trebuie să rimeze/i.test(prompt)),
   'poetry instructions remain mandatory even with a customized tone prompt');
-assert.ok(poeticPrompts.some(prompt => /Reformulează numai textul din câmpul meaning/i.test(prompt)));
+assert.ok(poeticPrompts.some(prompt => /nu baza rima pe alte panouri/i.test(prompt)));
 assert.equal(poeticResult.comic.pages[0].panels[0].caption, rhymingCaption);
 assert.equal(poeticResult.comic.pages[0].panels[0].dialogue[0], rhymingDialogue);
-let poetryModelCalls = 0;
-const reviewedPoetry = await generateComic({
-  story, transcript, provider:'minimax-coding-plan', model:'MiniMax-M3', minimaxApiKey:'test',
-  poetryProvider:'pollinations', poetryModel:'openai/gpt-6.1-sol', pollinationsApiKey:'test-pollinations',
-  tone:poeticTone,
-  request:async (_url, opts) => {
-    const body = JSON.parse(opts.body);
-    if (body.messages[0].content.includes('Ești poet român')) {
-      poetryModelCalls++;
-      assert.equal(body.model, 'openai/gpt-6.1-sol');
-      assert.equal(_url, 'https://gen.pollinations.ai/v1/chat/completions');
-      assert.equal(opts.headers.authorization, 'Bearer test-pollinations');
-      assert.equal(body.thinking, undefined);
-      assert.equal(body.reasoning_effort, 'medium');
-      const { field } = JSON.parse(body.messages[1].content);
-      const panel = { text:field === 'caption' ? rhymingCaption : rhymingDialogue };
-      return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(panel) } }] }) };
-    }
-    assert.equal(body.model, 'MiniMax-M3', 'other generation stages retain the selected model');
-    return mockedTextResponse(body);
-  },
-});
-assert.ok(reviewedPoetry.comic);
-assert.equal(poetryModelCalls, 32, 'each caption and dialogue gets a dedicated writer without review calls');
-let proseCaptionWrites = 0;
-const poeticFallback = await generateComic({
+let poeticRewriteCalls = 0;
+const poeticProse = await generateComic({
   story, transcript, apiKey:'test', tone:poeticTone,
   request:async (_url, opts) => {
     const body = JSON.parse(opts.body);
-    if (!body.messages[0].content.includes('Ești poet român'))
-      return mockedTextResponse(body);
-    const { field } = JSON.parse(body.messages[1].content);
-    if (field === 'caption') proseCaptionWrites++;
-    return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop',
-      message:{ content:JSON.stringify({ text:field === 'caption'
-        ? 'Fraza de proză fără rimă, oricât ar încerca.' : rhymingDialogue }) } }] }) };
+    if (body.messages[0].content.includes('Ești autor român de benzi desenate')) poeticRewriteCalls++;
+    return mockedTextResponse(body);
   },
 });
-assert.ok(poeticFallback.comic, 'a field without a valid verse never fails the comic');
-assert.equal(poeticFallback.comic.pages[0].panels[0].caption, comic.pages[0].panels[0].caption,
-  'a field without a valid verse keeps its original text');
-assert.equal(proseCaptionWrites, 64, 'each of the 16 captions retries up to the configured attempt count');
+assert.ok(!poeticProse.comic.toneRewriteSkipped,
+  'without the verifier, tone rewrite output is accepted on structural validity alone');
+assert.equal(poeticRewriteCalls, 4, 'one structurally-valid rewrite per four-panel batch');
+for (const retries of [0, 5]) {
+  let writes = 0;
+  const limited = await generateComic({
+    story, transcript, apiKey:'test', tone:poeticTone, retries,
+    request:async (_url, opts) => {
+      const body = JSON.parse(opts.body);
+      if (body.messages[0].content.includes('Ești autor român de benzi desenate')) writes++;
+      return mockedTextResponse(body);
+    },
+  });
+  assert.equal(writes, 4, `retries stay unused with ${retries} configured when the rewrite is structurally valid`);
+  assert.ok(!limited.comic.toneRewriteSkipped);
+}
 const nonRhyming = await generateComic({
   story, transcript, apiKey:'test', tone:poeticTone,
   request:async (_url, opts) => {
     const body = JSON.parse(opts.body);
-    if (!body.messages[0].content.includes('Ești poet român'))
+    if (!body.messages[0].content.includes('Ești autor român de benzi desenate'))
       return mockedTextResponse(body);
-    const { field } = JSON.parse(body.messages[1].content);
-    const panel = { text:field === 'caption' ? 'Păsările zboară spre soare,\nCopilul privește un copac.' : rhymingDialogue };
-    return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(panel) } }] }) };
+    const panels = JSON.parse(body.messages[1].content).panels.map(panel => ({
+      caption:'Păsările zboară spre soare,\nCopilul privește un copac.',
+      dialogue:panel.dialogue.map(() => rhymingDialogue),
+      toneEvidence:{
+        caption:'Păsările zboară spre soare,\nCopilul privește un copac.',
+        dialogue:panel.dialogue.map(() => rhymingDialogue),
+      },
+    }));
+    return { ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify({ panels }) } }] }) };
   },
 });
-assert.ok(!nonRhyming.comic?.toneRewriteSkipped && nonRhyming.comic,
+assert.ok(!nonRhyming.comic.toneRewriteSkipped,
   'rhyme quality is no longer gated; the configured model output is kept');
 assert.equal(nonRhyming.comic.pages[0].panels[0].caption, 'Păsările zboară spre soare,\nCopilul privește un copac.');
 let creativeTonePrompt = '';
