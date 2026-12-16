@@ -318,7 +318,8 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
         body:{
           stream:false, ...(requestProvider === 'pollinations' || requestModel === 'MiniMax-M4' ? {} : { temperature:0.2 }),
           ...(['minimax-coding-plan', 'pollinations'].includes(requestProvider)
-            ? { max_completion_tokens:12000 } : { max_tokens:3500 }),
+            ? { max_completion_tokens:12000 }
+            : requestProvider === 'deepseek' ? { max_tokens:16000 } : { max_tokens:3500 }),
           ...(poetryPhase && requestProvider === 'pollinations' ? { reasoning_effort:'medium' } : {}),
            ...(requestProvider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:poetryPhase } } : {}),
            ...(requestProvider === 'minimax-coding-plan' ? {
@@ -350,6 +351,8 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
       diagnostic.finishReason = typeof choice?.finish_reason === 'string' ? choice.finish_reason : 'missing';
       diagnostic.responseCharacters = rawContent.length;
       diagnostic.thinkBlocksRemoved = thinkBlocksRemoved;
+      if (typeof choice?.message?.reasoning_content === 'string' && choice.message.reasoning_content.length)
+        diagnostic.reasoningCharacters = choice.message.reasoning_content.length;
       let parsed;
       try { parsed = JSON.parse(content); } catch { parsed = null; }
       diagnostic.jsonParsed = parsed !== null;

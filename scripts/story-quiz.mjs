@@ -118,7 +118,7 @@ export async function generateQuiz({
         body:{
           stream:false, temperature:0.1,
           ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:6000 } : {
-            max_tokens:provider === 'nvidia' ? 5000 : 4000,
+            max_tokens:provider === 'nvidia' ? 5000 : provider === 'deepseek' ? 8000 : 4000,
           }),
           ...(provider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:false } } : {}),
           ...(provider === 'minimax-coding-plan' ? {

@@ -524,7 +524,7 @@ async function api(req, res, url) {
         cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
         timeoutSeconds:aiSettings.textTimeoutSeconds,
         body:{
-          stream:false, max_tokens:2000,
+          stream:false, max_tokens:body.provider === 'deepseek' ? 8000 : 2000,
           messages:[{ role:'system', content:'You are a helpful assistant. Reply to the user in the language they use.' },
             ...body.messages],
         },
