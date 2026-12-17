@@ -2,6 +2,9 @@ import { requestTextCompletion } from './ai-text-provider.mjs';
 import { requestCliCompletion } from './cli-ai-provider.mjs';
 import { DEFAULT_COMIC_IMAGE_RESOLUTION, getComicImageResolution } from '../src/comic-image-resolutions.js';
 import { DEFAULT_COMIC_STORY_FREEDOM, isComicStoryFreedom } from '../src/comic-story-freedom.js';
+import {
+  DEFAULT_COMIC_PAGES, DEFAULT_COMIC_PANELS_PER_PAGE, isComicPages, isComicPanelsPerPage,
+} from '../src/comic-structure.js';
 
 // Comic text is generated from catalogue metadata only. Artwork stays a separate,
 // replaceable provider so dialogue is always rendered as accessible HTML.
@@ -43,6 +46,8 @@ const CREATIVE_FORMAT_PROMPT = 'Returnează numai JSON valid cu forma {"continui
 const CREATIVE_NO_CONTINUITY_FORMAT_PROMPT = 'Returnează numai JSON valid cu forma {"panels":[{"scene":"...","visual":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}]}. Creează exact 16 momente vizuale distincte în ordinea poveștii noi. Scrie scene, visual și alt concis în engleză, caption și dialogue în română, search ca o căutare în engleză.';
 const CREATIVE_RETRY_PROMPT = 'Reia povestea creativă cu tonul ales și returnează exact 16 panouri distincte în JSON valid. Păstrează consecvența personajelor, obiectelor și locurilor.';
 const CREATIVE_PROOFREADING_PROMPT = 'Ești corector de limbă română pentru un comic pentru copii. Corectează ortografia, gramatica și formulările nenaturale ale scenariului primit, fără a schimba întâmplările inventate, personajele, ordinea sau tonul ales. Nu adăuga și nu elimina panouri ori replici. Returnează numai JSON cu forma {"panels":[{"caption":"...","dialogue":["..."]}]}, cu exact 16 panouri în aceeași ordine.';
+// The built-in creative prompts were written for sixteen panels; another structure only changes that count.
+const withPanelCount = (prompt, panels) => panels === 16 ? prompt : prompt.replaceAll('exact 16', `exact ${panels}`);
 const clean = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
 const timeoutSignal = (signal, ms) => {
   const timeout = AbortSignal.timeout(ms);
@@ -88,7 +93,9 @@ function fitDialogue(lines) {
   return lines;
 }
 
-function inspectComic(value, { requireContinuity = false } = {}) {
+function inspectComic(value, { requireContinuity = false, pages = DEFAULT_COMIC_PAGES, panelsPerPage = DEFAULT_COMIC_PANELS_PER_PAGE } = {}) {
+  const pageTotal = Math.max(1, Math.floor(pages));
+  const targetPanels = pageTotal * Math.max(1, Math.floor(panelsPerPage));
   const rootObject = value && typeof value === 'object' && !Array.isArray(value);
   const sourcePages = rootObject && Array.isArray(value.pages) ? value.pages : null;
   const sourcePanels = [];
@@ -121,7 +128,7 @@ function inspectComic(value, { requireContinuity = false } = {}) {
     return { comic:null, validation:{ ...validation, reason:'pages_or_panels_not_array' } };
   }
   validation.totalPanelCount = sourcePanels.length;
-  const minimumPanels = 16;
+  const minimumPanels = targetPanels;
   if (sourcePanels.length < minimumPanels)
     return { comic:null, validation:{ ...validation, reason:'too_few_panels', minimumPanels } };
 
@@ -148,12 +155,13 @@ function inspectComic(value, { requireContinuity = false } = {}) {
   if (requireContinuity && !continuity.some(item => item.kind === 'world'))
     return { comic:null, validation:{ ...validation, reason:'missing_world_continuity' } };
 
-  // The model may divide a story into its own pages. Keep 16 moments in story
-  // order, then paginate them as four pages of four panels for the UI.
-  const selected = sourcePanels.length <= 16
+  // The model may divide a story into its own pages. Keep the requested number of moments in
+  // story order, then paginate them for the UI: with the validated count, every page receives
+  // exactly panelsPerPage panels.
+  const selected = sourcePanels.length <= targetPanels
     ? sourcePanels
-    : Array.from({ length:16 }, (_, index) =>
-      sourcePanels[Math.round(index * (sourcePanels.length - 1) / 15)]);
+    : Array.from({ length:targetPanels }, (_, index) =>
+      sourcePanels[Math.round(index * (sourcePanels.length - 1) / Math.max(1, targetPanels - 1))]);
   const normalizedPanels = [];
   let failureReason = '';
   for (const item of selected) {
@@ -199,8 +207,8 @@ function inspectComic(value, { requireContinuity = false } = {}) {
   if (failureReason) return { comic:null, validation:{ ...validation, reason:failureReason } };
   const normalizedPages = [];
   let cursor = 0;
-  for (let pageIndex = 0; pageIndex < 4; pageIndex++) {
-    const pagesLeft = 4 - pageIndex;
+  for (let pageIndex = 0; pageIndex < pageTotal; pageIndex++) {
+    const pagesLeft = pageTotal - pageIndex;
     const panelsLeft = normalizedPanels.length - cursor;
     const count = Math.ceil(panelsLeft / pagesLeft);
     normalizedPages.push({ panels:normalizedPanels.slice(cursor, cursor + count) });
@@ -237,6 +245,7 @@ export async function generateComic({
   cloudflareAccountId, cloudflareApiToken,
   request = fetch, model = COMIC_MODEL, retries = 3, timeoutSeconds,
   continuityEnabled = true, storyFreedom = DEFAULT_COMIC_STORY_FREEDOM,
+  pages = DEFAULT_COMIC_PAGES, panelsPerPage = DEFAULT_COMIC_PANELS_PER_PAGE,
   systemPrompt = DEFAULT_COMIC_PROMPT, rulesPrompt = DEFAULT_COMIC_RULES_PROMPT,
   languagePrompt = DEFAULT_COMIC_LANGUAGE_PROMPT, formatPrompt = DEFAULT_COMIC_FORMAT_PROMPT,
   retryPrompt = DEFAULT_COMIC_RETRY_PROMPT, finalPrompt = DEFAULT_COMIC_FINAL_PROMPT,
@@ -246,6 +255,12 @@ export async function generateComic({
   onProgress = async () => {},
 }) {
   if (!isComicStoryFreedom(storyFreedom)) return { error:'invalid_story_freedom' };
+  if (!isComicPages(pages) || !isComicPanelsPerPage(panelsPerPage))
+    return { error:'invalid_comic_structure' };
+  const targetPanels = pages * panelsPerPage;
+  // A longer comic needs a longer answer; a sixteen-panel comic keeps the original budget.
+  const outputTokens = base => Math.min(32000, Math.round(base * Math.max(1, targetPanels / 16)));
+  const textPhase = targetPanels === 16 ? 'sixteen-panels' : `${targetPanels}-panels`;
   const creative = storyFreedom !== 'faithful';
   const unrelated = storyFreedom === 'unrelated';
   if (!unrelated && (!clean(transcript, 100000) || transcript.trim().length < 40))
@@ -274,7 +289,7 @@ export async function generateComic({
   const faithfulRetryPrompt = !continuityEnabled && (retryPrompt === DEFAULT_COMIC_RETRY_PROMPT
     || retryPrompt.includes('continuityRefs') || retryPrompt.includes('fișa vizuală'))
     ? LEGACY_COMIC_RETRY_PROMPT : retryPrompt;
-  const activeRetryPrompt = creative ? CREATIVE_RETRY_PROMPT : faithfulRetryPrompt;
+  const activeRetryPrompt = creative ? withPanelCount(CREATIVE_RETRY_PROMPT, targetPanels) : faithfulRetryPrompt;
   const toneRewriteExample = tone?.id === 'amuzant'
     ? '\nExemplu: „Nu am timbre.” este neutru. „Nu am timbre. Colecția mea e atât de mică, încât încape într-un punct.” păstrează ideea și adaugă o comparație comică firească. Folosește dispozitivul potrivit scenei; nu copia exemplul ca fapt nou.'
     : '';
@@ -283,7 +298,7 @@ export async function generateComic({
 Indicația exactă a tonului: ${tone.textPrompt}
 Aplică această indicație puternic și vizibil în caption-ul FIECĂRUI panou și în FIECARE replică existentă. Tonul trebuie să se audă în formulare, vocabular și ritm, nu doar în atmosfera scenei. Formulările neutre sau doar descriptive nu sunt acceptate: rescrie-le până când cititorul poate recunoaște imediat tonul ales.
 Nu păstra verbatim replici neutre din transcriere: reformulează fiecare replică pentru a exprima tonul, păstrând sensul comunicat și faptele. Reformularea unei replici existente nu este o replică nouă. Păstrează exact numărul și ordinea replicilor; nu adăuga personaje, întâmplări, reacții sau informații ca să forțezi tonul. Nu sacrifica româna firească și corectă pentru efect.
-Înainte de răspuns, verifică separat toate cele 16 caption-uri și fiecare replică; întărește orice text care nu exprimă limpede tonul.${tone?.id === 'poetic' ? '\nFiecare caption și fiecare replică trebuie să conțină cel puțin două versuri separate prin \\n în JSON; ultimele cuvinte ale versurilor trebuie să rimeze. Nu înlocui delimitarea versurilor cu spații.' : ''}${toneRewriteExample}`
+Înainte de răspuns, verifică separat toate cele ${targetPanels} caption-uri și fiecare replică; întărește orice text care nu exprimă limpede tonul.${tone?.id === 'poetic' ? '\nFiecare caption și fiecare replică trebuie să conțină cel puțin două versuri separate prin \\n în JSON; ultimele cuvinte ale versurilor trebuie să rimeze. Nu înlocui delimitarea versurilor cu spații.' : ''}${toneRewriteExample}`
     : '';
   const toneProofreadingPrompt = tone?.textPrompt
     ? `\n\n### TON OBLIGATORIU LA CORECTURĂ: ${tone.id.toUpperCase()}.
@@ -293,13 +308,17 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
   const baseSystem = creative
     ? `Scrii un comic original pentru copii, în limba română. Conținutul trebuie să fie sigur și potrivit copiilor, fără violență grafică sau date personale. ${CREATIVE_FREEDOM_PROMPTS[storyFreedom]}\n\nTonul ales (${tone?.id || 'bland'}) este esențial și foarte pronunțat în fiecare panou, în fiecare caption și în fiecare replică: ${CREATIVE_TONE_PROMPTS[tone?.id] || CREATIVE_TONE_PROMPTS.bland}. Tonul influențează activ situațiile și replicile, nu doar atmosfera. Scrie corect și firesc în română.${languagePrompt.trim()}`
     : `${systemPrompt.trim()}\n\n${rulesPrompt.trim()}${activeContinuityPrompt.trim() ? `\n\n${activeContinuityPrompt.trim()}` : ''}${style?.textPrompt ? `\n\nDirecția stilului comic ales (${style.id}): ${style.textPrompt}` : ''}\n\n${languagePrompt.trim()}`;
-  const validationRules = 'Condiții de validare: returnează exact 16 panouri distincte; scene are cel mult 400 de caractere, caption cel mult 240, iar dialogue cel mult 2 replici de maximum 120 de caractere fiecare. Scrie scene, visual și caption concis și verifică numărul de panouri înainte de răspuns.';
+  const validationRules = `Condiții de validare: returnează exact ${targetPanels} panouri distincte; scene are cel mult 400 de caractere, caption cel mult 240, iar dialogue cel mult 2 replici de maximum 120 de caractere fiecare. Scrie scene, visual și caption concis și verifică numărul de panouri înainte de răspuns.`;
   const continuityRules = continuityEnabled
     ? ' Fișa continuity are maximum 40 de repere, cu description de cel mult 320 de caractere. Fiecare id începe cu o literă mică ASCII și conține numai litere mici ASCII, cifre, cratimă sau underscore; id-urile sunt unice. Fiecare continuityRefs conține cel mult 12 id-uri distincte, care există în fișă.'
     : '';
-  const format = creative ? (continuityEnabled ? CREATIVE_FORMAT_PROMPT : CREATIVE_NO_CONTINUITY_FORMAT_PROMPT)
+  const format = creative ? (continuityEnabled ? withPanelCount(CREATIVE_FORMAT_PROMPT, targetPanels) : withPanelCount(CREATIVE_NO_CONTINUITY_FORMAT_PROMPT, targetPanels))
     : activeFormatPrompt;
-  const strictSystem = `${baseSystem}\n\n${format.trim()}\n\n${validationRules}${continuityRules}${toneWritingPrompt}`;
+  // Saved prompts still say how many panels and pages they were written for. When the comic asks for
+  // another structure, the requested one is stated last and overrides every other count.
+  const structureRules = targetPanels === 16 ? '' : `\n\n### STRUCTURĂ OBLIGATORIE A COMICULUI (înlocuiește orice alt număr de panouri sau de pagini menționat mai sus).\nReturnează exact ${targetPanels} panouri distincte, în ordinea poveștii; aplicația le va aranja în ${pages} pagini, cu câte ${panelsPerPage} panouri pe pagină. Nu returna alt număr de panouri și nu adăuga un array "pages". Dacă transcrierea nu susține ${targetPanels} momente distincte, returnează {"unavailable":true}.`;
+  const structureReminder = targetPanels === 16 ? '' : ` Returnează exact ${targetPanels} panouri, aranjate în ${pages} pagini cu câte ${panelsPerPage} panouri pe pagină.`;
+  const strictSystem = `${baseSystem}\n\n${format.trim()}\n\n${validationRules}${continuityRules}${toneWritingPrompt}${structureRules}`;
   let messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
   const send = async (attempt, phase, currentMessages, progressTotal = totalAttempts) => {
     await onProgress({ phase, attempt, totalAttempts:progressTotal });
@@ -310,8 +329,8 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
         cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds, signal, cliRequest,
         body:{
           stream:false, temperature:0.2,
-          ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:12000 }
-            : provider === 'deepseek' ? { max_tokens:16000 } : { max_tokens:3500 }),
+          ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:outputTokens(12000) }
+            : provider === 'deepseek' ? { max_tokens:outputTokens(16000) } : { max_tokens:outputTokens(3500) }),
           ...(provider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:false } } : {}),
           ...(provider === 'minimax-coding-plan' ? {
             reasoning_split:true,
@@ -380,13 +399,15 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
     toneEvidence = [],
   } = {}) => {
     const originalPanels = comic.pages.flatMap(page => page.panels);
+    // Saved proofreading prompts ask for the sixteen panels they were written for; another structure is stated last.
+    const proofreadingStructure = targetPanels === 16 ? '' : `\n\nReturnează exact ${originalPanels.length} panouri, în aceeași ordine ca în intrare; nu adăuga și nu elimina panouri.`;
     const evidencePrompt = requireToneEvidence
       ? `\n\n### CONTROL FINAL AL TONUL ${tone.id.toUpperCase()}.\nCorectează gramatica și firescul fără să slăbești tonul. Fiecare caption și replică trebuie să păstreze un semn clar al tonului ales. Pentru fiecare, returnează toneEvidence: o expresie scurtă copiată exact din textul corectat, care arată acel ton. ${tone.id === 'amuzant' ? 'Fiecare expresie trebuie să dovedească umorul, nu doar emoția sau energia.' : ''} Răspunsul final trebuie să aibă forma {"panels":[{"caption":"...","dialogue":["..."],"toneEvidence":{"caption":"expresie exactă","dialogue":["expresie exactă"]}}]}.`
       : '';
     const proofreadMessages = [
       {
         role:'system',
-        content:`${creative ? CREATIVE_PROOFREADING_PROMPT : proofreadingPrompt.trim()}${toneProofreadingPrompt}${evidencePrompt}`
+        content:`${creative ? withPanelCount(CREATIVE_PROOFREADING_PROMPT, originalPanels.length) : proofreadingPrompt.trim()}${toneProofreadingPrompt}${evidencePrompt}${proofreadingStructure}`
       },
       {
         role:'user',
@@ -431,7 +452,7 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
         const content = JSON.parse(proofreadMessages[1].content);
         proofreadMessages[1] = {
           role:'user',
-          content:JSON.stringify({ ...content, feedback:'Răspunsul anterior nu a trecut validarea. Returnează JSON valid, cu exact 16 panouri și același număr de replici în fiecare panou; nu elimina, adăuga sau reordona texte.' }),
+          content:JSON.stringify({ ...content, feedback:`Răspunsul anterior nu a trecut validarea. Returnează JSON valid, cu exact ${originalPanels.length} panouri și același număr de replici în fiecare panou; nu elimina, adăuga sau reordona texte.` }),
         };
       }
     }
@@ -601,7 +622,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
     return rewriteComicTone(proofread.comic);
   };
   for (let attempt = 1; attempt <= fullAttempts; attempt++) {
-    const result = await send(attempt, 'sixteen-panels', messages);
+    const result = await send(attempt, textPhase, messages);
     if (result.error) {
       attemptLogs.push(result.diagnostic);
       return { ...result, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs } };
@@ -609,7 +630,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
     if (result.diagnostic.reason === 'response_truncated') {
       attemptLogs.push({ ...result.diagnostic, schemaValid:false });
     } else if (result.parsed?.unavailable !== true) {
-      const inspected = inspectComic(result.parsed, { requireContinuity:continuityEnabled });
+      const inspected = inspectComic(result.parsed, { requireContinuity:continuityEnabled, pages, panelsPerPage });
       const comic = inspected.comic;
       attemptLogs.push({
         ...result.diagnostic, schemaValid:Boolean(comic),
@@ -646,7 +667,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
     attemptLogs.push(finalResult.diagnostic);
     return { ...finalResult, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs } };
   }
-  const inspectedFinal = inspectComic(finalResult.parsed, { requireContinuity:continuityEnabled });
+  const inspectedFinal = inspectComic(finalResult.parsed, { requireContinuity:continuityEnabled, pages, panelsPerPage });
   const shorterComic = finalResult.diagnostic.reason === 'response_truncated' ? null : inspectedFinal.comic;
   attemptLogs.push({
     ...finalResult.diagnostic, schemaValid:Boolean(shorterComic),

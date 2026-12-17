@@ -12,6 +12,7 @@ import { orderComicStylesByLikes, toggleComicStyleLike } from './comic-style-lik
 import { comicStyleSampleSrc } from './comic-style-samples.js';
 import { comicErrorMessage } from './comic-errors.js';
 import { COMIC_STORY_FREEDOM_LEVELS, DEFAULT_COMIC_STORY_FREEDOM } from './comic-story-freedom.js';
+import { DEFAULT_COMIC_MAX_PAGES, DEFAULT_COMIC_PAGES, isComicPages } from './comic-structure.js';
 
 const COPY = {
     title:'Povestea în imagini', open:'Citește povestea în imagini', close:'Închide',
@@ -21,7 +22,7 @@ const COPY = {
     filtered:'Modelul nu a putut crea o imagine pentru acest panou.',
     imageError:'Ilustrația nu s-a generat. Apasă „Reia panourile lipsă” ca să încerci din nou.',
     searchUnavailable:'Nu am putut căuta imagini acum. Încearcă din nou mai târziu.',
-    prev:'Pagina anterioară', next:'Pagina următoare', page:(n) => `Pagina ${n} din 4`,
+    prev:'Pagina anterioară', next:'Pagina următoare', page:(n, total) => `Pagina ${n} din ${total}`,
     unavailableKey:'Generarea de text nu este configurată pe server.',
     invalidResponse:'Modelul de text nu a returnat un scenariu de comic valid după mai multe încercări. Transcrierea este salvată; poți încerca din nou mai târziu.',
     deleteImages:'Șterge imaginile generate',
@@ -56,6 +57,8 @@ export function Comic({ story, version, onClose }) {
   const [availableStyles, setAvailableStyles] = useState(COMIC_STYLES);
   const [availableTones, setAvailableTones] = useState(COMIC_TONES);
   const [storyFreedom, setStoryFreedom] = useState(DEFAULT_COMIC_STORY_FREEDOM);
+  const [pageCount, setPageCount] = useState(DEFAULT_COMIC_PAGES);
+  const [maxPages, setMaxPages] = useState(DEFAULT_COMIC_MAX_PAGES);
   const [availableStoryFreedoms, setAvailableStoryFreedoms] = useState(COMIC_STORY_FREEDOM_LEVELS);
   const [generatedStyleIds, setGeneratedStyleIds] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -107,11 +110,16 @@ export function Comic({ story, version, onClose }) {
         const freedoms = COMIC_STORY_FREEDOM_LEVELS.filter(level => enabledFreedoms.has(level.id));
         const configuredDefaultTone = COMIC_TONES.some(tone => tone.id === settings.defaultComicTone)
           ? settings.defaultComicTone : DEFAULT_COMIC_TONE;
+        const settingsMaxPages = isComicPages(settings.comicMaxPages) ? settings.comicMaxPages : DEFAULT_COMIC_MAX_PAGES;
+        const settingsPages = isComicPages(settings.comicPages, settingsMaxPages)
+          ? settings.comicPages : Math.min(DEFAULT_COMIC_PAGES, settingsMaxPages);
         const initialStyle = initialComicStyleId(styles);
         const initialComic = body.comics?.[initialStyle] || (initialStyle === DEFAULT_COMIC_STYLE ? body.comic : null);
         setAvailableStyles(styles);
         setAvailableTones(tones);
         setAvailableStoryFreedoms(freedoms);
+        setMaxPages(settingsMaxPages);
+        setPageCount(settingsPages);
         setStoryFreedom(freedoms.some(level => level.id === settings.comicStoryFreedom)
           ? settings.comicStoryFreedom : freedoms[0]?.id || DEFAULT_COMIC_STORY_FREEDOM);
         setGeneratedStyleIds(Object.entries(body.comics || {})
@@ -154,7 +162,7 @@ export function Comic({ story, version, onClose }) {
         method:'POST', headers:{ 'content-type':'application/json' },
         body:JSON.stringify({
           storyId:story.id, versionId:sourceVersion?.id, transcript,
-          styleId, toneId, storyFreedom,
+          styleId, toneId, storyFreedom, pages:pageCount,
           ...(regenerate ? { action:'regenerate' } : {}),
         }),
       });
@@ -283,7 +291,10 @@ export function Comic({ story, version, onClose }) {
     return () => { active = false; clearTimeout(timer); };
   }, [comic?.status, story.id, selectedStyleId]);
 
-  const pageData = comic?.pages?.[page];
+  const pageTotal = comic?.pages?.length || 0;
+  // A regenerated comic can have fewer pages than the one being read.
+  const pageIndex = Math.min(page, Math.max(0, pageTotal - 1));
+  const pageData = comic?.pages?.[pageIndex];
   const imageProgress = getComicImageProgress(comic);
   const textAttempts = Math.max(1, comic?.totalAttempts || comic?.attempt || 1);
   const currentAttempt = Math.min(textAttempts, Math.max(1, comic?.attempt || 1));
@@ -309,6 +320,7 @@ export function Comic({ story, version, onClose }) {
     const providerMessage = comicErrorMessage(code, lang, diagnostic, ui);
     if (providerMessage) return providerMessage;
     if (code === 'insufficient_context') return t.unavailable;
+    if (code === 'bad_pages') return ui.comicBadPages;
     if (code === 'invalid_response') return lang === 'en'
       ? 'The text model did not return a valid comic script after several attempts. The transcript is saved; try again later.'
       : t.invalidResponse;
@@ -427,6 +439,15 @@ export function Comic({ story, version, onClose }) {
             </select>
           </div>
           <small>{ui.adminComicStoryFreedomHint} {ui.comicStoryFreedomSavedHint}</small>
+          <label for="comic-pages-choice"><strong>{ui.comicPagesLabel}</strong></label>
+          <div class="comic-style-picker">
+            <select id="comic-pages-choice" value={pageCount} disabled={working}
+              onChange={event => setPageCount(Number(event.currentTarget.value))}>
+              {Array.from({ length:maxPages }, (_, index) => index + 1).map(count =>
+                <option value={count} key={count}>{count}</option>)}
+            </select>
+          </div>
+          <small>{ui.comicPagesHint(maxPages)}</small>
           {comic?.status !== 'generating' &&
             <button type="button" class="btn primary comic-start" disabled={working} onClick={generateSelectedComic}>
               {ui.comicGenerateStyleTone}
@@ -437,9 +458,9 @@ export function Comic({ story, version, onClose }) {
           {lang === 'en' ? 'Delete generated images' : t.deleteImages}
         </button>}
       </div>}
-      {pageData && <section class={`comic-page comic-style--${comic?.styleId || DEFAULT_COMIC_STYLE}`} aria-label={t.page(page + 1)}>
+      {pageData && <section class={`comic-page comic-style--${comic?.styleId || DEFAULT_COMIC_STYLE}`} aria-label={t.page(pageIndex + 1, pageTotal)}>
         <div class="comic-panels">
-          {pageData.panels.map((panel, i) => <article class="comic-panel" key={`${page}-${i}`}>
+          {pageData.panels.map((panel, i) => <article class="comic-panel" key={`${pageIndex}-${i}`}>
             {panel.artwork && <img src={panel.artwork} alt={panel.alt} loading="lazy" />}
             <div class="comic-copy">
               {panel.caption && <p>{panel.caption}</p>}
@@ -448,11 +469,11 @@ export function Comic({ story, version, onClose }) {
           </article>)}
         </div>
         <nav class="comic-nav" aria-label={t.title}>
-          <button type="button" class="btn ghost" disabled={page === 0}
-            aria-label={t.prev} onClick={() => setPage(page - 1)}>←</button>
-          <span aria-live="polite">{t.page(page + 1)}</span>
-          <button type="button" class="btn ghost" disabled={page === 3}
-            aria-label={t.next} onClick={() => setPage(page + 1)}>→</button>
+          <button type="button" class="btn ghost" disabled={pageIndex === 0}
+            aria-label={t.prev} onClick={() => setPage(pageIndex - 1)}>←</button>
+          <span aria-live="polite">{t.page(pageIndex + 1, pageTotal)}</span>
+          <button type="button" class="btn ghost" disabled={pageIndex >= pageTotal - 1}
+            aria-label={t.next} onClick={() => setPage(pageIndex + 1)}>→</button>
         </nav>
       </section>}
     </dialog>

@@ -2,6 +2,15 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.13-cli.14] - 2026-12-17
+
+### Added
+- In Administration, a new section groups the comic settings: how many pages a new comic has by default, how many panels are on each page, and the maximum number of pages a user can choose when generating. The defaults stay 4 pages, 4 panels per page and a maximum of 20 pages.
+- In the comic generation window, a user can choose how many pages they want, between 1 and the maximum set in Administration. Comics that are already saved stay unchanged.
+
+### Changed
+- The “Show activities before listening” setting now sits in the new section; it works exactly as before.
+
 ## [1.75.13-cli.13] - 2026-12-17
 
 ### Changed

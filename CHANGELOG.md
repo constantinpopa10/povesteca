@@ -2,6 +2,15 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.14] - 2026-12-17
+
+### Added
+- În administrare, o secțiune nouă grupează setările pentru benzile desenate: câte pagini are implicit o bandă nouă, câte panouri sunt pe fiecare pagină și maximul de pagini pe care îl poate alege un utilizator la generare. Valorile implicite rămân 4 pagini, 4 panouri pe pagină și maxim 20 de pagini.
+- În fereastra de generare a benzii desenate, utilizatorul poate alege câte pagini vrea, între 1 și maximul setat în administrare. Benzile deja salvate rămân neschimbate.
+
+### Changed
+- Setarea „Afișează activitățile înainte de ascultare” se află acum în secțiunea nouă; funcționarea ei rămâne aceeași.
+
 ## [1.75.13-cli.13] - 2026-12-17
 
 ### Changed

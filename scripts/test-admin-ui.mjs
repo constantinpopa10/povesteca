@@ -21,5 +21,8 @@ assert.match(main, /<AdminGate><PromptSettingsPage \/><\/AdminGate>/);
 assert.match(main, /fetch\('\/api\/admin\/session'\)/, 'the footer uses the public session probe');
 for (const key of ['adminPassword', 'adminLogin', 'adminInvalidPassword', 'adminLogout', 'adminNotConfigured'])
   assert.equal((strings.match(new RegExp(`${key}:`,'g')) || []).length, 2, `${key} exists in both languages`);
+for (const key of ['adminComicStructureTitle', 'adminComicMaxPages', 'adminComicPages', 'adminComicPanelsPerPage',
+  'comicPagesLabel', 'comicPagesHint', 'comicBadPages'])
+  assert.equal((strings.match(new RegExp(`${key}:`,'g')) || []).length, 2, `${key} exists in both languages`);
 assert.equal(strings.includes('Meniul nu are parolă'), false, 'the obsolete no-password warning is removed');
 console.log('Admin UI: login gate, authenticated requests and localized strings passed.');

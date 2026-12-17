@@ -113,6 +113,9 @@ try {
     transcriptionModel:'@cf/openai/whisper-large-v3-turbo',
     transcriptionProvider:'cloudflare',
     showActivitiesEarly:false,
+    comicPages:4,
+    comicPanelsPerPage:4,
+    comicMaxPages:20,
     comicRetries:3,
     textTimeoutSeconds:90,
       quizPrompt:DEFAULT_AI_SETTINGS.quizPrompt,
@@ -135,6 +138,9 @@ try {
   const publicSettings = await fetch(base + '/api/app-settings');
   assert.deepEqual(await publicSettings.json(), {
     showActivitiesEarly:false,
+    comicPages:4,
+    comicPanelsPerPage:4,
+    comicMaxPages:20,
     comicStoryFreedom:DEFAULT_AI_SETTINGS.comicStoryFreedom,
     comicEnabledStoryFreedoms:DEFAULT_AI_SETTINGS.comicEnabledStoryFreedoms,
     comicStyleOrder:DEFAULT_AI_SETTINGS.comicStyleOrder,
@@ -206,7 +212,9 @@ try {
   const savedSettingsResponse = await fetch(base + '/api/admin/ai-settings', { headers:adminHeaders() });
   assert.deepEqual((await savedSettingsResponse.json()).settings, customSettings);
   assert.deepEqual(await (await fetch(base + '/api/app-settings')).json(), {
-    showActivitiesEarly:true, comicStyleOrder:customSettings.comicStyleOrder,
+    showActivitiesEarly:true, comicPages:customSettings.comicPages,
+    comicPanelsPerPage:customSettings.comicPanelsPerPage, comicMaxPages:customSettings.comicMaxPages,
+    comicStyleOrder:customSettings.comicStyleOrder,
     comicEnabledStyles:customSettings.comicEnabledStyles,
     comicToneOrder:customSettings.comicToneOrder,
     defaultComicTone:customSettings.defaultComicTone,
@@ -236,6 +244,19 @@ try {
     });
     assert.equal(unrelatedWithoutTranscript.status, 202,
       'per-generation Ultra selection skips transcription even when the default is faithful');
+    for (const pages of [0, 21, 2.5, '4']) {
+      const rejectedPages = await fetch(base + '/api/comics', {
+        method:'POST', headers:{ 'content-type':'application/json' },
+        body:JSON.stringify({ storyId, versionId, styleId:'minecraft', storyFreedom:'unrelated', pages }),
+      });
+      assert.equal(rejectedPages.status, 400, `a request for ${pages} pages is rejected`);
+      assert.equal((await rejectedPages.json()).error, 'bad_pages');
+    }
+    const limitPages = await fetch(base + '/api/comics', {
+      method:'POST', headers:{ 'content-type':'application/json' },
+      body:JSON.stringify({ storyId, versionId, styleId:'manga', storyFreedom:'unrelated', pages:20 }),
+    });
+    assert.equal(limitPages.status, 202, 'the maximum configured in Administration is accepted');
     assert.equal((await (await fetch(base + '/api/app-settings')).json()).comicStoryFreedom, 'faithful',
       'a per-comic selection does not modify the admin default');
   }

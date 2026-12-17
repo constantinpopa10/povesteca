@@ -157,7 +157,7 @@ try {
     { text:'Custom text', image:'Custom visual style' }, 'custom styles must not be overwritten');
   assert.deepEqual(Object.keys(JSON.parse(JSON.stringify(updated))).sort(), [
     'comicContinuityEnabled', 'comicContinuityPrompt', 'comicEnabledStoryFreedoms', 'comicEnabledStyles', 'comicFinalPrompt', 'comicFormatPrompt',
-    'comicImageResolution', 'comicLanguagePrompt',
+    'comicImageResolution', 'comicLanguagePrompt', 'comicMaxPages', 'comicPages', 'comicPanelsPerPage',
     'comicPrompt', 'comicProofreadingPrompt', 'comicRetries', 'comicRetryPrompt', 'comicRulesPrompt',
     'comicStoryFreedom', 'comicStyleOrder', 'comicStylePrompts', 'comicToneOrder', 'comicTonePrompts', 'defaultComicTone',
     'imageModel', 'imagePrompt', 'imageProvider', 'quizPrompt', 'quizRulesPrompt', 'showActivitiesEarly',
@@ -178,6 +178,16 @@ try {
     ...updated.comicStylePrompts, balon:{ ...updated.comicStylePrompts.balon, image:' ' },
   } }), null);
   assert.equal(validateAISettings({ ...updated, showActivitiesEarly:'yes' }), null);
+  assert.equal(DEFAULT_AI_SETTINGS.comicPages, 4, 'the default comic still has four pages');
+  assert.equal(DEFAULT_AI_SETTINGS.comicPanelsPerPage, 4, 'the default page still has four panels');
+  assert.equal(DEFAULT_AI_SETTINGS.comicMaxPages, 20, 'users may choose up to twenty pages by default');
+  assert.deepEqual(validateAISettings({ ...updated, comicPages:2, comicPanelsPerPage:6, comicMaxPages:10 }),
+    { ...updated, comicPages:2, comicPanelsPerPage:6, comicMaxPages:10 });
+  assert.equal(validateAISettings({ ...updated, comicPages:11, comicMaxPages:10 }), null,
+    'the default page count cannot exceed the user maximum');
+  assert.equal(validateAISettings({ ...updated, comicMaxPages:51 }), null);
+  assert.equal(validateAISettings({ ...updated, comicPanelsPerPage:13 }), null);
+  assert.equal(validateAISettings({ ...updated, comicPages:0 }), null);
   assert.equal(validateAISettings({ ...updated, comicContinuityEnabled:'yes' }), null);
   assert.equal(validateAISettings({ ...updated, comicStyleOrder:['acuarela'] }), null);
   assert.equal(validateAISettings({ ...updated, comicEnabledStyles:[] }), null);

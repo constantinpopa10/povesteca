@@ -118,6 +118,12 @@ assert.equal(normalizedTenPages.pages.flatMap(page => page.panels).length, 16);
 assert.equal(normalizedTenPages.pages[0].panels[0].scene, 'Momentul 0-0');
 assert.equal(normalizedTenPages.pages[3].panels[3].scene, 'Momentul 9-1',
   'normalization keeps representative panels from the entire story in order');
+const twoPagesOfThree = validateComic(modelTenPages, { pages:2, panelsPerPage:3 });
+assert.equal(twoPagesOfThree.pages.length, 2, 'the requested page count is used');
+assert.deepEqual(twoPagesOfThree.pages.map(page => page.panels.length), [3, 3],
+  'every page receives the configured number of panels');
+assert.equal(validateComic(modelTenPages, { pages:6, panelsPerPage:4 }), null,
+  'a comic needs every requested panel');
 let imageCalls = 0;
 const imageRequest = async (url, opts) => {
   imageCalls++;
@@ -414,6 +420,64 @@ assert.doesNotMatch(legacyImagePrompt, /character \(ana\)|continuity notes|fixed
   'disabled continuity removes character references from image prompts');
 assert.deepEqual(await generateComic({ story, transcript, apiKey:'test', request }), { comic });
 assert.equal(calls, 2, 'generation and proofreading are separate AI requests');
+const sixPanelComic = { continuity, pages:Array.from({ length:2 }, (_, page) => ({
+  panels:Array.from({ length:3 }, (_, panel) => ({
+    scene:`Scena ${page}-${panel}`, alt:`Descriere ${page}-${panel}`,
+    visual:'A child sees a small flower.', caption:'Se petrece ceva.',
+    dialogue:['Ce surpriză!'], search:'flower illustration',
+    continuityRefs:['ana', 'red-basket'],
+  })),
+})) };
+assert.deepEqual(validateComic(sixPanelComic, { pages:2, panelsPerPage:3 }), sixPanelComic);
+let customSystemPrompt = '', customTokens = 0;
+const customStructure = await generateComic({
+  story, transcript, apiKey:'test', pages:2, panelsPerPage:3,
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    customTokens = body.max_tokens;
+    if (!body.messages[0].content.includes('Ești corector de limbă română'))
+      customSystemPrompt = body.messages[0].content;
+    return mockedTextResponse(body, sixPanelComic);
+  },
+});
+assert.deepEqual(customStructure, { comic:sixPanelComic });
+assert.deepEqual(customStructure.comic.pages.map(page => page.panels.length), [3, 3]);
+assert.match(customSystemPrompt, /exact 6 panouri distincte/);
+assert.match(customSystemPrompt, /STRUCTURĂ OBLIGATORIE A COMICULUI/);
+assert.match(customSystemPrompt, /2 pagini, cu câte 3 panouri pe pagină/);
+assert.equal(customTokens, 3500, 'a shorter comic keeps the original answer budget');
+const twentyPanelComic = { continuity, pages:Array.from({ length:5 }, (_, page) => ({
+  panels:Array.from({ length:4 }, (_, panel) => ({
+    scene:`Scena ${page}-${panel}`, alt:`Descriere ${page}-${panel}`,
+    visual:'A child sees a small flower.', caption:'Se petrece ceva.',
+    dialogue:['Ce surpriză!'], search:'flower illustration',
+    continuityRefs:['ana', 'red-basket'],
+  })),
+})) };
+let longerTokens = 0;
+const longerComic = await generateComic({
+  story, transcript, apiKey:'test', pages:5, panelsPerPage:4,
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    longerTokens = body.max_tokens;
+    return mockedTextResponse(body, twentyPanelComic);
+  },
+});
+assert.deepEqual(longerComic.comic.pages.map(page => page.panels.length), [4, 4, 4, 4, 4]);
+assert.equal(longerTokens, 4375, 'a longer comic gets a proportionally larger answer budget');
+let defaultSystemPrompt = '';
+await generateComic({
+  story, transcript, apiKey:'test',
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (!body.messages[0].content.includes('Ești corector de limbă română'))
+      defaultSystemPrompt = body.messages[0].content;
+    return mockedTextResponse(body);
+  },
+});
+assert.match(defaultSystemPrompt, /exact 16 panouri distincte/);
+assert.doesNotMatch(defaultSystemPrompt, /STRUCTURĂ OBLIGATORIE A COMICULUI/,
+  'the default four-by-four comic keeps its original prompt');
 const legacyComic = structuredClone(comic);
 delete legacyComic.continuity;
 for (const panel of legacyComic.pages.flatMap(page => page.panels)) delete panel.continuityRefs;

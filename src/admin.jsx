@@ -9,6 +9,19 @@ import { COMIC_STYLES, DEFAULT_COMIC_STYLE_PROMPTS } from './comic-styles.js';
 import { COMIC_TONES } from './comic-tones.js';
 import { COMIC_IMAGE_RESOLUTIONS } from './comic-image-resolutions.js';
 import { COMIC_STORY_FREEDOM_LEVELS, DEFAULT_COMIC_STORY_FREEDOM, isComicStoryFreedom } from './comic-story-freedom.js';
+import {
+  COMIC_PAGES_LIMIT, COMIC_PANELS_PER_PAGE_LIMIT, DEFAULT_COMIC_MAX_PAGES, DEFAULT_COMIC_PAGES,
+  DEFAULT_COMIC_PANELS_PER_PAGE, isComicPages, isComicPanelsPerPage,
+} from './comic-structure.js';
+
+// The saved settings always carry the comic structure; older servers or files fall back to the defaults.
+function comicStructureFrom(saved) {
+  const maxPages = isComicPages(saved?.comicMaxPages) ? saved.comicMaxPages : DEFAULT_COMIC_MAX_PAGES;
+  const pages = isComicPages(saved?.comicPages, maxPages) ? saved.comicPages : Math.min(DEFAULT_COMIC_PAGES, maxPages);
+  const panelsPerPage = isComicPanelsPerPage(saved?.comicPanelsPerPage)
+    ? saved.comicPanelsPerPage : DEFAULT_COMIC_PANELS_PER_PAGE;
+  return { comicMaxPages:maxPages, comicPages:pages, comicPanelsPerPage:panelsPerPage };
+}
 
 export function AdminPage() {
   const [t, lang] = useT();
@@ -39,6 +52,7 @@ export function AdminPage() {
       if (active) {
         setSettings({
           ...body.settings,
+          ...comicStructureFrom(body.settings),
           comicStoryFreedom:isComicStoryFreedom(body.settings.comicStoryFreedom)
             ? body.settings.comicStoryFreedom : DEFAULT_COMIC_STORY_FREEDOM,
           comicEnabledStoryFreedoms:body.settings.comicEnabledStoryFreedoms
@@ -202,6 +216,11 @@ export function AdminPage() {
     });
   }
 
+  function chooseComicMaxPages(maxPages) {
+    // The default page count has to stay inside what a user may choose.
+    setSettings({ ...settings, comicMaxPages:maxPages, comicPages:Math.min(settings.comicPages, maxPages) });
+  }
+
   function moveComicTone(id, delta) {
     const order = [...settings.comicToneOrder];
     const index = order.indexOf(id), target = index + delta;
@@ -295,6 +314,42 @@ export function AdminPage() {
             onChange={event => setSettings({ ...settings, comicContinuityEnabled:event.currentTarget.checked })} />
           <span><strong>{t.adminComicContinuity}</strong><small>{t.adminComicContinuityHint}</small></span>
         </label>
+        <section class="admin-comic-styles" aria-labelledby="admin-comic-structure-title">
+          <h2 id="admin-comic-structure-title">{t.adminComicStructureTitle}</h2>
+          <p class="muted">{t.adminComicStructureHint}</p>
+          <label>
+            <strong>{t.adminComicMaxPages}</strong>
+            <select value={settings.comicMaxPages}
+              onChange={event => chooseComicMaxPages(Number(event.currentTarget.value))}>
+              {Array.from({ length:COMIC_PAGES_LIMIT }, (_, index) => index + 1).map(count =>
+                <option value={count} key={count}>{count}</option>)}
+            </select>
+          </label>
+          <p class="muted">{t.adminComicMaxPagesHint}</p>
+          <label>
+            <strong>{t.adminComicPages}</strong>
+            <select value={settings.comicPages}
+              onChange={event => setSettings({ ...settings, comicPages:Number(event.currentTarget.value) })}>
+              {Array.from({ length:settings.comicMaxPages }, (_, index) => index + 1).map(count =>
+                <option value={count} key={count}>{count}</option>)}
+            </select>
+          </label>
+          <p class="muted">{t.adminComicPagesHint}</p>
+          <label>
+            <strong>{t.adminComicPanelsPerPage}</strong>
+            <select value={settings.comicPanelsPerPage}
+              onChange={event => setSettings({ ...settings, comicPanelsPerPage:Number(event.currentTarget.value) })}>
+              {Array.from({ length:COMIC_PANELS_PER_PAGE_LIMIT }, (_, index) => index + 1).map(count =>
+                <option value={count} key={count}>{count}</option>)}
+            </select>
+          </label>
+          <p class="muted">{t.adminComicPanelsPerPageHint}</p>
+          <label class="admin-checkbox">
+            <input type="checkbox" checked={settings.showActivitiesEarly}
+              onChange={event => setSettings({ ...settings, showActivitiesEarly:event.currentTarget.checked })} />
+            <span><strong>{t.adminActivitiesEarly}</strong><small>{t.adminActivitiesEarlyHint}</small></span>
+          </label>
+        </section>
         <label>
           <strong>{t.adminTranscriptionProvider}</strong>
           <select value={settings.transcriptionProvider}
@@ -313,11 +368,6 @@ export function AdminPage() {
         </label>
         <p class="muted">{t.adminTranscriptionHint}</p>
         <p class="muted">{t.adminModelHint}</p>
-        <label class="admin-checkbox">
-          <input type="checkbox" checked={settings.showActivitiesEarly}
-            onChange={event => setSettings({ ...settings, showActivitiesEarly:event.currentTarget.checked })} />
-          <span><strong>{t.adminActivitiesEarly}</strong><small>{t.adminActivitiesEarlyHint}</small></span>
-        </label>
         <label>
           <strong>{t.adminComicRetries}</strong>
           <select value={settings.comicRetries}

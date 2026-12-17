@@ -19,6 +19,7 @@ import { IMAGE_MODELS } from '../src/ai-models.js';
 import { DEFAULT_COMIC_STYLE, getComicStyle, isComicStyle } from '../src/comic-styles.js';
 import { DEFAULT_COMIC_TONE, getComicTone, isComicTone } from '../src/comic-tones.js';
 import { isComicStoryFreedom } from '../src/comic-story-freedom.js';
+import { isComicPages } from '../src/comic-structure.js';
 import {
   comicImageFilename, comicImageMime, comicImageUrl, migrateComicImages,
   readComicImage, removeUnreferencedComicImages, storeComicImage,
@@ -515,6 +516,9 @@ async function api(req, res, url) {
   if (url.pathname === '/api/app-settings' && req.method === 'GET') {
     return send(res, 200, {
       showActivitiesEarly:aiSettings.showActivitiesEarly,
+      comicPages:aiSettings.comicPages,
+      comicPanelsPerPage:aiSettings.comicPanelsPerPage,
+      comicMaxPages:aiSettings.comicMaxPages,
       comicStyleOrder:aiSettings.comicStyleOrder,
       comicEnabledStyles:aiSettings.comicEnabledStyles,
       comicToneOrder:aiSettings.comicToneOrder,
@@ -888,6 +892,10 @@ async function api(req, res, url) {
     const storyFreedom = body.storyFreedom === undefined ? aiSettings.comicStoryFreedom : body.storyFreedom;
     if (!isComicStoryFreedom(storyFreedom) || !aiSettings.comicEnabledStoryFreedoms.includes(storyFreedom))
       return send(res, 400, { error:'bad_story_freedom' });
+    // The page count comes from the generation page and stays inside the maximum set in Administration.
+    const requestedPages = body.pages === undefined ? aiSettings.comicPages : body.pages;
+    if (!isComicPages(requestedPages, aiSettings.comicMaxPages))
+      return send(res, 400, { error:'bad_pages' });
     // Keep retone as an alias for older clients, but always regenerate all artwork.
     const regenerate = body.action === 'regenerate' || body.action === 'retone';
     const jobSettings = { ...aiSettings, comicStoryFreedom:storyFreedom };
@@ -943,6 +951,7 @@ async function api(req, res, url) {
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
             model:jobSettings.textModel, retries:jobSettings.comicRetries,
             timeoutSeconds:jobSettings.textTimeoutSeconds, systemPrompt:jobSettings.comicPrompt,
+             pages:requestedPages, panelsPerPage:aiSettings.comicPanelsPerPage,
              continuityEnabled:jobSettings.comicContinuityEnabled,
              storyFreedom:jobSettings.comicStoryFreedom,
             continuityPrompt:jobSettings.comicContinuityPrompt,

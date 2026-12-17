@@ -15,6 +15,10 @@ import { COMIC_TONES, DEFAULT_COMIC_TONE, isComicTone } from '../src/comic-tones
 import { DEFAULT_COMIC_PROOFREADING_PROMPT } from './story-comic.mjs';
 import { DEFAULT_COMIC_IMAGE_RESOLUTION, isComicImageResolution } from '../src/comic-image-resolutions.js';
 import { COMIC_STORY_FREEDOM_LEVELS, DEFAULT_COMIC_STORY_FREEDOM, isComicStoryFreedom } from '../src/comic-story-freedom.js';
+import {
+  DEFAULT_COMIC_MAX_PAGES, DEFAULT_COMIC_PAGES, DEFAULT_COMIC_PANELS_PER_PAGE,
+  isComicPages, isComicPanelsPerPage,
+} from '../src/comic-structure.js';
 
 export const DEFAULT_AI_SETTINGS = Object.freeze({
   textModel:QUIZ_MODEL || COMIC_MODEL,
@@ -24,6 +28,9 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
   imagePrompt:DEFAULT_IMAGE_PROMPT,
   comicImageResolution:DEFAULT_COMIC_IMAGE_RESOLUTION,
   comicContinuityEnabled:true,
+  comicPages:DEFAULT_COMIC_PAGES,
+  comicPanelsPerPage:DEFAULT_COMIC_PANELS_PER_PAGE,
+  comicMaxPages:DEFAULT_COMIC_MAX_PAGES,
   comicStoryFreedom:DEFAULT_COMIC_STORY_FREEDOM,
   comicEnabledStoryFreedoms:COMIC_STORY_FREEDOM_LEVELS.map(level => level.id),
   transcriptionModel:'@cf/openai/whisper-large-v3-turbo',
@@ -91,6 +98,9 @@ export function validateAISettings(value) {
     ? DEFAULT_IMAGE_PROMPT : savedImagePrompt ?? DEFAULT_IMAGE_PROMPT;
   const comicImageResolution = value?.comicImageResolution ?? DEFAULT_COMIC_IMAGE_RESOLUTION;
   const comicContinuityEnabled = value?.comicContinuityEnabled ?? true;
+  const comicMaxPages = value?.comicMaxPages ?? DEFAULT_COMIC_MAX_PAGES;
+  const comicPages = value?.comicPages ?? DEFAULT_COMIC_PAGES;
+  const comicPanelsPerPage = value?.comicPanelsPerPage ?? DEFAULT_COMIC_PANELS_PER_PAGE;
   const comicStoryFreedom = value?.comicStoryFreedom ?? DEFAULT_COMIC_STORY_FREEDOM;
   const comicEnabledStoryFreedoms = value?.comicEnabledStoryFreedoms
     ?? COMIC_STORY_FREEDOM_LEVELS.map(level => level.id);
@@ -180,6 +190,8 @@ export function validateAISettings(value) {
       || typeof imagePrompt !== 'string' || !imagePrompt.trim() || imagePrompt.length > 8000
       || !isComicImageResolution(comicImageResolution)
       || typeof comicContinuityEnabled !== 'boolean'
+      || !isComicPages(comicMaxPages) || !isComicPages(comicPages, comicMaxPages)
+      || !isComicPanelsPerPage(comicPanelsPerPage)
       || !isComicStoryFreedom(comicStoryFreedom)
       || !Array.isArray(comicEnabledStoryFreedoms) || !comicEnabledStoryFreedoms.length
       || !comicEnabledStoryFreedoms.every(isComicStoryFreedom)
@@ -210,6 +222,9 @@ export function validateAISettings(value) {
     imagePrompt,
     comicImageResolution,
     comicContinuityEnabled,
+    comicPages,
+    comicPanelsPerPage,
+    comicMaxPages,
     comicStoryFreedom,
     comicEnabledStoryFreedoms,
     transcriptionModel,
