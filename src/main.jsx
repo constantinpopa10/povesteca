@@ -1,7 +1,7 @@
 import { render } from 'preact';
 import { inject } from '@vercel/analytics';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { useRoute, useStore, useT, set, setPlayer, loadRatings, state } from './store.js';
+import { useRoute, useStore, useT, set, setPlayer, loadRatings, loadGeneratedComicStories, state } from './store.js';
 import { Home, Explore, StoryPage, VersionPage, PersonPage, SourcesPage, SourcePage, CollectionPage, Mine, AboutPage, NotFound } from './pages.jsx';
 import { Dock, Night, surprise } from './player.jsx';
 import { Icon } from './ui.jsx';
@@ -211,6 +211,7 @@ function App() {
       }).catch(() => {});
     return () => { active = false; };
   }, []);
+  useEffect(() => { void loadGeneratedComicStories(); }, []);
   useEffect(() => {
     document.documentElement.dataset.theme = s.theme;
     document.documentElement.lang = s.lang;

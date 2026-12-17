@@ -4,7 +4,7 @@ import { Cover, Pick } from './ui.jsx';
 import { DEFAULT_COMIC_SORT, sortSavedComicStories } from './comic-sort.js';
 import { getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
 import { getComicImageProgress } from './comic-progress.js';
-import { set, useStore, useT } from './store.js';
+import { set, useStore, useT, loadGeneratedComicStories } from './store.js';
 import { play } from './player.jsx';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE } from './comic-styles.js';
 import { COMIC_TONES, DEFAULT_COMIC_TONE } from './comic-tones.js';
@@ -245,6 +245,7 @@ export function Comic({ story, version, onClose }) {
       if (!response.ok || !body.comic) throw new Error('delete-images');
       setComic(body.comic);
       setPage(0);
+      void loadGeneratedComicStories();
     } catch { setError(lang === 'en' ? 'Could not delete the images. Try again.' : t.deleteImagesError); }
     finally { setWorking(false); }
   }
@@ -270,8 +271,11 @@ export function Comic({ story, version, onClose }) {
         if (body.comic?.pages?.length)
           setGeneratedStyleIds(current => current.includes(selectedStyleId) ? current : [...current, selectedStyleId]);
         if (body.comic?.status === 'generating') timer = setTimeout(poll, 1200);
-        else if (body.comic?.error) {
-          setError(messageFor(body.comic.error, body.comic.diagnostic));
+        else {
+          if (body.comic?.error) {
+            setError(messageFor(body.comic.error, body.comic.diagnostic));
+          }
+          void loadGeneratedComicStories();
         }
       } catch { if (active) timer = setTimeout(poll, 2000); }
     };

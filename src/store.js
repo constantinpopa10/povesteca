@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { DICT } from './i18n.js';
+import { generatedComicStoryIds } from './activity-availability.js';
 import {
   comicStyleLikesFromShared, comicStyleLikesToOps, missingComicStyleLikeOps,
   normalizeComicStyleLikes,
@@ -16,6 +17,7 @@ export const state = {
   // not persisted
   ratings: {}, ratingsOk: null,
   showActivitiesEarly:false,
+  generatedComicStories: [],
   castAvailable: false,
   castDevices: [],
   news: false, // the "What's new" dialog is open, from the footer or the About page
@@ -194,6 +196,16 @@ export function useRoute() {
 }
 
 // --- shared ratings (see api/ratings.js). The rest of the app works without them.
+export async function loadGeneratedComicStories() {
+  try {
+    const response = await fetch('/api/comics');
+    if (!response.ok || !/json/i.test(response.headers.get('content-type') || '')) return;
+    const body = await response.json();
+    if (Array.isArray(body?.comics))
+      set({ generatedComicStories:generatedComicStoryIds(body.comics) });
+  } catch {}
+}
+
 export async function loadRatings() {
   try {
     const r = await fetch('/api/ratings');

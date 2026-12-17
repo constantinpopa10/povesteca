@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.13-cli.13] - 2026-12-17
+
+### Changed
+- Stories that already have at least one generated comic show the questions and comic buttons before the story ends, regardless of the “Show activities before listening” setting in Administration. Other stories keep following that setting.
+
 ## [1.75.13-cli.12] - 2026-12-17
 
 ### Added

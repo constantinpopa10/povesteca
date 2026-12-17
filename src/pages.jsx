@@ -6,6 +6,7 @@ import {
 } from './data.js';
 import { label, ENUMS, fmtDur, fmtTime } from './i18n.js';
 import { useStore, useT, set, state, navigate, toggleIn, voteBlock, vote, dismissContinue } from './store.js';
+import { activitiesEarlyAvailable } from './activity-availability.js';
 import { play, toggle, savedOffset, surprise } from './player.jsx';
 import { Icon, Cover, PlayButton, FavButton, Rating, Traits, VersionCard, StoryCard, Pick } from './ui.jsx';
 import { Comic, SavedComics } from './comic.jsx';
@@ -495,7 +496,8 @@ export function StoryPage({ id }) {
   const book = storyLinks(story.id);
   const summary = story.summary?.[lang] || story.summary?.ro || story.summary?.en;
   const ready = s.details;
-  const comicAvailable = s.showActivitiesEarly
+  const comicAvailable = activitiesEarlyAvailable(s.showActivitiesEarly,
+    s.generatedComicStories.includes(story.id))
     || (s.player.status === 'ended' && versionById.get(s.player.id)?.storyId === story.id);
   return (
     <main id="main" tabindex="-1" class="wrap page">
@@ -616,7 +618,8 @@ export function VersionPage({ id }) {
   const others = (versionsByStory.get(story.id) || []).filter((x) => x.id !== v.id);
   const p = s.player;
   const ready = s.details;
-  const comicAvailable = s.showActivitiesEarly || (s.player.status === 'ended' && s.player.id === v.id);
+  const comicAvailable = activitiesEarlyAvailable(s.showActivitiesEarly, s.generatedComicStories.includes(story.id))
+    || (s.player.status === 'ended' && s.player.id === v.id);
   return (
     <main id="main" tabindex="-1" class="wrap page">
       <section class="detail-hero">

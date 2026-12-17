@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.13] - 2026-12-17
+
+### Changed
+- Poveștile care au deja cel puțin o bandă desenată generată afișează butoanele pentru întrebări și benzi desenate înainte de terminarea poveștii, indiferent de setarea „Afișează activitățile înainte de ascultare” din administrare. Celelalte povești păstrează comportamentul setării.
+
 ## [1.75.13-cli.12] - 2026-12-17
 
 ### Added

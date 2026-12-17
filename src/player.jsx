@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { versionById, storyById, sourceById, cover, audioUrl, linkUrl, linkLabel, versions, shuffle } from './data.js';
 import { fmtTime } from './i18n.js';
 import { state, set, setPlayer, useStore, useT, addHistory, navigate } from './store.js';
+import { activitiesEarlyAvailable } from './activity-availability.js';
 import { Icon, Cover, Pick } from './ui.jsx';
 import { Quiz } from './quiz.jsx';
 import { Comic } from './comic.jsx';
@@ -842,7 +843,9 @@ export function Dock() {
   const [comicOpen, setComicOpen] = useState(false);
   const v = versionById.get(p.id);
   const story = v && storyById.get(v.storyId);
-  const comicEligible = Boolean(story) && (p.status === 'ended' || s.showActivitiesEarly);
+  const activitiesEarly = Boolean(story) && activitiesEarlyAvailable(s.showActivitiesEarly,
+    s.generatedComicStories.includes(story.id));
+  const comicEligible = Boolean(story) && (p.status === 'ended' || activitiesEarly);
   const link = v?.links[p.link];
   const hasVideo = !p.castDevice && link?.type === 'youtube' && p.status !== 'error';
   const mirrorName = link && v.links.length > 1 ? linkLabel(link, sourceById.get(v.sourceId), v.links) : null;
@@ -927,7 +930,7 @@ export function Dock() {
             )
             : <div class="dock-main"><Controls /><Progress /></div>}
             <div class="dock-side">
-            {(p.status === 'ended' || s.showActivitiesEarly) && <button type="button" class="btn ghost small cast-button quiz-launch" onClick={() => setQuizOpen(true)}>Întrebări despre poveste</button>}
+            {(p.status === 'ended' || activitiesEarly) && <button type="button" class="btn ghost small cast-button quiz-launch" onClick={() => setQuizOpen(true)}>Întrebări despre poveste</button>}
             {comicEligible && <button type="button" class="btn ghost small cast-button comic-launch" onClick={() => setComicOpen(true)}>Citește povestea în imagini</button>}
             {v.links.length > 1 && p.status !== 'error' && !p.castDevice && (
               <SourcePick v={v} p={p} cls="dock-switch">{`${p.link + 1}/${v.links.length}`}<span class="sw-txt">{` · ${t.switchShort}`}</span></SourcePick>
