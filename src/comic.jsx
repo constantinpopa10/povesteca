@@ -35,6 +35,16 @@ const COPY = {
     transcriptionUnavailable:'Nu am putut transcrie înregistrarea. Încearcă mai târziu.',
 };
 
+function enabledComicStyles(settings = {}) {
+  const enabled = new Set(settings.comicEnabledStyles || COMIC_STYLES.map(style => style.id));
+  const order = settings.comicStyleOrder || COMIC_STYLES.map(style => style.id);
+  const ordered = order.map(id => COMIC_STYLES.find(style => style.id === id)).filter(style => style && enabled.has(style.id));
+  return ordered.length ? ordered : COMIC_STYLES.filter(style => enabled.has(style.id));
+}
+function initialComicStyleId(styles) {
+  return styles.some(style => style.id === DEFAULT_COMIC_STYLE) ? DEFAULT_COMIC_STYLE : styles[0]?.id || DEFAULT_COMIC_STYLE;
+}
+
 export function Comic({ story, version, onClose }) {
   const [ui, lang] = useT();
   const store = useStore();
@@ -87,19 +97,16 @@ export function Comic({ story, version, onClose }) {
         const settings = await settingsResponse.json().catch(() => ({}));
         if (!active) return;
         if (!r.ok) throw new Error('request');
-        const enabled = new Set(settings.comicEnabledStyles || COMIC_STYLES.map(style => style.id));
-        const order = settings.comicStyleOrder || COMIC_STYLES.map(style => style.id);
         const toneOrder = settings.comicToneOrder || COMIC_TONES.map(tone => tone.id);
-        const ordered = order.map(id => COMIC_STYLES.find(style => style.id === id)).filter(style => style && enabled.has(style.id));
         const orderedTones = toneOrder.map(id => COMIC_TONES.find(tone => tone.id === id)).filter(Boolean);
-        const styles = ordered.length ? ordered : COMIC_STYLES.filter(style => enabled.has(style.id));
+        const styles = enabledComicStyles(settings);
         const tones = orderedTones.length ? orderedTones : COMIC_TONES;
         const enabledFreedoms = new Set(Array.isArray(settings.comicEnabledStoryFreedoms)
           ? settings.comicEnabledStoryFreedoms : COMIC_STORY_FREEDOM_LEVELS.map(level => level.id));
         const freedoms = COMIC_STORY_FREEDOM_LEVELS.filter(level => enabledFreedoms.has(level.id));
         const configuredDefaultTone = COMIC_TONES.some(tone => tone.id === settings.defaultComicTone)
           ? settings.defaultComicTone : DEFAULT_COMIC_TONE;
-        const initialStyle = styles.some(style => style.id === DEFAULT_COMIC_STYLE) ? DEFAULT_COMIC_STYLE : styles[0]?.id || DEFAULT_COMIC_STYLE;
+        const initialStyle = initialComicStyleId(styles);
         const initialComic = body.comics?.[initialStyle] || (initialStyle === DEFAULT_COMIC_STYLE ? body.comic : null);
         setAvailableStyles(styles);
         setAvailableTones(tones);
@@ -447,9 +454,13 @@ export function Comic({ story, version, onClose }) {
   );
 }
 
-// The story card's own cover first; if the best recording has no cover, the best cover
-// that already exists on another recording of the same story, never a newly drawn one.
-function savedStoryThumbnail(story) {
+// The story card shows the same existing illustration the comic viewer opens with:
+// the first artwork of the saved comic in the initially selected style. When a saved
+// comic has no artwork, an existing catalog cover is used; nothing is drawn or generated.
+function savedStoryThumbnail(story, saved = [], initialStyle = DEFAULT_COMIC_STYLE) {
+  const withArt = saved.filter(item => item?.thumbnail);
+  const savedArtwork = (withArt.find(item => item.styleId === initialStyle) || withArt[0])?.thumbnail;
+  if (savedArtwork) return savedArtwork;
   return storyCover(story, 180) || [...(versionsByStory.get(story.id) || [])]
     .sort(byRecommended({})).map((v) => cover(v, 180)).find(Boolean) || null;
 }
@@ -457,21 +468,33 @@ function savedStoryThumbnail(story) {
 export function SavedComics({ showEmpty = false }) {
   const [ui] = useT();
   const [items, setItems] = useState([]);
+  const [initialStyle, setInitialStyle] = useState(DEFAULT_COMIC_STYLE);
   const [status, setStatus] = useState('loading');
   const [selected, setSelected] = useState(null);
   useEffect(() => {
     let active = true;
-    fetch('/api/comics').then(r => {
-      if (!r.ok || !/json/i.test(r.headers.get('content-type') || '')) throw new Error('unavailable');
-      return r.json();
-    }).then(body => {
+    Promise.all([
+      fetch('/api/comics').then(r => {
+        if (!r.ok || !/json/i.test(r.headers.get('content-type') || '')) throw new Error('unavailable');
+        return r.json();
+      }),
+      fetch('/api/app-settings').then(r => r.ok ? r.json() : {}).catch(() => ({})),
+    ]).then(([body, settings]) => {
       if (!Array.isArray(body?.comics)) throw new Error('unavailable');
-      if (active) { setItems(body.comics); setStatus('ready'); }
+      if (!active) return;
+      setItems(body.comics);
+      setInitialStyle(initialComicStyleId(enabledComicStyles(settings)));
+      setStatus('ready');
     }).catch(() => { if (active) setStatus('error'); });
     return () => { active = false; };
   }, []);
   const available = [...new Set(items.map(item => item.storyId))]
     .map(id => storyById.get(id)).filter(story => story && storyFits(story));
+  const savedByStory = new Map();
+  for (const item of items) {
+    if (!savedByStory.has(item.storyId)) savedByStory.set(item.storyId, []);
+    savedByStory.get(item.storyId).push(item);
+  }
   const replayByStory = new Map();
   for (const item of [...items].sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0))) {
     if (item.sourceVersionId && !replayByStory.has(item.storyId))
@@ -484,7 +507,7 @@ export function SavedComics({ showEmpty = false }) {
     <section class="shelf-section" aria-labelledby="saved-comics-heading">
       <div class="shelf-head"><h2 id="saved-comics-heading">Povești în imagini salvate {available.length}</h2></div>
       <ul class="comic-saved-list">{available.map(story => {
-        const thumb = savedStoryThumbnail(story);
+        const thumb = savedStoryThumbnail(story, savedByStory.get(story.id), initialStyle);
         return <li key={story.id}>
           {thumb
             ? <div class="comic-saved-thumb"><Cover src={thumb} title={story.title} seed={replayByStory.get(story.id)} /></div>

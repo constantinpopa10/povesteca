@@ -20,7 +20,7 @@ import { DEFAULT_COMIC_STYLE, getComicStyle, isComicStyle } from '../src/comic-s
 import { DEFAULT_COMIC_TONE, getComicTone, isComicTone } from '../src/comic-tones.js';
 import { isComicStoryFreedom } from '../src/comic-story-freedom.js';
 import {
-  comicImageMime, comicImageUrl, migrateComicImages,
+  comicImageFilename, comicImageMime, comicImageUrl, migrateComicImages,
   readComicImage, removeUnreferencedComicImages, storeComicImage,
 } from './comic-image-store.mjs';
 
@@ -269,6 +269,22 @@ function comicView(comic) {
       reason:'Detailed logs were not recorded for this older job.',
     },
   };
+}
+// First artwork of a saved comic whose file is actually present. A saved comic can
+// still list artwork paths whose files are gone; those must not become broken cards.
+async function firstComicArtwork(comic) {
+  for (const page of comic?.pages || []) {
+    for (const panel of page?.panels || []) {
+      if (typeof panel?.artwork !== 'string' || !panel.artwork) continue;
+      const filename = comicImageFilename(panel.artwork);
+      if (filename) {
+        try { await fs.access(path.join(COMIC_IMAGES_DIR, filename)); }
+        catch { continue; }
+      }
+      return comicImageUrl(panel.artwork);
+    }
+  }
+  return null;
 }
 const comicKey = (storyId, styleId) => `${storyId}:${styleId}`;
 function currentSavedQuiz(version) {
@@ -782,11 +798,15 @@ async function api(req, res, url) {
           comics:variants,
         });
       }
-      return send(res, 200, { comics:Object.values(comics).flatMap(variants =>
-        Object.values(variants || {}).filter(item => item.status === 'complete').map(item => ({
-          storyId:item.storyId, storyTitle:item.storyTitle, sourceVersionId:item.sourceVersionId,
-          styleId:item.styleId || DEFAULT_COMIC_STYLE,
-          updatedAt:item.updatedAt,
+      return send(res, 200, { comics:await Promise.all(Object.values(comics).flatMap(variants =>
+        Object.values(variants || {}).filter(item => item.status === 'complete').map(async item => {
+          const thumbnail = await firstComicArtwork(item);
+          return {
+            storyId:item.storyId, storyTitle:item.storyTitle, sourceVersionId:item.sourceVersionId,
+            styleId:item.styleId || DEFAULT_COMIC_STYLE,
+            updatedAt:item.updatedAt,
+            ...(thumbnail ? { thumbnail } : {}),
+          };
         }))) });
     }
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });

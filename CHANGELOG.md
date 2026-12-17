@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.10] - 2026-12-17
+
+### Fixed
+- În „Benzi desenate”, fiecare poveste salvată afișează ilustrația existentă din banda ei, aceeași pe care o vezi când o deschizi; poveștile fără copertă în catalog nu mai rămân cu inițiala.
+
 ## [1.75.13-cli.9] - 2026-12-17
 
 ### Added

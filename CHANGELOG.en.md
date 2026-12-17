@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.13-cli.10] - 2026-12-17
+
+### Fixed
+- In “Benzi desenate”, every saved story shows the existing illustration from its comic, the same one you see when you open it; stories without a catalog cover no longer stay as an initial.
+
 ## [1.75.13-cli.9] - 2026-12-17
 
 ### Added
