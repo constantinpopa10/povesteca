@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { storyById, storyFits, versionById } from './data.js';
+import { storyById, storyFits, versionById, storyCover, cover, versionsByStory, byRecommended } from './data.js';
+import { Cover } from './ui.jsx';
 import { getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
 import { getComicImageProgress } from './comic-progress.js';
 import { set, useStore, useT } from './store.js';
@@ -446,6 +447,13 @@ export function Comic({ story, version, onClose }) {
   );
 }
 
+// The story card's own cover first; if the best recording has no cover, the best cover
+// that already exists on another recording of the same story, never a newly drawn one.
+function savedStoryThumbnail(story) {
+  return storyCover(story, 180) || [...(versionsByStory.get(story.id) || [])]
+    .sort(byRecommended({})).map((v) => cover(v, 180)).find(Boolean) || null;
+}
+
 export function SavedComics({ showEmpty = false }) {
   const [ui] = useT();
   const [items, setItems] = useState([]);
@@ -475,14 +483,20 @@ export function SavedComics({ showEmpty = false }) {
   return <>
     <section class="shelf-section" aria-labelledby="saved-comics-heading">
       <div class="shelf-head"><h2 id="saved-comics-heading">Povești în imagini salvate {available.length}</h2></div>
-      <ul class="comic-saved-list">{available.map(story => <li key={story.id}>
-        <button type="button" class="btn ghost" disabled={!replayByStory.has(story.id)}
-          aria-label={`${story.title}: ${ui.comicReplayAudio}`}
-          onClick={() => play(replayByStory.get(story.id), 'start')}>{story.title}</button>
-        <button type="button" class="btn ghost comic-saved-view"
-          aria-label={`${story.title}: ${ui.comicViewSaved}`}
-          onClick={() => setSelected(story)}>{ui.comicViewShort}</button>
-      </li>)}</ul>
+      <ul class="comic-saved-list">{available.map(story => {
+        const thumb = savedStoryThumbnail(story);
+        return <li key={story.id}>
+          {thumb
+            ? <div class="comic-saved-thumb"><Cover src={thumb} title={story.title} seed={replayByStory.get(story.id)} /></div>
+            : <div class="comic-saved-thumb" aria-hidden="true"><div class="cover" data-initial={story.title[0]} /></div>}
+          <button type="button" class="btn ghost" disabled={!replayByStory.has(story.id)}
+            aria-label={`${story.title}: ${ui.comicReplayAudio}`}
+            onClick={() => play(replayByStory.get(story.id), 'start')}>{story.title}</button>
+          <button type="button" class="btn ghost comic-saved-view"
+            aria-label={`${story.title}: ${ui.comicViewSaved}`}
+            onClick={() => setSelected(story)}>{ui.comicViewShort}</button>
+        </li>;
+      })}</ul>
     </section>
     {selected && <Comic story={selected} onClose={() => setSelected(null)} />}
   </>;
