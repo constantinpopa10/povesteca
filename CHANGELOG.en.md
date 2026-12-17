@@ -2,6 +2,12 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.13-cli.15] - 2026-12-17
+
+### Fixed
+- Comics with more pages no longer fail when the story has fewer moments than the requested panels: the text model is asked to split existing moments into more panels instead of refusing or returning fewer panels.
+- When a comic with a different number of pages or panels per page still cannot be generated, the message now says the story is too short for the chosen number of pages and recommends fewer pages.
+
 ## [1.75.13-cli.14] - 2026-12-17
 
 ### Added

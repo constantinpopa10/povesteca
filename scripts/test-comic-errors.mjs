@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { comicErrorMessage } from '../src/comic-errors.js';
+import { comicErrorMessage, comicStoryTooShortMessage } from '../src/comic-errors.js';
+import { DICT } from '../src/i18n.js';
 
 const limited = comicErrorMessage('provider_unavailable', 'ro', {
   provider:'minimax-coding-plan', model:'MiniMax-M3', httpStatus:429,
@@ -26,5 +27,12 @@ assert.match(comicErrorMessage('provider_unavailable', 'ro', { httpStatus:418 })
 assert.equal(comicErrorMessage('rate_limit', 'ro'), '',
   'comic error translation no longer exposes the removed application-level rate limit');
 assert.match(comicErrorMessage('not_configured', 'ro'), /Administrare.*cheia API/i);
+
+assert.match(comicStoryTooShortMessage({ structure:{ pages:3, panelsPerPage:8, panels:24 } }, DICT.ro),
+  /Povestea este prea scurtă pentru cele 3 pagini alese\. Alege mai puține pagini/);
+assert.match(comicStoryTooShortMessage({ structure:{ pages:3, panelsPerPage:8, panels:24 } }, DICT.en),
+  /The story is too short for the 3 pages you chose\. Pick fewer pages/);
+assert.match(comicStoryTooShortMessage({}, DICT.ro), /Povestea este prea scurtă pentru un comic/);
+assert.equal(comicStoryTooShortMessage({ structure:{ pages:3 } }, {}), '');
 
 console.log('Comic error messages: provider status and next steps are specific.');

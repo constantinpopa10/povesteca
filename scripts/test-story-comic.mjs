@@ -838,4 +838,71 @@ assert.deepEqual(invalidSchema.diagnostic.attempts[0].validation.panelIssues, [
 assert.ok(invalidSchema.diagnostic.attempts[0].responseExcerpt.startsWith('{"continuity":'));
 assert.equal(invalidSchema.diagnostic.attempts[0].responseTruncated, true);
 
+// Another structure asks the model for its own numbers everywhere and tells it to split existing
+// moments instead of refusing when the story has fewer moments than panels.
+const twentyFourPanelComic = { continuity, pages:Array.from({ length:3 }, (_, page) => ({
+  panels:Array.from({ length:8 }, (_, panel) => ({
+    scene:`Scena ${page}-${panel}`, alt:`Descriere ${page}-${panel}`,
+    visual:'A child sees a small flower.', caption:'Se petrece ceva.',
+    dialogue:['Ce surpriză!'], search:'flower illustration',
+    continuityRefs:['ana', 'red-basket'],
+  })),
+})) };
+const structurePrompts = [];
+const twentyFourPanels = await generateComic({
+  story, transcript, apiKey:'test', pages:3, panelsPerPage:8,
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (!body.messages[0].content.includes('Ești corector de limbă română'))
+      structurePrompts.push({ system:body.messages[0].content, user:body.messages[1]?.content ?? '' });
+    return mockedTextResponse(body, twentyFourPanelComic);
+  },
+});
+assert.deepEqual(twentyFourPanels.comic.pages.map(page => page.panels.length), [8, 8, 8]);
+const twentyFourPrompt = structurePrompts[0].system;
+assert.match(twentyFourPrompt, /exact 24 momente vizuale distincte/);
+assert.match(twentyFourPrompt, /3 pagini, cu câte 8 panouri pe pagină/);
+assert.match(twentyFourPrompt, /pentru toate cele 24 panouri/);
+assert.doesNotMatch(twentyFourPrompt, /\b16\b/, 'a prompt for another structure no longer mentions sixteen panels');
+assert.doesNotMatch(twentyFourPrompt, /4 pagini/);
+assert.doesNotMatch(twentyFourPrompt, /returnează \{"unavailable":true\}/,
+  'the model is no longer told to refuse when the story has fewer moments');
+assert.match(twentyFourPrompt, /împarte momentele existente în mai multe panouri/);
+assert.match(twentyFourPrompt, /fără a inventa fapte noi/);
+
+// A model that still returns fewer panels gets feedback for the requested count, the final attempt no
+// longer invites a refusal, and the reader learns that the story is too short for the chosen pages.
+const shortPrompts = [];
+const tooShort = await generateComic({
+  story, transcript, apiKey:'test', pages:3, panelsPerPage:8, retries:1,
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    shortPrompts.push({ system:body.messages[0].content, user:body.messages[1]?.content ?? '' });
+    return { ok:true, json:async () => ({ choices:[{
+      finish_reason:'stop', message:{ content:JSON.stringify(sixPanelComic) },
+    }] }) };
+  },
+});
+assert.equal(tooShort.error, 'story_too_short');
+assert.equal(tooShort.diagnostic.reason, 'story_too_short_for_structure');
+assert.deepEqual(tooShort.diagnostic.structure, { pages:3, panelsPerPage:8, panels:24 });
+assert.equal(shortPrompts.length, 3, 'two attempts and the final attempt');
+assert.match(shortPrompts[1].user, /Răspunsul avea 6 panouri; trebuie exact 24\./);
+assert.match(shortPrompts[1].user, /împarte momentele existente în mai multe panouri/);
+assert.doesNotMatch(shortPrompts[1].user, /returnează \{"unavailable":true\}/);
+assert.doesNotMatch(shortPrompts[2].system, /Dacă nu poți susține toate cele 16 momente/);
+assert.match(shortPrompts[2].system, /împarte momentele existente în mai multe panouri/);
+const declinedStructure = await generateComic({
+  story, transcript, apiKey:'test', pages:3, panelsPerPage:8, retries:0,
+  request:async () => ({ ok:true, json:async () => ({ choices:[{
+    finish_reason:'stop', message:{ content:'{"unavailable":true}' },
+  }] }) }),
+});
+assert.equal(declinedStructure.error, 'story_too_short');
+
+// A sixteen-panel comic keeps the original prompts and outcome.
+assert.match(defaultSystemPrompt, /returnează \{"unavailable":true\}/);
+assert.doesNotMatch(defaultSystemPrompt, /împarte momentele existente în mai multe panouri/);
+assert.doesNotMatch(defaultSystemPrompt, /STRUCTURĂ OBLIGATORIE A COMICULUI/);
+
 console.log('Comic tests passed (mocked text response; no provider request).');

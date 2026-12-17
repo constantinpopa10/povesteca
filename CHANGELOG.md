@@ -2,6 +2,12 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.15] - 2026-12-17
+
+### Fixed
+- Benzile desenate cu mai multe pagini nu mai eșuează când povestea are mai puține momente decât panourile cerute: modelul de text este rugat să împartă momentele existente în mai multe panouri, în loc să refuze sau să întoarcă mai puține panouri.
+- Dacă o bandă cu alt număr de pagini sau de panouri pe pagină tot nu poate fi generată, mesajul spune acum că povestea este prea scurtă pentru numărul de pagini ales și recomandă mai puține pagini.
+
 ## [1.75.13-cli.14] - 2026-12-17
 
 ### Added

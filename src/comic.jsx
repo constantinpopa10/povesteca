@@ -10,7 +10,7 @@ import { COMIC_STYLES, DEFAULT_COMIC_STYLE } from './comic-styles.js';
 import { COMIC_TONES, DEFAULT_COMIC_TONE } from './comic-tones.js';
 import { orderComicStylesByLikes, toggleComicStyleLike } from './comic-style-likes.js';
 import { comicStyleSampleSrc } from './comic-style-samples.js';
-import { comicErrorMessage } from './comic-errors.js';
+import { comicErrorMessage, comicStoryTooShortMessage } from './comic-errors.js';
 import { COMIC_STORY_FREEDOM_LEVELS, DEFAULT_COMIC_STORY_FREEDOM } from './comic-story-freedom.js';
 import { DEFAULT_COMIC_MAX_PAGES, DEFAULT_COMIC_PAGES, isComicPages } from './comic-structure.js';
 
@@ -320,6 +320,7 @@ export function Comic({ story, version, onClose }) {
     const providerMessage = comicErrorMessage(code, lang, diagnostic, ui);
     if (providerMessage) return providerMessage;
     if (code === 'insufficient_context') return t.unavailable;
+    if (code === 'story_too_short') return comicStoryTooShortMessage(diagnostic, ui) || t.unavailable;
     if (code === 'bad_pages') return ui.comicBadPages;
     if (code === 'invalid_response') return lang === 'en'
       ? 'The text model did not return a valid comic script after several attempts. The transcript is saved; try again later.'

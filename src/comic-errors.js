@@ -47,3 +47,10 @@ export function comicErrorMessage(code, lang = 'ro', diagnostic = {}, translatio
     return translations.comicErrorConnection(provider, model);
   return translations.comicErrorUnknown(provider, model, Number.isInteger(status) ? status : null);
 }
+
+// Another structure can ask for more panels than the story has moments; the reader can choose fewer pages.
+export function comicStoryTooShortMessage(diagnostic, translations) {
+  const pages = Number(diagnostic?.structure?.pages);
+  const count = Number.isInteger(pages) && pages > 0 ? pages : 1;
+  return typeof translations?.comicStoryTooShort === 'function' ? translations.comicStoryTooShort(count) : '';
+}

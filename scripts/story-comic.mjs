@@ -46,8 +46,29 @@ const CREATIVE_FORMAT_PROMPT = 'Returnează numai JSON valid cu forma {"continui
 const CREATIVE_NO_CONTINUITY_FORMAT_PROMPT = 'Returnează numai JSON valid cu forma {"panels":[{"scene":"...","visual":"...","alt":"...","caption":"...","dialogue":["..."],"search":"..."}]}. Creează exact 16 momente vizuale distincte în ordinea poveștii noi. Scrie scene, visual și alt concis în engleză, caption și dialogue în română, search ca o căutare în engleză.';
 const CREATIVE_RETRY_PROMPT = 'Reia povestea creativă cu tonul ales și returnează exact 16 panouri distincte în JSON valid. Păstrează consecvența personajelor, obiectelor și locurilor.';
 const CREATIVE_PROOFREADING_PROMPT = 'Ești corector de limbă română pentru un comic pentru copii. Corectează ortografia, gramatica și formulările nenaturale ale scenariului primit, fără a schimba întâmplările inventate, personajele, ordinea sau tonul ales. Nu adăuga și nu elimina panouri ori replici. Returnează numai JSON cu forma {"panels":[{"caption":"...","dialogue":["..."]}]}, cu exact 16 panouri în aceeași ordine.';
-// The built-in creative prompts were written for sixteen panels; another structure only changes that count.
-const withPanelCount = (prompt, panels) => panels === 16 ? prompt : prompt.replaceAll('exact 16', `exact ${panels}`);
+// The built-in prompts were written for sixteen panels on four pages. Another structure states its own
+// numbers everywhere and asks the model to split existing moments instead of refusing; a sixteen-panel
+// comic keeps the original prompts unchanged.
+const splitMomentsRule = (panels, creative) => (creative
+  ? `Dacă povestea are mai puține momente distincte decât ${panels}, nu returna mai puține panouri: împarte momentele existente în mai multe panouri (aceeași acțiune văzută din unghiuri diferite, un detaliu diferit, o reacție diferită). Returnează întotdeauna exact ${panels} panouri.`
+  : `Dacă transcrierea are mai puține momente distincte decât ${panels}, nu refuza și nu returna mai puține panouri: împarte momentele existente în mai multe panouri (aceeași acțiune văzută din unghiuri diferite, un detaliu diferit, o reacție diferită), fără a inventa fapte noi. Returnează întotdeauna exact ${panels} panouri.`);
+const withStructure = (prompt, { pages, panelsPerPage, creative = false }) => {
+  const panels = pages * panelsPerPage;
+  if (panels === 16 || typeof prompt !== 'string') return prompt;
+  const rule = splitMomentsRule(panels, creative);
+  const lowercaseRule = rule.charAt(0).toLowerCase() + rule.slice(1);
+  const replaceRule = match => (match.startsWith('Dacă') ? rule : lowercaseRule);
+  return prompt
+    .replace(/[Dd]acă transcrierea nu susține \d+ momente distincte, returnează \{"unavailable":true}\./g, replaceRule)
+    .replace(/[Dd]acă nu sunt \d+, returnează \{"unavailable":true}\./g, replaceRule)
+    .replace(/Dacă nu poți susține toate cele \d+ momente fără să inventezi, returnează \{"unavailable":true}\./g, replaceRule)
+    .replaceAll('exact 16', `exact ${panels}`)
+    .replaceAll('cele 16 panouri', `cele ${panels} panouri`)
+    .replaceAll('16 momente', `${panels} momente`)
+    .replaceAll('nu sunt 16', `nu sunt ${panels}`)
+    .replaceAll('4 pagini, cu câte 4 panouri pe pagină', `${pages} pagini, cu câte ${panelsPerPage} panouri pe pagină`)
+    .replaceAll('câte 4 panouri pe fiecare dintre cele 4 pagini', `câte ${panelsPerPage} panouri pe fiecare dintre cele ${pages} pagini`);
+};
 const clean = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
 const timeoutSignal = (signal, ms) => {
   const timeout = AbortSignal.timeout(ms);
@@ -282,14 +303,16 @@ export async function generateComic({
   const attemptLogs = [];
   const storyContext = unrelated ? {} : { title:story.title, transcript:transcript.trim() };
   const context = JSON.stringify(storyContext);
-  const activeContinuityPrompt = continuityEnabled ? continuityPrompt : '';
+  const structure = { pages, panelsPerPage };
+  const activeContinuityPrompt = continuityEnabled ? withStructure(continuityPrompt, structure) : '';
   const activeFormatPrompt = !continuityEnabled && (formatPrompt === DEFAULT_COMIC_FORMAT_PROMPT
     || formatPrompt.includes('"continuity"') || formatPrompt.includes('continuityRefs'))
     ? LEGACY_COMIC_FORMAT_PROMPT : formatPrompt;
   const faithfulRetryPrompt = !continuityEnabled && (retryPrompt === DEFAULT_COMIC_RETRY_PROMPT
     || retryPrompt.includes('continuityRefs') || retryPrompt.includes('fișa vizuală'))
     ? LEGACY_COMIC_RETRY_PROMPT : retryPrompt;
-  const activeRetryPrompt = creative ? withPanelCount(CREATIVE_RETRY_PROMPT, targetPanels) : faithfulRetryPrompt;
+  const activeRetryPrompt = creative
+    ? withStructure(CREATIVE_RETRY_PROMPT, { ...structure, creative:true }) : withStructure(faithfulRetryPrompt, structure);
   const toneRewriteExample = tone?.id === 'amuzant'
     ? '\nExemplu: „Nu am timbre.” este neutru. „Nu am timbre. Colecția mea e atât de mică, încât încape într-un punct.” păstrează ideea și adaugă o comparație comică firească. Folosește dispozitivul potrivit scenei; nu copia exemplul ca fapt nou.'
     : '';
@@ -312,11 +335,13 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
   const continuityRules = continuityEnabled
     ? ' Fișa continuity are maximum 40 de repere, cu description de cel mult 320 de caractere. Fiecare id începe cu o literă mică ASCII și conține numai litere mici ASCII, cifre, cratimă sau underscore; id-urile sunt unice. Fiecare continuityRefs conține cel mult 12 id-uri distincte, care există în fișă.'
     : '';
-  const format = creative ? (continuityEnabled ? withPanelCount(CREATIVE_FORMAT_PROMPT, targetPanels) : withPanelCount(CREATIVE_NO_CONTINUITY_FORMAT_PROMPT, targetPanels))
-    : activeFormatPrompt;
-  // Saved prompts still say how many panels and pages they were written for. When the comic asks for
-  // another structure, the requested one is stated last and overrides every other count.
-  const structureRules = targetPanels === 16 ? '' : `\n\n### STRUCTURĂ OBLIGATORIE A COMICULUI (înlocuiește orice alt număr de panouri sau de pagini menționat mai sus).\nReturnează exact ${targetPanels} panouri distincte, în ordinea poveștii; aplicația le va aranja în ${pages} pagini, cu câte ${panelsPerPage} panouri pe pagină. Nu returna alt număr de panouri și nu adăuga un array "pages". Dacă transcrierea nu susține ${targetPanels} momente distincte, returnează {"unavailable":true}.`;
+  const format = creative
+    ? (continuityEnabled ? withStructure(CREATIVE_FORMAT_PROMPT, { ...structure, creative:true })
+      : withStructure(CREATIVE_NO_CONTINUITY_FORMAT_PROMPT, { ...structure, creative:true }))
+    : withStructure(activeFormatPrompt, structure);
+  // Saved prompts may still mention the structure they were written for. When the comic asks for another
+  // structure, the requested one is stated last, with its own numbers, and overrides every other count.
+  const structureRules = targetPanels === 16 ? '' : `\n\n### STRUCTURĂ OBLIGATORIE A COMICULUI (înlocuiește orice alt număr de panouri sau de pagini menționat mai sus).\nReturnează exact ${targetPanels} panouri distincte, în ordinea poveștii; aplicația le va aranja în ${pages} pagini, cu câte ${panelsPerPage} panouri pe pagină. Nu returna alt număr de panouri și nu adăuga un array "pages". ${splitMomentsRule(targetPanels, creative)}`;
   const structureReminder = targetPanels === 16 ? '' : ` Returnează exact ${targetPanels} panouri, aranjate în ${pages} pagini cu câte ${panelsPerPage} panouri pe pagină.`;
   const strictSystem = `${baseSystem}\n\n${format.trim()}\n\n${validationRules}${continuityRules}${toneWritingPrompt}${structureRules}`;
   let messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
@@ -407,7 +432,8 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
     const proofreadMessages = [
       {
         role:'system',
-        content:`${creative ? withPanelCount(CREATIVE_PROOFREADING_PROMPT, originalPanels.length) : proofreadingPrompt.trim()}${toneProofreadingPrompt}${evidencePrompt}${proofreadingStructure}`
+        content:`${creative ? withStructure(CREATIVE_PROOFREADING_PROMPT, { ...structure, creative:true })
+          : withStructure(proofreadingPrompt, structure).trim()}${toneProofreadingPrompt}${evidencePrompt}${proofreadingStructure}`
       },
       {
         role:'user',
@@ -651,15 +677,21 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
           ? 'Un panou are prea multe replici pentru cele două baloane; scrie cel mult două replici scurte pe panou fără a pierde informații importante.'
         : !result.diagnostic.jsonParsed
           ? 'Răspunsul anterior nu a fost un JSON valid; returnează numai obiectul JSON complet, fără text suplimentar.'
-          : `Motivul validării: ${validation?.reason || 'răspuns incomplet'}.`;
-    const feedback = `${activeRetryPrompt.trim()} ${reason} Reia de la început și verifică numărul de panouri înainte de a răspunde.`;
+          : result.parsed?.unavailable === true && structureReminder
+            ? `Ai returnat {"unavailable":true}; trebuie exact ${targetPanels} panouri.`
+            : `Motivul validării: ${validation?.reason || 'răspuns incomplet'}.`;
+    const feedback = `${activeRetryPrompt.trim()} ${reason} Reia de la început și verifică numărul de panouri înainte de a răspunde.${structureReminder}${structureReminder ? ` ${splitMomentsRule(targetPanels, creative)}` : ''}`;
     messages = [
       { role:'system', content:strictSystem },
       { role:'user', content:JSON.stringify({ ...storyContext, feedback }) },
     ];
   }
+  const finalPromptText = structureReminder
+    ? (finalPrompt === DEFAULT_COMIC_FINAL_PROMPT ? splitMomentsRule(targetPanels, creative)
+      : `${finalPrompt.trim()} ${splitMomentsRule(targetPanels, creative)}`)
+    : finalPrompt.trim();
   const finalMessages = [
-    { role:'system', content:creative ? strictSystem : `${strictSystem} ${finalPrompt.trim()}` },
+    { role:'system', content:creative ? strictSystem : `${strictSystem} ${finalPromptText}` },
     messages[1],
   ];
   const finalResult = await send(totalAttempts, 'final-attempt', finalMessages);
@@ -675,13 +707,18 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
   });
   if (shorterComic) return finishComic(shorterComic);
   const declined = finalResult.diagnostic.reason !== 'response_truncated' && finalResult.parsed?.unavailable === true;
-  const error = declined ? 'insufficient_context' : 'invalid_response';
+  // Another structure may fail because the story has fewer moments than the requested panels; the reader
+  // can then choose fewer pages. A sixteen-panel comic keeps its original outcome.
+  const tooShort = targetPanels !== 16 && (declined || attemptLogs.some(attempt =>
+    attempt.reason === 'model_declined' || attempt.validation?.reason === 'too_few_panels'));
+  const error = tooShort ? 'story_too_short' : declined ? 'insufficient_context' : 'invalid_response';
   return {
     error,
     diagnostic:{
       stage:'text_generation', provider:providerName, model, error,
       phase:'final-attempt', attempt:totalAttempts, totalAttempts, attempts:attemptLogs,
-      reason:declined ? 'model_declined' : 'invalid_json_or_comic_schema',
+      reason:tooShort ? 'story_too_short_for_structure' : declined ? 'model_declined' : 'invalid_json_or_comic_schema',
+      ...(targetPanels !== 16 ? { structure:{ pages, panelsPerPage, panels:targetPanels } } : {}),
     },
   };
 }
