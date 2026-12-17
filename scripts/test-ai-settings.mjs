@@ -163,7 +163,24 @@ try {
     'imageModel', 'imagePrompt', 'imageProvider', 'quizPrompt', 'quizRulesPrompt', 'showActivitiesEarly',
     'textModel', 'textProvider', 'textTimeoutSeconds',
     'transcriptionModel', 'transcriptionProvider',
+    'videoModel', 'videoProvider', 'videoSeconds',
   ]);
+  const videoSettings = { videoProvider:'minimax', videoModel:'minimax:MiniMax-H3', videoSeconds:30 };
+  assert.deepEqual(validateAISettings({ ...updated, ...videoSettings }), { ...updated, ...videoSettings });
+  for (const invalid of [{ videoSeconds:0 }, { videoSeconds:61 }, { videoSeconds:5.5 },
+    { videoProvider:'codex-cli', videoModel:'gpt-6.1-terra' },
+    { videoProvider:'antigravity-cli', videoModel:'gemini-4-neon-high' },
+    { videoProvider:'puter' }, { videoModel:'../etc/passwd' }, { videoModel:17 }])
+    assert.equal(validateAISettings({ ...updated, ...invalid }), null, JSON.stringify(invalid) + ' is refused');
+  assert.equal(validateAISettings({
+    textModel:TEXT_MODELS[1].id, imageModel:IMAGE_MODELS[1].id, comicRetries:4,
+  }).videoProvider, DEFAULT_AI_SETTINGS.videoProvider, 'old settings receive the default video provider');
+  await writeFile(legacyFile, JSON.stringify({ ...updated, videoProvider:'codex-cli', videoModel:'gpt-6.1-terra' }));
+  const migratedVideo = await loadAISettings(legacyFile);
+  assert.equal(migratedVideo.videoProvider, DEFAULT_AI_SETTINGS.videoProvider);
+  assert.equal(migratedVideo.videoModel, DEFAULT_AI_SETTINGS.videoModel);
+  assert.equal(migratedVideo.videoSeconds, DEFAULT_AI_SETTINGS.videoSeconds);
+  assert.equal(migratedVideo.textModel, updated.textModel, 'only the video settings fall back');
   assert.equal(validateAISettings({ ...updated, comicRetries:6 }), null);
   assert.equal(validateAISettings({ ...updated, textModel:17 }), null);
   assert.equal(validateAISettings({ ...updated, textTimeoutSeconds:301 }), null);

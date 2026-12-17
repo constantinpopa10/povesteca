@@ -18,8 +18,8 @@ The editable source of the diagram is `povesteca-system.drawio` (draw.io, open i
   small serverless ratings endpoint (`api/ratings.js`). The self-hosted instance runs the same
   bundle from a versioned release directory on an Android phone under Termux, on port 8080,
   started by a Termux:Boot script.
-- **Every AI capability is pluggable.** Text, image and speech-to-text go through the provider
-  chosen in the admin panel; the routing code is shared by all of them.
+- **Every AI capability is pluggable.** Text, image, speech-to-text and text-to-video go through
+  the provider chosen in the admin panel; the routing code is shared by all of them.
 
 ## 2. Layers
 
@@ -33,22 +33,26 @@ The client is a Preact single-page app. No router library; `src/main.jsx` decide
 | `pages.jsx` | home and library: shelves, collections, sources, people, search |
 | `player.jsx` | playback of archived audio, HLS streams and YouTube, with saved positions |
 | `comic.jsx` | comic reader, generation progress, style and tone pickers |
+| `video.jsx` | story video dialog: style picker, cost estimate and confirmation, generation progress, clips, delete |
 | `quiz.jsx` | the ten-question quiz and its reward image |
 | `admin.jsx` | admin panel: AI providers, model pickers, provider tests, app settings |
 | `transcript.jsx`, `prompts.jsx`, `changelog.jsx` | transcript view, prompt previews, release notes |
 | `data.js` | reads the catalog and derives what a page needs |
 | `store.js` | client state: favourites, history, playback positions, shared library |
 | `i18n.js` | every interface string, in Romanian and English |
-| `activity-availability.js` | decides when the activity buttons unlock for a story |
+| `activity-availability.js` | decides when the activity buttons (questions, comics, video) unlock for a story |
+| `video-styles.js` | the ten fixed video styles |
+| `video-models.js` | video provider list, model rules, clip planning and cost estimate, shared with the server |
+| `video-errors.js` | messages for the errors of a video generation |
 
 ### App server — `scripts/`
 
 | File | Role |
 |---|---|
-| `povesteca-server.mjs` | HTTP server: static files from `POVESTECA_ROOT` plus every `/api` route; admin sessions; rate limiting; pending-job maps for transcription, comics and quizzes |
+| `povesteca-server.mjs` | HTTP server: static files from `POVESTECA_ROOT` plus every `/api` route; admin sessions; rate limiting; pending-job maps for transcription, comics, quizzes and videos |
 | `admin-auth.mjs` | admin password hashing, verification and session tokens |
-| `ai-settings.mjs` | validates and persists the provider settings; per-provider model-id rules |
-| `ai-model-catalog.mjs` | fetches and caches the model list of each provider |
+| `ai-settings.mjs` | validates and persists the provider settings, including the video provider, model and total seconds; per-provider model-id rules |
+| `ai-model-catalog.mjs` | fetches and caches the model list of each provider, including the text-to-video models |
 | `ai-text-provider.mjs` | text completions over HTTP providers |
 | `cli-ai-provider.mjs` | text and image requests that go through local CLI providers |
 | `cli-image-artifact.mjs` | turns CLI output into image artifacts |
@@ -56,7 +60,9 @@ The client is a Preact single-page app. No router library; `src/main.jsx` decide
 | `youtube-captions.mjs` | transcript for recordings that only exist on YouTube |
 | `story-comic.mjs` | comic generation: scene script from the text model, panels from the image model, artwork, retries and recovery |
 | `story-quiz.mjs` | the ten-question quiz, prompt and rules |
+| `story-video.mjs` | story video generation: scene script from the text model, clips with sound from the video provider, retries, progress stages and timings |
 | `comic-image-store.mjs` | stores generated artwork as files named after the sha256 of their bytes, and serves them under `/api/comic-images/` |
+| `story-video-store.mjs` | stores generated clips as files named after the sha256 of their bytes, and removes the files no video refers to any more |
 
 ### HTTP API
 
@@ -69,9 +75,12 @@ All routes are defined in `scripts/povesteca-server.mjs`. Mutating routes requir
 | `/api/app-settings` | GET | public settings (comic pages, panels per page, activities before listening) |
 | `/api/transcribe` | POST | transcript of a recording; uses YouTube captions when the recording has no audio file, otherwise the ASR provider; the result is cached |
 | `/api/comics` | GET, POST | list comics, read one comic, start a generation, cancel one, delete images |
+| `/api/videos` | GET, POST | list story videos, read one video, start a generation, cancel one, resume, regenerate, delete |
+| `/api/videos/estimate` | GET | clip plan and estimated cost for the chosen video settings |
 | `/api/quiz` | GET, POST | read the cached quiz of a version, generate a new one |
 | `/api/quiz-reward-image` | POST | illustration for the quiz reward |
 | `/api/comic-images/<file>` | GET | generated artwork |
+| `/api/story-videos/<file>` | GET | generated video clips, with HTTP Range support |
 | `/api/shared` | GET, POST | shared library: favourites, history, positions, comic style likes |
 | `/api/cast/devices` | GET | scan for cast targets |
 | `/api/cast/status` | GET | state of the cast target |
@@ -80,7 +89,7 @@ All routes are defined in `scripts/povesteca-server.mjs`. Mutating routes requir
 | `/api/admin/session` | GET | whether the admin session is valid |
 | `/api/admin/login`, `/api/admin/logout` | POST | admin sign-in and sign-out |
 | `/api/admin/ai-settings` | GET, POST | read and write the provider settings |
-| `/api/admin/ai-models` | GET | cached model catalog |
+| `/api/admin/ai-models` | GET | cached model catalog, including the text-to-video models and their providers |
 | `/api/admin/test-text`, `/api/admin/test-image` | POST | probe a provider before saving it |
 
 ### Data on the instance
@@ -101,9 +110,11 @@ Writable state, all JSON files under `POVESTECA_DATA_DIR`:
 | `cast-sessions.json` | remembered cast targets |
 | `shared-library.json` | favourites, history, positions, comic style likes |
 | `comics.json` | generated comics, per story and per style, with pages and panels |
+| `videos.json` | generated story videos, per story and per style, with clips, status, stage timings and diagnostic |
 | `quizzes.json` | generated quizzes |
 | `transcripts.json` | cached transcripts |
 | `comic-images/` | the artwork files themselves |
+| `story-videos/` | the video clip files themselves |
 
 Provider credentials are **not** in the repository. They come from environment variables
 (`CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `EDEN_AI`, `POLLINATIONS_AI`,
@@ -116,6 +127,7 @@ Provider credentials are **not** in the repository. They come from environment v
 | Text | NVIDIA, Cloudflare Workers AI, EdenAI, MiniMax, DeepSeek, Pollinations, and the local CLI providers Codex CLI and Antigravity CLI |
 | Image | Cloudflare, EdenAI, Pollinations, MiniMax, Puter, and the CLI providers |
 | Speech-to-text | Whisper on Cloudflare, EdenAI, MiniMax ASR |
+| Text-to-video | Pollinations, MiniMax, EdenAI, Cloudflare Workers AI; the CLI providers Codex CLI and Antigravity CLI have no text-to-video models |
 | Media | YouTube (captions and playback) |
 | Cast | the `catt` Chromecast CLI, which discovers and controls the speakers |
 
@@ -135,6 +147,16 @@ Provider credentials are **not** in the repository. They come from environment v
 starts a generation: the text model writes the scene script, the image model draws each panel,
 the artwork is stored as a file, and the comic is written to `comics.json` with a status that
 the client polls. A generation can be cancelled while it runs.
+
+**Transcription → video.** `/api/videos/estimate` returns the clip plan and the estimated cost for
+the video settings chosen in the admin panel. `/api/videos` with `storyId`, `versionId`, `styleId`
+and `confirmed: true` starts a generation: the text model writes one scene per clip, the video
+provider renders each clip with sound, the clips are stored as files, and the video is written to
+`videos.json` with a status and stage timings that the client polls. A generation can be
+cancelled and resumed, a finished video can be regenerated, and a saved video can be deleted.
+The video button sits next to the comics button on the story and recording pages; it unlocks once
+the story has been listened to, when the early-activities setting is on, or when the story already
+has a saved video.
 
 **Quiz.** `/api/quiz` returns the cached quiz of a version, or generates ten questions with the
 text model and stores them in `quizzes.json`.

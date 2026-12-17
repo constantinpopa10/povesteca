@@ -3,6 +3,10 @@ import {
   TRANSCRIPTION_MODELS, POLLINATIONS_TEXT_MODELS, DEEPSEEK_TEXT_MODELS,
 } from '../src/ai-models.js';
 import { fetchCliTextModels } from './cli-model-catalog.mjs';
+import {
+  CLOUDFLARE_VIDEO_MODELS, EDENAI_VIDEO_MODELS, MINIMAX_VIDEO_MODELS, POLLINATIONS_VIDEO_MODELS,
+  normalizePollinationsVideoModels,
+} from '../src/video-models.js';
 
 const NVIDIA_MODELS_URL = 'https://integrate.api.nvidia.com/v1/models';
 const CLOUDFLARE_MODELS_URL = 'https://api.cloudflare.com/client/v4/accounts';
@@ -11,6 +15,7 @@ const EDENAI_UNIVERSAL_IMAGE_MODELS_URL = 'https://api.edenai.run/v3/info/image/
 const EDENAI_TRANSCRIPTION_MODELS_URL = 'https://api.edenai.run/v3/audio/transcriptions/models?view=models';
 const POLLINATIONS_MODELS_URL = 'https://gen.pollinations.ai/image/models';
 const POLLINATIONS_TEXT_MODELS_URL = 'https://gen.pollinations.ai/v1/models';
+const POLLINATIONS_VIDEO_MODELS_URL = 'https://gen.pollinations.ai/video/models';
 const MINIMAX_MODELS_URL = 'https://api.minimax.io/v1/models';
 const DEEPSEEK_MODELS_URL = 'https://api.deepseek.com/models';
 const EDENAI_TEXT_MODELS_URL = 'https://api.edenai.run/v3/models?view=endpoints&input_modalities=text&output_modalities=text&max_input_price=0&max_output_price=0';
@@ -396,6 +401,27 @@ export async function fetchDeepSeekTextModels({ deepseekApiKey, request = fetch 
   } catch {
     return [...DEEPSEEK_TEXT_MODELS];
   }
+}
+
+// The video catalog is public and carries each model's durations, resolutions and price, so the
+// story video can show a cost estimate before anything is generated. The address can be pointed
+// at another source for isolated tests.
+export async function fetchPollinationsVideoModels({ request = fetch, url } = {}) {
+  const target = url || process.env.POLLINATIONS_VIDEO_MODELS_URL || POLLINATIONS_VIDEO_MODELS_URL;
+  try {
+    const data = await getJson(request, target, { headers:{ accept:'application/json' } });
+    const models = normalizePollinationsVideoModels(data);
+    return models.length ? models : [...POLLINATIONS_VIDEO_MODELS];
+  } catch {
+    return [...POLLINATIONS_VIDEO_MODELS];
+  }
+}
+
+export async function fetchVideoModelCatalog({ request = fetch, url } = {}) {
+  const pollinations = await fetchPollinationsVideoModels({ request, url });
+  return {
+    video:[...pollinations, ...MINIMAX_VIDEO_MODELS, ...CLOUDFLARE_VIDEO_MODELS, ...EDENAI_VIDEO_MODELS],
+  };
 }
 
 export async function fetchAIModelCatalog({

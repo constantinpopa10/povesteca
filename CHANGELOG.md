@@ -2,6 +2,15 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.18] - 2026-12-18
+
+### Added
+- Butonul „Videoclip” apare lângă „Benzi desenate” pe pagina poveștii și a înregistrării, după ce povestea a fost ascultată până la capăt, când setarea „Afișează activitățile înainte de ascultare” este pornită sau când povestea are deja un videoclip salvat.
+- În fereastra videoclipului alegi unul dintre cele zece stiluri, vezi câte clipuri vor fi generate și costul estimat, apoi confirmi. Generarea poate fi anulată și reluată, iar videoclipul poate fi regenerat sau șters.
+- În timpul generării vezi etapa curentă, ce se așteaptă, încercarea sau clipul la care se lucrează și timpul scurs pe etapă și pe total.
+- În administrare, secțiunea „Videoclipuri pentru povești” permite alegerea providerului și a modelului text-to-video și a duratei totale, care este implicit de 5 secunde. Sunt oferite modele de la Pollinations, MiniMax, EdenAI și Cloudflare; Codex CLI și Antigravity CLI nu au modele text-to-video.
+- Fiecare clip este cerut cu sunet, scenele sunt scrise de modelul de text pe baza transcrierii înregistrării, iar videoclipul se salvează pe server pentru fiecare stil în parte.
+
 ## [1.75.13-cli.17] - 2026-12-17
 
 ### Added

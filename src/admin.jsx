@@ -13,6 +13,10 @@ import {
   COMIC_PAGES_LIMIT, COMIC_PANELS_PER_PAGE_LIMIT, DEFAULT_COMIC_MAX_PAGES, DEFAULT_COMIC_PAGES,
   DEFAULT_COMIC_PANELS_PER_PAGE, isComicPages, isComicPanelsPerPage,
 } from './comic-structure.js';
+import {
+  DEFAULT_VIDEO_MODEL, DEFAULT_VIDEO_PROVIDER, DEFAULT_VIDEO_SECONDS, VIDEO_PROVIDERS, VIDEO_SECONDS_LIMIT,
+  findVideoModel, formatVideoCost, planVideoClips,
+} from './video-models.js';
 
 // The saved settings always carry the comic structure; older servers or files fall back to the defaults.
 function comicStructureFrom(saved) {
@@ -29,6 +33,8 @@ export function AdminPage() {
   const [models, setModels] = useState({
     text:[...TEXT_MODELS, ...CLI_TEXT_MODELS], image:IMAGE_MODELS, transcription:TRANSCRIPTION_MODELS,
   });
+  const [videoProviders, setVideoProviders] = useState([]);
+  const [videoCatalogLoaded, setVideoCatalogLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [failed, setFailed] = useState(false);
@@ -60,6 +66,9 @@ export function AdminPage() {
           comicStylePrompts:body.settings.comicStylePrompts || DEFAULT_COMIC_STYLE_PROMPTS,
           comicStyleOrder:body.settings.comicStyleOrder || COMIC_STYLES.map(style => style.id),
           comicEnabledStyles:body.settings.comicEnabledStyles || COMIC_STYLES.map(style => style.id),
+          videoProvider:body.settings.videoProvider || DEFAULT_VIDEO_PROVIDER,
+          videoModel:body.settings.videoModel || DEFAULT_VIDEO_MODEL,
+          videoSeconds:Number.isInteger(body.settings.videoSeconds) ? body.settings.videoSeconds : DEFAULT_VIDEO_SECONDS,
         });
         setTextTestProvider(body.settings.textProvider);
         setTextTestModel(body.settings.textModel);
@@ -73,8 +82,11 @@ export function AdminPage() {
       const body = await response.json().catch(() => ({}));
       if (!response.ok || !Array.isArray(body.models?.text) || !Array.isArray(body.models?.image))
         throw new Error('models');
-      if (active) setModels(body.models);
-    }).catch(() => {});
+      if (active) {
+        setModels(body.models);
+        if (Array.isArray(body.videoProviders)) setVideoProviders(body.videoProviders);
+      }
+    }).catch(() => {}).finally(() => { if (active) setVideoCatalogLoaded(true); });
     return () => { active = false; };
   }, [t.adminTitle, t.adminLoadError]);
 
@@ -141,6 +153,17 @@ export function AdminPage() {
     ? (lang === 'en' ? ' · Free' : ' · Gratuit') : ''}`;
   const withSelected = (list, id) => id && !list.some(model => model.id === id)
     ? [{ id, provider:'', name:`${id} · salvat` }, ...list] : list;
+  const availableVideoModels = provider => (models.video || []).filter(model => model.provider === provider);
+  const videoModels = availableVideoModels(settings?.videoProvider);
+  const videoModel = findVideoModel(models.video || [], settings?.videoProvider, settings?.videoModel);
+  const videoPlan = videoModel && planVideoClips(settings?.videoSeconds, videoModel);
+  const videoProviderInfo = id => videoProviders.find(provider => provider.id === id);
+  const videoPrice = model => Number.isFinite(model.usdPerVideo)
+    ? t.adminVideoPricePerVideo(formatVideoCost(model.usdPerVideo, lang))
+    : Number.isFinite(model.usdPerSecond)
+      ? t.adminVideoPricePerSecond(formatVideoCost(model.usdPerSecond + (model.usdPerAudioSecond || 0), lang))
+      : '';
+  const videoModelName = model => `${model.name}${videoPrice(model) ? ` · ${videoPrice(model)}` : ''}`;
 
   function chooseTextProvider(provider, test = false) {
     const first = availableTextModels(provider)[0]?.id || '';
@@ -162,6 +185,10 @@ export function AdminPage() {
   function chooseTranscriptionProvider(provider) {
     const first = models.transcription.find(model => model.provider === provider)?.id || '';
     setSettings({ ...settings, transcriptionProvider:provider, transcriptionModel:first });
+  }
+  function chooseVideoProvider(provider) {
+    const first = availableVideoModels(provider)[0]?.id || '';
+    setSettings({ ...settings, videoProvider:provider, videoModel:first });
   }
 
   async function testText(event) {
@@ -435,6 +462,49 @@ export function AdminPage() {
                 onClick={() => moveComicTone(tone.id, 1)}>↓</button>
             </div>;
           })}
+        </section>
+        <section class="admin-comic-styles" aria-labelledby="admin-video-title">
+          <h2 id="admin-video-title">{t.adminVideoTitle}</h2>
+          <p class="muted">{t.adminVideoHint}</p>
+          <label>
+            <strong>{t.adminVideoProvider}</strong>
+            <select value={settings.videoProvider}
+              onChange={event => chooseVideoProvider(event.currentTarget.value)}>
+              {VIDEO_PROVIDERS.map(provider => {
+                const info = videoProviderInfo(provider.id);
+                const count = info ? info.models : availableVideoModels(provider.id).length;
+                return <option value={provider.id} key={provider.id} disabled={videoCatalogLoaded && !count}>
+                  {provider.name}{!videoCatalogLoaded ? ''
+                    : !count ? ` · ${t.adminVideoNoModels}`
+                      : info && !info.configured ? ` · ${t.adminVideoNotConfigured}` : ''}
+                </option>;
+              })}
+            </select>
+          </label>
+          <label>
+            <strong>{t.adminVideoModel}</strong>
+            <select value={settings.videoModel} disabled={!videoCatalogLoaded || !videoModels.length}
+              onChange={event => setSettings({ ...settings, videoModel:event.currentTarget.value })}>
+              {withSelected(videoModels, settings.videoModel).map(model =>
+                <option value={model.id} key={model.id}>{videoModelName(model)}</option>)}
+            </select>
+          </label>
+          {!videoCatalogLoaded ? <p class="muted">{t.adminLoading}</p>
+            : !videoModels.length ? <p class="muted">{t.adminVideoNoModels}</p>
+              : videoModel && <p class="muted">{t.adminVideoModelInfo(videoModel.resolution, videoModel.minSeconds, videoModel.maxSeconds)} · {t.adminVideoResolutionNote}</p>}
+          <label>
+            <strong>{t.adminVideoSeconds}</strong>
+            <select value={settings.videoSeconds}
+              onChange={event => setSettings({ ...settings, videoSeconds:Number(event.currentTarget.value) })}>
+              {Array.from({ length:VIDEO_SECONDS_LIMIT }, (_, index) => index + 1).map(seconds =>
+                <option value={seconds} key={seconds}>{seconds}</option>)}
+            </select>
+          </label>
+          <p class="muted">{t.adminVideoSecondsHint}</p>
+          {videoPlan && <p class="muted">
+            {t.adminVideoPlan(videoPlan.clips, videoPlan.clipSeconds, videoPlan.totalSeconds, formatVideoCost(videoPlan.estimatedUsd, lang))}
+            {videoPlan.exact ? '' : ` ${t.adminVideoPlanAdjusted}`}
+          </p>}
         </section>
       </form>}
       {settings && <section class="admin-image-chat admin-text-chat" aria-labelledby="admin-text-chat-title">

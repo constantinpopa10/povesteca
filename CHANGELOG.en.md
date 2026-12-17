@@ -2,6 +2,15 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.13-cli.18] - 2026-12-18
+
+### Added
+- The “Video” button appears next to “Benzi desenate” on the story and recording pages, after the story has been listened to, when the “Show activities before listening” setting is on, or when the story already has a saved video.
+- In the video window you pick one of the ten styles, see how many clips will be generated and the estimated cost, then confirm. A generation can be cancelled and resumed, and the video can be regenerated or deleted.
+- During generation you see the current stage, what is being waited for, the attempt or clip in progress, and the time elapsed in the stage and in total.
+- In Administration, the “Story videos” section lets you choose the text-to-video provider and model and the total length, which is 5 seconds by default. Models from Pollinations, MiniMax, EdenAI and Cloudflare are offered; Codex CLI and Antigravity CLI have no text-to-video models.
+- Every clip is requested with sound, the scenes are written by the text model from the recording's transcript, and the video is saved on the server for each style.
+
 ## [1.75.13-cli.17] - 2026-12-17
 
 ### Added

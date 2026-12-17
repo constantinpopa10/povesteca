@@ -24,5 +24,35 @@ for (const key of ['adminPassword', 'adminLogin', 'adminInvalidPassword', 'admin
 for (const key of ['adminComicStructureTitle', 'adminComicMaxPages', 'adminComicPages', 'adminComicPanelsPerPage',
   'comicPagesLabel', 'comicPagesHint', 'comicBadPages'])
   assert.equal((strings.match(new RegExp(`${key}:`,'g')) || []).length, 2, `${key} exists in both languages`);
+const videoKeys = [
+  'videoTitle', 'videoOpen', 'videoOpenShort', 'videoClose',
+  'videoIntro', 'videoIntroYoutube', 'videoStyleLabel', 'videoGeneratedMarker',
+  'videoEstimateTitle', 'videoEstimateLine', 'videoEstimateTotal', 'videoEstimateCost',
+  'videoEstimateAdjusted', 'videoEstimateNote', 'videoEstimateUnavailable', 'videoNotConfigured',
+  'videoGenerate', 'videoRegenerate', 'videoResume', 'videoConfirmTitle',
+  'videoConfirm', 'videoConfirmRegenerate', 'videoConfirmYes', 'videoConfirmNo',
+  'videoCancel', 'videoCancelling', 'videoCancelError', 'videoStageLabel',
+  'videoStagePreparing', 'videoStageTranscribing', 'videoStageScript', 'videoStageClips',
+  'videoDoingPreparing', 'videoDoingTranscribing', 'videoDoingScript', 'videoDoingClipsSoon',
+  'videoDoingClips', 'videoWaitingPreparing', 'videoWaitingTranscribing', 'videoWaitingScript',
+  'videoWaitingScriptAttempt', 'videoWaitingClip', 'videoWaitingClipModel', 'videoElapsedStage',
+  'videoElapsedTotal', 'videoClipCount', 'videoTimingTitle', 'videoTimingLastAttempt',
+  'videoTimingPreparation', 'videoTimingScript', 'videoTimingClips', 'videoTimingTotal',
+  'videoClipTook', 'videoClipsLabel', 'videoPlayAll', 'videoStopAll',
+  'videoDelete', 'videoConfirmDelete', 'videoDeleteError', 'videoLoading',
+  'videoError', 'videoUnavailable', 'videoInvalidResponse', 'videoModelUnavailable',
+  'videoTooLarge', 'videoInvalidVideo', 'videoStorageUnavailable', 'videoCancelled',
+  'videoInterrupted', 'videoSourceUnavailable', 'videoSourceUnavailableYoutube', 'videoTranscriptionUnavailable',
+  'videoTranscriptionNotConfigured', 'videoAudioTooLarge', 'videoAudioTooLong', 'videoClipMissing',
+  'videoTechnicalDetails', 'videoErrorRateLimit', 'videoErrorUnknown', 'adminVideoTitle',
+  'adminVideoHint', 'adminVideoProvider', 'adminVideoModel', 'adminVideoSeconds',
+  'adminVideoSecondsHint', 'adminVideoNoModels', 'adminVideoNotConfigured', 'adminVideoModelInfo',
+  'adminVideoPricePerSecond', 'adminVideoPricePerVideo', 'adminVideoPlan', 'adminVideoPlanAdjusted',
+  'adminVideoResolutionNote',
+];
+for (const key of videoKeys)
+  assert.equal((strings.match(new RegExp(`${key}:`,'g')) || []).length, 2, `${key} exists in both languages`);
+assert.equal(new Set([...strings.matchAll(/(?:^|[^A-Za-z0-9_])((?:admin)?[Vv]ideo[A-Za-z]*):/g)].map(match => match[1])).size,
+  videoKeys.length, 'every video string is checked');
 assert.equal(strings.includes('Meniul nu are parolă'), false, 'the obsolete no-password warning is removed');
 console.log('Admin UI: login gate, authenticated requests and localized strings passed.');

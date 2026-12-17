@@ -24,6 +24,16 @@ import {
   comicImageFilename, comicImageMime, comicImageUrl, migrateComicImages,
   readComicImage, removeUnreferencedComicImages, storeComicImage,
 } from './comic-image-store.mjs';
+import { buildVideoPrompt, generateStoryVideoClip, generateVideoScript } from './story-video.mjs';
+import { fetchVideoModelCatalog } from './ai-model-catalog.mjs';
+import {
+  isStoryVideoFilename, removeUnreferencedStoryVideos, storyVideoFilename, storyVideoSize,
+  storyVideoUrl, storeStoryVideo,
+} from './story-video-store.mjs';
+import { DEFAULT_VIDEO_STYLE, getVideoStyle, isVideoStyle } from '../src/video-styles.js';
+import {
+  findVideoModel, isVideoSeconds, planVideoClips, VIDEO_PROVIDERS,
+} from '../src/video-models.js';
 
 const APP_VERSION = JSON.parse(await fs.readFile(new URL('../package.json', import.meta.url), 'utf8')).version;
 const HOME = process.env.HOME || '/data/data/com.termux/files/home';
@@ -40,11 +50,13 @@ const QUIZZES_FILE = path.join(DATA_DIR, 'quizzes.json');
 const TRANSCRIPTS_FILE = path.join(DATA_DIR, 'transcripts.json');
 const ADMIN_AUTH_FILE = path.join(DATA_DIR, 'admin-auth.json');
 const COMIC_IMAGES_DIR = path.join(DATA_DIR, 'comic-images');
+const VIDEOS_FILE = path.join(DATA_DIR, 'videos.json');
+const STORY_VIDEOS_DIR = path.join(DATA_DIR, 'story-videos');
 const HOST = '0.0.0.0';
 const PREFIX = process.env.PREFIX || '/data/data/com.termux/files/usr';
 const CATT_BIN = path.join(PREFIX, 'bin', 'catt');
 const PORT = Number(process.env.POVESTECA_PORT || 8080);
-const MIME = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8', '.xml':'application/xml; charset=utf-8', '.txt':'text/plain; charset=utf-8', '.svg':'image/svg+xml', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png', '.webp':'image/webp', '.ico':'image/x-icon', '.woff2':'font/woff2', '.mp3':'audio/mpeg' };
+const MIME = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8', '.xml':'application/xml; charset=utf-8', '.txt':'text/plain; charset=utf-8', '.svg':'image/svg+xml', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png', '.webp':'image/webp', '.ico':'image/x-icon', '.woff2':'font/woff2', '.mp3':'audio/mpeg', '.mp4':'video/mp4', '.webm':'video/webm' };
 let state = { salt: randomBytes(32).toString('hex'), ratings: {}, votes: {}, lastVote: {} };
 let castVersions = new Map();
 let quizStories = new Map();
@@ -55,6 +67,8 @@ const quizPending = new Map();
 const transcriptionPending = new Map();
 const comicPending = new Map();
 const comicControllers = new Map();
+const videoPending = new Map();
+const videoControllers = new Map();
 const imageTestRates = new Map(), textTestRates = new Map();
 const adminSessions = new Map(), adminLoginRates = new Map();
 let adminAuth = null;
@@ -69,6 +83,9 @@ let shared = { favorites: {}, history: [], positions: {}, continueHidden:{}, com
 let comics = {};
 let quizzes = {};
 let transcripts = {};
+let videos = {};
+let videoModelCatalog = null;
+let videoModelCatalogUntil = 0;
 let sharedWriteQueue = Promise.resolve();
 
 async function loadState() {
@@ -130,6 +147,15 @@ async function loadState() {
         comic.error = 'interrupted';
         comic.updatedAt = Date.now();
       }
+  try { videos = JSON.parse(await fs.readFile(VIDEOS_FILE, 'utf8')); }
+  catch (e) { if (e.code !== 'ENOENT') console.error('Story videos unreadable:', e.message); }
+  for (const variants of Object.values(videos))
+    for (const video of Object.values(variants || {}))
+      if (video?.status === 'generating') {
+        video.status = 'failed';
+        video.error = 'interrupted';
+        video.updatedAt = Date.now();
+      }
 }
 function persist() {
   const snapshot = JSON.stringify(state);
@@ -167,6 +193,16 @@ function persistComics() {
     await fs.rename(tmp, COMICS_FILE);
   });
   return comicWriteQueue;
+}
+let videoWriteQueue = Promise.resolve();
+function persistVideos() {
+  const snapshot = JSON.stringify(videos);
+  videoWriteQueue = videoWriteQueue.catch(() => {}).then(async () => {
+    const tmp = VIDEOS_FILE + '.tmp';
+    await fs.writeFile(tmp, snapshot, { mode:0o600 });
+    await fs.rename(tmp, VIDEOS_FILE);
+  });
+  return videoWriteQueue;
 }
 let quizWriteQueue = Promise.resolve();
 function persistQuizzes() {
@@ -342,6 +378,59 @@ function comicArtworks(comic) {
   return (comic?.pages || []).flatMap(page => (page.panels || [])
     .map(panel => panel.artwork).filter(Boolean));
 }
+function appendVideoLog(video, event) {
+  video.logs ||= [];
+  video.logs.push({ at:Date.now(), ...event });
+  if (video.logs.length > 80) video.logs.splice(0, video.logs.length - 80);
+}
+function videoView(video) {
+  if (!video) return video;
+  return {
+    ...video,
+    // the client shows elapsed times, so it reads the timestamps with the server's clock
+    serverTime:Date.now(),
+    clips:(video.clips || []).map(clip => {
+      const { file, ...rest } = clip;
+      const url = storyVideoUrl(file);
+      return url ? { ...rest, url } : rest;
+    }),
+  };
+}
+function videoProviderConfigured(provider) {
+  if (provider === 'pollinations') return Boolean(process.env.POLLINATIONS_AI);
+  if (provider === 'minimax') return Boolean(process.env.MINIMAX_API_KEY);
+  if (provider === 'edenai') return Boolean(process.env.EDEN_AI);
+  if (provider === 'cloudflare')
+    return Boolean(process.env.CLOUDFLARE_API_TOKEN && /^[a-f0-9]{32}$/i.test(process.env.CLOUDFLARE_ACCOUNT_ID || ''));
+  return false;
+}
+async function getVideoModelCatalog() {
+  if (!videoModelCatalog || videoModelCatalogUntil <= Date.now()) {
+    videoModelCatalog = await fetchVideoModelCatalog();
+    videoModelCatalogUntil = Date.now() + 60 * 60 * 1000;
+  }
+  return videoModelCatalog;
+}
+// A saved video counts as generated only when it is complete and every clip file is still on disk.
+async function isEffectivelyGeneratedVideo(video) {
+  if (video?.status !== 'complete') return false;
+  const clips = video.clips || [];
+  if (!clips.length) return false;
+  const checks = await Promise.all(clips.map(async clip => {
+    const filename = storyVideoFilename(clip?.file);
+    if (!filename) return false;
+    try { await fs.access(path.join(STORY_VIDEOS_DIR, filename)); return true; }
+    catch { return false; }
+  }));
+  return checks.every(Boolean);
+}
+async function generatedVideoStats(storyId) {
+  const times = (await Promise.all(Object.values(videos[storyId] || {}).map(async video =>
+    (await isEffectivelyGeneratedVideo(video)) ? (video.createdAt || video.updatedAt || 0) : null)))
+    .filter(time => time !== null);
+  return { generatedVideoCount:times.length, generatedAt:times.length ? Math.max(...times) : 0 };
+}
+const videoKey = (storyId, styleId) => `${storyId}:${styleId}`;
 function send(res, status, data, extra = {}) {
   res.writeHead(status, { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store', 'x-content-type-options':'nosniff', ...extra });
   res.end(JSON.stringify(data));
@@ -461,6 +550,40 @@ async function api(req, res, url) {
     });
     return res.end(req.method === 'HEAD' ? undefined : image);
   }
+  if (url.pathname.startsWith('/api/story-videos/')) {
+    if (req.method !== 'GET' && req.method !== 'HEAD')
+      return send(res, 405, { error:'method' }, { allow:'GET, HEAD' });
+    const filename = url.pathname.slice('/api/story-videos/'.length);
+    const size = await storyVideoSize(filename, STORY_VIDEOS_DIR);
+    if (size === null) return send(res, 404, { error:'not_found' });
+    // Browsers ask for byte ranges to seek inside a video, so every answer advertises them.
+    const headers = {
+      'content-type':'video/mp4', 'accept-ranges':'bytes',
+      'cache-control':'private, max-age=31536000, immutable', 'x-content-type-options':'nosniff',
+    };
+    let start = 0, end = Math.max(0, size - 1), status = 200;
+    const range = size > 0 ? /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '') : null;
+    if (range && (range[1] || range[2])) {
+      if (range[1] === '') {
+        const length = Number(range[2]);
+        start = Number.isFinite(length) ? Math.max(0, size - length) : size;
+      } else {
+        start = Number(range[1]);
+        end = range[2] === '' ? size - 1 : Math.min(Number(range[2]), size - 1);
+      }
+      if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start >= size) {
+        res.writeHead(416, { ...headers, 'content-range':`bytes */${size}` });
+        return res.end();
+      }
+      status = 206;
+      headers['content-range'] = `bytes ${start}-${end}/${size}`;
+    }
+    headers['content-length'] = String(end - start + 1);
+    res.writeHead(status, headers);
+    if (req.method === 'HEAD') return res.end();
+    return pipeline(createReadStream(path.join(STORY_VIDEOS_DIR, filename), { start, end }), res,
+      e => { if (e) console.error('Story video response error:', e.message); });
+  }
   if (url.pathname === '/api/admin/session' && req.method === 'GET')
     return send(res, 200, { configured:Boolean(adminAuth), authenticated:adminAuthenticated(req) });
   if (url.pathname === '/api/admin/login') {
@@ -528,7 +651,14 @@ async function api(req, res, url) {
     });
   }
   if (url.pathname === '/api/admin/ai-models' && req.method === 'GET') {
-    return send(res, 200, { models:await getAIModelCatalog() });
+    const [models, videoModels] = await Promise.all([getAIModelCatalog(), getVideoModelCatalog()]);
+    return send(res, 200, {
+      models:{ ...models, video:videoModels.video },
+      videoProviders:VIDEO_PROVIDERS.map(provider => ({
+        id:provider.id, name:provider.name, configured:videoProviderConfigured(provider.id),
+        models:videoModels.video.filter(model => model.provider === provider.id).length,
+      })),
+    });
   }
   if (url.pathname === '/api/admin/test-text') {
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'POST' });
@@ -1115,6 +1245,299 @@ async function api(req, res, url) {
     }).catch(() => {});
     pending.catch(e => console.error('Comic generation failed:', e.message));
     return send(res, 202, { comic:comicView(comics[body.storyId]?.[targetStyleId]) });
+  }
+  if (url.pathname === '/api/videos/estimate' && req.method === 'GET') {
+    const requested = url.searchParams.get('seconds');
+    const seconds = requested === null ? aiSettings.videoSeconds : Number(requested);
+    if (!isVideoSeconds(seconds)) return send(res, 400, { error:'bad_seconds' });
+    const model = findVideoModel((await getVideoModelCatalog()).video, aiSettings.videoProvider, aiSettings.videoModel);
+    const plan = model && planVideoClips(seconds, model);
+    if (!plan) return send(res, 503, { error:'video_model_unavailable' });
+    return send(res, 200, {
+      provider:aiSettings.videoProvider, model:model.id, modelName:model.name, resolution:model.resolution,
+      ...plan, configured:videoProviderConfigured(aiSettings.videoProvider),
+    });
+  }
+  if (url.pathname === '/api/videos') {
+    if (req.method === 'GET') {
+      const storyId = url.searchParams.get('story');
+      const styleId = url.searchParams.get('style');
+      if (storyId) {
+        if (styleId && isVideoStyle(styleId)) {
+          return send(res, 200, { video:videoView(videos[storyId]?.[styleId] || null) });
+        }
+        const variants = Object.fromEntries(Object.entries(videos[storyId] || {})
+          .map(([style, item]) => [style, videoView(item)]));
+        return send(res, 200, {
+          video:Object.values(variants).find(item => item.status === 'complete')
+            || Object.values(variants)[0] || null,
+          videos:variants,
+        });
+      }
+      const stats = new Map(await Promise.all(Object.keys(videos).map(async storyId =>
+        [storyId, await generatedVideoStats(storyId)])));
+      return send(res, 200, { videos:Object.values(videos).flatMap(variants =>
+        Object.values(variants || {}).filter(item => item.status === 'complete').map(item => {
+          const stat = stats.get(item.storyId) || { generatedVideoCount:0, generatedAt:0 };
+          return {
+            storyId:item.storyId, storyTitle:item.storyTitle, sourceVersionId:item.sourceVersionId,
+            styleId:item.styleId || DEFAULT_VIDEO_STYLE,
+            updatedAt:item.updatedAt,
+            createdAt:item.createdAt,
+            generatedAt:stat.generatedAt,
+            generatedVideoCount:stat.generatedVideoCount,
+          };
+        })) });
+    }
+    if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'GET, POST' });
+    const origin = req.headers.origin;
+    if ((origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`)
+        || !/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || ''))
+      return send(res, 403, { error:'origin' });
+    let body;
+    try { body = await requestBody(req); } catch { return send(res, 400, { error:'bad' }); }
+    if (typeof body.storyId !== 'string') return send(res, 400, { error:'bad' });
+    const story = quizStories.get(body.storyId);
+    if (!story) return send(res, 404, { error:'not_found' });
+    const version = typeof body.versionId === 'string' ? castVersions.get(body.versionId) : null;
+    if (!version || version.storyId !== story.id) return send(res, 404, { error:'not_found' });
+    if (body.styleId !== undefined && !isVideoStyle(body.styleId)) return send(res, 400, { error:'bad_style' });
+    const targetStyleId = body.styleId || DEFAULT_VIDEO_STYLE;
+    const pendingKey = videoKey(body.storyId, targetStyleId);
+    const existing = videos[body.storyId]?.[targetStyleId];
+    if (body.action === 'cancel') {
+      const controller = videoControllers.get(pendingKey);
+      if (!controller || !existing || existing.status !== 'generating')
+        return send(res, 409, { error:'video_not_generating' });
+      controller.abort();
+      return send(res, 202, { video:videoView(existing) });
+    }
+    if (body.action === 'delete') {
+      if (!existing) return send(res, 404, { error:'not_found' });
+      if (existing.status === 'generating') return send(res, 409, { error:'video_generating' });
+      const removedFiles = (existing.clips || []).map(clip => clip.file).filter(Boolean);
+      delete videos[body.storyId][targetStyleId];
+      if (!Object.keys(videos[body.storyId]).length) delete videos[body.storyId];
+      try { await persistVideos(); }
+      catch (error) {
+        console.error('Could not delete story video:', error.message);
+        return send(res, 500, { error:'video_storage_unavailable' });
+      }
+      await removeUnreferencedStoryVideos(removedFiles, videos, STORY_VIDEOS_DIR);
+      return send(res, 200, { video:null });
+    }
+    if (body.action && body.action !== 'regenerate') return send(res, 400, { error:'bad' });
+    const regenerate = body.action === 'regenerate';
+    if (existing?.status === 'complete' && !regenerate) return send(res, 200, { video:videoView(existing) });
+    if (regenerate && existing?.status === 'generating') return send(res, 409, { error:'video_generating' });
+    // Every generation costs money at the provider, so the page has to confirm the estimate first.
+    if (body.confirmed !== true) return send(res, 400, { error:'confirmation_required' });
+    if (!videoProviderConfigured(aiSettings.videoProvider)) return send(res, 503, { error:'video_not_configured' });
+    const model = findVideoModel((await getVideoModelCatalog()).video, aiSettings.videoProvider, aiSettings.videoModel);
+    const plan = model && planVideoClips(aiSettings.videoSeconds, model);
+    if (!plan) return send(res, 503, { error:'video_model_unavailable' });
+    // The script is reused only when it still has one scene per planned clip.
+    const needsScript = regenerate || !existing?.scenes?.length || existing.scenes.length !== plan.clips;
+    if (needsScript && (typeof body.transcript !== 'string'
+        || body.transcript.length < 40 || body.transcript.length > 100000))
+      return send(res, 422, { error:'transcription_required' });
+    if (typeof body.transcript === 'string') {
+      try {
+        await saveTranscript(version, body.transcript, version.links.some(link => link.type === 'youtube')
+          && !version.links.some(link => link.type === 'audio' || link.type === 'archive')
+          ? 'youtube-captions' : 'cloudflare-whisper');
+      } catch (error) {
+        console.error('Could not save transcript:', error.message);
+        return send(res, 500, { error:'transcript_storage_unavailable' });
+      }
+    }
+    if (videoPending.has(pendingKey)) return send(res, 202, { video:videoView(existing) });
+    const jobSettings = { ...aiSettings };
+    const hadCompleteVideo = existing?.status === 'complete';
+    const controller = new AbortController();
+    const pending = (async () => {
+      const video = videos[body.storyId]?.[targetStyleId] || {
+        storyId:body.storyId, storyTitle:story.title, sourceVersionId:version.id,
+        styleId:targetStyleId, status:'generating', scenes:[], clips:[],
+        createdAt:Date.now(), updatedAt:Date.now(),
+      };
+      video.sourceVersionId ||= version.id;
+      video.styleId = targetStyleId;
+      video.provider = jobSettings.videoProvider;
+      video.model = model.id;
+      video.modelName = model.name;
+      video.resolution = model.resolution;
+      video.textModel = jobSettings.textModel;
+      video.textProvider = jobSettings.textProvider;
+      video.requestedSeconds = jobSettings.videoSeconds;
+      video.plan = {
+        clips:plan.clips, clipSeconds:plan.clipSeconds, totalSeconds:plan.totalSeconds,
+        estimatedUsd:plan.estimatedUsd,
+      };
+      video.estimatedUsd = plan.estimatedUsd;
+      if (regenerate) video.logs = [];
+      video.diagnostic = null;
+      video.status = 'generating'; video.error = null;
+      // One clock for the whole run, so the client can show the time spent in every stage.
+      const runStartedAt = Date.now();
+      video.phase = needsScript ? 'script' : 'clips';
+      video.currentClip = null;
+      video.timing = {
+        startedAt:runStartedAt,
+        scriptStartedAt:needsScript ? runStartedAt : null,
+        scriptFinishedAt:null,
+        clipsStartedAt:needsScript ? null : runStartedAt,
+        finishedAt:null,
+      };
+      videos[body.storyId] ||= {};
+      videos[body.storyId][targetStyleId] = video;
+      await persistVideos();
+      if (needsScript) {
+        video.phase = 'script';
+        video.attempt = null;
+        video.totalAttempts = null;
+        const result = await generateVideoScript({
+          story, transcript:body.transcript, clipCount:plan.clips, clipSeconds:plan.clipSeconds,
+          provider:jobSettings.textProvider, model:jobSettings.textModel,
+          apiKey:process.env.NVIDIA_API_KEY, edenApiKey:process.env.EDEN_AI,
+          minimaxApiKey:process.env.MINIMAX_API_KEY, pollinationsApiKey:process.env.POLLINATIONS_AI,
+          deepseekApiKey:process.env.DEEPSEEK_API_KEY,
+          cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
+          cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
+          retries:jobSettings.comicRetries, timeoutSeconds:jobSettings.textTimeoutSeconds,
+          signal:controller.signal,
+          onProgress:async progress => {
+            video.attempt = progress.attempt;
+            video.totalAttempts = progress.totalAttempts;
+            appendVideoLog(video, {
+              stage:'text_generation', provider:jobSettings.textProvider, model:jobSettings.textModel,
+              phase:progress.phase, attempt:progress.attempt, totalAttempts:progress.totalAttempts,
+            });
+            video.updatedAt = Date.now();
+            await persistVideos();
+          },
+        });
+        if (controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
+        if (!result.scenes) {
+          video.status = hadCompleteVideo ? 'complete' : 'failed';
+          video.error = result.error;
+          video.updatedAt = Date.now();
+          video.timing.finishedAt = video.updatedAt;
+          video.diagnostic = result.diagnostic || {
+            stage:'text_generation', provider:jobSettings.textProvider, model:jobSettings.textModel,
+            error:result.error, phase:video.phase,
+          };
+          appendVideoLog(video, { event:'failed', ...video.diagnostic });
+          await persistVideos();
+          throw new Error(result.error);
+        }
+        const replacedFiles = (video.clips || []).map(clip => clip.file).filter(Boolean);
+        const style = getVideoStyle(targetStyleId);
+        video.continuity = result.continuity || '';
+        video.scenes = result.scenes;
+        video.clips = result.scenes.map((scene, index) => ({
+          index,
+          text:scene.text,
+          prompt:buildVideoPrompt({ style, visual:scene.visual, continuity:video.continuity }),
+          seconds:plan.clipSeconds,
+          status:'pending',
+        }));
+        video.phase = 'clips';
+        video.currentClip = null;
+        video.timing.scriptFinishedAt = Date.now();
+        video.timing.clipsStartedAt = video.timing.scriptFinishedAt;
+        await persistVideos();
+        if (replacedFiles.length) {
+          try { await removeUnreferencedStoryVideos(replacedFiles, videos, STORY_VIDEOS_DIR); }
+          catch (error) { console.error('Could not clean replaced story videos:', error.message); }
+        }
+      }
+      for (let index = 0; index < video.clips.length; index++) {
+        if (controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
+        const clip = video.clips[index];
+        if (clip.file && clip.seconds === plan.clipSeconds) continue;
+        video.phase = 'clips';
+        video.currentClip = index + 1;
+        video.updatedAt = Date.now();
+        clip.startedAt = video.updatedAt;
+        await persistVideos();
+        const result = await generateStoryVideoClip({
+          model, prompt:clip.prompt, seconds:clip.seconds,
+          pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
+          edenApiKey:process.env.EDEN_AI, cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
+          cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
+          signal:controller.signal,
+        });
+        if (controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
+        const stored = result.error ? result
+          : await storeStoryVideo(result, STORY_VIDEOS_DIR, { signal:controller.signal });
+        if (stored.error) {
+          video.status = 'failed';
+          video.error = stored.error;
+          video.updatedAt = Date.now();
+          video.diagnostic = {
+            stage:'video_generation', provider:model.provider, model:model.id, error:stored.error,
+            clip:index + 1,
+            ...(stored.httpStatus ? { httpStatus:stored.httpStatus } : {}),
+            ...(stored.retryAfterSeconds ? { retryAfterSeconds:stored.retryAfterSeconds } : {}),
+            ...(stored.providerStatus ? { providerStatus:stored.providerStatus } : {}),
+            ...(stored.exception ? { exception:stored.exception } : {}),
+            ...(stored.message ? { message:stored.message } : {}),
+          };
+          appendVideoLog(video, { event:'failed', ...video.diagnostic });
+          await persistVideos();
+          throw new Error(stored.error);
+        }
+        clip.file = stored.file;
+        clip.status = 'ready';
+        clip.bytes = stored.bytes;
+        clip.finishedAt = Date.now();
+        video.currentClip = null;
+        video.updatedAt = clip.finishedAt;
+        await persistVideos();
+      }
+      if (controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
+      video.status = 'complete'; video.phase = 'complete'; video.currentClip = null;
+      video.error = null; video.updatedAt = Date.now();
+      video.timing.finishedAt = video.updatedAt;
+      await persistVideos();
+      return video;
+    })().catch(async e => {
+      const video = videos[body.storyId]?.[targetStyleId];
+      if (video && video.status === 'generating') {
+        if (controller.signal.aborted || e.name === 'AbortError') {
+          video.status = 'cancelled';
+          video.error = 'cancelled';
+          video.phase = 'cancelled';
+          video.currentClip = null;
+          appendVideoLog(video, { event:'cancelled', phase:video.phase });
+        } else {
+          const storage = ['ENOSPC', 'EACCES', 'EPERM', 'EROFS', 'EMFILE', 'ENFILE'].includes(e.code);
+          video.status = 'failed';
+          video.error = storage ? 'video_storage_unavailable' : 'provider_unavailable';
+          video.diagnostic = {
+            stage:video.phase === 'clips' ? 'video_generation' : 'text_generation',
+            provider:video.phase === 'clips' ? video.provider : video.textProvider,
+            model:video.phase === 'clips' ? video.model : video.textModel,
+            error:video.error, exception:e.name,
+            message:String(e.message || '').replace(/Bearer\s+\S+/gi, 'Bearer [redacted]').slice(0, 240),
+          };
+          appendVideoLog(video, { event:'failed', ...video.diagnostic });
+        }
+        video.updatedAt = Date.now();
+        if (video.timing) video.timing.finishedAt = video.updatedAt;
+        try { await persistVideos(); } catch {}
+      }
+      throw e;
+    });
+    videoPending.set(pendingKey, pending);
+    videoControllers.set(pendingKey, controller);
+    pending.finally(() => {
+      videoPending.delete(pendingKey);
+      videoControllers.delete(pendingKey);
+    }).catch(() => {});
+    pending.catch(e => console.error('Story video generation failed:', e.message));
+    return send(res, 202, { video:videoView(videos[body.storyId]?.[targetStyleId]) });
   }
   if (url.pathname === '/api/shared') {
     if (req.method === 'GET') return send(res, 200, shared);

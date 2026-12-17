@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { DICT } from './i18n.js';
-import { generatedComicStoryIds } from './activity-availability.js';
+import { generatedComicStoryIds, generatedVideoStoryIds } from './activity-availability.js';
 import {
   comicStyleLikesFromShared, comicStyleLikesToOps, missingComicStyleLikeOps,
   normalizeComicStyleLikes,
@@ -18,6 +18,7 @@ export const state = {
   ratings: {}, ratingsOk: null,
   showActivitiesEarly:false,
   generatedComicStories: [],
+  generatedVideoStories: [],
   castAvailable: false,
   castDevices: [],
   news: false, // the "What's new" dialog is open, from the footer or the About page
@@ -203,6 +204,16 @@ export async function loadGeneratedComicStories() {
     const body = await response.json();
     if (Array.isArray(body?.comics))
       set({ generatedComicStories:generatedComicStoryIds(body.comics) });
+  } catch {}
+}
+
+export async function loadGeneratedVideoStories() {
+  try {
+    const response = await fetch('/api/videos');
+    if (!response.ok || !/json/i.test(response.headers.get('content-type') || '')) return;
+    const body = await response.json();
+    if (Array.isArray(body?.videos))
+      set({ generatedVideoStories:generatedVideoStoryIds(body.videos) });
   } catch {}
 }
 

@@ -6,10 +6,11 @@ import {
 } from './data.js';
 import { label, ENUMS, fmtDur, fmtTime } from './i18n.js';
 import { useStore, useT, set, state, navigate, toggleIn, voteBlock, vote, dismissContinue } from './store.js';
-import { activitiesEarlyAvailable } from './activity-availability.js';
+import { activitiesEarlyAvailable, videoEarlyAvailable } from './activity-availability.js';
 import { play, toggle, savedOffset, surprise } from './player.jsx';
 import { Icon, Cover, PlayButton, FavButton, Rating, Traits, VersionCard, StoryCard, Pick } from './ui.jsx';
 import { Comic, SavedComics } from './comic.jsx';
+import { StoryVideo } from './video.jsx';
 import { TranscriptDialog } from './transcript.jsx';
 
 const title = (txt) => { document.title = txt ? `${txt} · Povesteca` : 'Povesteca · povești audio pentru copii'; };
@@ -484,6 +485,7 @@ export function StoryPage({ id }) {
   const [sort, setSort] = useState('recomandate');
   const [all, setAll] = useState(false); // "Arată oricum": the recordings hidden by the age too
   const [comicOpen, setComicOpen] = useState(false);
+  const [videoOpen, setVideoOpen] = useState(false);
   const [transcriptOpen, setTranscriptOpen] = useState(false);
   useEffect(() => { story && title(story.title); setAll(false); }, [id]);
   if (!story) return <NotFound />;
@@ -499,6 +501,8 @@ export function StoryPage({ id }) {
   const comicAvailable = activitiesEarlyAvailable(s.showActivitiesEarly,
     s.generatedComicStories.includes(story.id))
     || (s.player.status === 'ended' && versionById.get(s.player.id)?.storyId === story.id);
+  const videoAvailable = videoEarlyAvailable(s.showActivitiesEarly, s.generatedVideoStories.includes(story.id))
+    || (s.player.status === 'ended' && versionById.get(s.player.id)?.storyId === story.id);
   return (
     <main id="main" tabindex="-1" class="wrap page">
       <section class="detail-hero">
@@ -512,6 +516,7 @@ export function StoryPage({ id }) {
             {best && <PlayButton v={best} cls="btn primary big" label={t.play} />}
             <FavButton list="favStories" id={story.id} title={story.title} withText />
             {comicAvailable && <button type="button" class="btn ghost" onClick={() => setComicOpen(true)}>Benzi desenate</button>}
+            {videoAvailable && <button type="button" class="btn ghost" title={t.videoOpen} onClick={() => setVideoOpen(true)}>{t.videoOpenShort}</button>}
             {best && <button type="button" class="btn ghost" onClick={() => setTranscriptOpen(true)}>{t.transcriptButton}</button>}
           </div>
           <dl class="tags">
@@ -535,6 +540,7 @@ export function StoryPage({ id }) {
         <div class="compare">{vs.map((v) => <VersionRow key={v.id} v={v} best={vs.length > 1 && v.id === best.id} dupOf={dups.get(v.id)} />)}</div>
       </section>
       {comicOpen && <Comic key={story.id} story={story} version={best} lang={lang} onClose={() => setComicOpen(false)} />}
+      {videoOpen && <StoryVideo key={story.id} story={story} version={best} onClose={() => setVideoOpen(false)} />}
       {transcriptOpen && best && <TranscriptDialog key={best.id} version={best} onClose={() => setTranscriptOpen(false)} />}
     </main>
   );
@@ -598,6 +604,7 @@ export function VersionPage({ id }) {
   const v = versionById.get(id);
   const [all, setAll] = useState(false);
   const [comicOpen, setComicOpen] = useState(false);
+  const [videoOpen, setVideoOpen] = useState(false);
   const [transcriptOpen, setTranscriptOpen] = useState(false);
   useEffect(() => { v && title(storyById.get(v.storyId).title); setAll(false); }, [id]);
   if (!v) return <NotFound />;
@@ -620,6 +627,8 @@ export function VersionPage({ id }) {
   const ready = s.details;
   const comicAvailable = activitiesEarlyAvailable(s.showActivitiesEarly, s.generatedComicStories.includes(story.id))
     || (s.player.status === 'ended' && s.player.id === v.id);
+  const videoAvailable = videoEarlyAvailable(s.showActivitiesEarly, s.generatedVideoStories.includes(story.id))
+    || (s.player.status === 'ended' && s.player.id === v.id);
   return (
     <main id="main" tabindex="-1" class="wrap page">
       <section class="detail-hero">
@@ -634,6 +643,7 @@ export function VersionPage({ id }) {
               : <PlayButton v={v} cls="btn primary big" label={t.play} />}
             <FavButton list="favVersions" id={v.id} title={v.title} withText />
             {comicAvailable && <button type="button" class="btn ghost" onClick={() => setComicOpen(true)}>Benzi desenate</button>}
+            {videoAvailable && <button type="button" class="btn ghost" title={t.videoOpen} onClick={() => setVideoOpen(true)}>{t.videoOpenShort}</button>}
             <button type="button" class="btn ghost" onClick={() => setTranscriptOpen(true)}>{t.transcriptButton}</button>
           </div>
           <Rate id={v.id} />
@@ -641,6 +651,7 @@ export function VersionPage({ id }) {
       </section>
 
       {comicOpen && <Comic key={story.id} story={story} version={v} lang={lang} onClose={() => setComicOpen(false)} />}
+      {videoOpen && <StoryVideo key={story.id} story={story} version={v} onClose={() => setVideoOpen(false)} />}
       {transcriptOpen && <TranscriptDialog key={v.id} version={v} onClose={() => setTranscriptOpen(false)} />}
       <div class="detail-cols">
         <section aria-labelledby="ab">

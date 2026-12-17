@@ -793,6 +793,28 @@ body:has(.night) .dock-bar { display: none; }
 .comic-entry { display: flex; justify-content: flex-end; padding-top: .5rem; }
 .comic-entry .btn { min-height: 44px; }
 .comic-entry a[aria-current="page"] { border-color: var(--primary); }
+.video-dialog { width: min(96vw, 58rem); max-height: 92vh; overflow: auto; padding: 1rem; border: 2px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink); }
+.video-dialog::backdrop { background: #0009; }
+.video-estimate { display: grid; gap: .2rem; margin-block: .5rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
+.video-estimate p { margin: 0; }
+.video-estimate small { color: var(--muted); }
+.video-start { min-height: 44px; width: 100%; max-width: 100%; min-width: 0; white-space: normal; line-height: 1.2; text-align: center; }
+.video-confirm { display: grid; gap: .55rem; width: min(100%, 34rem); margin-block: .6rem; padding: .8rem; border: 2px solid var(--primary); border-radius: var(--radius-sm); background: var(--surface-2); }
+.video-confirm p { margin: 0; }
+.video-confirm-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.video-confirm-actions .btn { min-height: 44px; }
+.video-dialog .comic-cancel { min-height: 44px; }
+.video-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .6rem; }
+.video-actions .btn { min-height: 44px; }
+.video-clips { display: grid; gap: 1rem; margin-block: .8rem; }
+.video-clip { display: grid; gap: .4rem; min-width: 0; }
+.video-clip video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 2px solid var(--line); border-radius: var(--radius-sm); background: #000; }
+.video-clip-text { margin: 0; white-space: pre-line; }
+.video-clip-missing { display: grid; place-items: center; min-height: 8rem; margin: 0; padding: 1rem; border: 2px dashed var(--line); border-radius: var(--radius-sm); color: var(--muted); text-align: center; }
+.video-details { margin-block: .5rem; }
+.video-details summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 800; }
+.video-timing { margin-block: .6rem; }
+.video-clip-took { color: var(--muted); font-size: .85rem; }
 @media (min-width: 700px) { .comic-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 360px) { .comic-dialog { padding: .7rem; } .comic-head { gap: .5rem; } .comic-head .btn { padding-inline: .55rem; } }
 .admin-login { display: grid; gap: 1rem; width: min(100%, 24rem); }

@@ -11,6 +11,10 @@ import {
 } from './story-quiz.mjs';
 import { DEFAULT_TEXT_TIMEOUT_SECONDS } from './ai-text-provider.mjs';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE_PROMPTS, isComicStyle } from '../src/comic-styles.js';
+import {
+  DEFAULT_VIDEO_MODEL, DEFAULT_VIDEO_PROVIDER, DEFAULT_VIDEO_SECONDS, isVideoProvider, isVideoSeconds,
+  validVideoModel,
+} from '../src/video-models.js';
 import { COMIC_TONES, DEFAULT_COMIC_TONE, isComicTone } from '../src/comic-tones.js';
 import { DEFAULT_COMIC_PROOFREADING_PROMPT } from './story-comic.mjs';
 import { DEFAULT_COMIC_IMAGE_RESOLUTION, isComicImageResolution } from '../src/comic-image-resolutions.js';
@@ -25,6 +29,9 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
   textProvider:'nvidia',
   imageModel:COMIC_IMAGE_MODEL,
   imageProvider:'cloudflare',
+  videoProvider:DEFAULT_VIDEO_PROVIDER,
+  videoModel:DEFAULT_VIDEO_MODEL,
+  videoSeconds:DEFAULT_VIDEO_SECONDS,
   imagePrompt:DEFAULT_IMAGE_PROMPT,
   comicImageResolution:DEFAULT_COMIC_IMAGE_RESOLUTION,
   comicContinuityEnabled:true,
@@ -125,6 +132,9 @@ export function validateAISettings(value) {
   const transcriptionModel = value?.transcriptionModel ?? '@cf/openai/whisper-large-v3-turbo';
   const transcriptionProvider = value?.transcriptionProvider ?? 'cloudflare';
   const textTimeoutSeconds = value?.textTimeoutSeconds ?? DEFAULT_TEXT_TIMEOUT_SECONDS;
+  const videoProvider = value?.videoProvider ?? DEFAULT_VIDEO_PROVIDER;
+  const videoModel = value?.videoModel ?? DEFAULT_VIDEO_MODEL;
+  const videoSeconds = value?.videoSeconds ?? DEFAULT_VIDEO_SECONDS;
   const savedQuizPrompt = value?.quizPrompt;
   const quizPrompt = savedQuizPrompt === LEGACY_DEFAULT_QUIZ_PROMPT
     ? DEFAULT_QUIZ_PROMPT : savedQuizPrompt ?? DEFAULT_QUIZ_PROMPT;
@@ -197,6 +207,7 @@ export function validateAISettings(value) {
       || !comicEnabledStoryFreedoms.every(isComicStoryFreedom)
       || new Set(comicEnabledStoryFreedoms).size !== comicEnabledStoryFreedoms.length
       || !comicEnabledStoryFreedoms.includes(comicStoryFreedom)
+      || !validVideoModel(videoProvider, videoModel) || !isVideoSeconds(videoSeconds)
       || !validTranscriptionModel(transcriptionProvider, transcriptionModel)
       || !Number.isInteger(value.comicRetries) || value.comicRetries < 0 || value.comicRetries > 5
       || !Number.isInteger(textTimeoutSeconds) || textTimeoutSeconds < 15 || textTimeoutSeconds > 300
@@ -219,6 +230,9 @@ export function validateAISettings(value) {
     textProvider,
     imageModel,
     imageProvider,
+    videoProvider,
+    videoModel,
+    videoSeconds,
     imagePrompt,
     comicImageResolution,
     comicContinuityEnabled,
@@ -298,9 +312,16 @@ function migrateComicStyleSettings(value) {
         ? saved.image : defaults.image,
     }];
   }));
+  // A saved video model that no longer passes its provider's rule falls back to the default
+  // video settings alone; the other settings are kept.
+  const videoValid = isVideoProvider(value.videoProvider) && validVideoModel(value.videoProvider, value.videoModel)
+    && isVideoSeconds(value.videoSeconds);
   return {
     ...value, comicStyleOrder, comicEnabledStyles, comicStylePrompts,
     comicToneOrder, comicTonePrompts,
+    ...(videoValid ? {} : {
+      videoProvider:DEFAULT_VIDEO_PROVIDER, videoModel:DEFAULT_VIDEO_MODEL, videoSeconds:DEFAULT_VIDEO_SECONDS,
+    }),
   };
 }
 
