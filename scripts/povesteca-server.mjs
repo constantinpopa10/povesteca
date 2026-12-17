@@ -286,6 +286,30 @@ async function firstComicArtwork(comic) {
   }
   return null;
 }
+// A style is effectively generated only when its saved comic is complete and every panel still
+// has its artwork file on the server. A complete marker alone is not enough: older saved comics
+// can point at image files that are missing.
+async function isEffectivelyGeneratedComic(comic) {
+  if (comic?.status !== 'complete') return false;
+  const panels = (comic.pages || []).flatMap(page => page?.panels || []);
+  if (!panels.length) return false;
+  if (panels.some(panel => typeof panel?.artwork !== 'string' || !panel.artwork)) return false;
+  const checks = await Promise.all(panels.map(async panel => {
+    const filename = comicImageFilename(panel.artwork);
+    if (!filename) return true;
+    try { await fs.access(path.join(COMIC_IMAGES_DIR, filename)); return true; }
+    catch { return false; }
+  }));
+  return checks.every(Boolean);
+}
+// Story date: the latest generation (createdAt) among its effectively generated styles.
+// Count: how many of its styles are effectively generated.
+async function generatedComicStats(storyId) {
+  const times = (await Promise.all(Object.values(comics[storyId] || {}).map(async comic =>
+    (await isEffectivelyGeneratedComic(comic)) ? (comic.createdAt || comic.updatedAt || 0) : null)))
+    .filter(time => time !== null);
+  return { generatedStyleCount:times.length, generatedAt:times.length ? Math.max(...times) : 0 };
+}
 const comicKey = (storyId, styleId) => `${storyId}:${styleId}`;
 function currentSavedQuiz(version) {
   const promptHash = createHash('sha256')
@@ -798,13 +822,19 @@ async function api(req, res, url) {
           comics:variants,
         });
       }
+      const stats = new Map(await Promise.all(Object.keys(comics).map(async storyId =>
+        [storyId, await generatedComicStats(storyId)])));
       return send(res, 200, { comics:await Promise.all(Object.values(comics).flatMap(variants =>
         Object.values(variants || {}).filter(item => item.status === 'complete').map(async item => {
           const thumbnail = await firstComicArtwork(item);
+          const stat = stats.get(item.storyId) || { generatedStyleCount:0, generatedAt:0 };
           return {
             storyId:item.storyId, storyTitle:item.storyTitle, sourceVersionId:item.sourceVersionId,
             styleId:item.styleId || DEFAULT_COMIC_STYLE,
             updatedAt:item.updatedAt,
+            createdAt:item.createdAt,
+            generatedAt:stat.generatedAt,
+            generatedStyleCount:stat.generatedStyleCount,
             ...(thumbnail ? { thumbnail } : {}),
           };
         }))) });

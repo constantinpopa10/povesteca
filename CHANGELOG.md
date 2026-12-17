@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.12] - 2026-12-17
+
+### Added
+- În „Benzi desenate”, poveștile salvate sunt ordonate implicit de la cea mai recentă bandă generată la cea mai veche. Poți alege și alte ordini: cele mai vechi sau cele mai noi, cele mai multe sau cele mai puține stiluri generate, cele mai lungi sau cele mai scurte povești.
+
 ## [1.75.13-cli.11] - 2026-12-17
 
 ### Fixed

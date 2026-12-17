@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.13-cli.12] - 2026-12-17
+
+### Added
+- In “Benzi desenate”, saved stories are now ordered by default from the most recently generated comic to the oldest. You can also choose other orders: oldest or newest, most or fewest generated styles, longest or shortest stories.
+
 ## [1.75.13-cli.11] - 2026-12-17
 
 ### Fixed

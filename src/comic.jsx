@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { storyById, storyFits, versionById, storyPageCover, cover, versionsByStory, byRecommended } from './data.js';
-import { Cover } from './ui.jsx';
+import { storyById, storyFits, versionById, storyPageCover, cover, versionsByStory, byRecommended, bestVersion } from './data.js';
+import { Cover, Pick } from './ui.jsx';
+import { DEFAULT_COMIC_SORT, sortSavedComicStories } from './comic-sort.js';
 import { getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
 import { getComicImageProgress } from './comic-progress.js';
 import { set, useStore, useT } from './store.js';
@@ -476,6 +477,7 @@ export function SavedComics({ showEmpty = false }) {
   const [initialStyle, setInitialStyle] = useState(DEFAULT_COMIC_STYLE);
   const [status, setStatus] = useState('loading');
   const [selected, setSelected] = useState(null);
+  const [sort, setSort] = useState(DEFAULT_COMIC_SORT);
   useEffect(() => {
     let active = true;
     Promise.all([
@@ -505,13 +507,21 @@ export function SavedComics({ showEmpty = false }) {
     if (item.sourceVersionId && !replayByStory.has(item.storyId))
       replayByStory.set(item.storyId, item.sourceVersionId);
   }
+  const shownStories = sortSavedComicStories(available, sort, {
+    savedByStory,
+    minutesOf: (storyId) => {
+      const version = versionById.get(replayByStory.get(storyId)) || bestVersion(storyId, ratings);
+      return Math.round((version?.duration || 0) / 60);
+    },
+  });
   if (!available.length) return showEmpty ? <p role="status">{status === 'loading' ? 'Se încarcă…'
     : status === 'error' ? 'Nu am putut încărca benzile desenate. Verifică legătura cu serverul Povesteca.'
       : 'Nu ai încă benzi desenate salvate.'}</p> : null;
   return <>
     <section class="shelf-section" aria-labelledby="saved-comics-heading">
-      <div class="shelf-head"><h2 id="saved-comics-heading">Povești în imagini salvate {available.length}</h2></div>
-      <ul class="comic-saved-list">{available.map(story => {
+      <div class="shelf-head"><h2 id="saved-comics-heading">Povești în imagini salvate {available.length}</h2>
+        <Pick label={ui.sortBy} value={sort} items={Object.entries(ui.comicSorts)} onPick={setSort} /></div>
+      <ul class="comic-saved-list">{shownStories.map(story => {
         const thumb = savedStoryThumbnail(story, savedByStory.get(story.id), initialStyle, ratings);
         return <li key={story.id}>
           {thumb
