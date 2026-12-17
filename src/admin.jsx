@@ -189,7 +189,7 @@ export function AdminPage() {
     : Number.isFinite(model.usdPerSecond)
       ? t.adminVideoPricePerSecond(formatVideoCost(model.usdPerSecond + (model.usdPerAudioSecond || 0), lang))
       : '';
-  const videoModelName = model => `${model.name}${videoPrice(model) ? ` · ${videoPrice(model)}` : ''}`;
+  const videoModelName = model => `${model.name}${videoPrice(model) ? ` · ${videoPrice(model)}` : ''}${model.sound === 'native' ? ` · ${t.adminVideoNativeSound}` : ''}`;
 
   function chooseTextProvider(provider, test = false) {
     const first = availableTextModels(provider)[0]?.id || '';
@@ -561,7 +561,7 @@ export function AdminPage() {
           </label>
           {!videoCatalogLoaded ? <p class="muted">{t.adminLoading}</p>
             : !videoModels.length ? <p class="muted">{t.adminVideoNoModels}</p>
-              : videoModel && <p class="muted">{t.adminVideoModelInfo(videoModel.resolution, videoModel.minSeconds, videoModel.maxSeconds)} · {t.adminVideoResolutionNote}</p>}
+              : videoModel && <p class="muted">{t.adminVideoModelInfo(videoModel.resolution, videoModel.minSeconds, videoModel.maxSeconds)} · {t.adminVideoResolutionNote}{videoModel.sound === 'native' ? ` ${t.adminVideoNativeSoundNote}` : ''}</p>}
           <label>
             <strong>{t.adminVideoSeconds}</strong>
             <select value={settings.videoSeconds}

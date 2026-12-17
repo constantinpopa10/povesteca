@@ -1,12 +1,12 @@
 {
   "name": "povesteca",
   "private": true,
-  "version": "1.75.13-cli.19",
+  "version": "1.75.13-cli.20",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "check": "node scripts/check-catalog.js && node scripts/check-changelog.js && node scripts/test-admin-auth.mjs && node scripts/test-admin-ui.mjs && node scripts/test-comic-style-samples.mjs && node scripts/test-comic-library.mjs && node scripts/test-comic-text-recovery.mjs && node scripts/test-comic-dialogue-recovery.mjs && node scripts/test-comic-proofreading-recovery.mjs && node scripts/test-comic-image-style.mjs && node scripts/test-comic-progress.mjs && node scripts/test-story-comic.mjs && node scripts/test-video-models.mjs && node scripts/test-story-video.mjs && node scripts/test-video-server.mjs && node scripts/test-quiz-errors.mjs && node scripts/test-generation-rate-limits.mjs && node scripts/test-youtube-captions.mjs && node scripts/test-quiz-reward-image.mjs && node scripts/test-activity-availability.mjs",
+    "check": "node scripts/check-catalog.js && node scripts/check-changelog.js && node scripts/test-admin-auth.mjs && node scripts/test-admin-ui.mjs && node scripts/test-comic-style-samples.mjs && node scripts/test-comic-library.mjs && node scripts/test-comic-text-recovery.mjs && node scripts/test-comic-dialogue-recovery.mjs && node scripts/test-comic-proofreading-recovery.mjs && node scripts/test-comic-image-style.mjs && node scripts/test-comic-progress.mjs && node scripts/test-story-comic.mjs && node scripts/test-comic-server.mjs && node scripts/test-video-models.mjs && node scripts/test-story-video.mjs && node scripts/test-video-server.mjs && node scripts/test-quiz-errors.mjs && node scripts/test-generation-rate-limits.mjs && node scripts/test-youtube-captions.mjs && node scripts/test-quiz-reward-image.mjs && node scripts/test-activity-availability.mjs",
     "build": "npm run check && vite build && node scripts/sitemap.js",
     "preview": "vite preview",
     "fonts": "python3 scripts/subset-fonts.py"

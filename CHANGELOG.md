@@ -2,6 +2,14 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.20] - 2026-12-18
+
+### Fixed
+- Sunetul videoclipului este cerut explicit la fiecare provider și model oferit acolo unde API-ul permite: Pollinations, MiniMax și modelele Cloudflare Vidu, Veo, FLUX și LTX trimit comutatorul de sunet în cerere.
+- Modelele Cloudflare MiniMax (H3, H3 Highspeed, H3 Lite, H3 Max) nu mai sunt oferite, deoarece cererea lor nu are comutator de sunet, iar documentația Cloudflare nu confirmă că videoclipul are sunet.
+- Modelele la care sunetul nu poate fi cerut prin API, dar documentația furnizorului spune că videoclipul vine implicit cu pistă audio (Grok Imagine Video la Cloudflare și la EdenAI), sunt marcate în administrare și în fereastra de generare ca având sunet din model.
+- Un model salvat în setări care nu mai este oferit este refuzat la estimare și la generare, în loc să fie apelat fără sunet.
+
 ## [1.75.13-cli.19] - 2026-12-18
 
 ### Changed

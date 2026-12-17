@@ -34,6 +34,7 @@ for (const model of STATIC_VIDEO_MODELS) {
     model.id + ' has a published price');
   assert.ok(Number.isInteger(model.minSeconds) && model.maxSeconds >= model.minSeconds,
     model.id + ' has a usable duration range');
+  assert.ok(['requested', 'native'].includes(model.sound), model.id + ' declares how its sound is obtained');
   assert.equal(findVideoModel(STATIC_VIDEO_MODELS, model.provider, model.id), model);
 }
 for (const provider of ['codex-cli', 'antigravity-cli']) {
@@ -54,6 +55,22 @@ assert.equal(validVideoModel('pollinations', 17), false);
 assert.equal(findVideoModel(STATIC_VIDEO_MODELS, 'cloudflare', 'vidu/q3-pro').shape, 'vidu');
 assert.equal(findVideoModel(STATIC_VIDEO_MODELS, 'cloudflare', 'nope/nope'), null);
 assert.equal(findVideoModel(null, 'cloudflare', 'vidu/q3-pro'), null);
+
+// The sound of every offered model: the request asks for it where the provider's API has a switch
+// for it, and the provider's own model always answers with a sound track where it has none. A
+// model whose sound cannot be asked for or confirmed is not offered.
+for (const item of POLLINATIONS_VIDEO_MODELS) assert.equal(item.sound, 'requested', item.id);
+for (const item of MINIMAX_VIDEO_MODELS) assert.equal(item.sound, 'requested', item.id);
+for (const id of ['vidu/q3-pro', 'google/veo-3.1-fast', 'black-forest-labs/flux-3-video',
+  'lightricks/ltx-2-3-fast'])
+  assert.equal(findVideoModel(CLOUDFLARE_VIDEO_MODELS, 'cloudflare', id).sound, 'requested', id);
+assert.equal(findVideoModel(CLOUDFLARE_VIDEO_MODELS, 'cloudflare', 'xai/grok-imagine-video').sound, 'native',
+  'xAI adds the sound track itself and its request takes no sound switch');
+for (const id of ['minimax/h3', 'minimax/h3-highspeed', 'minimax/h3-lite', 'minimax/h3-max'])
+  assert.equal(findVideoModel(CLOUDFLARE_VIDEO_MODELS, 'cloudflare', id), null,
+    id + ' takes no sound switch and its page says nothing about sound, so it is not offered');
+for (const item of EDENAI_VIDEO_MODELS) assert.equal(item.sound, 'native', item.id);
+assert.equal(findVideoModel(STATIC_VIDEO_MODELS, 'cloudflare', 'minimax/h3'), null);
 
 assert.deepEqual(allowedVideoDurations({ minSeconds:3, maxSeconds:6 }), [3, 4, 5, 6]);
 assert.deepEqual(allowedVideoDurations({ durations:[8, 4, 4, 6] }), [4, 6, 8]);
@@ -130,7 +147,7 @@ const entry = (over = {}) => ({
 assert.deepEqual(normalizePollinationsVideoModels([entry()]), [{
   provider:'pollinations', id:'acme/video-1', name:'Acme Video', resolution:'720p',
   minSeconds:3, maxSeconds:15, durations:null,
-  usdPerSecond:0.1, usdPerAudioSecond:0, usdPerVideo:null,
+  usdPerSecond:0.1, usdPerAudioSecond:0, usdPerVideo:null, sound:'requested',
 }]);
 assert.deepEqual(normalizePollinationsVideoModels([entry({ resolutions:['768p'], pricing:{ completionVideoSeconds:'0.2' } })])[0],
   { ...model('pollinations', 'kwaivgi/kling-v4.0-flash'), id:'acme/video-1', name:'Acme Video', resolution:'768p',

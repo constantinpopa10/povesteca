@@ -1255,7 +1255,7 @@ async function api(req, res, url) {
     if (!plan) return send(res, 503, { error:'video_model_unavailable' });
     return send(res, 200, {
       provider:aiSettings.videoProvider, model:model.id, modelName:model.name, resolution:model.resolution,
-      ...plan, configured:videoProviderConfigured(aiSettings.videoProvider),
+      ...plan, configured:videoProviderConfigured(aiSettings.videoProvider), sound:model.sound,
     });
   }
   if (url.pathname === '/api/videos') {

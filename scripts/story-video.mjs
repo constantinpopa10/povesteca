@@ -1,5 +1,5 @@
 import { requestTextCompletion } from './ai-text-provider.mjs';
-import { VIDEO_ASPECT_RATIO, VIDEO_MAX_CLIPS } from '../src/video-models.js';
+import { VIDEO_ASPECT_RATIO, VIDEO_MAX_CLIPS, hasVideoSound } from '../src/video-models.js';
 
 // The text model writes the scenes; the video model turns each scene into one clip with sound.
 export const VIDEO_PROMPT_MAX_CHARACTERS = 2000;
@@ -233,13 +233,10 @@ async function downloadVideo(request, url, signal, timeoutMs) {
   return videoBody(response);
 }
 
+// Every shape here asks for sound. A shape without a sound switch has no case, so its model is
+// refused instead of being called without sound.
 function cloudflareInput(model, prompt, seconds) {
   switch (model.shape) {
-    case 'minimax':
-      return {
-        content:[{ type:'text', text:prompt }], duration:seconds,
-        ratio:VIDEO_ASPECT_RATIO, resolution:model.resolution,
-      };
     case 'vidu':
       return {
         prompt, duration:seconds, resolution:model.resolution,
@@ -334,6 +331,8 @@ async function edenaiClip({
   const headers = {
     authorization:`Bearer ${edenApiKey}`, 'content-type':'application/json', accept:'application/json',
   };
+  // EdenAI rejects unknown fields and has no sound parameter for xAI, so nothing about sound is
+  // sent: the model itself adds the sound track.
   const created = await request('https://api.edenai.run/v3/videos', {
     method:'POST', headers,
     body:JSON.stringify({
@@ -401,6 +400,8 @@ export async function generateStoryVideoClip({
   if (!model || typeof model.id !== 'string' || !Number.isInteger(seconds) || seconds < 1
       || typeof prompt !== 'string' || !prompt.trim())
     return { error:'invalid_request' };
+  // A model whose sound is not declared is never called.
+  if (!hasVideoSound(model)) return { error:'video_model_unavailable' };
   try {
     const shared = { model, prompt, seconds, request, signal, pollIntervalMs, maxWaitMs };
     if (model.provider === 'pollinations') return await pollinationsClip({ ...shared, pollinationsApiKey });

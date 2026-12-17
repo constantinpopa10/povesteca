@@ -60,7 +60,7 @@ The client is a Preact single-page app. No router library; `src/main.jsx` decide
 | `youtube-captions.mjs` | transcript for recordings that only exist on YouTube |
 | `story-comic.mjs` | comic generation: scene script from the text model, panels from the image model, artwork, retries and recovery |
 | `story-quiz.mjs` | the ten-question quiz, prompt and rules |
-| `story-video.mjs` | story video generation: scene script from the text model, clips with sound from the video provider, retries, progress stages and timings |
+| `story-video.mjs` | story video generation: scene script from the text model, clips with sound asked from the video provider wherever its API allows it, retries, progress stages and timings |
 | `comic-image-store.mjs` | stores generated artwork as files named after the sha256 of their bytes, and serves them under `/api/comic-images/` |
 | `story-video-store.mjs` | stores generated clips as files named after the sha256 of their bytes, and removes the files no video refers to any more |
 
@@ -151,8 +151,9 @@ the client polls. A generation can be cancelled while it runs.
 **Transcription → video.** `/api/videos/estimate` returns the clip plan and the estimated cost for
 the video settings chosen in the admin panel. `/api/videos` with `storyId`, `versionId`, `styleId`
 and `confirmed: true` starts a generation: the text model writes one scene per clip, the video
-provider renders each clip with sound, the clips are stored as files, and the video is written to
-`videos.json` with a status and stage timings that the client polls. A generation can be
+provider renders each clip with sound, asked for wherever its API allows it, the clips are stored
+as files, and the video is written to `videos.json` with a status and stage timings that the client
+polls. A generation can be
 cancelled and resumed, a finished video can be regenerated, and a saved video can be deleted.
 The video button sits next to the comics button on the story and recording pages; it unlocks once
 the story has been listened to, when the early-activities setting is on, or when the story already

@@ -38,7 +38,8 @@ const videoKeys = [
   'videoTitle', 'videoOpen', 'videoOpenShort', 'videoClose',
   'videoIntro', 'videoIntroYoutube', 'videoStyleLabel', 'videoGeneratedMarker',
   'videoEstimateTitle', 'videoEstimateLine', 'videoEstimateTotal', 'videoEstimateCost',
-  'videoEstimateAdjusted', 'videoEstimateNote', 'videoEstimateUnavailable', 'videoNotConfigured',
+  'videoEstimateAdjusted', 'videoEstimateNote', 'videoEstimateNativeSound', 'videoEstimateUnavailable',
+  'videoNotConfigured',
   'videoGenerate', 'videoRegenerate', 'videoResume', 'videoConfirmTitle',
   'videoConfirm', 'videoConfirmRegenerate', 'videoConfirmYes', 'videoConfirmNo',
   'videoCancel', 'videoCancelling', 'videoCancelError', 'videoStageLabel',
@@ -58,7 +59,7 @@ const videoKeys = [
   'adminVideoHint', 'adminVideoProvider', 'adminVideoModel', 'adminVideoSeconds',
   'adminVideoSecondsHint', 'adminVideoNoModels', 'adminVideoNotConfigured', 'adminVideoModelInfo',
   'adminVideoPricePerSecond', 'adminVideoPricePerVideo', 'adminVideoPlan', 'adminVideoPlanAdjusted',
-  'adminVideoResolutionNote',
+  'adminVideoResolutionNote', 'adminVideoNativeSound', 'adminVideoNativeSoundNote',
 ];
 for (const key of videoKeys)
   assert.equal((strings.match(new RegExp(`${key}:`,'g')) || []).length, 2, `${key} exists in both languages`);

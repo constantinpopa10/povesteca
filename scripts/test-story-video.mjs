@@ -137,8 +137,11 @@ const kling = model('pollinations', DEFAULT_VIDEO_MODEL);
 assert.deepEqual(await generateStoryVideoClip({ model:kling, prompt:'', seconds:5, pollinationsApiKey:'k' }),
   { error:'invalid_request' });
 assert.deepEqual(await generateStoryVideoClip({ model:null, prompt:'x', seconds:5 }), { error:'invalid_request' });
-assert.deepEqual(await generateStoryVideoClip({ model:{ id:'x', provider:'puter' }, prompt:'x', seconds:5 }),
+assert.deepEqual(await generateStoryVideoClip({ model:{ id:'x', provider:'puter', sound:'requested' }, prompt:'x', seconds:5 }),
   { error:'video_not_configured' });
+// A model whose sound is not declared is never called.
+assert.deepEqual(await generateStoryVideoClip({ model:{ ...kling, sound:undefined }, prompt:'x', seconds:5 }),
+  { error:'video_model_unavailable' });
 assert.deepEqual(await generateStoryVideoClip({ model:kling, prompt:'x', seconds:5 }), { error:'video_not_configured' });
 assert.deepEqual(await generateStoryVideoClip({
   model:kling, prompt:'x', seconds:5, pollinationsApiKey:'k', signal:AbortSignal.abort(),
@@ -243,7 +246,7 @@ assert.deepEqual(await generateStoryVideoClip({
     : Response.json({ status:'failed', error:{ message:'bad' } }),
 }), { error:'video_provider_unavailable', providerStatus:'failed', message:'{"message":"bad"}' });
 
-const cloudflare = model('cloudflare', 'minimax/h3');
+const cloudflare = model('cloudflare', 'vidu/q3-pro');
 const cloudflareRequests = [];
 const cloudflareClip = await generateStoryVideoClip({
   model:cloudflare, prompt:'A child opens a door', seconds:6,
@@ -259,8 +262,8 @@ assert.ok(cloudflareClip.body);
 assert.equal(cloudflareRequests[0].url,
   'https://api.cloudflare.com/client/v4/accounts/' + 'a'.repeat(32) + '/ai/run');
 assert.deepEqual(cloudflareRequests[0].body, {
-  model:'minimax/h3',
-  input:{ content:[{ type:'text', text:'A child opens a door' }], duration:6, ratio:'16:9', resolution:'768P' },
+  model:'vidu/q3-pro',
+  input:{ prompt:'A child opens a door', duration:6, resolution:'720p', aspect_ratio:'16:9', audio:true },
 });
 let veoInput = null;
 const veoClip = await generateStoryVideoClip({
@@ -303,6 +306,50 @@ assert.deepEqual(await generateStoryVideoClip({
   model:cloudflare, prompt:'x', seconds:6, cloudflareAccountId:'a'.repeat(32), cloudflareApiToken:'t',
   request:async () => { throw timeout; },
 }), { error:'video_timeout' });
+assert.deepEqual(await generateStoryVideoClip({
+  model:{ ...cloudflare, id:'minimax/h3', shape:'minimax' }, prompt:'x', seconds:6,
+  cloudflareAccountId:'a'.repeat(32), cloudflareApiToken:'t',
+}), { error:'video_model_unavailable' }, 'a model whose request would carry no sound switch is refused');
+
+// Every offered model: the request asks for sound where the provider's API has a switch for it,
+// and carries no sound field at all where the provider's model always answers with a sound track.
+const soundFields = ({ url, body }) => {
+  const fields = [...new URL(url).searchParams.keys()];
+  if (body && typeof body === 'object') fields.push(...Object.keys(body));
+  if (body?.input && typeof body.input === 'object') fields.push(...Object.keys(body.input));
+  return fields.filter(key => /audio|sound/i.test(key));
+};
+const asksForSound = ({ url, body }) => {
+  if (new URL(url).searchParams.get('audio') === 'true') return true;
+  const input = body?.input && typeof body.input === 'object' ? body.input : body;
+  return Boolean(input) && (input.audio === true || input.generate_audio === true);
+};
+for (const item of STATIC_VIDEO_MODELS) {
+  const sent = [];
+  const answer = async (url, options = {}) => {
+    sent.push({ url, body:options.body ? JSON.parse(options.body) : null });
+    if (url.startsWith('https://gen.pollinations.ai/video/')) return videoResponse();
+    if (url === 'https://api.minimax.io/v2/video_generation') return Response.json({ task_id:'task-sound' });
+    if (url.startsWith('https://api.minimax.io/v2/query/'))
+      return Response.json({ task:{ status:'succeeded', content:{ url:'https://cdn.example.test/clip.mp4' } } });
+    if (url === 'https://api.edenai.run/v3/videos') return Response.json({ id:'vid-sound' });
+    if (url === 'https://api.edenai.run/v3/videos/vid-sound') return Response.json({ status:'completed' });
+    if (url.endsWith('/ai/run'))
+      return Response.json({ task:{ id:'t', status:'succeeded', content:{ url:'https://cdn.example.test/cf.mp4' } } });
+    return videoResponse();
+  };
+  const clip = await generateStoryVideoClip({
+    model:item, prompt:'A child opens a door', seconds:item.minSeconds,
+    pollinationsApiKey:'k', minimaxApiKey:'k', edenApiKey:'k',
+    cloudflareAccountId:'a'.repeat(32), cloudflareApiToken:'t', pollIntervalMs:1,
+    request:answer,
+  });
+  assert.equal(clip.error, undefined, item.id + ' answers with a clip');
+  if (item.sound === 'requested')
+    assert.ok(sent.some(asksForSound), item.id + ' asks the provider for sound');
+  else
+    assert.deepEqual(sent.flatMap(soundFields), [], item.id + ' sends no sound field');
+}
 
 // --- the stored file ---
 assert.equal(isMp4(mp4), true);

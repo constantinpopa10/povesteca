@@ -135,7 +135,7 @@ try {
   assert.deepEqual(await (await fetch(base + '/api/videos/estimate')).json(), {
     provider:'pollinations', model:DEFAULT_VIDEO_MODEL, modelName:model.name, resolution:'720p',
     requestedSeconds:5, clips:1, clipSeconds:5, totalSeconds:5, usdPerClip:0.47, estimatedUsd:0.47,
-    exact:true, configured:true,
+    exact:true, configured:true, sound:'requested',
   });
   const long = await (await fetch(base + '/api/videos/estimate?seconds=30')).json();
   assert.deepEqual([long.requestedSeconds, long.clips, long.clipSeconds, long.totalSeconds,
@@ -274,6 +274,8 @@ try {
   const admin = (headers = {}) => ({ authorization:`Bearer ${adminToken}`, ...headers });
   const catalog = await (await fetch(base + '/api/admin/ai-models', { headers:admin() })).json();
   assert.equal(catalog.models.video.length, STATIC_VIDEO_MODELS.length);
+  for (const item of catalog.models.video)
+    assert.ok(['requested', 'native'].includes(item.sound), item.id + ' declares how its sound is obtained');
   assert.ok(catalog.models.video.some(item => item.provider === 'pollinations' && item.id === DEFAULT_VIDEO_MODEL));
   assert.deepEqual(catalog.videoProviders.map(item => [item.id, item.configured, item.models]), [
     ['pollinations', true, POLLINATIONS_VIDEO_MODELS.length],
@@ -359,12 +361,16 @@ try {
   assert.deepEqual((await requests()).slice(beforeResume).map(item => item.kind), ['clip'], 'only the missing clip is generated');
 
   // --- a provider without a key, and a model the catalog does not have ---
-  assert.equal((await save({ ...settings, videoProvider:'cloudflare', videoModel:'minimax/h3' })).status, 200);
+  assert.equal((await save({ ...settings, videoProvider:'cloudflare', videoModel:'vidu/q3-pro' })).status, 200);
   await expectError({ storyId, versionId:version.id, styleId, confirmed:true, transcript, action:'regenerate' },
     503, 'video_not_configured');
   const cloudflareEstimate = await (await fetch(base + '/api/videos/estimate')).json();
   assert.deepEqual([cloudflareEstimate.provider, cloudflareEstimate.model, cloudflareEstimate.configured],
-    ['cloudflare', 'minimax/h3', false]);
+    ['cloudflare', 'vidu/q3-pro', false]);
+  // Cloudflare's MiniMax models are no longer offered, because their request takes no sound switch.
+  assert.equal((await save({ ...settings, videoProvider:'cloudflare', videoModel:'minimax/h3' })).status, 200);
+  assert.equal((await fetch(base + '/api/videos/estimate')).status, 503,
+    'a model that is no longer offered has no estimate');
   assert.equal((await save({ ...settings, videoProvider:'pollinations', videoModel:'nope/nope' })).status, 200,
     'the rule checks the shape of the id; the catalog decides the rest');
   assert.equal((await fetch(base + '/api/videos/estimate')).status, 503);

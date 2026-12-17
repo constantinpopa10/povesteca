@@ -2,6 +2,14 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.13-cli.20] - 2026-12-18
+
+### Fixed
+- The video sound is now asked for explicitly with every offered provider and model where the API allows it: Pollinations, MiniMax and the Cloudflare Vidu, Veo, FLUX and LTX models send the sound switch in the request.
+- The Cloudflare MiniMax models (H3, H3 Highspeed, H3 Lite, H3 Max) are no longer offered, because their request has no sound switch and Cloudflare's documentation does not confirm that the video has sound.
+- Models whose sound cannot be asked for through the API, but whose provider documents that the video comes with an audio track by default (Grok Imagine Video on Cloudflare and on EdenAI), are marked in Administration and in the generation window as having sound from the model.
+- A model saved in the settings that is no longer offered is refused at the estimate and at generation, instead of being called without sound.
+
 ## [1.75.13-cli.19] - 2026-12-18
 
 ### Changed

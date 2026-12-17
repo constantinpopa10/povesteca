@@ -325,7 +325,7 @@ export function StoryVideo({ story, version, onClose }) {
               <p>{ui.videoEstimateLine(estimate.modelName, estimate.clips, estimate.clipSeconds)}</p>
               <p>{ui.videoEstimateTotal(estimate.totalSeconds)} · {ui.videoEstimateCost(cost)}</p>
               {!estimate.exact && <p><small>{ui.videoEstimateAdjusted(estimate.requestedSeconds, estimate.totalSeconds)}</small></p>}
-              <small>{ui.videoEstimateNote(estimate.resolution)}</small>
+              <small>{ui.videoEstimateNote(estimate.resolution)}{estimate.sound === 'native' ? ` ${ui.videoEstimateNativeSound}` : ''}</small>
               {!estimate.configured && <p role="alert">{ui.videoNotConfigured}</p>}
             </section>
           : estimateFailed && <p role="alert">{ui.videoEstimateUnavailable}</p>}
