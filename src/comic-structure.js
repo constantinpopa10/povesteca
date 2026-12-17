@@ -15,3 +15,12 @@ export function isComicPages(value, max = COMIC_PAGES_LIMIT) {
 export function isComicPanelsPerPage(value) {
   return Number.isInteger(value) && value >= 1 && value <= COMIC_PANELS_PER_PAGE_LIMIT;
 }
+
+// What someone typed into a page or panel box: digits only, with nothing else around them.
+export function parseComicCount(text) {
+  if (typeof text !== 'string') return null;
+  const trimmed = text.trim();
+  if (!/^[0-9]{1,4}$/.test(trimmed)) return null;
+  const value = Number(trimmed);
+  return value >= 1 ? value : null;
+}

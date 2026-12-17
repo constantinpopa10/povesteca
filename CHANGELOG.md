@@ -2,6 +2,13 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.19] - 2026-12-18
+
+### Changed
+- În administrare, maximul de pagini pe care îl poate alege un utilizator, numărul de pagini implicit și numărul de panouri pe pagină se scriu direct, nu se mai aleg dintr-o listă. Valorile acceptate rămân aceleași: maximul cel mult 50, numărul implicit cel mult maximul, iar panourile între 1 și 12.
+- În fereastra de generare a benzii desenate, numărul de pagini se scrie direct, între 1 și maximul setat în administrare.
+- O valoare greșită nu se salvează și nu pornește generarea; aplicația arată ce număr trebuie scris.
+
 ## [1.75.13-cli.18] - 2026-12-18
 
 ### Added

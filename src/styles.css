@@ -753,9 +753,12 @@ body:has(.night) .dock-bar { display: none; }
 .comic-style-select { display: grid; gap: .35rem; width: min(100%, 34rem); margin-block: .7rem; }
 .comic-style-picker { display: flex; flex-wrap: wrap; gap: .45rem; }
 .comic-style-picker select { flex: 1 1 14rem; min-width: 0; min-height: 44px; padding: .45rem .7rem; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--ink); }
+.comic-style-picker input { flex: 0 1 9rem; min-width: 0; min-height: 44px; padding: .45rem .7rem; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--ink); }
+.comic-style-picker input[aria-invalid='true'] { border-color: var(--focus); }
 .comic-tone-picker { width: 100%; }
 .comic-style-like { min-height: 44px; }
 .comic-style-select small { color: var(--muted); }
+.comic-style-select .comic-field-error { color: var(--ink); font-weight: 800; }
 .comic-style-sample { display: grid; gap: .3rem; width: min(100%, 38rem); margin: .25rem 0 .75rem; }
 .comic-style-sample img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
 .comic-style-sample figcaption { color: var(--muted); font-size: .82rem; }
@@ -839,6 +842,8 @@ body:has(.night) .dock-bar { display: none; }
 .admin-settings .admin-freedom-levels .admin-checkbox { min-height: 44px; align-items: center; }
 .admin-settings textarea { resize: vertical; }
 .admin-settings .muted { margin: -.35rem 0 .4rem; font-size: .9rem; }
+.admin-settings .admin-field-error { margin: -.35rem 0 .4rem; font-size: .9rem; font-weight: 800; color: var(--ink); }
+.admin-settings input[aria-invalid='true'] { border-color: var(--focus); }
 .admin-settings button { justify-self: start; min-height: 44px; }
 .admin-image-chat { display: grid; gap: .8rem; width: min(100%, 42rem); margin-top: 2rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .admin-image-chat h2, .admin-image-chat p { margin-block: .2rem; }

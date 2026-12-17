@@ -12,7 +12,7 @@ import { orderComicStylesByLikes, toggleComicStyleLike } from './comic-style-lik
 import { comicStyleSampleSrc } from './comic-style-samples.js';
 import { comicErrorMessage, comicStoryTooShortMessage, comicStructureTimeoutMessage } from './comic-errors.js';
 import { COMIC_STORY_FREEDOM_LEVELS, DEFAULT_COMIC_STORY_FREEDOM } from './comic-story-freedom.js';
-import { DEFAULT_COMIC_MAX_PAGES, DEFAULT_COMIC_PAGES, isComicPages } from './comic-structure.js';
+import { DEFAULT_COMIC_MAX_PAGES, DEFAULT_COMIC_PAGES, isComicPages, parseComicCount } from './comic-structure.js';
 
 const COPY = {
     title:'Povestea în imagini', open:'Citește povestea în imagini', close:'Închide',
@@ -57,7 +57,8 @@ export function Comic({ story, version, onClose }) {
   const [availableStyles, setAvailableStyles] = useState(COMIC_STYLES);
   const [availableTones, setAvailableTones] = useState(COMIC_TONES);
   const [storyFreedom, setStoryFreedom] = useState(DEFAULT_COMIC_STORY_FREEDOM);
-  const [pageCount, setPageCount] = useState(DEFAULT_COMIC_PAGES);
+  const [pageCountText, setPageCountText] = useState(String(DEFAULT_COMIC_PAGES));
+  const [pageCountTouched, setPageCountTouched] = useState(false);
   const [maxPages, setMaxPages] = useState(DEFAULT_COMIC_MAX_PAGES);
   const [availableStoryFreedoms, setAvailableStoryFreedoms] = useState(COMIC_STORY_FREEDOM_LEVELS);
   const [generatedStyleIds, setGeneratedStyleIds] = useState([]);
@@ -121,7 +122,8 @@ export function Comic({ story, version, onClose }) {
         setAvailableTones(tones);
         setAvailableStoryFreedoms(freedoms);
         setMaxPages(settingsMaxPages);
-        setPageCount(settingsPages);
+        setPageCountText(String(settingsPages));
+        setPageCountTouched(false);
         setStoryFreedom(freedoms.some(level => level.id === settings.comicStoryFreedom)
           ? settings.comicStoryFreedom : freedoms[0]?.id || DEFAULT_COMIC_STORY_FREEDOM);
         setGeneratedStyleIds(Object.entries(body.comics || {})
@@ -139,6 +141,11 @@ export function Comic({ story, version, onClose }) {
 
   async function start({ regenerate = false, styleId = selectedStyleId, toneId = selectedToneId } = {}) {
     setError('');
+    const pages = parseComicCount(pageCountText);
+    if (pages === null || !isComicPages(pages, maxPages)) {
+      setPageCountTouched(true);
+      return;
+    }
     setWorking(true);
     setRequestStartedAt(Date.now());
     setPreparingPhase('starting');
@@ -165,7 +172,7 @@ export function Comic({ story, version, onClose }) {
         method:'POST', headers:{ 'content-type':'application/json' },
         body:JSON.stringify({
           storyId:story.id, versionId:sourceVersion?.id, transcript,
-          styleId, toneId, storyFreedom, pages:pageCount,
+          styleId, toneId, storyFreedom, pages,
           ...(regenerate ? { action:'regenerate' } : {}),
         }),
       });
@@ -301,6 +308,20 @@ export function Comic({ story, version, onClose }) {
     const timer = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);
   }, [comic?.status, working]);
+
+  const typedPages = parseComicCount(pageCountText);
+  const pageCountValid = typedPages !== null && isComicPages(typedPages, maxPages);
+  // A wrong value is shown as soon as it is typed, or once the box was left or a generation was refused.
+  const showPageCountError = !pageCountValid && (pageCountTouched || pageCountText.trim() !== '');
+
+  function changePageCount(text) {
+    setPageCountText(text);
+  }
+
+  function blurPageCount() {
+    setPageCountTouched(true);
+    if (pageCountValid) setPageCountText(String(typedPages));
+  }
 
   const pageTotal = comic?.pages?.length || 0;
   // A regenerated comic can have fewer pages than the one being read.
@@ -469,13 +490,15 @@ export function Comic({ story, version, onClose }) {
           <small>{ui.adminComicStoryFreedomHint} {ui.comicStoryFreedomSavedHint}</small>
           <label for="comic-pages-choice"><strong>{ui.comicPagesLabel}</strong></label>
           <div class="comic-style-picker">
-            <select id="comic-pages-choice" value={pageCount} disabled={working}
-              onChange={event => setPageCount(Number(event.currentTarget.value))}>
-              {Array.from({ length:maxPages }, (_, index) => index + 1).map(count =>
-                <option value={count} key={count}>{count}</option>)}
-            </select>
+            <input type="text" id="comic-pages-choice" inputMode="numeric" autoComplete="off"
+              value={pageCountText} disabled={working}
+              aria-invalid={showPageCountError ? 'true' : undefined}
+              aria-describedby="comic-pages-hint"
+              onInput={event => changePageCount(event.currentTarget.value)}
+              onBlur={blurPageCount} />
           </div>
-          <small>{ui.comicPagesHint(maxPages)}</small>
+          <small id="comic-pages-hint">{ui.comicPagesHint(maxPages)}</small>
+          {showPageCountError && <small class="comic-field-error" role="alert">{ui.comicPagesInvalid(maxPages)}</small>}
           {comic?.status !== 'generating' &&
             <button type="button" class="btn primary comic-start" disabled={working} onClick={generateSelectedComic}>
               {ui.comicGenerateStyleTone}

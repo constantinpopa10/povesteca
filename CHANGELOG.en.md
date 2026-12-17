@@ -2,6 +2,13 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.13-cli.19] - 2026-12-18
+
+### Changed
+- In Administration, the maximum number of pages a user can choose, the default number of pages and the number of panels per page are now typed, not picked from a list. The accepted values stay the same: the maximum at most 50, the default at most the maximum, and the panels between 1 and 12.
+- In the comic generation window, the number of pages is now typed, between 1 and the maximum set in Administration.
+- A wrong value is not saved and does not start the generation; the app shows which number to type.
+
 ## [1.75.13-cli.18] - 2026-12-18
 
 ### Added

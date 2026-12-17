@@ -11,7 +11,7 @@ import { COMIC_IMAGE_RESOLUTIONS } from './comic-image-resolutions.js';
 import { COMIC_STORY_FREEDOM_LEVELS, DEFAULT_COMIC_STORY_FREEDOM, isComicStoryFreedom } from './comic-story-freedom.js';
 import {
   COMIC_PAGES_LIMIT, COMIC_PANELS_PER_PAGE_LIMIT, DEFAULT_COMIC_MAX_PAGES, DEFAULT_COMIC_PAGES,
-  DEFAULT_COMIC_PANELS_PER_PAGE, isComicPages, isComicPanelsPerPage,
+  DEFAULT_COMIC_PANELS_PER_PAGE, isComicPages, isComicPanelsPerPage, parseComicCount,
 } from './comic-structure.js';
 import {
   DEFAULT_VIDEO_MODEL, DEFAULT_VIDEO_PROVIDER, DEFAULT_VIDEO_SECONDS, VIDEO_PROVIDERS, VIDEO_SECONDS_LIMIT,
@@ -36,6 +36,8 @@ export function AdminPage() {
   const [videoProviders, setVideoProviders] = useState([]);
   const [videoCatalogLoaded, setVideoCatalogLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [structureText, setStructureText] = useState({ maxPages:'', pages:'', panelsPerPage:'' });
+  const [structureTouched, setStructureTouched] = useState({});
   const [message, setMessage] = useState('');
   const [failed, setFailed] = useState(false);
   const [textTestProvider, setTextTestProvider] = useState('nvidia');
@@ -70,6 +72,13 @@ export function AdminPage() {
           videoModel:body.settings.videoModel || DEFAULT_VIDEO_MODEL,
           videoSeconds:Number.isInteger(body.settings.videoSeconds) ? body.settings.videoSeconds : DEFAULT_VIDEO_SECONDS,
         });
+        const structure = comicStructureFrom(body.settings);
+        setStructureText({
+          maxPages:String(structure.comicMaxPages),
+          pages:String(structure.comicPages),
+          panelsPerPage:String(structure.comicPanelsPerPage),
+        });
+        setStructureTouched({});
         setTextTestProvider(body.settings.textProvider);
         setTextTestModel(body.settings.textModel);
         setImageTestProvider(body.settings.imageProvider);
@@ -93,6 +102,12 @@ export function AdminPage() {
   async function save(event) {
     event.preventDefault();
     if (!settings || busy) return;
+    if (!structureValid) {
+      setStructureTouched({ maxPages:true, pages:true, panelsPerPage:true });
+      setFailed(true);
+      setMessage('structure-invalid');
+      return;
+    }
     setBusy(true);
     setMessage('');
     setFailed(false);
@@ -100,11 +115,22 @@ export function AdminPage() {
       const response = await adminFetch('/api/admin/ai-settings', {
         method:'POST',
         headers:{ 'content-type':'application/json' },
-        body:JSON.stringify({ ...settings, comicRetries:Number(settings.comicRetries) }),
+        body:JSON.stringify({
+          ...settings,
+          comicMaxPages:typedMaxPages, comicPages:typedPages, comicPanelsPerPage:typedPanelsPerPage,
+          comicRetries:Number(settings.comicRetries),
+        }),
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok || !body.settings) throw new Error('settings');
       setSettings(body.settings);
+      const saved = comicStructureFrom(body.settings);
+      setStructureText({
+        maxPages:String(saved.comicMaxPages),
+        pages:String(saved.comicPages),
+        panelsPerPage:String(saved.comicPanelsPerPage),
+      });
+      setStructureTouched({});
       set({ showActivitiesEarly:body.settings.showActivitiesEarly });
       setMessage('saved');
     } catch {
@@ -243,9 +269,28 @@ export function AdminPage() {
     });
   }
 
-  function chooseComicMaxPages(maxPages) {
-    // The default page count has to stay inside what a user may choose.
-    setSettings({ ...settings, comicMaxPages:maxPages, comicPages:Math.min(settings.comicPages, maxPages) });
+  function changeStructure(field, text) {
+    setStructureText(current => ({ ...current, [field]:text }));
+  }
+
+  function blurStructure(field) {
+    setStructureTouched(current => ({ ...current, [field]:true }));
+    setStructureText(current => {
+      const next = { ...current };
+      const maxPages = parseComicCount(next.maxPages);
+      const maxOk = maxPages !== null && isComicPages(maxPages);
+      // A maximum below the default pulls the default down with it, as the list did when it changed.
+      if (field === 'maxPages' && maxOk) {
+        const pages = parseComicCount(next.pages);
+        if (pages !== null && pages > maxPages) next.pages = String(maxPages);
+      }
+      const value = parseComicCount(next[field]);
+      const limit = field === 'maxPages' ? COMIC_PAGES_LIMIT
+        : field === 'pages' ? (maxOk ? maxPages : settings.comicMaxPages)
+        : COMIC_PANELS_PER_PAGE_LIMIT;
+      if (value !== null && value <= limit) next[field] = String(value);
+      return next;
+    });
   }
 
   function moveComicTone(id, delta) {
@@ -255,6 +300,21 @@ export function AdminPage() {
     [order[index], order[target]] = [order[target], order[index]];
     setSettings({ ...settings, comicToneOrder:order });
   }
+
+  const typedMaxPages = parseComicCount(structureText.maxPages);
+  const typedPages = parseComicCount(structureText.pages);
+  const typedPanelsPerPage = parseComicCount(structureText.panelsPerPage);
+  const pagesLimit = typedMaxPages !== null && isComicPages(typedMaxPages)
+    ? typedMaxPages : settings?.comicMaxPages ?? DEFAULT_COMIC_MAX_PAGES;
+  const structureErrors = {
+    maxPages:typedMaxPages === null || !isComicPages(typedMaxPages),
+    pages:typedPages === null || !isComicPages(typedPages, pagesLimit),
+    panelsPerPage:typedPanelsPerPage === null || !isComicPanelsPerPage(typedPanelsPerPage),
+  };
+  const structureValid = !structureErrors.maxPages && !structureErrors.pages && !structureErrors.panelsPerPage;
+  // A wrong value is shown as soon as it is typed, or once the box was left or the save was refused.
+  const structureErrorShown = field => structureErrors[field]
+    && (structureTouched[field] || structureText[field].trim() !== '');
 
   return (
     <main id="main" tabIndex="-1" class="wrap page admin-page">
@@ -269,7 +329,8 @@ export function AdminPage() {
         <div class="admin-save-bar">
           <button type="submit" class="btn primary" disabled={busy}>{busy ? t.adminSaving : t.adminSave}</button>
           {message && <span role={failed ? 'alert' : 'status'}>
-            {message === 'saved' ? t.adminSaved : message === 'load-error' ? t.adminLoadError : t.adminSaveError}
+            {message === 'saved' ? t.adminSaved : message === 'load-error' ? t.adminLoadError
+              : message === 'structure-invalid' ? t.adminComicStructureInvalid : t.adminSaveError}
           </span>}
         </div>
         <label>
@@ -346,31 +407,40 @@ export function AdminPage() {
           <p class="muted">{t.adminComicStructureHint}</p>
           <label>
             <strong>{t.adminComicMaxPages}</strong>
-            <select value={settings.comicMaxPages}
-              onChange={event => chooseComicMaxPages(Number(event.currentTarget.value))}>
-              {Array.from({ length:COMIC_PAGES_LIMIT }, (_, index) => index + 1).map(count =>
-                <option value={count} key={count}>{count}</option>)}
-            </select>
+            <input type="text" id="admin-comic-max-pages" inputMode="numeric" autoComplete="off"
+              value={structureText.maxPages}
+              aria-invalid={structureErrorShown('maxPages') ? 'true' : undefined}
+              aria-describedby="admin-comic-max-pages-hint"
+              onInput={event => changeStructure('maxPages', event.currentTarget.value)}
+              onBlur={() => blurStructure('maxPages')} />
           </label>
-          <p class="muted">{t.adminComicMaxPagesHint}</p>
+          <p class="muted" id="admin-comic-max-pages-hint">{t.adminComicMaxPagesHint}</p>
+          {structureErrorShown('maxPages') &&
+            <p class="admin-field-error" role="alert">{t.adminComicMaxPagesError(COMIC_PAGES_LIMIT)}</p>}
           <label>
             <strong>{t.adminComicPages}</strong>
-            <select value={settings.comicPages}
-              onChange={event => setSettings({ ...settings, comicPages:Number(event.currentTarget.value) })}>
-              {Array.from({ length:settings.comicMaxPages }, (_, index) => index + 1).map(count =>
-                <option value={count} key={count}>{count}</option>)}
-            </select>
+            <input type="text" id="admin-comic-pages" inputMode="numeric" autoComplete="off"
+              value={structureText.pages}
+              aria-invalid={structureErrorShown('pages') ? 'true' : undefined}
+              aria-describedby="admin-comic-pages-hint"
+              onInput={event => changeStructure('pages', event.currentTarget.value)}
+              onBlur={() => blurStructure('pages')} />
           </label>
-          <p class="muted">{t.adminComicPagesHint}</p>
+          <p class="muted" id="admin-comic-pages-hint">{t.adminComicPagesHint}</p>
+          {structureErrorShown('pages') &&
+            <p class="admin-field-error" role="alert">{t.adminComicPagesError(pagesLimit)}</p>}
           <label>
             <strong>{t.adminComicPanelsPerPage}</strong>
-            <select value={settings.comicPanelsPerPage}
-              onChange={event => setSettings({ ...settings, comicPanelsPerPage:Number(event.currentTarget.value) })}>
-              {Array.from({ length:COMIC_PANELS_PER_PAGE_LIMIT }, (_, index) => index + 1).map(count =>
-                <option value={count} key={count}>{count}</option>)}
-            </select>
+            <input type="text" id="admin-comic-panels-per-page" inputMode="numeric" autoComplete="off"
+              value={structureText.panelsPerPage}
+              aria-invalid={structureErrorShown('panelsPerPage') ? 'true' : undefined}
+              aria-describedby="admin-comic-panels-per-page-hint"
+              onInput={event => changeStructure('panelsPerPage', event.currentTarget.value)}
+              onBlur={() => blurStructure('panelsPerPage')} />
           </label>
-          <p class="muted">{t.adminComicPanelsPerPageHint}</p>
+          <p class="muted" id="admin-comic-panels-per-page-hint">{t.adminComicPanelsPerPageHint}</p>
+          {structureErrorShown('panelsPerPage') &&
+            <p class="admin-field-error" role="alert">{t.adminComicPanelsPerPageError(COMIC_PANELS_PER_PAGE_LIMIT)}</p>}
           <label class="admin-checkbox">
             <input type="checkbox" checked={settings.showActivitiesEarly}
               onChange={event => setSettings({ ...settings, showActivitiesEarly:event.currentTarget.checked })} />

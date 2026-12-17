@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const read = file => readFile(new URL(`../src/${file}`, import.meta.url), 'utf8');
-const [admin, prompts, main, login, auth, strings] = await Promise.all([
+const [admin, prompts, main, login, auth, strings, comic] = await Promise.all([
   read('admin.jsx'), read('prompts.jsx'), read('main.jsx'), read('admin-login.jsx'),
-  read('admin-auth.js'), read('i18n.js'),
+  read('admin-auth.js'), read('i18n.js'), read('comic.jsx'),
 ]);
 
 for (const [name, source] of [['admin.jsx', admin], ['prompts.jsx', prompts]]) {
@@ -22,8 +22,18 @@ assert.match(main, /fetch\('\/api\/admin\/session'\)/, 'the footer uses the publ
 for (const key of ['adminPassword', 'adminLogin', 'adminInvalidPassword', 'adminLogout', 'adminNotConfigured'])
   assert.equal((strings.match(new RegExp(`${key}:`,'g')) || []).length, 2, `${key} exists in both languages`);
 for (const key of ['adminComicStructureTitle', 'adminComicMaxPages', 'adminComicPages', 'adminComicPanelsPerPage',
-  'comicPagesLabel', 'comicPagesHint', 'comicBadPages'])
+  'adminComicMaxPagesError', 'adminComicPagesError', 'adminComicPanelsPerPageError', 'adminComicStructureInvalid',
+  'comicPagesLabel', 'comicPagesHint', 'comicBadPages', 'comicPagesInvalid'])
   assert.equal((strings.match(new RegExp(`${key}:`,'g')) || []).length, 2, `${key} exists in both languages`);
+// The page and panel counts are typed, not picked from a list.
+for (const id of ['admin-comic-max-pages', 'admin-comic-pages', 'admin-comic-panels-per-page'])
+  assert.match(admin, new RegExp(`type="text" id="${id}"`), `${id} is a free-text box`);
+assert.equal(/<select value=\{settings\.comic(MaxPages|Pages|PanelsPerPage)\}/.test(admin), false,
+  'the administration no longer uses lists for pages and panels');
+assert.match(comic, /type="text" id="comic-pages-choice"/, 'the generation window lets the reader type the number of pages');
+assert.equal(comic.includes('<select id="comic-pages-choice"'), false,
+  'the generation window no longer uses a list for pages');
+
 const videoKeys = [
   'videoTitle', 'videoOpen', 'videoOpenShort', 'videoClose',
   'videoIntro', 'videoIntroYoutube', 'videoStyleLabel', 'videoGeneratedMarker',
@@ -55,4 +65,4 @@ for (const key of videoKeys)
 assert.equal(new Set([...strings.matchAll(/(?:^|[^A-Za-z0-9_])((?:admin)?[Vv]ideo[A-Za-z]*):/g)].map(match => match[1])).size,
   videoKeys.length, 'every video string is checked');
 assert.equal(strings.includes('Meniul nu are parolă'), false, 'the obsolete no-password warning is removed');
-console.log('Admin UI: login gate, authenticated requests and localized strings passed.');
+console.log('Admin UI: login gate, authenticated requests, typed page counts and localized strings passed.');

@@ -8,6 +8,7 @@ import {
 import { LEGACY_CONTINUITY_IMAGE_PROMPT, LEGACY_DEFAULT_IMAGE_PROMPT } from './story-comic.mjs';
 import { LEGACY_DEFAULT_QUIZ_PROMPT } from './story-quiz.mjs';
 import { IMAGE_MODELS, TEXT_MODELS } from '../src/ai-models.js';
+import { parseComicCount } from '../src/comic-structure.js';
 
 const dir = await mkdtemp(path.join(os.tmpdir(), 'povesteca-ai-settings-'));
 const file = path.join(dir, 'ai-settings.json');
@@ -196,6 +197,12 @@ try {
   } }), null);
   assert.equal(validateAISettings({ ...updated, showActivitiesEarly:'yes' }), null);
   assert.equal(DEFAULT_AI_SETTINGS.comicPages, 4, 'the default comic still has four pages');
+// A typed page or panel count is a plain whole number, nothing else.
+assert.equal(parseComicCount('8'), 8);
+assert.equal(parseComicCount(' 12 '), 12);
+assert.equal(parseComicCount('08'), 8);
+for (const bad of ['', '   ', '0', '00', '-1', '+2', '2.5', '2,5', '1e1', 'abc', '12 3', '12x', '١٢', '12345', null, undefined, 8])
+  assert.equal(parseComicCount(bad), null, `${JSON.stringify(bad)} is not a page or panel count`);
   assert.equal(DEFAULT_AI_SETTINGS.comicPanelsPerPage, 4, 'the default page still has four panels');
   assert.equal(DEFAULT_AI_SETTINGS.comicMaxPages, 20, 'users may choose up to twenty pages by default');
   assert.deepEqual(validateAISettings({ ...updated, comicPages:2, comicPanelsPerPage:6, comicMaxPages:10 }),
