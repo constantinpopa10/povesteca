@@ -7,6 +7,11 @@ Rules for every AI agent working in this repository. Read this file before makin
 - **UI:** follow the Taste Skill guide: https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/SKILL.md
 - **Text** (interface copy, README, changelog, catalog summaries): follow the Humanizer guide: https://github.com/blader/humanizer/blob/main/SKILL.md
 
+## Architecture
+
+- `docs/architecture.md` is the system overview: the layers, the HTTP API, the data files, the providers and the build and delivery path. `docs/povesteca-system.drawio` is the editable diagram of the same picture, `docs/povesteca-system.drawio.png` the rendered one.
+- Read it before changing the server, the API or the data layout. When you add, remove or move an endpoint, a server module, a data file or a provider role, update that document and the diagram in the same change.
+
 ## Catalog
 
 - Only productions made to be listened to and performed by actors join the catalog: radio plays, story records, stories told by an actor. Channels that mass-upload recordings of unclear origin don't.
