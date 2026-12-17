@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { storyById, storyFits, versionById, storyCover, cover, versionsByStory, byRecommended } from './data.js';
+import { storyById, storyFits, versionById, storyPageCover, cover, versionsByStory, byRecommended } from './data.js';
 import { Cover } from './ui.jsx';
 import { getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
 import { getComicImageProgress } from './comic-progress.js';
@@ -454,19 +454,24 @@ export function Comic({ story, version, onClose }) {
   );
 }
 
-// The story card shows the same existing illustration the comic viewer opens with:
-// the first artwork of the saved comic in the initially selected style. When a saved
-// comic has no artwork, an existing catalog cover is used; nothing is drawn or generated.
-function savedStoryThumbnail(story, saved = [], initialStyle = DEFAULT_COMIC_STYLE) {
+// The story card shows the picture the story's own page shows when its title is opened: its real
+// cover, taken with the same helper that page uses. When that page draws its cover in code, a real
+// cover of another recording of the same story is used instead. Only when the story has no real
+// cover at all does the card show the existing illustration the comic viewer opens with (the first
+// artwork of the saved comic in the initially selected style); nothing is drawn or generated.
+function savedStoryThumbnail(story, saved = [], initialStyle = DEFAULT_COMIC_STYLE, ratings = {}) {
+  const pageCover = storyPageCover(story, ratings);
+  if (pageCover) return pageCover;
+  const catalogCover = [...(versionsByStory.get(story.id) || [])]
+    .sort(byRecommended(ratings)).map((v) => cover(v, 240)).find(Boolean);
+  if (catalogCover) return catalogCover;
   const withArt = saved.filter(item => item?.thumbnail);
-  const savedArtwork = (withArt.find(item => item.styleId === initialStyle) || withArt[0])?.thumbnail;
-  if (savedArtwork) return savedArtwork;
-  return storyCover(story, 180) || [...(versionsByStory.get(story.id) || [])]
-    .sort(byRecommended({})).map((v) => cover(v, 180)).find(Boolean) || null;
+  return (withArt.find(item => item.styleId === initialStyle) || withArt[0])?.thumbnail || null;
 }
 
 export function SavedComics({ showEmpty = false }) {
   const [ui] = useT();
+  const { ratings } = useStore();
   const [items, setItems] = useState([]);
   const [initialStyle, setInitialStyle] = useState(DEFAULT_COMIC_STYLE);
   const [status, setStatus] = useState('loading');
@@ -507,7 +512,7 @@ export function SavedComics({ showEmpty = false }) {
     <section class="shelf-section" aria-labelledby="saved-comics-heading">
       <div class="shelf-head"><h2 id="saved-comics-heading">Povești în imagini salvate {available.length}</h2></div>
       <ul class="comic-saved-list">{available.map(story => {
-        const thumb = savedStoryThumbnail(story, savedByStory.get(story.id), initialStyle);
+        const thumb = savedStoryThumbnail(story, savedByStory.get(story.id), initialStyle, ratings);
         return <li key={story.id}>
           {thumb
             ? <div class="comic-saved-thumb"><Cover src={thumb} title={story.title} seed={replayByStory.get(story.id)} /></div>

@@ -2,7 +2,7 @@ import { useMemo, useState, useEffect, useRef } from 'preact/hooks';
 import {
   stories, versions, sources, collections, storyById, versionById, sourceById, collectionById, versionsByStory, versionsBySource,
   allStories, allVersions, allVersionsByStory, allVersionsBySource, fits, storyFits, hiddenCount, limited,
-  storiesByAuthor, authorsOf, collectionOf, peopleByVersion, catalogFilters, loadBrowse, norm, compareRo, cover, storyCover, portrait, linkUrl, linkLabel, duplicateMap, search, applyFilters, sortVersions, shuffle, randomStoryRank, bestVersion, FILTER_KEYS, DURATIONS, splitNames, REPO, personInfo, storyLinks, personUrl, rolesIn,
+  storiesByAuthor, authorsOf, collectionOf, peopleByVersion, catalogFilters, loadBrowse, norm, compareRo, cover, storyCover, storyPageCover, portrait, linkUrl, linkLabel, duplicateMap, search, applyFilters, sortVersions, shuffle, randomStoryRank, bestVersion, FILTER_KEYS, DURATIONS, splitNames, REPO, personInfo, storyLinks, personUrl, rolesIn,
 } from './data.js';
 import { label, ENUMS, fmtDur, fmtTime } from './i18n.js';
 import { useStore, useT, set, state, navigate, toggleIn, voteBlock, vote, dismissContinue } from './store.js';
@@ -500,7 +500,7 @@ export function StoryPage({ id }) {
   return (
     <main id="main" tabindex="-1" class="wrap page">
       <section class="detail-hero">
-        <Cover src={best ? cover(best, 240) : storyCover(story, 240)} title={story.title} seed={best?.id} />
+        <Cover src={storyPageCover(story, s.ratings, all, 240)} title={story.title} seed={best?.id} />
         <div class="detail-text">
           <p class="eyebrow"><a href={find('genre', story.genre)}>{label('genre', story.genre, lang)}</a></p>
           <h1>{story.title}</h1>

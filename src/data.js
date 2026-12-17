@@ -168,6 +168,13 @@ export function cover(v, size = 180, format = 'webp') {
   return src ? resized(src, size, format) : null;
 }
 export const storyCover = (s, size = 180) => cover(bestVersion(s.id), size);
+// The picture the story page shows when its title is opened: the cover of its best recording,
+// or null when that recording has no cover (the page then draws one in code). Cards call this
+// same function, so a card never shows a picture other than the story's own page.
+export function storyPageCover(story, ratings = {}, all = false, size = 240) {
+  const best = bestVersion(story.id, ratings, all);
+  return (best ? cover(best, size) : storyCover(story, size)) || null;
+}
 
 export function linkUrl(l) {
   if (l.type === 'archive') return `https://archive.org/details/${l.id}`;
