@@ -34,6 +34,12 @@ assert.match(comic, /type="text" id="comic-pages-choice"/, 'the generation windo
 assert.equal(comic.includes('<select id="comic-pages-choice"'), false,
   'the generation window no longer uses a list for pages');
 
+// Proofreading can be merged into the tone rewrite; Administration owns the switch.
+for (const key of ['adminComicMergeProofreading', 'adminComicMergeProofreadingHint'])
+  assert.equal((strings.match(new RegExp(`${key}:`,'g')) || []).length, 2, `${key} exists in both languages`);
+assert.match(admin, /checked=\{settings\.comicMergeProofreading\}/,
+  'administration shows the merge proofreading checkbox');
+
 const videoKeys = [
   'videoTitle', 'videoOpen', 'videoOpenShort', 'videoClose',
   'videoIntro', 'videoIntroYoutube', 'videoStyleLabel', 'videoGeneratedMarker',

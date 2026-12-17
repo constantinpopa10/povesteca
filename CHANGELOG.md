@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.21] - 2026-12-18
+
+### Added
+- În administrare, opțiunea „Corectura și tonul, într-un singur pas” face corectura textului odată cu rescrierea tonului, fără cereri separate. Este oprită implicit. Când este pornită, banda desenată se generează mai repede, dar textul poate ieși puțin diferit.
+
 ## [1.75.13-cli.20] - 2026-12-18
 
 ### Fixed

@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.13-cli.21] - 2026-12-18
+
+### Added
+- In Administration, the “Proofreading and tone in one step” option proofreads the text together with the tone rewrite, with no separate requests. It is off by default. When it is on, the comic is generated faster, but the text may come out slightly different.
+
 ## [1.75.13-cli.20] - 2026-12-18
 
 ### Fixed

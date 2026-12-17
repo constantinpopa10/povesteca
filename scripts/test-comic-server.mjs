@@ -111,6 +111,7 @@ try {
       imagePrompt:DEFAULT_AI_SETTINGS.imagePrompt,
       comicImageResolution:DEFAULT_AI_SETTINGS.comicImageResolution,
        comicContinuityEnabled:DEFAULT_AI_SETTINGS.comicContinuityEnabled,
+       comicMergeProofreading:DEFAULT_AI_SETTINGS.comicMergeProofreading,
         comicStoryFreedom:DEFAULT_AI_SETTINGS.comicStoryFreedom,
         comicEnabledStoryFreedoms:DEFAULT_AI_SETTINGS.comicEnabledStoryFreedoms,
     transcriptionModel:'@cf/openai/whisper-large-v3-turbo',

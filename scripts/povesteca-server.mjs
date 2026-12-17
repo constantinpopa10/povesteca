@@ -1092,6 +1092,7 @@ async function api(req, res, url) {
            retryPrompt:jobSettings.comicRetryPrompt,
            finalPrompt:jobSettings.comicFinalPrompt,
            proofreadingPrompt:jobSettings.comicProofreadingPrompt,
+           mergeProofreading:jobSettings.comicMergeProofreading,
           signal:controller.signal,
           style:{ ...getComicStyle(targetStyleId), ...{
             textPrompt:jobSettings.comicStylePrompts[targetStyleId].text,

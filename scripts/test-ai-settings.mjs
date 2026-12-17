@@ -158,7 +158,7 @@ try {
     { text:'Custom text', image:'Custom visual style' }, 'custom styles must not be overwritten');
   assert.deepEqual(Object.keys(JSON.parse(JSON.stringify(updated))).sort(), [
     'comicContinuityEnabled', 'comicContinuityPrompt', 'comicEnabledStoryFreedoms', 'comicEnabledStyles', 'comicFinalPrompt', 'comicFormatPrompt',
-    'comicImageResolution', 'comicLanguagePrompt', 'comicMaxPages', 'comicPages', 'comicPanelsPerPage',
+    'comicImageResolution', 'comicLanguagePrompt', 'comicMaxPages', 'comicMergeProofreading', 'comicPages', 'comicPanelsPerPage',
     'comicPrompt', 'comicProofreadingPrompt', 'comicRetries', 'comicRetryPrompt', 'comicRulesPrompt',
     'comicStoryFreedom', 'comicStyleOrder', 'comicStylePrompts', 'comicToneOrder', 'comicTonePrompts', 'defaultComicTone',
     'imageModel', 'imagePrompt', 'imageProvider', 'quizPrompt', 'quizRulesPrompt', 'showActivitiesEarly',
@@ -213,6 +213,14 @@ for (const bad of ['', '   ', '0', '00', '-1', '+2', '2.5', '2,5', '1e1', 'abc',
   assert.equal(validateAISettings({ ...updated, comicPanelsPerPage:13 }), null);
   assert.equal(validateAISettings({ ...updated, comicPages:0 }), null);
   assert.equal(validateAISettings({ ...updated, comicContinuityEnabled:'yes' }), null);
+  assert.equal(DEFAULT_AI_SETTINGS.comicMergeProofreading, false,
+    'merging proofreading into the tone rewrite stays off until Administration turns it on');
+  assert.equal(validateAISettings({ ...updated, comicMergeProofreading:true })?.comicMergeProofreading, true);
+  assert.equal(validateAISettings({ ...updated, comicMergeProofreading:'yes' }), null);
+  const settingsWithoutMerge = { ...updated };
+  delete settingsWithoutMerge.comicMergeProofreading;
+  assert.equal(validateAISettings(settingsWithoutMerge)?.comicMergeProofreading, false,
+    'settings saved before the option keep it off');
   assert.equal(validateAISettings({ ...updated, comicStyleOrder:['acuarela'] }), null);
   assert.equal(validateAISettings({ ...updated, comicEnabledStyles:[] }), null);
   assert.equal(validateAISettings({ ...updated, comicToneOrder:['bland'] }), null);

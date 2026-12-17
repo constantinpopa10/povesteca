@@ -35,6 +35,7 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
   imagePrompt:DEFAULT_IMAGE_PROMPT,
   comicImageResolution:DEFAULT_COMIC_IMAGE_RESOLUTION,
   comicContinuityEnabled:true,
+  comicMergeProofreading:false,
   comicPages:DEFAULT_COMIC_PAGES,
   comicPanelsPerPage:DEFAULT_COMIC_PANELS_PER_PAGE,
   comicMaxPages:DEFAULT_COMIC_MAX_PAGES,
@@ -105,6 +106,7 @@ export function validateAISettings(value) {
     ? DEFAULT_IMAGE_PROMPT : savedImagePrompt ?? DEFAULT_IMAGE_PROMPT;
   const comicImageResolution = value?.comicImageResolution ?? DEFAULT_COMIC_IMAGE_RESOLUTION;
   const comicContinuityEnabled = value?.comicContinuityEnabled ?? true;
+  const comicMergeProofreading = value?.comicMergeProofreading ?? false;
   const comicMaxPages = value?.comicMaxPages ?? DEFAULT_COMIC_MAX_PAGES;
   const comicPages = value?.comicPages ?? DEFAULT_COMIC_PAGES;
   const comicPanelsPerPage = value?.comicPanelsPerPage ?? DEFAULT_COMIC_PANELS_PER_PAGE;
@@ -200,6 +202,7 @@ export function validateAISettings(value) {
       || typeof imagePrompt !== 'string' || !imagePrompt.trim() || imagePrompt.length > 8000
       || !isComicImageResolution(comicImageResolution)
       || typeof comicContinuityEnabled !== 'boolean'
+      || typeof comicMergeProofreading !== 'boolean'
       || !isComicPages(comicMaxPages) || !isComicPages(comicPages, comicMaxPages)
       || !isComicPanelsPerPage(comicPanelsPerPage)
       || !isComicStoryFreedom(comicStoryFreedom)
@@ -236,6 +239,7 @@ export function validateAISettings(value) {
     imagePrompt,
     comicImageResolution,
     comicContinuityEnabled,
+    comicMergeProofreading,
     comicPages,
     comicPanelsPerPage,
     comicMaxPages,

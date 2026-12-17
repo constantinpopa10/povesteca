@@ -989,4 +989,108 @@ assert.match(defaultSystemPrompt, /returnează \{"unavailable":true\}/);
 assert.doesNotMatch(defaultSystemPrompt, /împarte momentele existente în mai multe panouri/);
 assert.doesNotMatch(defaultSystemPrompt, /STRUCTURĂ OBLIGATORIE A COMICULUI/);
 
+
+// Proofreading can be merged into the tone rewrite. The option stays off unless the caller asks for
+// it, and the merged tone rewrite is told to proofread the text it returns.
+const funnyTone = COMIC_TONES.find(tone => tone.id === 'amuzant');
+const isProofreadingRequest = body => body.messages[0].content.includes('Ești corector de limbă română');
+const isToneRequest = body => body.messages[0].content.includes('Ești autor român de benzi desenate');
+const textReply = content => ({ ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content } }] }) });
+let separateProofreadingRequests = 0, separateToneRequests = 0;
+const separateToned = await generateComic({
+  story, transcript, apiKey:'test', tone:funnyTone,
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (isProofreadingRequest(body)) separateProofreadingRequests++;
+    if (isToneRequest(body)) separateToneRequests++;
+    return mockedTextResponse(body);
+  },
+});
+assert.deepEqual(separateToned, { comic });
+assert.equal(separateProofreadingRequests, 2,
+  'the option is off by default: proofreading still runs before and after the tone rewrite');
+assert.equal(separateToneRequests, 4);
+const mergedProgress = [];
+let mergedProofreadingRequests = 0, mergedToneRequests = 0, mergedTonePrompt = '';
+const mergedToned = await generateComic({
+  story, transcript, apiKey:'test', tone:funnyTone, mergeProofreading:true,
+  onProgress:item => mergedProgress.push(item),
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (isProofreadingRequest(body)) mergedProofreadingRequests++;
+    if (isToneRequest(body)) {
+      mergedToneRequests++;
+      mergedTonePrompt = body.messages[0].content;
+    }
+    return mockedTextResponse(body);
+  },
+});
+assert.deepEqual(mergedToned, { comic });
+assert.equal(mergedProofreadingRequests, 0, 'merged mode makes no separate proofreading request');
+assert.equal(mergedToneRequests, 4, 'the tone rewrite still works in four-panel batches');
+assert.match(mergedTonePrompt, /CORECTURĂ OBLIGATORIE ÎN ACELAȘI PAS/);
+assert.match(mergedTonePrompt, /corectează în același timp toate greșelile de gramatică, acord, punctuație și diacritice/);
+assert.match(mergedTonePrompt, /Nu păstra nicio formă greșită doar pentru că apare în intrare/);
+assert.match(mergedTonePrompt, /fără să elimini poanta ori comparația/);
+assert.deepEqual([...new Set(mergedProgress.map(item => item.phase))], ['sixteen-panels', 'tone-rewrite'],
+  'merged mode runs only generation and tone rewriting');
+assert.deepEqual(mergedProgress.filter(item => item.phase === 'tone-rewrite').map(item => item.attempt), [6, 7, 8, 9],
+  'tone rewriting starts right after the generation attempts');
+assert.ok(mergedProgress.every(item => item.attempt <= item.totalAttempts));
+assert.equal(mergedProgress.at(-1).totalAttempts, 13, 'the progress total counts the tone batches only');
+let failedToneRequests = 0, fallbackProofreadingRequests = 0;
+const mergedFallback = await generateComic({
+  story, transcript, apiKey:'test', tone:funnyTone, mergeProofreading:true,
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (isToneRequest(body)) {
+      failedToneRequests++;
+      const panels = JSON.parse(body.messages[1].content).panels.map(({ caption, dialogue = [] }) => ({
+        caption, dialogue,
+        toneEvidence:{ caption:'această expresie nu există', dialogue:dialogue.map(() => 'această expresie nu există') },
+      }));
+      return textReply(JSON.stringify({ panels }));
+    }
+    if (isProofreadingRequest(body)) {
+      fallbackProofreadingRequests++;
+      const panels = JSON.parse(body.messages[1].content).panels.map(({ caption, dialogue = [] }) => ({ caption, dialogue }));
+      panels[0].caption = 'Text corectat separat.';
+      return textReply(JSON.stringify({ panels }));
+    }
+    return mockedTextResponse(body);
+  },
+});
+assert.equal(failedToneRequests, 2, 'a rejected tone batch is retried once');
+assert.equal(fallbackProofreadingRequests, 1,
+  'a failed tone rewrite falls back to separate proofreading of the script');
+assert.equal(mergedFallback.comic.toneRewriteSkipped, true);
+assert.equal(mergedFallback.comic.proofreadingSkipped, undefined);
+assert.equal(mergedFallback.comic.toneRewriteDiagnostic.attempts.length, 2);
+assert.equal(mergedFallback.comic.pages[0].panels[0].caption, 'Text corectat separat.');
+assert.equal(mergedFallback.comic.pages[0].panels[1].caption, comic.pages[0].panels[1].caption);
+let creativeProofreadingRequests = 0;
+const mergedCreative = await generateComic({
+  story, transcript, storyFreedom:'light', apiKey:'test', tone:funnyTone, mergeProofreading:true,
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (isProofreadingRequest(body)) creativeProofreadingRequests++;
+    return mockedTextResponse(body);
+  },
+});
+assert.ok(mergedCreative.comic);
+assert.equal(creativeProofreadingRequests, 0,
+  'creative stories also skip separate proofreading when merged');
+let noToneProofreadingRequests = 0;
+const mergedWithoutTone = await generateComic({
+  story, transcript, apiKey:'test', mergeProofreading:true,
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (isProofreadingRequest(body)) noToneProofreadingRequests++;
+    return mockedTextResponse(body);
+  },
+});
+assert.deepEqual(mergedWithoutTone, { comic });
+assert.equal(noToneProofreadingRequests, 1,
+  'without a tone there is nothing to merge, so proofreading stays separate');
+
 console.log('Comic tests passed (mocked text response; no provider request).');

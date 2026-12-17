@@ -272,6 +272,7 @@ export async function generateComic({
   retryPrompt = DEFAULT_COMIC_RETRY_PROMPT, finalPrompt = DEFAULT_COMIC_FINAL_PROMPT,
   continuityPrompt = DEFAULT_COMIC_CONTINUITY_PROMPT,
   proofreadingPrompt = DEFAULT_COMIC_PROOFREADING_PROMPT,
+  mergeProofreading = false,
   style, tone, signal, cliRequest,
   onProgress = async () => {},
 }) {
@@ -523,14 +524,17 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
       },
     };
   };
-  const rewriteComicTone = async comic => {
+  const rewriteComicTone = async (comic, { merged = false } = {}) => {
     if (!tone?.textPrompt) return { comic };
     const originalPanels = comic.pages.flatMap(page => page.panels);
     const batchSize = 4;
     const batchCount = Math.ceil(originalPanels.length / batchSize);
     const toneRevisionAttempts = tone.id === 'poetic' ? fullAttempts : 2;
-    const progressTotal = totalAttempts + 1 + batchCount * (tone.id === 'poetic' ? toneRevisionAttempts : 2) + 1;
-    let nextAttempt = totalAttempts + 2;
+    // Merged mode has no separate proofreading before or after the tone batches, so its progress
+    // counts the generation attempts and the tone batches only.
+    const progressTotal = totalAttempts + batchCount * (tone.id === 'poetic' ? toneRevisionAttempts : 2)
+      + (merged ? 0 : 2);
+    let nextAttempt = totalAttempts + (merged ? 1 : 2);
     const rewrittenPanels = [];
     const toneAttempts = [];
     const toneSpecificRule = tone.id === 'poetic'
@@ -551,6 +555,25 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
       : tone.id === 'amuzant'
       ? 'Răspunsul precedent a eșuat: fiecare caption și fiecare replică trebuie să aibă umor limpede și firesc, iar toneEvidence trebuie să citeze exact o expresie amuzantă din fiecare linie. Corectează toate liniile acestei serii, păstrând faptele și numărul replicilor.'
       : `Răspunsul precedent a eșuat: fiecare caption și fiecare replică trebuie să exprime limpede tonul ${tone.id}, iar toneEvidence trebuie să citeze exact o expresie care îl arată. Corectează toate liniile acestei serii, păstrând faptele și numărul replicilor.`;
+    // Merged mode has not proofread the script yet, so a failed tone rewrite is followed by the
+    // separate proofreading the option skipped.
+    const skipToneRewrite = async () => {
+      const skipped = { comic:{ ...comic, toneRewriteSkipped:true, toneRewriteDiagnostic:{ attempts:toneAttempts } } };
+      if (!merged) return skipped;
+      const proofread = await proofreadComic(comic, {
+        attemptStart:nextAttempt, progressTotal:nextAttempt + 1, optional:true,
+      });
+      if (!proofread.comic) return proofread;
+      return { comic:{ ...proofread.comic, toneRewriteSkipped:true, toneRewriteDiagnostic:{ attempts:toneAttempts } } };
+    };
+    // Merged mode makes the tone rewrite the proofreading pass as well, so it corrects every mistake
+    // in the text it returns.
+    const mergedProofreadingRule = merged
+      ? `
+### CORECTURĂ OBLIGATORIE ÎN ACELAȘI PAS.
+Textul pe care îl returnezi este varianta finală, citită de copii: corectează în același timp toate greșelile de gramatică, acord, punctuație și diacritice, elimină calcurile și formulările nenaturale și folosește numai română firească, fără cuvinte inventate. Nu păstra nicio formă greșită doar pentru că apare în intrare. Repară acordurile fără să elimini poanta ori comparația; dacă o glumă sună nenatural, înlocuiește-o cu una scurtă și firească, păstrând sensul.
+`
+      : '';
     for (let start = 0; start < originalPanels.length; start += batchSize) {
       const batch = originalPanels.slice(start, start + batchSize);
       const toneMessages = [
@@ -559,7 +582,7 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
           content:`Ești autor român de benzi desenate pentru copii și editor de română. Tonul ales este ${tone.id.toUpperCase()}: ${tone.textPrompt}
 Rescrie fiecare caption și fiecare replică din aceste ${batch.length} panouri. ${toneSpecificRule}
 Scrie română idiomatică, simplă și corectă: fără calcuri din engleză, cuvinte inventate, acorduri greșite sau formulări pe care un vorbitor nativ nu le-ar spune. ${naturalTextRule} ${toneRewriteExample}
-Păstrează intenția fiecărui vorbitor, sensul, faptele și numărul/ordinea replicilor. Nu adăuga personaje, evenimente, reacții, obiecte concrete sau informații noi. Dacă o replică este neutră, reformuleaz-o în tonul selectat fără să schimbi ce comunică.
+${mergedProofreadingRule}Păstrează intenția fiecărui vorbitor, sensul, faptele și numărul/ordinea replicilor. Nu adăuga personaje, evenimente, reacții, obiecte concrete sau informații noi. Dacă o replică este neutră, reformuleaz-o în tonul selectat fără să schimbi ce comunică.
 ${evidenceRule}
 Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["..."],"toneEvidence":{"caption":"expresie exactă","dialogue":["expresie exactă"]}}]}. Returnează exact ${batch.length} panouri și exact același număr și aceeași ordine a replicilor ca în intrare.`,
         },
@@ -580,7 +603,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
           attemptLogs.push({ ...revised.diagnostic, schemaValid:false, reason:'tone_revision_failed' });
           toneAttempts.push({ attempt:revisionAttempt + 1, firstPanel:start + 1, lastPanel:start + batch.length,
             reason:'provider_error', providerReason:revised.diagnostic?.reason || revised.error });
-          return { comic:{ ...comic, toneRewriteSkipped:true, toneRewriteDiagnostic:{ attempts:toneAttempts } } };
+          return skipToneRewrite();
         }
         const candidate = revised.parsed?.panels;
         const issues = [];
@@ -634,7 +657,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
           };
         }
       }
-      if (!acceptedPanels) return { comic:{ ...comic, toneRewriteSkipped:true, toneRewriteDiagnostic:{ attempts:toneAttempts } } };
+      if (!acceptedPanels) return skipToneRewrite();
       rewrittenPanels.push(...acceptedPanels);
     }
     let rewrittenIndex = 0;
@@ -654,7 +677,8 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
     };
     // The independent reviewer has checked these exact texts, including grammar.
     // A later model rewrite could undo the review, so don't alter poetry afterwards.
-    if (tone.id === 'poetic') return { comic:rewrittenComic };
+    // Merged mode corrected the text inside the tone batches, so that text is final as well.
+    if (tone.id === 'poetic' || merged) return { comic:rewrittenComic };
     return proofreadComic(rewrittenComic, {
       attemptStart:nextAttempt,
       progressTotal,
@@ -664,6 +688,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
     });
   };
   const finishComic = async comic => {
+    if (mergeProofreading && tone?.textPrompt) return rewriteComicTone(comic, { merged:true });
     const proofread = await proofreadComic(comic);
     if (!proofread.comic || !tone?.textPrompt) return proofread;
     return rewriteComicTone(proofread.comic);
