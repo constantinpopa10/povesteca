@@ -142,6 +142,8 @@ export const ENUMS = {
 
 export const label = (group, value, lang = 'ro') => ENUMS[group]?.[value]?.[lang] ?? value;
 
+const providerLabel = (provider, model) => (provider || model ? ` (${[provider, model].filter(Boolean).join(' · ')})` : '');
+
 const RO = {
   ytNote: 'Doar la poveștile de pe YouTube: se pun pe pauză când minimizezi aplicația',
   skip: 'Sari la conținut',
@@ -337,6 +339,14 @@ const RO = {
   comicImageCurrent: (n, total) => `Generez imaginea ${n} din ${total}…`,
   comicImageWorking:'Generez următoarea imagine…',
   comicImageCount: (done, total, remaining) => `Imagini generate: ${done} din ${total}. Mai sunt ${remaining}.`,
+  comicWaitingText:(provider, model) => `Așteptăm răspunsul modelului de text${providerLabel(provider, model)}.`,
+  comicWaitingProofreading:(provider, model) => `Așteptăm răspunsul modelului de text pentru corectură${providerLabel(provider, model)}.`,
+  comicWaitingTone:(provider, model) => `Așteptăm răspunsul modelului de text pentru rescrierea tonului${providerLabel(provider, model)}.`,
+  comicWaitingImage:(provider, model) => `Așteptăm imaginea de la furnizorul de imagini${providerLabel(provider, model)}.`,
+  comicWaitingTranscription:'Așteptăm transcrierea înregistrării de la furnizorul de transcriere.',
+  comicWaitingRequest:'Așteptăm răspunsul serverului.',
+  comicElapsedStep:time => `Etapa: ${time}`,
+  comicElapsedTotal:time => `În total: ${time}`,
   quizTranscriptReuseHint:'Dacă transcrierea există deja pe server, o reutilizăm; audio-ul este trimis providerului selectat doar când transcrierea lipsește. Textul este apoi trimis modelului ales pentru întrebări. Răspunsurile rămân pe dispozitiv.',
   quizYoutubeTranscriptHint:'Folosim subtitrările românești publice ale clipului YouTube, apoi trimitem textul modelului ales pentru întrebări. Răspunsurile rămân pe dispozitiv.',
   quizRewardDisclosure:'La 10/10, modelul de imagini folosit pentru benzi desenate creează o ilustrație din întrebări și răspunsurile corecte. Generarea poate consuma cotă sau poate costa.',
@@ -624,6 +634,14 @@ const EN = {
   comicImageCurrent: (n, total) => `Generating image ${n} of ${total}…`,
   comicImageWorking:'Generating the next image…',
   comicImageCount: (done, total, remaining) => `Images generated: ${done} of ${total}. ${remaining} left.`,
+  comicWaitingText:(provider, model) => `Waiting for the text model's answer${providerLabel(provider, model)}.`,
+  comicWaitingProofreading:(provider, model) => `Waiting for the text model's proofreading answer${providerLabel(provider, model)}.`,
+  comicWaitingTone:(provider, model) => `Waiting for the text model's tone rewrite${providerLabel(provider, model)}.`,
+  comicWaitingImage:(provider, model) => `Waiting for the image from the image provider${providerLabel(provider, model)}.`,
+  comicWaitingTranscription:'Waiting for the recording to be transcribed by the transcription provider.',
+  comicWaitingRequest:'Waiting for the server to answer.',
+  comicElapsedStep:time => `Step: ${time}`,
+  comicElapsedTotal:time => `Total: ${time}`,
   quizTranscriptReuseHint:'If a transcript is already saved on the server, we reuse it; audio is sent to the selected provider only when the transcript is missing. The text is then sent to the selected question model. Answers stay on this device.',
   quizYoutubeTranscriptHint:'We use public Romanian captions for the YouTube video, then send the text to the selected question model. Answers stay on this device.',
   quizRewardDisclosure:'At 10/10, the comic image model uses the questions and correct answers to create a story illustration. Generation may use quota or incur charges.',

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { getComicImageProgress } from '../src/comic-progress.js';
+import { getComicImageProgress, getComicProgressTiming, formatComicDuration } from '../src/comic-progress.js';
 
 const comic = {
   phase:'illustrating',
@@ -24,4 +24,17 @@ assert.equal(getComicImageProgress({
 assert.deepEqual(getComicImageProgress({ phase:'sixteen-panels', pages:[] }), {
   generated:0, total:0, remaining:0, currentImage:null,
 });
-console.log('comic progress: generated, remaining and active panel counts passed');
+assert.deepEqual(getComicProgressTiming({ startedAt:1000, stepStartedAt:1500 }, 2000), { step:500, total:1000 });
+assert.deepEqual(getComicProgressTiming({}, 2000), { step:null, total:null },
+  'a comic without timing marks shows no elapsed time');
+assert.deepEqual(getComicProgressTiming({ startedAt:5000, stepStartedAt:5000 }, 2000), { step:0, total:0 },
+  'a clock behind the server never shows negative time');
+assert.equal(formatComicDuration(0), '0 s');
+assert.equal(formatComicDuration(999), '0 s');
+assert.equal(formatComicDuration(45000), '45 s');
+assert.equal(formatComicDuration(72000), '1 min 12 s');
+assert.equal(formatComicDuration(3725000), '1 h 02 min');
+assert.equal(formatComicDuration(null), '');
+assert.equal(formatComicDuration(-1), '');
+
+console.log('comic progress: generated, remaining, active panel counts and elapsed time passed');

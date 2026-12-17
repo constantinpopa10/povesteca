@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.17] - 2026-12-17
+
+### Added
+- În timpul generării unei benzi desenate, bara de progres arată și ce se așteaptă (răspunsul modelului de text, imaginea, transcrierea sau răspunsul serverului), furnizorul și modelul folosite, timpul scurs pe etapa curentă și timpul scurs pe toată generarea. Bara de progres și informațiile existente rămân neschimbate.
+
 ## [1.75.13-cli.16] - 2026-12-17
 
 ### Fixed

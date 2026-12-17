@@ -938,6 +938,7 @@ async function api(req, res, url) {
       if (regenerate) comic.logs = [];
       comic.diagnostic = null;
       comic.status = 'generating'; comic.error = null;
+      comic.startedAt = Date.now(); comic.stepStartedAt = comic.startedAt;
       comics[body.storyId] ||= {};
       comics[body.storyId][targetStyleId] = comic;
       await persistComics();
@@ -975,6 +976,7 @@ async function api(req, res, url) {
             comic.phase = progress.phase;
             comic.attempt = progress.attempt;
             comic.totalAttempts = progress.totalAttempts;
+            comic.stepStartedAt = Date.now();
             appendComicLog(comic, {
               stage:'text_generation', provider:providerForModel(jobSettings.textModel, jobSettings.textProvider),
               model:jobSettings.textModel, phase:progress.phase,
@@ -1014,6 +1016,7 @@ async function api(req, res, url) {
         comic.panelCount = comic.pages.reduce((sum, page) => sum + page.panels.length, 0);
         comic.phase = 'illustrating';
         comic.currentImage = null;
+        comic.stepStartedAt = Date.now();
         await persistComics();
         if (replacedArtworks.length) {
           try { await removeUnreferencedComicImages(replacedArtworks, comics, COMIC_IMAGES_DIR); }
@@ -1030,6 +1033,7 @@ async function api(req, res, url) {
           if (!panel.artwork) {
             comic.currentImage = panelNumber;
             comic.updatedAt = Date.now();
+            comic.stepStartedAt = comic.updatedAt;
             await persistComics();
             const result = await generateComicImage({
               story:jobSettings.comicStoryFreedom === 'unrelated' ? { title:'' } : story,

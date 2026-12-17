@@ -745,6 +745,7 @@ body:has(.night) .dock-bar { display: none; }
 .comic-progress p { margin: .45rem 0; }
 .comic-progress-bar { display: block; width: 100%; height: .9rem; accent-color: var(--primary); }
 .comic-progress-detail { color: var(--muted); font-size: .9rem; font-weight: 600; }
+.comic-progress-time { font-variant-numeric: tabular-nums; }
 .comic-cancel { min-height: 42px; margin-top: .25rem; }
 .comic-start { min-height: 44px; width: 100%; max-width: 100%; min-width: 0; white-space: normal; line-height: 1.2; text-align: center; }
 .comic-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .6rem; }

@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.13-cli.17] - 2026-12-17
+
+### Added
+- While a comic is being generated, the progress bar now also shows what is being waited for (the text model's answer, an image, the transcription or the server's answer), the provider and model in use, the time elapsed on the current step and the time elapsed for the whole generation. The progress bar and the existing information stay unchanged.
+
 ## [1.75.13-cli.16] - 2026-12-17
 
 ### Fixed

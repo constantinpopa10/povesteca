@@ -3,7 +3,7 @@ import { storyById, storyFits, versionById, storyPageCover, cover, versionsBySto
 import { Cover, Pick } from './ui.jsx';
 import { DEFAULT_COMIC_SORT, sortSavedComicStories } from './comic-sort.js';
 import { getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
-import { getComicImageProgress } from './comic-progress.js';
+import { getComicImageProgress, getComicProgressTiming, formatComicDuration } from './comic-progress.js';
 import { set, useStore, useT, loadGeneratedComicStories } from './store.js';
 import { play } from './player.jsx';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE } from './comic-styles.js';
@@ -67,6 +67,8 @@ export function Comic({ story, version, onClose }) {
   const [preparingPhase, setPreparingPhase] = useState('starting');
   const [error, setError] = useState('');
   const [logsOpen, setLogsOpen] = useState(false);
+  const [now, setNow] = useState(() => Date.now());
+  const [requestStartedAt, setRequestStartedAt] = useState(0);
   const [page, setPage] = useState(0);
   const sourceVersion = version || versionById.get(comic?.sourceVersionId) || null;
   const likedStyleIds = store.comicStyleLikes?.[story.id] || [];
@@ -138,6 +140,7 @@ export function Comic({ story, version, onClose }) {
   async function start({ regenerate = false, styleId = selectedStyleId, toneId = selectedToneId } = {}) {
     setError('');
     setWorking(true);
+    setRequestStartedAt(Date.now());
     setPreparingPhase('starting');
     let transcript = storyFreedom === 'unrelated' ? '' : getTranscript(sourceVersion?.id)?.text || '';
     if (storyFreedom !== 'unrelated' && (regenerate || comic?.styleId !== styleId || comicToneId !== toneId || !comic?.pages?.length)) {
@@ -291,6 +294,14 @@ export function Comic({ story, version, onClose }) {
     return () => { active = false; clearTimeout(timer); };
   }, [comic?.status, story.id, selectedStyleId]);
 
+  // The elapsed time keeps ticking between polls, so a slow provider is visible right away.
+  useEffect(() => {
+    if (comic?.status !== 'generating' && !working) return;
+    setNow(Date.now());
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [comic?.status, working]);
+
   const pageTotal = comic?.pages?.length || 0;
   // A regenerated comic can have fewer pages than the one being read.
   const pageIndex = Math.min(page, Math.max(0, pageTotal - 1));
@@ -316,6 +327,17 @@ export function Comic({ story, version, onClose }) {
     : isToneRewriting ? ui.comicToneRewritingDetail
     : isProofreading ? ui.comicProofreadingDetail
     : ui.comicTextAttemptsDone(completedTextAttempts, textAttempts);
+  const timing = getComicProgressTiming(comic, now);
+  const stepElapsed = formatComicDuration(timing.step);
+  const totalElapsed = formatComicDuration(timing.total);
+  const elapsedText = [stepElapsed ? ui.comicElapsedStep(stepElapsed) : '', totalElapsed ? ui.comicElapsedTotal(totalElapsed) : '']
+    .filter(Boolean).join(' · ');
+  const waitingText = isIllustrating
+    ? ui.comicWaitingImage(comic?.imageProvider, comic?.imageModel)
+    : isProofreading ? ui.comicWaitingProofreading(comic?.textProvider, comic?.textModel)
+    : isToneRewriting ? ui.comicWaitingTone(comic?.textProvider, comic?.textModel)
+    : ui.comicWaitingText(comic?.textProvider, comic?.textModel);
+  const preparingElapsed = requestStartedAt ? formatComicDuration(now - requestStartedAt) : '';
   function messageFor(code, diagnostic = {}) {
     const providerMessage = comicErrorMessage(code, lang, diagnostic, ui);
     if (providerMessage) return providerMessage;
@@ -347,6 +369,8 @@ export function Comic({ story, version, onClose }) {
       {working && !comic?.pages?.length && <section class="comic-progress" role="status" aria-live="polite">
         <p>{preparingPhase === 'transcribing' ? ui.comicTranscribing : ui.comicPreparing}</p>
         <progress class="comic-progress-bar" max="1" aria-label={ui.comicPreparing} />
+        <p class="comic-progress-detail">{preparingPhase === 'transcribing' ? ui.comicWaitingTranscription : ui.comicWaitingRequest}</p>
+        {preparingElapsed && <p class="comic-progress-detail comic-progress-time" aria-live="off">{ui.comicElapsedTotal(preparingElapsed)}</p>}
       </section>}
       {comic?.status === 'generating' && <section class="comic-progress" role="status" aria-live="polite">
         <p>{comicProgress}</p>
@@ -354,6 +378,8 @@ export function Comic({ story, version, onClose }) {
           value={isIllustrating ? imageProgress.generated : completedTextAttempts}
           aria-label={comicProgress} />
         <p class="comic-progress-detail">{comicProgressDetail}</p>
+        <p class="comic-progress-detail">{waitingText}</p>
+        {elapsedText && <p class="comic-progress-detail comic-progress-time" aria-live="off">{elapsedText}</p>}
         <button type="button" class="btn ghost comic-cancel" disabled={cancelling} onClick={cancelGeneration}>
           {cancelling ? ui.comicCancelling : ui.comicCancel}
         </button>
