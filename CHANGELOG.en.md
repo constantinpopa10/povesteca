@@ -2,6 +2,12 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.13-cli.16] - 2026-12-17
+
+### Fixed
+- Comics with more pages no longer fail when the text model needs more time for a longer answer: the request gets time in proportion to the number of panels, and if it still runs out of time it is asked again with more time instead of stopping the generation.
+- When a comic with a different number of pages still cannot be generated in the available time, the message now says the generation took too long for the chosen number of pages and recommends fewer pages.
+
 ## [1.75.13-cli.15] - 2026-12-17
 
 ### Fixed

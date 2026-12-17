@@ -900,6 +900,90 @@ const declinedStructure = await generateComic({
 });
 assert.equal(declinedStructure.error, 'story_too_short');
 
+
+const cliReply = content => ({ response:Response.json({ choices:[{ finish_reason:'stop', message:{ content } }] }) });
+const cliPanels = generated => JSON.stringify({ panels:generated.pages.flatMap(page => page.panels)
+  .map(({ caption, dialogue }) => ({ caption, dialogue })) });
+const cliComicRequest = (generated, seen) => async options => {
+  seen.push(options.timeoutMs);
+  return cliReply(options.prompt.includes('Ești corector de limbă română')
+    ? cliPanels(generated) : JSON.stringify(generated));
+};
+const longerBudgets = [];
+assert.ok((await generateComic({
+  story, transcript, provider:'codex-cli', model:null, pages:3, panelsPerPage:8, timeoutSeconds:90,
+  cliRequest:cliComicRequest(twentyFourPanelComic, longerBudgets),
+})).comic);
+assert.deepEqual(longerBudgets, [135000, 135000],
+  'a twenty-four panel comic gets time in proportion to the panels it returns');
+const sixteenBudgets = [];
+assert.ok((await generateComic({
+  story, transcript, provider:'codex-cli', model:null, timeoutSeconds:90,
+  cliRequest:cliComicRequest(comic, sixteenBudgets),
+})).comic);
+assert.deepEqual(sixteenBudgets, [90000, 90000], 'a sixteen-panel comic keeps the configured budget');
+
+let timeoutCalls = 0;
+const retriedBudgets = [];
+const timeoutPhases = [];
+const retriedTimeout = await generateComic({
+  story, transcript, provider:'codex-cli', model:null, pages:3, panelsPerPage:8, timeoutSeconds:90, retries:3,
+  onProgress:item => timeoutPhases.push(item.phase),
+  cliRequest:async options => {
+    timeoutCalls++;
+    retriedBudgets.push(options.timeoutMs);
+    if (timeoutCalls === 1) return { error:'timeout' };
+    return cliComicRequest(twentyFourPanelComic, [])(options);
+  },
+});
+assert.ok(retriedTimeout.comic, 'a request that runs out of time is asked again with more time');
+assert.deepEqual(retriedBudgets.slice(0, 2), [135000, 203000]);
+assert.deepEqual(timeoutPhases, ['24-panels', '24-panels', 'proofreading']);
+
+const exhaustedBudgets = [];
+const exhaustedTimeouts = await generateComic({
+  story, transcript, provider:'codex-cli', model:null, pages:3, panelsPerPage:8, timeoutSeconds:90, retries:5,
+  cliRequest:async options => { exhaustedBudgets.push(options.timeoutMs); return { error:'timeout' }; },
+});
+assert.equal(exhaustedTimeouts.error, 'timeout');
+assert.deepEqual(exhaustedBudgets, [135000, 203000, 304000],
+  'a timeout is retried twice with more time, then the generation stops');
+assert.deepEqual(exhaustedTimeouts.diagnostic.structure, { pages:3, panelsPerPage:8, panels:24 });
+assert.equal(exhaustedTimeouts.diagnostic.attempts.length, 3);
+
+const sixteenTimeoutBudgets = [];
+const sixteenTimeout = await generateComic({
+  story, transcript, provider:'codex-cli', model:null, timeoutSeconds:90, retries:5,
+  cliRequest:async options => { sixteenTimeoutBudgets.push(options.timeoutMs); return { error:'timeout' }; },
+});
+assert.equal(sixteenTimeout.error, 'timeout');
+assert.deepEqual(sixteenTimeoutBudgets, [90000], 'a sixteen-panel comic keeps its original single request');
+assert.equal(sixteenTimeout.diagnostic.structure, undefined);
+
+let proofTimeouts = 0;
+const proofBudgets = [];
+const proofRetried = await generateComic({
+  story, transcript, provider:'codex-cli', model:null, pages:3, panelsPerPage:8, timeoutSeconds:90,
+  cliRequest:async options => {
+    proofBudgets.push(options.timeoutMs);
+    if (options.prompt.includes('Ești corector de limbă română') && proofTimeouts++ === 0) return { error:'timeout' };
+    return cliComicRequest(twentyFourPanelComic, [])(options);
+  },
+});
+assert.ok(proofRetried.comic, 'proofreading that runs out of time is asked again with more time');
+assert.deepEqual(proofBudgets, [135000, 135000, 203000]);
+
+let httpTimeouts = 0;
+const httpTimeoutRetried = await generateComic({
+  story, transcript, apiKey:'test', pages:3, panelsPerPage:8, retries:1,
+  request:async (_url, opts) => {
+    httpTimeouts++;
+    if (httpTimeouts === 1) throw new DOMException('The operation timed out', 'TimeoutError');
+    return mockedTextResponse(JSON.parse(opts.body), twentyFourPanelComic);
+  },
+});
+assert.ok(httpTimeoutRetried.comic, 'an HTTP request that times out is asked again');
+
 // A sixteen-panel comic keeps the original prompts and outcome.
 assert.match(defaultSystemPrompt, /returnează \{"unavailable":true\}/);
 assert.doesNotMatch(defaultSystemPrompt, /împarte momentele existente în mai multe panouri/);

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { comicErrorMessage, comicStoryTooShortMessage } from '../src/comic-errors.js';
+import { comicErrorMessage, comicStoryTooShortMessage, comicStructureTimeoutMessage } from '../src/comic-errors.js';
 import { DICT } from '../src/i18n.js';
 
 const limited = comicErrorMessage('provider_unavailable', 'ro', {
@@ -34,5 +34,13 @@ assert.match(comicStoryTooShortMessage({ structure:{ pages:3, panelsPerPage:8, p
   /The story is too short for the 3 pages you chose\. Pick fewer pages/);
 assert.match(comicStoryTooShortMessage({}, DICT.ro), /Povestea este prea scurtă pentru un comic/);
 assert.equal(comicStoryTooShortMessage({ structure:{ pages:3 } }, {}), '');
+
+assert.match(comicStructureTimeoutMessage({ structure:{ pages:3, panelsPerPage:8, panels:24 } }, DICT.ro),
+  /Generarea a durat prea mult pentru cele 3 pagini alese\. Alege mai puține pagini/);
+assert.match(comicStructureTimeoutMessage({ structure:{ pages:3 } }, DICT.en),
+  /took too long for the 3 pages you chose/);
+assert.equal(comicStructureTimeoutMessage({}, DICT.ro), '',
+  'a sixteen-panel comic keeps its original message');
+assert.equal(comicStructureTimeoutMessage({ structure:{ pages:3 } }, {}), '');
 
 console.log('Comic error messages: provider status and next steps are specific.');

@@ -2,6 +2,12 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.16] - 2026-12-17
+
+### Fixed
+- Benzile desenate cu mai multe pagini nu mai eșuează când modelul de text are nevoie de mai mult timp pentru un răspuns mai lung: cererea primește timp în raport cu numărul de panouri, iar dacă tot depășește timpul, este reluată cu mai mult timp în loc să oprească generarea.
+- Dacă o bandă cu alt număr de pagini tot nu poate fi generată în timpul disponibil, mesajul spune că generarea a durat prea mult pentru numărul de pagini ales și recomandă mai puține pagini.
+
 ## [1.75.13-cli.15] - 2026-12-17
 
 ### Fixed

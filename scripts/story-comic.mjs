@@ -1,4 +1,4 @@
-import { requestTextCompletion } from './ai-text-provider.mjs';
+import { DEFAULT_TEXT_TIMEOUT_SECONDS, requestTextCompletion } from './ai-text-provider.mjs';
 import { requestCliCompletion } from './cli-ai-provider.mjs';
 import { DEFAULT_COMIC_IMAGE_RESOLUTION, getComicImageResolution } from '../src/comic-image-resolutions.js';
 import { DEFAULT_COMIC_STORY_FREEDOM, isComicStoryFreedom } from '../src/comic-story-freedom.js';
@@ -282,6 +282,21 @@ export async function generateComic({
   // A longer comic needs a longer answer; a sixteen-panel comic keeps the original budget.
   const outputTokens = base => Math.min(32000, Math.round(base * Math.max(1, targetPanels / 16)));
   const textPhase = targetPanels === 16 ? 'sixteen-panels' : `${targetPanels}-panels`;
+  // A comic with more panels takes longer to write, so every request gets time in proportion to the
+  // panels it has to return. A sixteen-panel comic keeps the configured budget; a request that still
+  // runs out of time is asked again with more of it instead of ending the whole generation.
+  const MAX_REQUEST_TIMEOUT_SECONDS = 900;
+  const MAX_TIMEOUT_RETRIES = 2;
+  let timeoutScale = 1;
+  const requestTimeoutSeconds = (panels = targetPanels) => {
+    if (targetPanels === 16) return timeoutSeconds;
+    const base = Number.isFinite(timeoutSeconds) && timeoutSeconds > 0 ? timeoutSeconds : DEFAULT_TEXT_TIMEOUT_SECONDS;
+    return Math.min(MAX_REQUEST_TIMEOUT_SECONDS, Math.round(base * Math.max(1, panels / 16) * timeoutScale));
+  };
+  const timedOut = result => result?.error === 'timeout'
+    || (result?.diagnostic?.reason === 'request_exception' && result?.diagnostic?.exception === 'TimeoutError');
+  const noteTimeout = () => { timeoutScale = Math.min(4, timeoutScale * 1.5); };
+  const structureDiagnostic = targetPanels === 16 ? {} : { structure:{ pages, panelsPerPage, panels:targetPanels } };
   const creative = storyFreedom !== 'faithful';
   const unrelated = storyFreedom === 'unrelated';
   if (!unrelated && (!clean(transcript, 100000) || transcript.trim().length < 40))
@@ -345,13 +360,13 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
   const structureReminder = targetPanels === 16 ? '' : ` Returnează exact ${targetPanels} panouri, aranjate în ${pages} pagini cu câte ${panelsPerPage} panouri pe pagină.`;
   const strictSystem = `${baseSystem}\n\n${format.trim()}\n\n${validationRules}${continuityRules}${toneWritingPrompt}${structureRules}`;
   let messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
-  const send = async (attempt, phase, currentMessages, progressTotal = totalAttempts) => {
+  const send = async (attempt, phase, currentMessages, progressTotal = totalAttempts, panels = targetPanels) => {
     await onProgress({ phase, attempt, totalAttempts:progressTotal });
     const diagnostic = { stage:'text_generation', provider:providerName, model, phase, attempt, totalAttempts:progressTotal };
     try {
       const providerRequest = await requestTextCompletion({
         provider, model, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey,
-        cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds, signal, cliRequest,
+        cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds:requestTimeoutSeconds(panels), signal, cliRequest,
         body:{
           stream:false, temperature:0.2,
           ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:outputTokens(12000) }
@@ -364,7 +379,11 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
           response_format:{ type:'json_object' }, messages:currentMessages,
         },
       });
-      if (providerRequest.error) return { ...providerRequest, diagnostic:{ ...diagnostic, reason:providerRequest.error } };
+      if (providerRequest.error) {
+        if (providerRequest.error === 'timeout') noteTimeout();
+        return { ...providerRequest, diagnostic:{ ...diagnostic, reason:providerRequest.error } };
+      }
+      timeoutScale = 1;
       const response = providerRequest.response;
       diagnostic.httpStatus = response.status;
       if (!response.ok) {
@@ -397,6 +416,7 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
     } catch (error) {
       if (signal?.aborted || error.name === 'AbortError')
         return { error:'cancelled', diagnostic:{ ...diagnostic, reason:'cancelled' } };
+      if (error.name === 'TimeoutError') noteTimeout();
       return {
         error:'provider_unavailable',
         diagnostic:{
@@ -449,14 +469,15 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
     let correctedPanels;
     for (let correctionAttempt = 0; correctionAttempt < 2; correctionAttempt++) {
       if (signal?.aborted) return { error:'cancelled' };
-      const proofread = await send(attemptStart + correctionAttempt, 'proofreading', proofreadMessages, progressTotal);
+      const proofread = await send(attemptStart + correctionAttempt, 'proofreading', proofreadMessages, progressTotal, originalPanels.length);
       if (signal?.aborted) return { error:'cancelled' };
       if (proofread.error) {
         attemptLogs.push({ ...proofread.diagnostic, schemaValid:false, reason:'proofreading_failed' });
+        if (targetPanels !== 16 && timedOut(proofread) && correctionAttempt === 0) continue;
         if (optional) return { comic:{ ...comic, proofreadingSkipped:true } };
         return {
           error:proofread.error,
-          diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs },
+          diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs, ...structureDiagnostic },
         };
       }
       correctedPanels = proofread.parsed?.panels;
@@ -553,7 +574,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
       let acceptedPanels;
       for (let revisionAttempt = 0; revisionAttempt < toneRevisionAttempts; revisionAttempt++) {
         if (signal?.aborted) return { error:'cancelled' };
-        const revised = await send(nextAttempt++, 'tone-rewrite', toneMessages, progressTotal);
+        const revised = await send(nextAttempt++, 'tone-rewrite', toneMessages, progressTotal, batch.length);
         if (signal?.aborted) return { error:'cancelled' };
         if (revised.error) {
           attemptLogs.push({ ...revised.diagnostic, schemaValid:false, reason:'tone_revision_failed' });
@@ -647,11 +668,17 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
     if (!proofread.comic || !tone?.textPrompt) return proofread;
     return rewriteComicTone(proofread.comic);
   };
+  let timeoutRetries = 0;
   for (let attempt = 1; attempt <= fullAttempts; attempt++) {
     const result = await send(attempt, textPhase, messages);
     if (result.error) {
       attemptLogs.push(result.diagnostic);
-      return { ...result, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs } };
+      // A bigger comic needs more time than the first budget; ask again with more of it.
+      if (targetPanels !== 16 && timedOut(result) && timeoutRetries < MAX_TIMEOUT_RETRIES) {
+        timeoutRetries++;
+        continue;
+      }
+      return { ...result, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs, ...structureDiagnostic } };
     }
     if (result.diagnostic.reason === 'response_truncated') {
       attemptLogs.push({ ...result.diagnostic, schemaValid:false });
@@ -697,7 +724,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
   const finalResult = await send(totalAttempts, 'final-attempt', finalMessages);
   if (finalResult.error) {
     attemptLogs.push(finalResult.diagnostic);
-    return { ...finalResult, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs } };
+    return { ...finalResult, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs, ...structureDiagnostic } };
   }
   const inspectedFinal = inspectComic(finalResult.parsed, { requireContinuity:continuityEnabled, pages, panelsPerPage });
   const shorterComic = finalResult.diagnostic.reason === 'response_truncated' ? null : inspectedFinal.comic;

@@ -54,3 +54,10 @@ export function comicStoryTooShortMessage(diagnostic, translations) {
   const count = Number.isInteger(pages) && pages > 0 ? pages : 1;
   return typeof translations?.comicStoryTooShort === 'function' ? translations.comicStoryTooShort(count) : '';
 }
+
+// A bigger structure can take longer than the text provider allows; fewer pages need less time.
+export function comicStructureTimeoutMessage(diagnostic, translations) {
+  const pages = Number(diagnostic?.structure?.pages);
+  if (!Number.isInteger(pages) || pages < 1) return '';
+  return typeof translations?.comicTextTimeout === 'function' ? translations.comicTextTimeout(pages) : '';
+}
