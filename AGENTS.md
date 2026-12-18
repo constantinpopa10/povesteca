@@ -30,8 +30,8 @@ Rules for every AI agent working in this repository. Read this file before makin
 - Check every link before it goes in (the archive.org metadata API, YouTube oEmbed or the page itself): it has to open and play the recording it claims to be, inside Povesteca's player. Test it the way the app asks for it: a YouTube video whose oEmbed answers 401 doesn't allow embedding; an audio file must answer with audio when the request carries the app's address as `Referer` (some sites, like LaTimp's CDN, refuse other sites and must not be used, and the app doesn't get around that); an HLS stream also needs CORS on the playlist and its segments.
 - The same production found on another platform is welcome: add it as another link of the existing recording, never as a new recording. The player moves to the next link by itself when one stops working. Do not make Internet Archive the preferred or default source: uploads on Internet Archive are often amateur transfers, whereas direct audio sources (`audio`) and YouTube channels usually carry studio recordings. Order `links` with direct `audio` first, then `youtube`, then `archive` last as a fallback (and external `link` after that).
 - When a recording contains more than one story (a compilation, anthology, double feature or multi-story record side), split it into separate stories and recordings—one per story—sharing the same link(s) with verified `start` and `end` timestamps (and each story's own `duration`), so the player starts automatically where each story begins and stops where it ends. Never invent timestamps: verify every boundary from the audio or a reliable chapter list.
-- Every new story added to the catalog must have a short plot summary in both Romanian and English (`summary.ro` and `summary.en`), never left empty and never guessed from the title. Look up the plot in reliable references online first; if none exist, open and listen to (or transcribe) the recording's actual audio to summarize what happens in it.
-- Fill in the metadata of every story and recording you add, not only the required fields: summary (Romanian and English), genre, themes, characters, origin and year for the story; kind, voices, sound effects, music, moods, age, credits and year for the recording. Work from the source's description, the recording itself, search the internet and reliable references.
+- Every new story added to the catalog must have a short plot summary in Romanian (`summary.ro`), never left empty and never guessed from the title. An English summary (`summary.en`) is optional. Look up the plot in reliable references online first; if none exist, open and listen to (or transcribe) the recording's actual audio to summarize what happens in it.
+- Fill in the metadata of every story and recording you add, not only the required fields: summary (Romanian, with English optional), genre, themes, characters, origin and year for the story; kind, voices, sound effects, music, moods, age, credits and year for the recording. Work from the source's description, the recording itself, search the internet and reliable references.
 - A character (`characters`) is a name or a clear label of at least three letters, never a one- or two-letter word: write “Litera A” or “Dragonul Ou” instead of “A” or “Ou”.
 - `duration`, `start` and `end` are in seconds. `quality` (1–5) says how rich the production is (cast, music, direction), not how popular it is; it only feeds the “Recomandate” order. `"cover": false` marks a recording with no cover at the source, so the app draws an automatically generated cover instead of archive.org's black waveform. If at least 5 recordings share the same cover image, set `"cover": false` on all of them so each story gets an automatically generated cover instead of repeating the same picture. The allowed values of `kind`, `voices`, `sfx`, `music`, `moods` and `genre` are in `scripts/check-catalog.js`. An archive.org file name and duration are at `https://archive.org/metadata/IDENTIFIER` (field `length`).
 - Never invent data. Facts (duration, years, director, cast, other credits) come only from the source or a reliable reference; what you can't find stays empty (except story summaries, which must always be obtained from reliable references or from the audio itself). Judgements you make from listening or from the description (kind, voices, sound effects, music, moods, age) go in `estimated`, so the page marks them with “≈”.
@@ -56,7 +56,7 @@ Rules for every AI agent working in this repository. Read this file before makin
 
 - A parent should understand every filter, label and button without an explanation. If a term needs one, first ask whether it needs to exist at all.
 - Romanian text uses ș and ț with a comma below, not ş and ţ with a cedilla. Any new font must have ă, â, î, ș and ț.
-- Check every visible change in the browser (`npm run dev`) before you commit it: every theme, a 320 px phone and a desktop, Romanian and English, light and dark, with the player open. Nothing scrolls sideways, tap targets are at least 44 px and everything works from the keyboard.
+- Check every visible change in the browser (`npm run dev`) before you commit it: every theme, a 320 px phone and a desktop, light and dark, with the player open. Nothing scrolls sideways, tap targets are at least 44 px and everything works from the keyboard.
 - Every UX or UI change (a new control, page, label, layout or style) is checked and fixed in all the themes. The themes in `src/themes.css` move things around, not only the colours (the menu sits at the bottom in one, in a left column in another; shelves become lists, grids or trails), so a change that looks right in one theme can break in another.
 
 ## Git
@@ -80,7 +80,7 @@ Small or medium changes to `README.md`, updates to `catalog/rejected.json`, and 
 For other changes committed and pushed to `main`:
 
 1. **Bump the version** with `npm version <major|minor|patch> --no-git-tag-version`, so `package.json` and `package-lock.json` change together.
-2. **Update both changelogs**: `CHANGELOG.md` (Romanian) and `CHANGELOG.en.md` (English). Add a section for the new version at the top of each, with the same version and date:
+2. **Update the changelog** `CHANGELOG.md` (Romanian). Add a section for the new version at the top, with the same version and date:
 
    ```markdown
    ## [1.2.0] - 2026-11-22
@@ -98,11 +98,11 @@ For other changes committed and pushed to `main`:
    - ...
    ```
 
-   Use only the headings you need, and keep them in English in both files; the app shows them translated. Keep each line short and say what changed for the listener, not which files moved.
-   When a release adds stories to the catalog, start that bullet with `**Povești noi:**` in `CHANGELOG.md` and `**New stories:**` in `CHANGELOG.en.md`. When a release removes stories or recordings from the catalog, start that bullet with `**Povești scoase:**` and `**Removed stories:**`. The app's “Noutăți” dialog marks each such release with its own badge.
-3. **Commit** the version bump and both changelogs together with the change (or as the last commit before the push).
+   Use only the headings you need, in English; the app shows them translated. Keep each line short and say what changed for the listener, not which files moved.
+   When a release adds stories to the catalog, start that bullet with `**Povești noi:**` in `CHANGELOG.md`. When a release removes stories or recordings from the catalog, start that bullet with `**Povești scoase:**`. The app's “Noutăți” dialog marks each such release with its own badge.
+3. **Commit** the version bump and the changelog together with the change (or as the last commit before the push).
 
-`npm run check` (also part of `npm run build`) fails when `package.json`, `package-lock.json` and the two changelogs don't agree on the version.
+`npm run check` (also part of `npm run build`) fails when `package.json`, `package-lock.json` and the changelog don't agree on the version.
 
 Don't create git tags or GitHub releases. If a version shipped with a mistake, fix it in a new patch version.
 
@@ -112,6 +112,6 @@ Don't create git tags or GitHub releases. If a version shipped with a mistake, f
 - Use subagents when they make the work faster or more thorough.
 - Search online for the current documentation of Vite, Preact, the YouTube player, Vercel and anything else you rely on, instead of working from memory.
 - `README.md` and this file are public. No deploy steps, accounts, tokens, private host names or personal data in them (the public app link at the top of the README stays); notes meant only for the owner go to the owner in chat.
-- Every piece of interface text exists in Romanian and English (`src/i18n.js`), and so does every changelog line. Story titles, names and catalog data stay in Romanian.
+- Every piece of interface text and every changelog line is written in Romanian (`src/i18n.js`, `CHANGELOG.md`). English is no longer required: the English translations already in the code stay in place, but new English text is optional and only added when the owner asks for it, so new features and stories may have no English version. Story titles, names and catalog data stay in Romanian.
 - Run `npm run build` before you commit.
 - Report what you actually did. If something was skipped, failed or wasn't tested, say so.

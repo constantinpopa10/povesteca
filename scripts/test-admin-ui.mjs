@@ -19,12 +19,13 @@ assert.match(login, /autoComplete="current-password"/, 'the login form supports 
 assert.match(main, /<AdminGate><AdminPage \/><\/AdminGate>/);
 assert.match(main, /<AdminGate><PromptSettingsPage \/><\/AdminGate>/);
 assert.match(main, /fetch\('\/api\/admin\/session'\)/, 'the footer uses the public session probe');
+// Only Romanian strings are required now: an English counterpart is optional.
 for (const key of ['adminPassword', 'adminLogin', 'adminInvalidPassword', 'adminLogout', 'adminNotConfigured'])
-  assert.equal((strings.match(new RegExp(`${key}:`,'g')) || []).length, 2, `${key} exists in both languages`);
+  assert.ok((strings.match(new RegExp(`${key}:`,'g')) || []).length >= 1, `${key} exists in the interface strings`);
 for (const key of ['adminComicStructureTitle', 'adminComicMaxPages', 'adminComicPages', 'adminComicPanelsPerPage',
   'adminComicMaxPagesError', 'adminComicPagesError', 'adminComicPanelsPerPageError', 'adminComicStructureInvalid',
   'comicPagesLabel', 'comicPagesHint', 'comicBadPages', 'comicPagesInvalid'])
-  assert.equal((strings.match(new RegExp(`${key}:`,'g')) || []).length, 2, `${key} exists in both languages`);
+  assert.ok((strings.match(new RegExp(`${key}:`,'g')) || []).length >= 1, `${key} exists in the interface strings`);
 // The page and panel counts are typed, not picked from a list.
 for (const id of ['admin-comic-max-pages', 'admin-comic-pages', 'admin-comic-panels-per-page'])
   assert.match(admin, new RegExp(`type="text" id="${id}"`), `${id} is a free-text box`);
@@ -36,7 +37,7 @@ assert.equal(comic.includes('<select id="comic-pages-choice"'), false,
 
 // Proofreading can be merged into the tone rewrite; Administration owns the switch.
 for (const key of ['adminComicMergeProofreading', 'adminComicMergeProofreadingHint'])
-  assert.equal((strings.match(new RegExp(`${key}:`,'g')) || []).length, 2, `${key} exists in both languages`);
+  assert.ok((strings.match(new RegExp(`${key}:`,'g')) || []).length >= 1, `${key} exists in the interface strings`);
 assert.match(admin, /checked=\{settings\.comicMergeProofreading\}/,
   'administration shows the merge proofreading checkbox');
 
@@ -68,7 +69,7 @@ const videoKeys = [
   'adminVideoResolutionNote', 'adminVideoNativeSound', 'adminVideoNativeSoundNote',
 ];
 for (const key of videoKeys)
-  assert.equal((strings.match(new RegExp(`${key}:`,'g')) || []).length, 2, `${key} exists in both languages`);
+  assert.ok((strings.match(new RegExp(`${key}:`,'g')) || []).length >= 1, `${key} exists in the interface strings`);
 assert.equal(new Set([...strings.matchAll(/(?:^|[^A-Za-z0-9_])((?:admin)?[Vv]ideo[A-Za-z]*):/g)].map(match => match[1])).size,
   videoKeys.length, 'every video string is checked');
 assert.equal(strings.includes('Meniul nu are parolă'), false, 'the obsolete no-password warning is removed');
