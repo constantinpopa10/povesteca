@@ -1,6 +1,6 @@
-﻿# NoutÄƒÈ›i
+# Noutăți
 
-Toate schimbÄƒrile din Povesteca, cele mai noi primele. AceeaÈ™i listÄƒ apare Ã®n aplicaÈ›ie, la â€žNoutÄƒÈ›iâ€, Ã®n subsolul paginii. Versiunea Ã®n englezÄƒ e Ã®n [CHANGELOG.en.md](CHANGELOG.en.md).
+Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
 ## [1.75.13-cli.33] - 2026-12-19
 
@@ -10,1493 +10,1493 @@ Toate schimbÄƒrile din Povesteca, cele mai noi primele. AceeaÈ™i listÄƒ a
 ## [1.75.13-cli.32] - 2026-12-19
 
 ### Added
-- ÃŽn Administrare poÈ›i dezactiva rafinarea Ã®n douÄƒ treceri pentru imaginile FLUX din ComfyUI, ca sÄƒ le generezi mai repede.
+- În Administrare poți dezactiva rafinarea în două treceri pentru imaginile FLUX din ComfyUI, ca să le generezi mai repede.
 
 ## [1.75.13-cli.31] - 2026-12-19
 
 ### Added
-- ÃŽn Administrare poÈ›i seta timpul maxim pentru o imagine ComfyUI (30â€“3600 de secunde), util la rezoluÈ›ii mari.
+- În Administrare poți seta timpul maxim pentru o imagine ComfyUI (30–3600 de secunde), util la rezoluții mari.
 
 ## [1.75.13-cli.30] - 2026-12-18
 
 ### Changed
-- FLUX revine la varianta Q4_K_S a modelului: pe plÄƒci cu 11 GB de memorie video, varianta Q5 Ã®ncÄƒlcea memoria È™i Ã®ncerca generarea de peste 10 ori mai lent. RÄƒmÃ¢n paÈ™ii dublaÈ›i, rafinarea Ã®n douÄƒ treceri È™i setÄƒrile de sampler È™i scheduler din Administrare.
+- FLUX revine la varianta Q4_K_S a modelului: pe plăci cu 11 GB de memorie video, varianta Q5 încălcea memoria și încerca generarea de peste 10 ori mai lent. Rămân pașii dublați, rafinarea în două treceri și setările de sampler și scheduler din Administrare.
 
 ## [1.75.13-cli.29] - 2026-12-18
 
 ### Changed
-- ÃŽn Administrare poÈ›i alege samplerul È™i schedulerul pentru imaginile generate cu ComfyUI.
-- FLUX foloseÈ™te modelul Q5: deseneazÄƒ mai Ã®ntÃ¢i panoul, apoi Ã®l mÄƒreÈ™te È™i Ã®l rafineazÄƒ Ã®ntr-o a doua trecere.
+- În Administrare poți alege samplerul și schedulerul pentru imaginile generate cu ComfyUI.
+- FLUX folosește modelul Q5: desenează mai întâi panoul, apoi îl mărește și îl rafinează într-o a doua trecere.
 
 ## [1.75.13-cli.28] - 2026-12-18
 
 ### Changed
-- IlustraÈ›iile primesc acum descrierea scenei Ã®n englezÄƒ, pentru ca modelul de imagini sÄƒ nu mai primeascÄƒ text Ã®n romÃ¢nÄƒ.
+- Ilustrațiile primesc acum descrierea scenei în engleză, pentru ca modelul de imagini să nu mai primească text în română.
 
 ## [1.75.13-cli.27] - 2026-12-18
 
 ### Fixed
-- DupÄƒ repornirea ComfyUI, lista de modele È™i previzualizarea din Administrare funcÈ›ioneazÄƒ din nou fÄƒrÄƒ sÄƒ reporneÈ™ti Povesteca.
+- După repornirea ComfyUI, lista de modele și previzualizarea din Administrare funcționează din nou fără să repornești Povesteca.
 
 ## [1.75.13-cli.26] - 2026-12-18
 
 ### Added
-- PoÈ›i alege FLUX.1 Schnell pentru ilustraÈ›iile benzilor desenate dacÄƒ ai instalat modelul È™i fiÈ™ierele necesare Ã®n ComfyUI.
+- Poți alege FLUX.1 Schnell pentru ilustrațiile benzilor desenate dacă ai instalat modelul și fișierele necesare în ComfyUI.
 
 ## [1.75.13-cli.25] - 2026-12-19
 
 ### Fixed
-- IlustraÈ›iile generate prin ComfyUI apar acum Ã®n panouri: imaginile erau salvate greÈ™it Ã®n fiÈ™ierul de stare È™i nu se afiÈ™au.
+- Ilustrațiile generate prin ComfyUI apar acum în panouri: imaginile erau salvate greșit în fișierul de stare și nu se afișau.
 
 ## [1.75.13-cli.24] - 2026-12-19
 
 ### Added
-- Benzile desenate pot fi generate acum È™i local, prin ComfyUI instalat pe calculator (provider â€žComfyUI (local)â€ Ã®n Administrare).
+- Benzile desenate pot fi generate acum și local, prin ComfyUI instalat pe calculator (provider „ComfyUI (local)” în Administrare).
 
 ## [1.75.13-cli.23] - 2026-12-18
 
 ### Changed
-- Cititorul de benzi desenate aratÄƒ tokenii consumaÈ›i de modelul de text È™i costul calculat la preÈ›ul API, iar ilustraÈ›iile Pollinations aratÄƒ preÈ›ul real Ã®n Pollen Ã®n locul etichetei greÈ™ite â€žGratuitâ€.
+- Cititorul de benzi desenate arată tokenii consumați de modelul de text și costul calculat la prețul API, iar ilustrațiile Pollinations arată prețul real în Pollen în locul etichetei greșite „Gratuit”.
 
 ### Fixed
-- Selectorul â€žTonul poveÈ™tiiâ€ foloseÈ™te din nou tonul implicit ales Ã®n Administrare la generarea unei benzi desenate noi; tonul comicului salvat rÄƒmÃ¢ne doar marcajul bifat din listÄƒ.
+- Selectorul „Tonul poveștii” folosește din nou tonul implicit ales în Administrare la generarea unei benzi desenate noi; tonul comicului salvat rămâne doar marcajul bifat din listă.
 
 ## [1.75.13-cli.22] - 2026-12-18
 
 ### Added
-- La o bandÄƒ desenatÄƒ generatÄƒ, tonul cu care a fost fÄƒcutÄƒ apare bifat Ã®n lista â€žTonul poveÈ™tiiâ€.
-- Cititorul de benzi desenate aratÄƒ ce model a scris textul È™i ce model a desenat ilustraÈ›iile, cum este plÄƒtit fiecare (Ã®n abonament, gratuit sau per imagine) È™i cÃ¢t a durat generarea Ã®n total. Detaliile se salveazÄƒ odatÄƒ cu banda desenatÄƒ.
+- La o bandă desenată generată, tonul cu care a fost făcută apare bifat în lista „Tonul poveștii”.
+- Cititorul de benzi desenate arată ce model a scris textul și ce model a desenat ilustrațiile, cum este plătit fiecare (în abonament, gratuit sau per imagine) și cât a durat generarea în total. Detaliile se salvează odată cu banda desenată.
 
 ## [1.75.13-cli.21] - 2026-12-18
 
 ### Added
-- ÃŽn administrare, opÈ›iunea â€žCorectura È™i tonul, Ã®ntr-un singur pasâ€ face corectura textului odatÄƒ cu rescrierea tonului, fÄƒrÄƒ cereri separate. Este opritÄƒ implicit. CÃ¢nd este pornitÄƒ, banda desenatÄƒ se genereazÄƒ mai repede, dar textul poate ieÈ™i puÈ›in diferit.
+- În administrare, opțiunea „Corectura și tonul, într-un singur pas” face corectura textului odată cu rescrierea tonului, fără cereri separate. Este oprită implicit. Când este pornită, banda desenată se generează mai repede, dar textul poate ieși puțin diferit.
 
 ## [1.75.13-cli.20] - 2026-12-18
 
 ### Fixed
-- Sunetul videoclipului este cerut explicit la fiecare provider È™i model oferit acolo unde API-ul permite: Pollinations, MiniMax È™i modelele Cloudflare Vidu, Veo, FLUX È™i LTX trimit comutatorul de sunet Ã®n cerere.
-- Modelele Cloudflare MiniMax (H3, H3 Highspeed, H3 Lite, H3 Max) nu mai sunt oferite, deoarece cererea lor nu are comutator de sunet, iar documentaÈ›ia Cloudflare nu confirmÄƒ cÄƒ videoclipul are sunet.
-- Modelele la care sunetul nu poate fi cerut prin API, dar documentaÈ›ia furnizorului spune cÄƒ videoclipul vine implicit cu pistÄƒ audio (Grok Imagine Video la Cloudflare È™i la EdenAI), sunt marcate Ã®n administrare È™i Ã®n fereastra de generare ca avÃ¢nd sunet din model.
-- Un model salvat Ã®n setÄƒri care nu mai este oferit este refuzat la estimare È™i la generare, Ã®n loc sÄƒ fie apelat fÄƒrÄƒ sunet.
+- Sunetul videoclipului este cerut explicit la fiecare provider și model oferit acolo unde API-ul permite: Pollinations, MiniMax și modelele Cloudflare Vidu, Veo, FLUX și LTX trimit comutatorul de sunet în cerere.
+- Modelele Cloudflare MiniMax (H3, H3 Highspeed, H3 Lite, H3 Max) nu mai sunt oferite, deoarece cererea lor nu are comutator de sunet, iar documentația Cloudflare nu confirmă că videoclipul are sunet.
+- Modelele la care sunetul nu poate fi cerut prin API, dar documentația furnizorului spune că videoclipul vine implicit cu pistă audio (Grok Imagine Video la Cloudflare și la EdenAI), sunt marcate în administrare și în fereastra de generare ca având sunet din model.
+- Un model salvat în setări care nu mai este oferit este refuzat la estimare și la generare, în loc să fie apelat fără sunet.
 
 ## [1.75.13-cli.19] - 2026-12-18
 
 ### Changed
-- ÃŽn administrare, maximul de pagini pe care Ã®l poate alege un utilizator, numÄƒrul de pagini implicit È™i numÄƒrul de panouri pe paginÄƒ se scriu direct, nu se mai aleg dintr-o listÄƒ. Valorile acceptate rÄƒmÃ¢n aceleaÈ™i: maximul cel mult 50, numÄƒrul implicit cel mult maximul, iar panourile Ã®ntre 1 È™i 12.
-- ÃŽn fereastra de generare a benzii desenate, numÄƒrul de pagini se scrie direct, Ã®ntre 1 È™i maximul setat Ã®n administrare.
-- O valoare greÈ™itÄƒ nu se salveazÄƒ È™i nu porneÈ™te generarea; aplicaÈ›ia aratÄƒ ce numÄƒr trebuie scris.
+- În administrare, maximul de pagini pe care îl poate alege un utilizator, numărul de pagini implicit și numărul de panouri pe pagină se scriu direct, nu se mai aleg dintr-o listă. Valorile acceptate rămân aceleași: maximul cel mult 50, numărul implicit cel mult maximul, iar panourile între 1 și 12.
+- În fereastra de generare a benzii desenate, numărul de pagini se scrie direct, între 1 și maximul setat în administrare.
+- O valoare greșită nu se salvează și nu pornește generarea; aplicația arată ce număr trebuie scris.
 
 ## [1.75.13-cli.18] - 2026-12-18
 
 ### Added
-- Butonul â€žVideoclipâ€ apare lÃ¢ngÄƒ â€žBenzi desenateâ€ pe pagina poveÈ™tii È™i a Ã®nregistrÄƒrii, dupÄƒ ce povestea a fost ascultatÄƒ pÃ¢nÄƒ la capÄƒt, cÃ¢nd setarea â€žAfiÈ™eazÄƒ activitÄƒÈ›ile Ã®nainte de ascultareâ€ este pornitÄƒ sau cÃ¢nd povestea are deja un videoclip salvat.
-- ÃŽn fereastra videoclipului alegi unul dintre cele zece stiluri, vezi cÃ¢te clipuri vor fi generate È™i costul estimat, apoi confirmi. Generarea poate fi anulatÄƒ È™i reluatÄƒ, iar videoclipul poate fi regenerat sau È™ters.
-- ÃŽn timpul generÄƒrii vezi etapa curentÄƒ, ce se aÈ™teaptÄƒ, Ã®ncercarea sau clipul la care se lucreazÄƒ È™i timpul scurs pe etapÄƒ È™i pe total.
-- ÃŽn administrare, secÈ›iunea â€žVideoclipuri pentru poveÈ™tiâ€ permite alegerea providerului È™i a modelului text-to-video È™i a duratei totale, care este implicit de 5 secunde. Sunt oferite modele de la Pollinations, MiniMax, EdenAI È™i Cloudflare; Codex CLI È™i Antigravity CLI nu au modele text-to-video.
-- Fiecare clip este cerut cu sunet, scenele sunt scrise de modelul de text pe baza transcrierii Ã®nregistrÄƒrii, iar videoclipul se salveazÄƒ pe server pentru fiecare stil Ã®n parte.
+- Butonul „Videoclip” apare lângă „Benzi desenate” pe pagina poveștii și a înregistrării, după ce povestea a fost ascultată până la capăt, când setarea „Afișează activitățile înainte de ascultare” este pornită sau când povestea are deja un videoclip salvat.
+- În fereastra videoclipului alegi unul dintre cele zece stiluri, vezi câte clipuri vor fi generate și costul estimat, apoi confirmi. Generarea poate fi anulată și reluată, iar videoclipul poate fi regenerat sau șters.
+- În timpul generării vezi etapa curentă, ce se așteaptă, încercarea sau clipul la care se lucrează și timpul scurs pe etapă și pe total.
+- În administrare, secțiunea „Videoclipuri pentru povești” permite alegerea providerului și a modelului text-to-video și a duratei totale, care este implicit de 5 secunde. Sunt oferite modele de la Pollinations, MiniMax, EdenAI și Cloudflare; Codex CLI și Antigravity CLI nu au modele text-to-video.
+- Fiecare clip este cerut cu sunet, scenele sunt scrise de modelul de text pe baza transcrierii înregistrării, iar videoclipul se salvează pe server pentru fiecare stil în parte.
 
 ## [1.75.13-cli.17] - 2026-12-17
 
 ### Added
-- ÃŽn timpul generÄƒrii unei benzi desenate, bara de progres aratÄƒ È™i ce se aÈ™teaptÄƒ (rÄƒspunsul modelului de text, imaginea, transcrierea sau rÄƒspunsul serverului), furnizorul È™i modelul folosite, timpul scurs pe etapa curentÄƒ È™i timpul scurs pe toatÄƒ generarea. Bara de progres È™i informaÈ›iile existente rÄƒmÃ¢n neschimbate.
+- În timpul generării unei benzi desenate, bara de progres arată și ce se așteaptă (răspunsul modelului de text, imaginea, transcrierea sau răspunsul serverului), furnizorul și modelul folosite, timpul scurs pe etapa curentă și timpul scurs pe toată generarea. Bara de progres și informațiile existente rămân neschimbate.
 
 ## [1.75.13-cli.16] - 2026-12-17
 
 ### Fixed
-- Benzile desenate cu mai multe pagini nu mai eÈ™ueazÄƒ cÃ¢nd modelul de text are nevoie de mai mult timp pentru un rÄƒspuns mai lung: cererea primeÈ™te timp Ã®n raport cu numÄƒrul de panouri, iar dacÄƒ tot depÄƒÈ™eÈ™te timpul, este reluatÄƒ cu mai mult timp Ã®n loc sÄƒ opreascÄƒ generarea.
-- DacÄƒ o bandÄƒ cu alt numÄƒr de pagini tot nu poate fi generatÄƒ Ã®n timpul disponibil, mesajul spune cÄƒ generarea a durat prea mult pentru numÄƒrul de pagini ales È™i recomandÄƒ mai puÈ›ine pagini.
+- Benzile desenate cu mai multe pagini nu mai eșuează când modelul de text are nevoie de mai mult timp pentru un răspuns mai lung: cererea primește timp în raport cu numărul de panouri, iar dacă tot depășește timpul, este reluată cu mai mult timp în loc să oprească generarea.
+- Dacă o bandă cu alt număr de pagini tot nu poate fi generată în timpul disponibil, mesajul spune că generarea a durat prea mult pentru numărul de pagini ales și recomandă mai puține pagini.
 
 ## [1.75.13-cli.15] - 2026-12-17
 
 ### Fixed
-- Benzile desenate cu mai multe pagini nu mai eÈ™ueazÄƒ cÃ¢nd povestea are mai puÈ›ine momente decÃ¢t panourile cerute: modelul de text este rugat sÄƒ Ã®mpartÄƒ momentele existente Ã®n mai multe panouri, Ã®n loc sÄƒ refuze sau sÄƒ Ã®ntoarcÄƒ mai puÈ›ine panouri.
-- DacÄƒ o bandÄƒ cu alt numÄƒr de pagini sau de panouri pe paginÄƒ tot nu poate fi generatÄƒ, mesajul spune acum cÄƒ povestea este prea scurtÄƒ pentru numÄƒrul de pagini ales È™i recomandÄƒ mai puÈ›ine pagini.
+- Benzile desenate cu mai multe pagini nu mai eșuează când povestea are mai puține momente decât panourile cerute: modelul de text este rugat să împartă momentele existente în mai multe panouri, în loc să refuze sau să întoarcă mai puține panouri.
+- Dacă o bandă cu alt număr de pagini sau de panouri pe pagină tot nu poate fi generată, mesajul spune acum că povestea este prea scurtă pentru numărul de pagini ales și recomandă mai puține pagini.
 
 ## [1.75.13-cli.14] - 2026-12-17
 
 ### Added
-- ÃŽn administrare, o secÈ›iune nouÄƒ grupeazÄƒ setÄƒrile pentru benzile desenate: cÃ¢te pagini are implicit o bandÄƒ nouÄƒ, cÃ¢te panouri sunt pe fiecare paginÄƒ È™i maximul de pagini pe care Ã®l poate alege un utilizator la generare. Valorile implicite rÄƒmÃ¢n 4 pagini, 4 panouri pe paginÄƒ È™i maxim 20 de pagini.
-- ÃŽn fereastra de generare a benzii desenate, utilizatorul poate alege cÃ¢te pagini vrea, Ã®ntre 1 È™i maximul setat Ã®n administrare. Benzile deja salvate rÄƒmÃ¢n neschimbate.
+- În administrare, o secțiune nouă grupează setările pentru benzile desenate: câte pagini are implicit o bandă nouă, câte panouri sunt pe fiecare pagină și maximul de pagini pe care îl poate alege un utilizator la generare. Valorile implicite rămân 4 pagini, 4 panouri pe pagină și maxim 20 de pagini.
+- În fereastra de generare a benzii desenate, utilizatorul poate alege câte pagini vrea, între 1 și maximul setat în administrare. Benzile deja salvate rămân neschimbate.
 
 ### Changed
-- Setarea â€žAfiÈ™eazÄƒ activitÄƒÈ›ile Ã®nainte de ascultareâ€ se aflÄƒ acum Ã®n secÈ›iunea nouÄƒ; funcÈ›ionarea ei rÄƒmÃ¢ne aceeaÈ™i.
+- Setarea „Afișează activitățile înainte de ascultare” se află acum în secțiunea nouă; funcționarea ei rămâne aceeași.
 
 ## [1.75.13-cli.13] - 2026-12-17
 
 ### Changed
-- PoveÈ™tile care au deja cel puÈ›in o bandÄƒ desenatÄƒ generatÄƒ afiÈ™eazÄƒ butoanele pentru Ã®ntrebÄƒri È™i benzi desenate Ã®nainte de terminarea poveÈ™tii, indiferent de setarea â€žAfiÈ™eazÄƒ activitÄƒÈ›ile Ã®nainte de ascultareâ€ din administrare. Celelalte poveÈ™ti pÄƒstreazÄƒ comportamentul setÄƒrii.
+- Poveștile care au deja cel puțin o bandă desenată generată afișează butoanele pentru întrebări și benzi desenate înainte de terminarea poveștii, indiferent de setarea „Afișează activitățile înainte de ascultare” din administrare. Celelalte povești păstrează comportamentul setării.
 
 ## [1.75.13-cli.12] - 2026-12-17
 
 ### Added
-- ÃŽn â€žBenzi desenateâ€, poveÈ™tile salvate sunt ordonate implicit de la cea mai recentÄƒ bandÄƒ generatÄƒ la cea mai veche. PoÈ›i alege È™i alte ordini: cele mai vechi sau cele mai noi, cele mai multe sau cele mai puÈ›ine stiluri generate, cele mai lungi sau cele mai scurte poveÈ™ti.
+- În „Benzi desenate”, poveștile salvate sunt ordonate implicit de la cea mai recentă bandă generată la cea mai veche. Poți alege și alte ordini: cele mai vechi sau cele mai noi, cele mai multe sau cele mai puține stiluri generate, cele mai lungi sau cele mai scurte povești.
 
 ## [1.75.13-cli.11] - 2026-12-17
 
 ### Fixed
-- ÃŽn â€žBenzi desenateâ€, cardul fiecÄƒrei poveÈ™ti afiÈ™eazÄƒ coperta realÄƒ a poveÈ™tii, exact cea pe care o vezi cÃ¢nd deschizi povestea; ilustraÈ›ia benzii rÄƒmÃ¢ne doar la poveÈ™tile fÄƒrÄƒ copertÄƒ.
+- În „Benzi desenate”, cardul fiecărei povești afișează coperta reală a poveștii, exact cea pe care o vezi când deschizi povestea; ilustrația benzii rămâne doar la poveștile fără copertă.
 
 ## [1.75.13-cli.10] - 2026-12-17
 
 ### Fixed
-- ÃŽn â€žBenzi desenateâ€, fiecare poveste salvatÄƒ afiÈ™eazÄƒ ilustraÈ›ia existentÄƒ din banda ei, aceeaÈ™i pe care o vezi cÃ¢nd o deschizi; poveÈ™tile fÄƒrÄƒ copertÄƒ Ã®n catalog nu mai rÄƒmÃ¢n cu iniÈ›iala.
+- În „Benzi desenate”, fiecare poveste salvată afișează ilustrația existentă din banda ei, aceeași pe care o vezi când o deschizi; poveștile fără copertă în catalog nu mai rămân cu inițiala.
 
 ## [1.75.13-cli.9] - 2026-12-17
 
 ### Added
-- ÃŽn â€žBenzi desenateâ€, fiecare poveste salvatÄƒ afiÈ™eazÄƒ thumbnailul ei, luat din coperta care existÄƒ deja Ã®n catalog; poveÈ™tile fÄƒrÄƒ copertÄƒ pÄƒstreazÄƒ doar iniÈ›iala.
+- În „Benzi desenate”, fiecare poveste salvată afișează thumbnailul ei, luat din coperta care există deja în catalog; poveștile fără copertă păstrează doar inițiala.
 
 ## [1.75.13-cli.8] - 2026-12-16
 
 ### Changed
-- Codul sursÄƒ este sincronizat cu versiunea activÄƒ Ã®n producÈ›ie; implementarea poeticÄƒ din 1.75.14 nu este activÄƒ Ã®n aceastÄƒ versiune.
-- DeepSeek are un buget de ieÈ™ire mai mare È™i afiÈ™eazÄƒ numÄƒrul de caractere de raÈ›ionament Ã®n diagnostic.
+- Codul sursă este sincronizat cu versiunea activă în producție; implementarea poetică din 1.75.14 nu este activă în această versiune.
+- DeepSeek are un buget de ieșire mai mare și afișează numărul de caractere de raționament în diagnostic.
 
 ## [1.75.14] - 2026-12-15
 
 ### Fixed
-- Pentru â€žPoeticâ€, fiecare text este scris separat È™i verificat; se corecteazÄƒ numai textele respinse. DacÄƒ poezia nu trece verificarea, banda anterioarÄƒ rÄƒmÃ¢ne neschimbatÄƒ È™i nu se genereazÄƒ ilustraÈ›ii noi.
-- Modelul folosit pentru versuri poate fi configurat separat È™i este afiÈ™at lÃ¢ngÄƒ tonul â€žPoeticâ€.
+- Pentru „Poetic”, fiecare text este scris separat și verificat; se corectează numai textele respinse. Dacă poezia nu trece verificarea, banda anterioară rămâne neschimbată și nu se generează ilustrații noi.
+- Modelul folosit pentru versuri poate fi configurat separat și este afișat lângă tonul „Poetic”.
 
 ## [1.75.13] - 2026-12-15
 
 ### Fixed
-- Versurile sunt evaluate separat de un model AI, care explicÄƒ problemele de rimÄƒ È™i de exprimare.
+- Versurile sunt evaluate separat de un model AI, care explică problemele de rimă și de exprimare.
 
 ## [1.75.12] - 2026-12-15
 
 ### Fixed
-- Versurile fÄƒrÄƒ rimÄƒ sunt respinse; problemele de ton aratÄƒ panoul, textul È™i motivul Ã®n loguri.
+- Versurile fără rimă sunt respinse; problemele de ton arată panoul, textul și motivul în loguri.
 
 ## [1.75.11] - 2026-12-15
 
 ### Changed
-- Tonul â€žPoeticâ€ scrie naraÈ›iunea È™i replicile Ã®n versuri cu rimÄƒ.
+- Tonul „Poetic” scrie narațiunea și replicile în versuri cu rimă.
 
 ## [1.75.10] - 2026-12-15
 
 ### Changed
-- Tonul este rescris Ã®n grupuri de cÃ¢te patru panouri, cu expresii comice verificate pentru fiecare caption È™i replicÄƒ, apoi urmeazÄƒ corectura finalÄƒ.
+- Tonul este rescris în grupuri de câte patru panouri, cu expresii comice verificate pentru fiecare caption și replică, apoi urmează corectura finală.
 
 ## [1.75.9] - 2026-12-15
 
 ### Changed
-- O trecere finalÄƒ dedicatÄƒ rescrie fiecare caption È™i replicÄƒ Ã®n tonul ales È™i avertizeazÄƒ dacÄƒ nu poate termina.
+- O trecere finală dedicată rescrie fiecare caption și replică în tonul ales și avertizează dacă nu poate termina.
 
 ## [1.75.8] - 2026-12-15
 
 ### Changed
-- CerinÈ›a de ton apare dupÄƒ regulile de format È™i include un exemplu concret; corectura primeÈ™te È™i scena fiecÄƒrui panou.
+- Cerința de ton apare după regulile de format și include un exemplu concret; corectura primește și scena fiecărui panou.
 
 ## [1.75.7] - 2026-12-15
 
 ### Changed
-- Tonul ales rescrie È™i replicile neutre, nu doar caption-urile; corectura verificÄƒ separat fiecare text fÄƒrÄƒ sÄƒ inventeze fapte.
+- Tonul ales rescrie și replicile neutre, nu doar caption-urile; corectura verifică separat fiecare text fără să inventeze fapte.
 
 ## [1.75.6] - 2026-12-15
 
 ### Changed
-- Un singur buton regenereazÄƒ povestea È™i toate ilustraÈ›iile Ã®n stilul È™i tonul alese; tonul se aplicÄƒ fiecÄƒrui text de panou È™i fiecÄƒrei replici.
+- Un singur buton regenerează povestea și toate ilustrațiile în stilul și tonul alese; tonul se aplică fiecărui text de panou și fiecărei replici.
 
 ## [1.75.5] - 2026-12-14
 
 ### Added
-- La fiecare quiz cu 10/10 apare o ilustraÈ›ie nouÄƒ, creatÄƒ din Ã®ntrebÄƒri È™i rÄƒspunsurile corecte.
+- La fiecare quiz cu 10/10 apare o ilustrație nouă, creată din întrebări și răspunsurile corecte.
 
 ## [1.75.4] - 2026-12-14
 
 ### Fixed
-- Transcrierea cautÄƒ subtitrÄƒri romÃ¢neÈ™ti Ã®n toate videoclipurile YouTube ale unei Ã®nregistrÄƒri.
+- Transcrierea caută subtitrări românești în toate videoclipurile YouTube ale unei înregistrări.
 
 ## [1.75.3] - 2026-12-14
 
 ### Changed
-- AplicaÈ›ia nu limiteazÄƒ numÄƒrul de cereri pentru transcrieri sau Ã®ntrebÄƒri; providerii pot aplica propriile cote.
+- Aplicația nu limitează numărul de cereri pentru transcrieri sau întrebări; providerii pot aplica propriile cote.
 
 ## [1.75.2] - 2026-12-14
 
 ### Fixed
-- Transcrierea cu Cloudflare foloseÈ™te adresa corectÄƒ a modelului.
+- Transcrierea cu Cloudflare folosește adresa corectă a modelului.
 
 ## [1.75.1] - 2026-12-14
 
 ### Fixed
-- ÃŽnregistrÄƒrile audio mari pot fi transcrise pe bucÄƒÈ›i pentru benzile desenate.
+- Înregistrările audio mari pot fi transcrise pe bucăți pentru benzile desenate.
 
 ## [1.75.0] - 2026-12-13
 
 ### Added
-- Administrarea este protejatÄƒ cu parolÄƒ, iar sesiunea poate fi Ã®nchisÄƒ din paginÄƒ.
+- Administrarea este protejată cu parolă, iar sesiunea poate fi închisă din pagină.
 
 ## [1.74.1] - 2026-12-13
 
 ### Fixed
-- Fiecare bandÄƒ desenatÄƒ salvatÄƒ are acum propriul card, iar butonul de vizualizare nu se mai repetÄƒ identic.
+- Fiecare bandă desenată salvată are acum propriul card, iar butonul de vizualizare nu se mai repetă identic.
 
 ## [1.74.0] - 2026-12-13
 
 ### Added
-- PoÈ›i ilustra banda desenatÄƒ Ã®n stilul â€žLumea realÄƒâ€, cu imagini generate care seamÄƒnÄƒ cu fotografii.
+- Poți ilustra banda desenată în stilul „Lumea reală”, cu imagini generate care seamănă cu fotografii.
 
 ### Fixed
-- Scenariul benzii desenate nu mai este pierdut dacÄƒ rÄƒspunsul corectorului este invalid.
+- Scenariul benzii desenate nu mai este pierdut dacă răspunsul corectorului este invalid.
 
 ## [1.73.0] - 2026-12-13
 
 ### Added
-- Alege cÃ¢t de mult se Ã®ndepÄƒrteazÄƒ banda desenatÄƒ de poveste direct din fereastra de generare.
-- ÃŽn Administrare poÈ›i alege nivelul implicit È™i variantele disponibile.
+- Alege cât de mult se îndepărtează banda desenată de poveste direct din fereastra de generare.
+- În Administrare poți alege nivelul implicit și variantele disponibile.
 
 ## [1.72.1] - 2026-12-13
 
 ### Fixed
-- Benzile desenate pot pÄƒstra replicile scurte cÃ¢nd modelul scrie prea multe Ã®ntr-un panou.
+- Benzile desenate pot păstra replicile scurte când modelul scrie prea multe într-un panou.
 
 ## [1.72.0] - 2026-12-13
 
 ### Added
-- Alege cÃ¢t de mult se poate Ã®ndepÄƒrta banda desenatÄƒ de poveste, pÃ¢nÄƒ la o poveste complet nouÄƒ.
+- Alege cât de mult se poate îndepărta banda desenată de poveste, până la o poveste complet nouă.
 
 ### Changed
-- IndicaÈ›ii vizuale mai precise pentru benzile desenate Ã®n stil Minecraft È™i Super Mario.
+- Indicații vizuale mai precise pentru benzile desenate în stil Minecraft și Super Mario.
 
 ## [1.71.0] - 2026-12-13
 
 ### Added
-- PoÈ›i ilustra banda desenatÄƒ Ã®n stil Minecraft sau Super Mario.
+- Poți ilustra banda desenată în stil Minecraft sau Super Mario.
 
 ## [1.70.7] - 2026-12-12
 
 ### Fixed
-- Scenariile de comic au mai mult spaÈ›iu de rÄƒspuns Ã®n MiniMax, iar reÃ®ncercÄƒrile precizeazÄƒ cÃ¢te panouri lipsesc.
-- Stilul ales È™i scena apar acum la Ã®nceputul instrucÈ›iunilor pentru fiecare imagine, Ã®naintea fiÈ™ei de continuitate.
+- Scenariile de comic au mai mult spațiu de răspuns în MiniMax, iar reîncercările precizează câte panouri lipsesc.
+- Stilul ales și scena apar acum la începutul instrucțiunilor pentru fiecare imagine, înaintea fișei de continuitate.
 
 ## [1.70.6] - 2026-12-11
 
 ### Fixed
-- Prompturile vechi salvate pentru quizuri sunt actualizate la formatul actual cu zece Ã®ntrebÄƒri, fÄƒrÄƒ instrucÈ›iuni contradictorii.
+- Prompturile vechi salvate pentru quizuri sunt actualizate la formatul actual cu zece întrebări, fără instrucțiuni contradictorii.
 
 ## [1.70.5] - 2026-12-11
 
 ### Fixed
-- Generarea quizurilor cu MiniMax-M3 nu mai consumÄƒ bugetul rÄƒspunsului cu raÈ›ionament Ã®nainte de a produce Ã®ntrebÄƒrile.
+- Generarea quizurilor cu MiniMax-M3 nu mai consumă bugetul răspunsului cu raționament înainte de a produce întrebările.
 
 ## [1.70.4] - 2026-12-11
 
 ### Fixed
-- Promptul vizual salvat anterior este actualizat la instrucÈ›iunile noi pentru continuitatea personajelor, obiectelor È™i decorurilor.
+- Promptul vizual salvat anterior este actualizat la instrucțiunile noi pentru continuitatea personajelor, obiectelor și decorurilor.
 
 ## [1.70.3] - 2026-12-11
 
 ### Changed
-- Continuitatea vizualÄƒ acoperÄƒ explicit È™i obiectele, decorurile È™i celelalte repere recurente, nu doar personajele.
+- Continuitatea vizuală acoperă explicit și obiectele, decorurile și celelalte repere recurente, nu doar personajele.
 
 ## [1.70.2] - 2026-12-11
 
 ### Changed
-- La fiecare lansare, versiunea nouÄƒ se instaleazÄƒ È™i se verificÄƒ pe serverul Povesteca de pe Blackview.
+- La fiecare lansare, versiunea nouă se instalează și se verifică pe serverul Povesteca de pe Blackview.
 
 ## [1.70.1] - 2026-12-11
 
 ### Changed
-- InstrucÈ›iunile de ilustrare fixeazÄƒ mai clar trÄƒsÄƒturile personajelor recurente.
-- ÃŽn Administrare poÈ›i dezactiva complet continuitatea vizualÄƒ È™i reveni la generarea anterioarÄƒ.
+- Instrucțiunile de ilustrare fixează mai clar trăsăturile personajelor recurente.
+- În Administrare poți dezactiva complet continuitatea vizuală și reveni la generarea anterioară.
 
 ## [1.70.0] - 2026-12-11
 
 ### Added
-- ÃŽn Administrare poÈ›i alege dimensiunea cerutÄƒ pentru imaginile fiecÄƒrui panou, de la 1024 Ã— 1024 pÃ¢nÄƒ la 256 Ã— 192 pixeli.
-- Fiecare comic pÄƒstreazÄƒ o fiÈ™Äƒ vizualÄƒ comunÄƒ pentru personaje, locuri È™i obiecte; imaginile folosesc doar reperele vizibile Ã®n panou.
+- În Administrare poți alege dimensiunea cerută pentru imaginile fiecărui panou, de la 1024 × 1024 până la 256 × 192 pixeli.
+- Fiecare comic păstrează o fișă vizuală comună pentru personaje, locuri și obiecte; imaginile folosesc doar reperele vizibile în panou.
 
 ## [1.69.3] - 2026-12-11
 
 ### Fixed
-- Pagina â€žBenzi desenateâ€ nu mai rÄƒmÃ¢ne blocatÄƒ la Ã®ncÄƒrcare cÃ¢nd afiÈ™eazÄƒ etichetele benzilor salvate.
+- Pagina „Benzi desenate” nu mai rămâne blocată la încărcare când afișează etichetele benzilor salvate.
 
 ## [1.69.2] - 2026-12-11
 
 ### Changed
-- Scenariul comic trece printr-o cerere separatÄƒ de corecturÄƒ pentru toate caption-urile È™i replicile Ã®nainte de afiÈ™are.
-- Selectorul tonului foloseÈ™te aceeaÈ™i dimensiune È™i aÈ™ezare ca selectorul stilului.
-- Tonul ales influenÈ›eazÄƒ È™i atmosfera ilustraÈ›iilor; acum sunt zece tonuri.
-- ÃŽn Administrare poÈ›i schimba ordinea tonurilor, tonul implicit È™i prompturile pentru text È™i imagini.
+- Scenariul comic trece printr-o cerere separată de corectură pentru toate caption-urile și replicile înainte de afișare.
+- Selectorul tonului folosește aceeași dimensiune și așezare ca selectorul stilului.
+- Tonul ales influențează și atmosfera ilustrațiilor; acum sunt zece tonuri.
+- În Administrare poți schimba ordinea tonurilor, tonul implicit și prompturile pentru text și imagini.
 
 ## [1.69.1] - 2026-12-11
 
 ### Changed
-- Alegerea unui stil afiÈ™eazÄƒ banda salvatÄƒ È™i mostra fÄƒrÄƒ sÄƒ porneascÄƒ generarea; generarea Ã®ncepe doar la apÄƒsarea butonului dedicat.
+- Alegerea unui stil afișează banda salvată și mostra fără să pornească generarea; generarea începe doar la apăsarea butonului dedicat.
 
 ## [1.69.0] - 2026-12-11
 
 ### Added
-- PoÈ›i alege tonul poveÈ™tii: blÃ¢nd, amuzant, aventuros, misterios sau poetic; schimbarea rescrie textul È™i pÄƒstreazÄƒ ilustraÈ›iile existente.
-- ÃŽn selectorul de stil vezi ce stiluri au deja o bandÄƒ salvatÄƒ.
-- Din lista benzilor salvate poÈ›i porni din nou Ã®nregistrarea poveÈ™tii sau poÈ›i deschide banda.
-- Fiecare poveste are zece Ã®ntrebÄƒri; dacÄƒ rÄƒspunzi corect la toate, primeÈ™ti o imagine surprizÄƒ.
+- Poți alege tonul poveștii: blând, amuzant, aventuros, misterios sau poetic; schimbarea rescrie textul și păstrează ilustrațiile existente.
+- În selectorul de stil vezi ce stiluri au deja o bandă salvată.
+- Din lista benzilor salvate poți porni din nou înregistrarea poveștii sau poți deschide banda.
+- Fiecare poveste are zece întrebări; dacă răspunzi corect la toate, primești o imagine surpriză.
 
 ### Changed
-- PreferinÈ›ele pentru stilurile de comic se sincronizeazÄƒ Ã®ntre dispozitive.
-- Modelul verificÄƒ gramatica È™i exprimarea fireascÄƒ Ã®n romÃ¢nÄƒ pentru fiecare panou.
+- Preferințele pentru stilurile de comic se sincronizează între dispozitive.
+- Modelul verifică gramatica și exprimarea firească în română pentru fiecare panou.
 
 ## [1.68.7] - 2026-12-11
 
 ### Added
-- PoÈ›i opri generarea unui comic aflat Ã®n curs; panourile deja create se pÄƒstreazÄƒ.
-- Fiecare stil are un exemplu vizual Pollinations, afiÈ™at la rezoluÈ›ie completÄƒ lÃ¢ngÄƒ selector.
+- Poți opri generarea unui comic aflat în curs; panourile deja create se păstrează.
+- Fiecare stil are un exemplu vizual Pollinations, afișat la rezoluție completă lângă selector.
 
 ### Changed
-- Imaginile comicurilor sunt servite separat È™i Ã®ncÄƒrcate doar pentru stilul È™i pagina afiÈ™ate. Comicurile salvate anterior sunt migrate automat, fÄƒrÄƒ sÄƒ le piardÄƒ.
+- Imaginile comicurilor sunt servite separat și încărcate doar pentru stilul și pagina afișate. Comicurile salvate anterior sunt migrate automat, fără să le piardă.
 
 ## [1.68.6] - 2026-12-11
 
 ### Added
-- PoÈ›i marca stilurile de comic preferate pentru fiecare poveste; acestea apar primele Ã®n selector.
+- Poți marca stilurile de comic preferate pentru fiecare poveste; acestea apar primele în selector.
 
 ## [1.68.5] - 2026-12-11
 
 ### Added
-- ÃŽn selectorul comicurilor sunt disponibile Ã®ncÄƒ zece stiluri de ilustraÈ›ie.
+- În selectorul comicurilor sunt disponibile încă zece stiluri de ilustrație.
 
 ## [1.68.4] - 2026-12-11
 
 ### Removed
-- Am eliminat limita Povesteca de cinci comicuri pe orÄƒ. Se aplicÄƒ Ã®n continuare limitele providerilor.
+- Am eliminat limita Povesteca de cinci comicuri pe oră. Se aplică în continuare limitele providerilor.
 
 ## [1.68.3] - 2026-12-11
 
 ### Added
-- Fiecare stil de comic se pÄƒstreazÄƒ separat; schimbarea stilului Ã®ncarcÄƒ banda salvatÄƒ sau o pregÄƒteÈ™te pe cea nouÄƒ.
-- ÃŽn Administrare poÈ›i reordona È™i ascunde stilurile de comic.
-- PoÈ›i alege Puter.js pentru generarea imaginilor.
+- Fiecare stil de comic se păstrează separat; schimbarea stilului încarcă banda salvată sau o pregătește pe cea nouă.
+- În Administrare poți reordona și ascunde stilurile de comic.
+- Poți alege Puter.js pentru generarea imaginilor.
 
 ### Fixed
-- Generarea Ã®ntrebÄƒrilor cu NVIDIA primeÈ™te mai mulÈ›i tokeni È™i nu mai retrimite un rÄƒspuns gol.
+- Generarea întrebărilor cu NVIDIA primește mai mulți tokeni și nu mai retrimite un răspuns gol.
 
 ## [1.68.2] - 2026-12-11
 
 ### Fixed
-- Versiunea raportatÄƒ de serviciu se potriveÈ™te cu versiunea instalatÄƒ.
+- Versiunea raportată de serviciu se potrivește cu versiunea instalată.
 
 ## [1.68.1] - 2026-12-11
 
 ### Fixed
-- ReÃ®ncercarea quizurilor EdenAI porneÈ™te de la zero dupÄƒ rÄƒspunsuri tÄƒiate sau repetitive.
+- Reîncercarea quizurilor EdenAI pornește de la zero după răspunsuri tăiate sau repetitive.
 
 ## [1.68.0] - 2026-12-11
 
 ### Added
-- PoÈ›i alege EdenAI pentru text È™i modele cu intrare È™i ieÈ™ire gratuite.
-- Comicul are 16 panouri, cÃ¢te 4 pe paginÄƒ.
+- Poți alege EdenAI pentru text și modele cu intrare și ieșire gratuite.
+- Comicul are 16 panouri, câte 4 pe pagină.
 
 ## [1.67.0] - 2026-12-10
 
 ### Added
-- PoÈ›i alege È™i modele suplimentare de imagini EdenAI, inclusiv Stable Diffusion XL gratuit.
+- Poți alege și modele suplimentare de imagini EdenAI, inclusiv Stable Diffusion XL gratuit.
 
 ## [1.66.11] - 2026-12-10
 
 ### Fixed
-- Versiunea raportatÄƒ de serviciu se potriveÈ™te acum cu cea a aplicaÈ›iei.
+- Versiunea raportată de serviciu se potrivește acum cu cea a aplicației.
 
 ## [1.66.10] - 2026-12-10
 
 ### Fixed
-- Mesajele de eroare la generarea comic-urilor explicÄƒ limita Ã®ntÃ¢lnitÄƒ È™i ce poÈ›i face mai departe.
+- Mesajele de eroare la generarea comic-urilor explică limita întâlnită și ce poți face mai departe.
 
 ## [1.66.9] - 2026-12-10
 
 ### Changed
-- Butoanele pentru Ã®ntrebÄƒri È™i benzi desenate folosesc acum acelaÈ™i stil vizual.
+- Butoanele pentru întrebări și benzi desenate folosesc acum același stil vizual.
 
 ## [1.66.8] - 2026-12-10
 
 ### Added
-- PoÈ›i alege unul dintre cele 10 stiluri de comic; fiecare schimbÄƒ indicaÈ›iile pentru text È™i ilustraÈ›ii.
-- Stilul acuarelÄƒ pÄƒstreazÄƒ aspectul actual, iar la regenerare poÈ›i alege alt stil.
-- ÃŽn Administrare poÈ›i modifica indicaÈ›iile pentru text È™i imagini ale fiecÄƒrui stil.
+- Poți alege unul dintre cele 10 stiluri de comic; fiecare schimbă indicațiile pentru text și ilustrații.
+- Stilul acuarelă păstrează aspectul actual, iar la regenerare poți alege alt stil.
+- În Administrare poți modifica indicațiile pentru text și imagini ale fiecărui stil.
 
 ## [1.66.7] - 2026-12-10
 
 ### Fixed
-- Promptul implicit al ilustraÈ›iilor prioritizeazÄƒ scena concretÄƒ È™i descrierea vizualÄƒ Ã®n englezÄƒ, nu titlul poveÈ™tii.
-- Scenariile cer o descriere vizualÄƒ per panou, iar replicile care repetÄƒ caption-ul nu se mai afiÈ™eazÄƒ de douÄƒ ori.
+- Promptul implicit al ilustrațiilor prioritizează scena concretă și descrierea vizuală în engleză, nu titlul poveștii.
+- Scenariile cer o descriere vizuală per panou, iar replicile care repetă caption-ul nu se mai afișează de două ori.
 
 ## [1.66.6] - 2026-12-10
 
 ### Changed
-- Scenariile de comic sunt acceptate cu orice numÄƒr rezonabil de pagini date de model È™i normalizate Ã®n 4 pagini ale aplicaÈ›iei, pÄƒstrÃ¢nd pÃ¢nÄƒ la 12 panouri Ã®n ordinea poveÈ™tii.
-- Promptul cere acum direct lista de panouri, fÄƒrÄƒ paginare, iar ieÈ™irea veche cu `pages` rÄƒmÃ¢ne compatibilÄƒ.
+- Scenariile de comic sunt acceptate cu orice număr rezonabil de pagini date de model și normalizate în 4 pagini ale aplicației, păstrând până la 12 panouri în ordinea poveștii.
+- Promptul cere acum direct lista de panouri, fără paginare, iar ieșirea veche cu `pages` rămâne compatibilă.
 
 ## [1.66.5] - 2026-12-10
 
 ### Changed
-- Diagnosticul comic-urilor aratÄƒ motivul exact pentru care JSON-ul a picat validarea, cu un extras limitat din rÄƒspuns.
-- MiniMax primeÈ™te o limitÄƒ de ieÈ™ire mai mare prin parametrul actual `max_completion_tokens`.
+- Diagnosticul comic-urilor arată motivul exact pentru care JSON-ul a picat validarea, cu un extras limitat din răspuns.
+- MiniMax primește o limită de ieșire mai mare prin parametrul actual `max_completion_tokens`.
 
 ## [1.66.4] - 2026-12-10
 
 ### Fixed
-- Scenariile de comic folosesc ieÈ™ire MiniMax separatÄƒ de raÈ›ionament; pentru MiniMax-M3 raÈ›ionamentul este dezactivat, iar blocurile `<think>` sunt eliminate Ã®nainte de parsarea JSON-ului.
+- Scenariile de comic folosesc ieșire MiniMax separată de raționament; pentru MiniMax-M3 raționamentul este dezactivat, iar blocurile `<think>` sunt eliminate înainte de parsarea JSON-ului.
 
 ## [1.66.3] - 2026-12-10
 
 ### Fixed
-- Generatorul de Ã®ntrebÄƒri ignorÄƒ blocurile `<think>` returnate de modelele MiniMax Ã®nainte sÄƒ parseze JSON-ul.
+- Generatorul de întrebări ignoră blocurile `<think>` returnate de modelele MiniMax înainte să parseze JSON-ul.
 
 ## [1.66.2] - 2026-12-10
 
 ### Added
-- Loguri de diagnostic pentru erorile pregÄƒtirii Ã®ntrebÄƒrilor: rÄƒspunsul providerului, motivul respingerii È™i regulile de format Ã®ncÄƒlcate.
+- Loguri de diagnostic pentru erorile pregătirii întrebărilor: răspunsul providerului, motivul respingerii și regulile de format încălcate.
 
 ## [1.66.1] - 2026-12-10
 
 ### Changed
-- PregÄƒtirea Ã®ntrebÄƒrilor reutilizeazÄƒ transcrierea salvatÄƒ È™i explicÄƒ mai clar erorile providerului text.
+- Pregătirea întrebărilor reutilizează transcrierea salvată și explică mai clar erorile providerului text.
 
 ## [1.66.0] - 2026-12-10
 
 ### Changed
-- Bara pentru â€žPovestea Ã®n imaginiâ€ aratÄƒ cererile de scenariu Ã®ncheiate È™i numÄƒrul real de imagini generate È™i rÄƒmase.
+- Bara pentru „Povestea în imagini” arată cererile de scenariu încheiate și numărul real de imagini generate și rămase.
 
 ## [1.65.0] - 2026-12-10
 
 ### Added
-- SetÄƒri Admin pentru providerul È™i modelul de transcriere audio: Whisper/ASR prin Cloudflare, EdenAI, Pollinations È™i MiniMax.
-- Promptul pentru ilustraÈ›iile comic-urilor poate fi configurat Ã®n Administrare.
-- Eliminat suportul pentru modelele È™i providerii Kimi/Moonshot È™i Z.AI/GLM din aplicaÈ›ie.
+- Setări Admin pentru providerul și modelul de transcriere audio: Whisper/ASR prin Cloudflare, EdenAI, Pollinations și MiniMax.
+- Promptul pentru ilustrațiile comic-urilor poate fi configurat în Administrare.
+- Eliminat suportul pentru modelele și providerii Kimi/Moonshot și Z.AI/GLM din aplicație.
 
 ## [1.64.0] - 2026-12-10
 
 ### Added
-- PoÈ›i folosi È™i modelele Kimi Code Plan È™i GLM Coding Plan pentru Ã®ntrebÄƒri, benzi desenate È™i testarea textului.
+- Poți folosi și modelele Kimi Code Plan și GLM Coding Plan pentru întrebări, benzi desenate și testarea textului.
 
 ## [1.63.0] - 2026-12-10
 
 ### Added
-- PoÈ›i alege separat providerul È™i modelul pentru text È™i pentru generarea imaginilor; sunt disponibile modele Kimi, MiniMax È™i GLM, precum È™i modele text-to-image MiniMax È™i GLM.
-- ÃŽn Administrare poÈ›i testa conversaÈ›ional modelele text; conversaÈ›iile de test nu se salveazÄƒ.
-- Butoanele pentru Ã®ntrebÄƒri È™i benzi desenate apar dupÄƒ terminarea poveÈ™tii ascultate. O setare Ã®n Administrare le poate afiÈ™a È™i Ã®nainte de redare.
+- Poți alege separat providerul și modelul pentru text și pentru generarea imaginilor; sunt disponibile modele Kimi, MiniMax și GLM, precum și modele text-to-image MiniMax și GLM.
+- În Administrare poți testa conversațional modelele text; conversațiile de test nu se salvează.
+- Butoanele pentru întrebări și benzi desenate apar după terminarea poveștii ascultate. O setare în Administrare le poate afișa și înainte de redare.
 
 ## [1.62.0] - 2026-12-10
 
 ### Added
-- ÃŽn Administrare poÈ›i configura timpul maxim pentru generarea textului È™i poÈ›i modifica separat prompturile pentru Ã®ntrebÄƒri È™i scenariul comic-ului.
+- În Administrare poți configura timpul maxim pentru generarea textului și poți modifica separat prompturile pentru întrebări și scenariul comic-ului.
 
 ## [1.61.0] - 2026-12-10
 ### Added
-- PoÈ›i testa Ã®n administrare modelele de imagini cu prompt propriu; rezultatele testelor nu se salveazÄƒ.
-- PoÈ›i scoate individual o Ã®nregistrare din â€žContinuÄƒ sÄƒ asculÈ›iâ€; ascultarea ei din nou o readuce Ã®n listÄƒ.
+- Poți testa în administrare modelele de imagini cu prompt propriu; rezultatele testelor nu se salvează.
+- Poți scoate individual o înregistrare din „Continuă să asculți”; ascultarea ei din nou o readuce în listă.
 
 ## [1.60.0] - 2026-12-10
 
 ### Added
-- ÃŽn fereastra comic-ului, poÈ›i deschide logurile tehnice ale generÄƒrii: etapa, providerul, modelul, codul È™i Ã®ncercÄƒrile, fÄƒrÄƒ chei sau transcriere.
+- În fereastra comic-ului, poți deschide logurile tehnice ale generării: etapa, providerul, modelul, codul și încercările, fără chei sau transcriere.
 
 ## [1.59.0] - 2026-12-10
 
 ### Added
-- Selectorul de modele text include È™i Cloudflare, cu providerul afiÈ™at lÃ¢ngÄƒ fiecare model.
-- Povestea Ã®n imagini poate fi regeneratÄƒ cu apeluri noi, iar imaginile generate pot fi È™terse separat, pÄƒstrÃ¢nd textul.
+- Selectorul de modele text include și Cloudflare, cu providerul afișat lângă fiecare model.
+- Povestea în imagini poate fi regenerată cu apeluri noi, iar imaginile generate pot fi șterse separat, păstrând textul.
 
 ## [1.58.1] - 2026-12-10
 
 ### Fixed
-- Transcrierile se salveazÄƒ pe server È™i pot fi refolosite de pe celelalte dispozitive.
-- Mesajul de eroare al comic-ului identificÄƒ rÄƒspunsurile invalide ale modelului de text.
+- Transcrierile se salvează pe server și pot fi refolosite de pe celelalte dispozitive.
+- Mesajul de eroare al comic-ului identifică răspunsurile invalide ale modelului de text.
 
 ## [1.58.0] - 2026-12-10
 
 ### Added
-- PoÈ›i alege modele text-to-image din EdenAI È™i PollinationsAI, pe lÃ¢ngÄƒ Cloudflare.
+- Poți alege modele text-to-image din EdenAI și PollinationsAI, pe lângă Cloudflare.
 
 ## [1.57.0] - 2026-12-10
 
 ### Added
-- PoÈ›i vedea transcrierea completÄƒ folositÄƒ pentru o poveste; aceeaÈ™i transcriere temporarÄƒ este reutilizatÄƒ de comic È™i Ã®ntrebÄƒri.
-- Benzile desenate È™i Ã®ntrebÄƒrile generate se pÄƒstreazÄƒ pe server È™i se reutilizeazÄƒ dupÄƒ reÃ®ncÄƒrcare.
-- Meniurile de administrare folosesc cataloagele NVIDIA È™i Cloudflare pentru modelele text È™i imagine.
+- Poți vedea transcrierea completă folosită pentru o poveste; aceeași transcriere temporară este reutilizată de comic și întrebări.
+- Benzile desenate și întrebările generate se păstrează pe server și se reutilizează după reîncărcare.
+- Meniurile de administrare folosesc cataloagele NVIDIA și Cloudflare pentru modelele text și imagine.
 
 ### Changed
-- Mesajul despre transcriere din player poate fi Ã®nchis.
+- Mesajul despre transcriere din player poate fi închis.
 
 ## [1.56.0] - 2026-12-10
 
 ### Added
-- PoÈ›i configura modelele AI pentru text È™i imagini È™i numÄƒrul de reÃ®ncercÄƒri.
+- Poți configura modelele AI pentru text și imagini și numărul de reîncercări.
 
 ### Changed
-- La benzi desenate, modelul Ã®ncearcÄƒ din nou sÄƒ creeze 12 panouri, apoi oferÄƒ o variantÄƒ mai scurtÄƒ; progresul se vede pe ecran.
+- La benzi desenate, modelul încearcă din nou să creeze 12 panouri, apoi oferă o variantă mai scurtă; progresul se vede pe ecran.
 
 ## [1.55.0] - 2026-12-10
 
 ### Changed
-- La cerere, Ã®ntrebÄƒrile È™i scenariul benzilor desenate se bazeazÄƒ pe transcrierea Ã®nregistrÄƒrii, nu pe rezumatul scurt.
-- PoÈ›i porni transcrierea Ã®n timp ce asculÈ›i; subtitrÄƒrile publice YouTube È™i audio-ul accesibil sunt folosite la cerere, fÄƒrÄƒ a fi salvate pe disc.
+- La cerere, întrebările și scenariul benzilor desenate se bazează pe transcrierea înregistrării, nu pe rezumatul scurt.
+- Poți porni transcrierea în timp ce asculți; subtitrările publice YouTube și audio-ul accesibil sunt folosite la cerere, fără a fi salvate pe disc.
 
 ## [1.54.0] - 2026-12-10
 
 ### Changed
-- PoÈ›i Ã®ncerca sÄƒ creezi o bandÄƒ desenatÄƒ de pe pagina oricÄƒrei poveÈ™ti sau Ã®nregistrÄƒri, fÄƒrÄƒ sÄƒ aÈ™tepÈ›i finalul redÄƒrii.
+- Poți încerca să creezi o bandă desenată de pe pagina oricărei povești sau înregistrări, fără să aștepți finalul redării.
 
 ## [1.53.1] - 2026-12-10
 
 ### Added
-- Un buton separat pentru benzile desenate È™i poveÈ™tile pentru care le poÈ›i pregÄƒti.
+- Un buton separat pentru benzile desenate și poveștile pentru care le poți pregăti.
 
 ## [1.53.0] - 2026-12-10
 
 ### Added
-- DupÄƒ unele poveÈ™ti, poÈ›i cere o poveste Ã®n imagini generatÄƒ cu AI È™i o poÈ›i reciti de pe dispozitivele din reÈ›ea.
+- După unele povești, poți cere o poveste în imagini generată cu AI și o poți reciti de pe dispozitivele din rețea.
 
 ## [1.52.0] - 2026-12-09
 
 ### Added
-- DupÄƒ poveste, poÈ›i cere trei Ã®ntrebÄƒri È™i o Ã®ntrebare deschisÄƒ, generate cu AI din rezumat pe serverul local configurat. RÄƒspunsurile rÄƒmÃ¢n pe dispozitiv.
+- După poveste, poți cere trei întrebări și o întrebare deschisă, generate cu AI din rezumat pe serverul local configurat. Răspunsurile rămân pe dispozitiv.
 
 ## [1.51.1] - 2026-12-09
 
 ### Fixed
-- Aparatul ales este evidenÈ›iat Ã®n timpul conectÄƒrii Cast, iar playerul preia mai repede redarea Cast pe celelalte dispozitive.
+- Aparatul ales este evidențiat în timpul conectării Cast, iar playerul preia mai repede redarea Cast pe celelalte dispozitive.
 
 ## [1.51.0] - 2026-12-09
 
 ### Added
-- RedÄƒ poveÈ™tile pe Chromecast È™i controleazÄƒ de aici redarea, poziÈ›ia È™i volumul, chiar dupÄƒ reÃ®ncÄƒrcarea paginii.
-- PÄƒstreazÄƒ povestea È™i poziÈ›ia dupÄƒ oprirea Cast, inclusiv pe alt dispozitiv; boxa activÄƒ este bifatÄƒ È™i Cast se poate opri direct.
-- Pe serverul local, favoritele, istoricul È™i poziÈ›iile din poveÈ™ti se sincronizeazÄƒ Ã®ntre dispozitive.
+- Redă poveștile pe Chromecast și controlează de aici redarea, poziția și volumul, chiar după reîncărcarea paginii.
+- Păstrează povestea și poziția după oprirea Cast, inclusiv pe alt dispozitiv; boxa activă este bifată și Cast se poate opri direct.
+- Pe serverul local, favoritele, istoricul și pozițiile din povești se sincronizează între dispozitive.
 
 ## [1.50.2] - 2026-12-06
 
 ### Fixed
-- Am reparat linkurile â€žDeschide sursaâ€ greÈ™ite sau nefuncÈ›ionale de la Arhiva deschisÄƒ Culturalia È™i de la opt colecÈ›ii (Culturalia, eTeatru, Arhiva Radio RomÃ¢nia È™i Itsy Bitsy).
+- Am reparat linkurile „Deschide sursa” greșite sau nefuncționale de la Arhiva deschisă Culturalia și de la opt colecții (Culturalia, eTeatru, Arhiva Radio România și Itsy Bitsy).
 
 ## [1.50.1] - 2026-12-06
 
 ### Fixed
-- DacÄƒ serviciul de voturi dÄƒ o eroare internÄƒ, aplicaÈ›ia anunÈ›Äƒ acum cÄƒ voturile nu merg temporar, Ã®n loc sÄƒ arate Ã®nregistrÄƒrile fÄƒrÄƒ niciun vot.
+- Dacă serviciul de voturi dă o eroare internă, aplicația anunță acum că voturile nu merg temporar, în loc să arate înregistrările fără niciun vot.
 
 ## [1.50.0] - 2026-12-06
 
 ### Added
-- **PoveÈ™ti noi:** o poveste nouÄƒ (â€žCele douÄƒsprezece luni ale anuluiâ€) È™i douÄƒ spectacole noi de teatru radiofonic din 2026 de pe eTeatru (inclusiv noua montare â€žPrivighetoareaâ€ Ã®n regia lui Gavriil Pinte).
+- **Povești noi:** o poveste nouă („Cele douăsprezece luni ale anului”) și două spectacole noi de teatru radiofonic din 2026 de pe eTeatru (inclusiv noua montare „Privighetoarea” în regia lui Gavriil Pinte).
 
 ## [1.49.1] - 2026-12-06
 
 ### Changed
-- Pe telefon, butonul de redare/pauzÄƒ È™i cele de `-15` / `+30` secunde stau acum centrate, viteza (`1Ã—`) la marginea stÃ¢ngÄƒ, iar â€žSurprinde-mÄƒ!â€ È™i â€žNoapte bunÄƒâ€ la marginea dreaptÄƒ.
+- Pe telefon, butonul de redare/pauză și cele de `-15` / `+30` secunde stau acum centrate, viteza (`1×`) la marginea stângă, iar „Surprinde-mă!” și „Noapte bună” la marginea dreaptă.
 
 ## [1.49.0] - 2026-12-06
 
 ### Added
-- Control de volum Ã®n player pe calculator: funcÈ›ioneazÄƒ la toate poveÈ™tile (inclusiv YouTube), È›ine minte nivelul ales È™i scade treptat odatÄƒ cu temporizatorul de somn.
+- Control de volum în player pe calculator: funcționează la toate poveștile (inclusiv YouTube), ține minte nivelul ales și scade treptat odată cu temporizatorul de somn.
 
 ### Changed
-- Pe telefon, viteza de redare (`1Ã—`) a coborÃ¢t Ã®n stÃ¢nga lui `-15` secunde, iar â€žNoapte bunÄƒâ€ Ã®n dreapta butonului â€žSurprinde-mÄƒ!â€, lÄƒsÃ¢nd mai mult loc titlului.
+- Pe telefon, viteza de redare (`1×`) a coborât în stânga lui `-15` secunde, iar „Noapte bună” în dreapta butonului „Surprinde-mă!”, lăsând mai mult loc titlului.
 
 ## [1.48.0] - 2026-12-06
 
 ### Added
-- **PoveÈ™ti noi:** 43 de poveÈ™ti È™i 81 de Ã®nregistrÄƒri noi din Discuri Electrecord digitizate, Biblioteca Maia Martin, PoveÈ™ti Audio Vinil, Arhiva Teatru Radiofonic, Teatru Radiofonic, Teatru pe Vinil È™i Ady Magdici (inclusiv â€žCosetteâ€, â€žNinigra È™i Aligruâ€, â€žCÄƒpitanul Dâ€™Artagnanâ€, â€žIarna pe uliÈ›Äƒâ€, â€žMagazinul cu jucÄƒriiâ€ È™i â€žSciÈ›ii È™i Darius Ã®mpÄƒratâ€).
+- **Povești noi:** 43 de povești și 81 de înregistrări noi din Discuri Electrecord digitizate, Biblioteca Maia Martin, Povești Audio Vinil, Arhiva Teatru Radiofonic, Teatru Radiofonic, Teatru pe Vinil și Ady Magdici (inclusiv „Cosette”, „Ninigra și Aligru”, „Căpitanul D’Artagnan”, „Iarna pe uliță”, „Magazinul cu jucării” și „Sciții și Darius împărat”).
 
 ### Changed
-- Am adÄƒugat 74 de surse alternative (YouTube È™i Internet Archive) pe 68 de Ã®nregistrÄƒri deja aflate Ã®n catalog, am reunit 4 Ã®nregistrÄƒri dublate È™i am completat paginile de autori, regizori È™i actori cu legÄƒturi È™i portrete verificate.
+- Am adăugat 74 de surse alternative (YouTube și Internet Archive) pe 68 de înregistrări deja aflate în catalog, am reunit 4 înregistrări dublate și am completat paginile de autori, regizori și actori cu legături și portrete verificate.
 
 ## [1.47.6] - 2026-12-04
 
 ### Fixed
-- Mesajul de redare È™i butoanele Ã®ncap pe acelaÈ™i rÃ¢nd la desktop. Pe telefon, butonul de deschidere la sursÄƒ ocupÄƒ mai puÈ›in loc.
+- Mesajul de redare și butoanele încap pe același rând la desktop. Pe telefon, butonul de deschidere la sursă ocupă mai puțin loc.
 
 ## [1.47.5] - 2026-12-04
 
 ### Fixed
-- CÃ¢nd o Ã®nregistrare nu porneÈ™te, playerul te Ã®ndeamnÄƒ sÄƒ Ã®ncerci mai tÃ¢rziu sau sÄƒ alegi altÄƒ poveste.
+- Când o înregistrare nu pornește, playerul te îndeamnă să încerci mai târziu sau să alegi altă poveste.
 
 ## [1.47.4] - 2026-12-02
 
 ### Changed
-- ÃŽn â€žDespre proiectâ€, numÄƒrul de schimbÄƒri prin care a trecut proiectul e acum un link care deschide â€žNoutÄƒÈ›iâ€.
+- În „Despre proiect”, numărul de schimbări prin care a trecut proiectul e acum un link care deschide „Noutăți”.
 
 ## [1.47.3] - 2026-12-02
 
 ### Removed
-- **PoveÈ™ti scoase:** 106 Ã®nregistrÄƒri È™i 78 de poveÈ™ti rÄƒmase fÄƒrÄƒ nicio Ã®nregistrare. Au fost scoase complet sursele Teatrul Arlechino BraÈ™ov, Teatrul din Podul Meu, Teatrul de AnimaÈ›ie â€žPiticotâ€ Arad È™i PoveÈ™ti Tony Wolf (Silviu Popaescu); de la Teatrul Ariel au plecat â€žHabarnam È™i È˜tietotâ€, â€žBunica È™i CÄƒÈ›eluÈ™ul È˜chiopâ€ È™i â€žPoveÈ™tile adevÄƒrate ale lui È˜i - Terraâ€, iar de la Teatrul Colibri â€žPovestea ScufiÈ›ei RoÈ™iiâ€.
+- **Povești scoase:** 106 înregistrări și 78 de povești rămase fără nicio înregistrare. Au fost scoase complet sursele Teatrul Arlechino Brașov, Teatrul din Podul Meu, Teatrul de Animație „Piticot” Arad și Povești Tony Wolf (Silviu Popaescu); de la Teatrul Ariel au plecat „Habarnam și Știetot”, „Bunica și Cățelușul Șchiop” și „Poveștile adevărate ale lui Și - Terra”, iar de la Teatrul Colibri „Povestea Scufiței Roșii”.
 
 ## [1.47.2] - 2026-12-02
 
 ### Changed
-- Lista de personaje din ExploreazÄƒ nu mai aratÄƒ numele de una sau douÄƒ litere, care ocupau loc fÄƒrÄƒ sÄƒ ajute la gÄƒsirea unei poveÈ™ti.
+- Lista de personaje din Explorează nu mai arată numele de una sau două litere, care ocupau loc fără să ajute la găsirea unei povești.
 
 ## [1.47.1] - 2026-12-02
 
 ### Changed
-- ÃŽn filtrele din ExploreazÄƒ, numele au la final doar numÄƒrul de poveÈ™ti sau Ã®nregistrÄƒri, fÄƒrÄƒ textul â€žpoveÈ™tiâ€ sau â€žÃ®nregistrÄƒriâ€, ca listele sÄƒ Ã®ncapÄƒ mai uÈ™or.
+- În filtrele din Explorează, numele au la final doar numărul de povești sau înregistrări, fără textul „povești” sau „înregistrări”, ca listele să încapă mai ușor.
 
 ## [1.47.0] - 2026-12-02
 
 ### Changed
-- PoveÈ™tile podcastului â€žPoveÈ™ti romÃ¢neÈ™tiâ€ de la Itsy Bitsy FM au acum o colecÈ›ie proprie Ã®n sursa Itsy Bitsy, iar canalul È™i podcastul apar sub o singurÄƒ sursÄƒ.
-- ÃŽn ExploreazÄƒ, sortarea â€žLa Ã®ntÃ¢mplareâ€ amestecÄƒ separat poveÈ™tile È™i Ã®nregistrÄƒrile, iar filtrul pentru discuri È™i serii se numeÈ™te acum â€žColecÈ›ieâ€.
-- PoveÈ™tile muzicale au trecut la genul â€žPovesteâ€ È™i la tipurile de producÈ›ie care li se potrivesc, aÈ™a cÄƒ opÈ›iunile â€žPoveste muzicalÄƒâ€ au dispÄƒrut din filtre.
+- Poveștile podcastului „Povești românești” de la Itsy Bitsy FM au acum o colecție proprie în sursa Itsy Bitsy, iar canalul și podcastul apar sub o singură sursă.
+- În Explorează, sortarea „La întâmplare” amestecă separat poveștile și înregistrările, iar filtrul pentru discuri și serii se numește acum „Colecție”.
+- Poveștile muzicale au trecut la genul „Poveste” și la tipurile de producție care li se potrivesc, așa că opțiunile „Poveste muzicală” au dispărut din filtre.
 
 ### Fixed
-- Listele de nume din filtrele ExploreazÄƒ nu mai lungesc pagina È™i se deschid Ã®n sus cÃ¢nd nu e loc dedesubt; bara lor de derulare nu mai Ã®nchide lista imediat.
+- Listele de nume din filtrele Explorează nu mai lungesc pagina și se deschid în sus când nu e loc dedesubt; bara lor de derulare nu mai închide lista imediat.
 
 ## [1.46.0] - 2026-12-02
 
 ### Added
-- **PoveÈ™ti noi:** 352 de poveÈ™ti È™i 451 de Ã®nregistrÄƒri din cinci podcasturi romÃ¢neÈ™ti pentru copii â€” *CufÄƒrul cu poveÈ™ti* (Alina Iga), *PoveÈ™ti din cÄƒsuÈ›a bunicilor* (Mariana Lucinschi), *PoveÈ™ti Pentru Suflet* (Adrian Nache), *Biblioteca MagicÄƒ* (Andreea Tincaba) È™i *PoveÈ™ti Tony Wolf* (Silviu Popaescu).
+- **Povești noi:** 352 de povești și 451 de înregistrări din cinci podcasturi românești pentru copii — *Cufărul cu povești* (Alina Iga), *Povești din căsuța bunicilor* (Mariana Lucinschi), *Povești Pentru Suflet* (Adrian Nache), *Biblioteca Magică* (Andreea Tincaba) și *Povești Tony Wolf* (Silviu Popaescu).
 
 ## [1.45.0] - 2026-12-02
 
 ### Added
-- **PoveÈ™ti noi:** 23 de poveÈ™ti È™i 89 de Ã®nregistrÄƒri din arhivele Internet Archive (teatru radiofonic È™i poveÈ™ti clasice, inclusiv titluri de Mihai Tican Rumano, Victor Ion Popa È™i Nicolae Coban), Ã®mpreunÄƒ cu 33 de surse de rezervÄƒ adÄƒugate pe Ã®nregistrÄƒri existente.
+- **Povești noi:** 23 de povești și 89 de înregistrări din arhivele Internet Archive (teatru radiofonic și povești clasice, inclusiv titluri de Mihai Tican Rumano, Victor Ion Popa și Nicolae Coban), împreună cu 33 de surse de rezervă adăugate pe înregistrări existente.
 
 ## [1.44.0] - 2026-12-02
 
 ### Added
-- **PoveÈ™ti noi:** 37 de poveÈ™ti È™i 44 de Ã®nregistrÄƒri din seria Radio RomÃ¢nia â€žA fost odatÄƒ ca niciodatÄƒâ€ de pe Culturalia (citite de Ion Caramitru, Mariana MihuÈ› È™i Victor Rebengiuc), fabula â€žBroasca È™i vacaâ€ Ã®n lectura lui Ion FinteÈ™teanu (1966) È™i 5 poveÈ™ti din seria â€žPoveÈ™ti romÃ¢neÈ™tiâ€ de Leon Magdan la Itsy Bitsy FM, alÄƒturi de colecÈ›ia â€žA fost odatÄƒ ca niciodatÄƒâ€ È™i 6 surse audio directe adÄƒugate pe Ã®nregistrÄƒri existente.
+- **Povești noi:** 37 de povești și 44 de înregistrări din seria Radio România „A fost odată ca niciodată” de pe Culturalia (citite de Ion Caramitru, Mariana Mihuț și Victor Rebengiuc), fabula „Broasca și vaca” în lectura lui Ion Finteșteanu (1966) și 5 povești din seria „Povești românești” de Leon Magdan la Itsy Bitsy FM, alături de colecția „A fost odată ca niciodată” și 6 surse audio directe adăugate pe înregistrări existente.
 
 ## [1.43.0] - 2026-12-01
 
 ### Added
-- **PoveÈ™ti noi:** 118 poveÈ™ti È™i 162 de Ã®nregistrÄƒri de pe canalele oficiale a cinci teatre din RomÃ¢nia (Teatrul din Podul Meu, Teatrul â€žStela Popescuâ€ BucureÈ™ti, Teatrul â€žArielâ€ TÃ¢rgu MureÈ™, Teatrul Mic BucureÈ™ti È™i Teatrul de AnimaÈ›ie â€žPiticotâ€ Arad), alÄƒturi de patru colecÈ›ii noi (â€žOcolul PÄƒmÃ¢ntului Ã®n 80 de poveÈ™tiâ€, â€žPippi È˜oseÈ›icaâ€, â€žDin lumea celor care nu cuvÃ¢ntÄƒâ€ È™i â€žRecreaÈ›ia mareâ€), rezumate Ã®n romÃ¢nÄƒ È™i englezÄƒ È™i pagini Wikipedia È™i Goodreads pentru autori È™i actori.
+- **Povești noi:** 118 povești și 162 de înregistrări de pe canalele oficiale a cinci teatre din România (Teatrul din Podul Meu, Teatrul „Stela Popescu” București, Teatrul „Ariel” Târgu Mureș, Teatrul Mic București și Teatrul de Animație „Piticot” Arad), alături de patru colecții noi („Ocolul Pământului în 80 de povești”, „Pippi Șosețica”, „Din lumea celor care nu cuvântă” și „Recreația mare”), rezumate în română și engleză și pagini Wikipedia și Goodreads pentru autori și actori.
 
 ## [1.42.0] - 2026-12-01
 
 ### Added
-- **PoveÈ™ti noi:** 1.732 de poveÈ™ti È™i 1.795 de Ã®nregistrÄƒri din arhiva deschisÄƒ Radio RomÃ¢nia â€žNoapte bunÄƒ, copii!â€ de pe Culturalia (1959â€“2004), cu rezumate Ã®n romÃ¢nÄƒ È™i englezÄƒ, distribuÈ›ie È™i sursÄƒ audio directÄƒ, plus 13 linkuri Culturalia adÄƒugate la Ã®nregistrÄƒri existente È™i legÄƒturi noi spre Wikipedia È™i Goodreads pentru autori È™i actori.
+- **Povești noi:** 1.732 de povești și 1.795 de înregistrări din arhiva deschisă Radio România „Noapte bună, copii!” de pe Culturalia (1959–2004), cu rezumate în română și engleză, distribuție și sursă audio directă, plus 13 linkuri Culturalia adăugate la înregistrări existente și legături noi spre Wikipedia și Goodreads pentru autori și actori.
 
 ## [1.41.10] - 2026-11-28
 
 ### Changed
-- Site-ul numÄƒrÄƒ vizitele Ã®n mod anonim, fÄƒrÄƒ cookie-uri, ca sÄƒ È™tim cÃ¢te persoane ascultÄƒ poveÈ™tile.
+- Site-ul numără vizitele în mod anonim, fără cookie-uri, ca să știm câte persoane ascultă poveștile.
 
 ## [1.41.9] - 2026-11-27
 
 ### Changed
-- Cele 10 Ã®nregistrÄƒri din colecÈ›ia â€žPoveÈ™ti ascultÄƒtoareâ€ (Damian Victor Oancea) folosesc acum coperte generate automat Ã®n locul aceleiaÈ™i imagini de podcast.
+- Cele 10 înregistrări din colecția „Povești ascultătoare” (Damian Victor Oancea) folosesc acum coperte generate automat în locul aceleiași imagini de podcast.
 
 ## [1.41.8] - 2026-11-27
 
 ### Changed
-- ÃŽn catalog intrÄƒ de acum doar Ã®nregistrÄƒri de cel puÈ›in 3 minute, regulÄƒ menÈ›ionatÄƒ È™i Ã®n pagina â€žDespre proiectâ€.
+- În catalog intră de acum doar înregistrări de cel puțin 3 minute, regulă menționată și în pagina „Despre proiect”.
 
 ### Removed
-- **PoveÈ™ti scoase:** au fost eliminate cele 88 de Ã®nregistrÄƒri sub 3 minute, Ã®mpreunÄƒ cu cele 74 de poveÈ™ti rÄƒmase fÄƒrÄƒ altÄƒ Ã®nregistrare È™i cu 3 colecÈ›ii golite (inclusiv primul volum â€žCutiuÈ›a cu poveÈ™tiâ€ È™i discul cu cele patru povestiri de Lev Tolstoi).
+- **Povești scoase:** au fost eliminate cele 88 de înregistrări sub 3 minute, împreună cu cele 74 de povești rămase fără altă înregistrare și cu 3 colecții golite (inclusiv primul volum „Cutiuța cu povești” și discul cu cele patru povestiri de Lev Tolstoi).
 
 ## [1.41.7] - 2026-11-27
 
 ### Changed
-- Regulile din `AGENTS.md` È™i verificarea catalogului cer acum ca fiecare poveste nouÄƒ sÄƒ aibÄƒ un scurt rezumat Ã®n romÃ¢nÄƒ È™i englezÄƒ, documentat online sau din ascultarea Ã®nregistrÄƒrii audio.
+- Regulile din `AGENTS.md` și verificarea catalogului cer acum ca fiecare poveste nouă să aibă un scurt rezumat în română și engleză, documentat online sau din ascultarea înregistrării audio.
 
 ## [1.41.6] - 2026-11-27
 
 ### Added
-- Rezumate Ã®n romÃ¢nÄƒ È™i englezÄƒ, teme È™i personaje pentru cele 14 poveÈ™ti din catalog care nu aveau Ã®ncÄƒ descriere (poveÈ™tile de Petre CrÄƒciun de la Teatrul Evreiesc de Stat È™i lecturile de iarnÄƒ de la Teatrul Municipal Baia Mare).
+- Rezumate în română și engleză, teme și personaje pentru cele 14 povești din catalog care nu aveau încă descriere (poveștile de Petre Crăciun de la Teatrul Evreiesc de Stat și lecturile de iarnă de la Teatrul Municipal Baia Mare).
 
 ### Changed
-- Rezumatele, personajele È™i temele a 79 de poveÈ™ti din catalog au fost completate sau corectate dupÄƒ Ã®nregistrÄƒrile audio reale, Ã®nlocuind descrierile generale de producÈ›ie sau detaliile greÈ™ite.
+- Rezumatele, personajele și temele a 79 de povești din catalog au fost completate sau corectate după înregistrările audio reale, înlocuind descrierile generale de producție sau detaliile greșite.
 
 ## [1.41.5] - 2026-11-27
 
 ### Changed
-- Regulile proiectului din `AGENTS.md` au fost actualizate cu regula pentru copertele generate automat cÃ¢nd cel puÈ›in 5 Ã®nregistrÄƒri Ã®mpart aceeaÈ™i imagine È™i cu publicarea implicitÄƒ direct pe `main`.
+- Regulile proiectului din `AGENTS.md` au fost actualizate cu regula pentru copertele generate automat când cel puțin 5 înregistrări împart aceeași imagine și cu publicarea implicită direct pe `main`.
 
 ## [1.41.4] - 2026-11-27
 
 ### Changed
-- Cele 5 Ã®nregistrÄƒri din Discuri Electrecord digitizate care Ã®mpÄƒrÈ›eau aceeaÈ™i copertÄƒ folosesc acum coperte generate automat pentru fiecare titlu.
+- Cele 5 înregistrări din Discuri Electrecord digitizate care împărțeau aceeași copertă folosesc acum coperte generate automat pentru fiecare titlu.
 
 ## [1.41.3] - 2026-11-27
 
 ### Changed
-- ÃŽnregistrÄƒrile din Arhiva Radio RomÃ¢nia, Radio Moldova È™i eTeatru care Ã®mpÄƒrÈ›eau aceeaÈ™i imagine Ã®ntre mai mult de 5 poveÈ™ti folosesc acum coperte generate automat pentru fiecare titlu.
+- Înregistrările din Arhiva Radio România, Radio Moldova și eTeatru care împărțeau aceeași imagine între mai mult de 5 povești folosesc acum coperte generate automat pentru fiecare titlu.
 
 ## [1.41.2] - 2026-11-27
 
 ### Changed
-- Domeniul oficial al aplicaÈ›iei a fost actualizat la povesteca.top.
+- Domeniul oficial al aplicației a fost actualizat la povesteca.top.
 
 ## [1.41.1] - 2026-11-27
 
 ### Changed
-- Textele de pe pagina â€žDespre proiectâ€ au fost rescrise mai curat, fÄƒrÄƒ linii de pauzÄƒ È™i etichete Ã®ngroÈ™ate Ã®n listÄƒ.
+- Textele de pe pagina „Despre proiect” au fost rescrise mai curat, fără linii de pauză și etichete îngroșate în listă.
 
 ## [1.41.0] - 2026-11-27
 
 ### Added
-- PaginÄƒ nouÄƒ â€žDespre proiectâ€, cu regulile catalogului, cum e construit È™i verificat proiectul, ce poÈ›i face Ã®n aplicaÈ›ie, ce date se pÄƒstreazÄƒ È™i secÈ›iunea de contact/feedback la final.
+- Pagină nouă „Despre proiect”, cu regulile catalogului, cum e construit și verificat proiectul, ce poți face în aplicație, ce date se păstrează și secțiunea de contact/feedback la final.
 
 ### Changed
-- ÃŽn subsolul paginii, linkul de contact a fost Ã®nlocuit cu â€žDespre proiectâ€, iar rezumatul regulilor de la finalul paginii Surse a fost scos.
+- În subsolul paginii, linkul de contact a fost înlocuit cu „Despre proiect”, iar rezumatul regulilor de la finalul paginii Surse a fost scos.
 
 ## [1.40.2] - 2026-11-27
 
 ### Fixed
-- Refacerea legÄƒturii pentru â€žCavalerul jucÄƒriilorâ€ sub povestea â€žSpÄƒrgÄƒtorul de nuciâ€ È™i corectarea datelor despre muzicÄƒ, efecte sonore È™i legÄƒturilor Wikipedia È™i Goodreads pentru cÃ¢teva Ã®nregistrÄƒri È™i autori.
+- Refacerea legăturii pentru „Cavalerul jucăriilor” sub povestea „Spărgătorul de nuci” și corectarea datelor despre muzică, efecte sonore și legăturilor Wikipedia și Goodreads pentru câteva înregistrări și autori.
 
 ## [1.40.1] - 2026-11-27
 
 ### Fixed
-- PoveÈ™tile din Ora MagicÄƒ au acum coperte generate pentru fiecare titlu.
+- Poveștile din Ora Magică au acum coperte generate pentru fiecare titlu.
 
 ## [1.40.0] - 2026-11-27
 
 ### Added
-- La prima vizitÄƒ apare o fereastrÄƒ Ã®n care alegi vÃ¢rsta maximÄƒ a copilului, cu o scurtÄƒ explicaÈ›ie È™i numÄƒrul de poveÈ™ti È™i Ã®nregistrÄƒri ascunse pentru vÃ¢rsta aleasÄƒ.
+- La prima vizită apare o fereastră în care alegi vârsta maximă a copilului, cu o scurtă explicație și numărul de povești și înregistrări ascunse pentru vârsta aleasă.
 
 ## [1.39.0] - 2026-11-27
 
 ### Added
-- **PoveÈ™ti noi:** 20 de basme clasice noi din podcastul â€žOra MagicÄƒâ€ (FraÈ›ii Grimm, Hans Christian Andersen È™i Ion CreangÄƒ), cu redare audio directÄƒ È™i sursÄƒ de rezervÄƒ YouTube.
+- **Povești noi:** 20 de basme clasice noi din podcastul „Ora Magică” (Frații Grimm, Hans Christian Andersen și Ion Creangă), cu redare audio directă și sursă de rezervă YouTube.
 
 ### Fixed
-- Completarea È™i corectarea informaÈ›iilor verificate audio (efecte sonore, muzicÄƒ, calitate, distribuÈ›ii È™i limite de redare) pentru Ã®nregistrÄƒrile YouTube din catalog.
+- Completarea și corectarea informațiilor verificate audio (efecte sonore, muzică, calitate, distribuții și limite de redare) pentru înregistrările YouTube din catalog.
 
 ## [1.38.0] - 2026-11-26
 
 ### Added
-- È˜apte poveÈ™ti clasice au acum È™i versiunea cititÄƒ de Sonia Ã®n podcastul â€žOra MagicÄƒâ€, printre care â€žCei trei purceluÈ™iâ€ È™i â€žPunguÈ›a cu doi baniâ€.
+- Șapte povești clasice au acum și versiunea citită de Sonia în podcastul „Ora Magică”, printre care „Cei trei purceluși” și „Punguța cu doi bani”.
 
 ## [1.37.1] - 2026-11-26
 
 ### Changed
-- Am consemnat motivele pentru care cinci surse evaluate au fost lÄƒsate Ã®n afara catalogului.
+- Am consemnat motivele pentru care cinci surse evaluate au fost lăsate în afara catalogului.
 
 ## [1.37.0] - 2026-11-26
 
 ### Added
-- **PoveÈ™ti noi:** 26 de poveÈ™ti terapeutice, fabule È™i basme clasice de pe canalul â€žHiKiddoâ€ (inclusiv lucrÄƒri de Ion CreangÄƒ, Hans Christian Andersen, FraÈ›ii Grimm, Esop, Anton Pann, George TopÃ®rceanu, Mihai Eminescu È™i Gabriela Chirobocia).
+- **Povești noi:** 26 de povești terapeutice, fabule și basme clasice de pe canalul „HiKiddo” (inclusiv lucrări de Ion Creangă, Hans Christian Andersen, Frații Grimm, Esop, Anton Pann, George Topîrceanu, Mihai Eminescu și Gabriela Chirobocia).
 
 ## [1.36.0] - 2026-11-26
 
 ### Added
-- **PoveÈ™ti noi:** Ã®nregistrÄƒri È™i poveÈ™ti noi din colecÈ›iile â€žClopoÈ›elul Magicâ€, â€žPoveÈ™tile de vineri searaâ€ (Radio RomÃ¢nia ActualitÄƒÈ›i), â€žPoveÈ™tile Cristineiâ€, â€žMiniPoveÈ™tiâ€, â€žPoveÈ™ti cu Nektaâ€ È™i â€žSidonia DrÄƒguÈ™anuâ€.
+- **Povești noi:** înregistrări și povești noi din colecțiile „Clopoțelul Magic”, „Poveștile de vineri seara” (Radio România Actualități), „Poveștile Cristinei”, „MiniPovești”, „Povești cu Nekta” și „Sidonia Drăgușanu”.
 
 ### Changed
-- PoveÈ™tile duplicate din â€žClopoÈ›elul Magicâ€ au fost unite Ã®ntr-o singurÄƒ Ã®nregistrare cu surse de rezervÄƒ, cu redarea directÄƒ pe primul loc.
-- Mai multe informaÈ›ii verificate pentru poveÈ™ti È™i artiÈ™ti (distribuÈ›ii, durate, vÃ¢rste recomandate, legÄƒturi spre Wikipedia, Goodreads È™i portrete) È™i etichete noi pentru origini È™i teme.
+- Poveștile duplicate din „Clopoțelul Magic” au fost unite într-o singură înregistrare cu surse de rezervă, cu redarea directă pe primul loc.
+- Mai multe informații verificate pentru povești și artiști (distribuții, durate, vârste recomandate, legături spre Wikipedia, Goodreads și portrete) și etichete noi pentru origini și teme.
 
 ### Fixed
-- CorectÄƒri de diacritice, grafii unitare pentru autori È™i actori, ani de publicare, limite exacte de redare pentru Ã®nregistrÄƒrile Ã®mpÄƒrÈ›ite pe poveÈ™ti È™i estimÄƒri de vÃ¢rstÄƒ.
+- Corectări de diacritice, grafii unitare pentru autori și actori, ani de publicare, limite exacte de redare pentru înregistrările împărțite pe povești și estimări de vârstă.
 
 ### Removed
-- **PoveÈ™ti scoase:** canalul â€žPoveÈ™ti de adormit copiiiâ€ (Viorel Ionescu) È™i Ã®nregistrÄƒrile cu voci sintetice sau nepotrivite pentru copii pÃ¢nÄƒ la 10 ani.
+- **Povești scoase:** canalul „Povești de adormit copiii” (Viorel Ionescu) și înregistrările cu voci sintetice sau nepotrivite pentru copii până la 10 ani.
 
 ## [1.35.0] - 2026-11-26
 
 ### Added
-- **PoveÈ™ti noi:** â€žCreioanele colorateâ€ È™i â€žBunelul, iepurele È™i lupulâ€, din fonoteca Radio Moldova, pe Zuper.
+- **Povești noi:** „Creioanele colorate” și „Bunelul, iepurele și lupul”, din fonoteca Radio Moldova, pe Zuper.
 
 ## [1.34.0] - 2026-11-26
 
 ### Added
-- **PoveÈ™ti noi:** â€žBroscoiul cel isteÈ›â€, â€žLupul È™i purceluÈ™ulâ€ È™i opt Ã®nregistrÄƒri de la ClopoÈ›elul Magic, printre care â€žMotanul Ã®ncÄƒlÈ›atâ€ È™i â€žSarea Ã®n bucateâ€ Ã®n regia lui Liviu SmÃ¢ntÃ¢nicÄƒ.
+- **Povești noi:** „Broscoiul cel isteț”, „Lupul și purcelușul” și opt înregistrări de la Clopoțelul Magic, printre care „Motanul încălțat” și „Sarea în bucate” în regia lui Liviu Smântânică.
 
 ### Fixed
-- Titlurile È™i numele lungi Ã®ncap Ã®n carduri È™i pe telefoane Ã®nguste.
+- Titlurile și numele lungi încap în carduri și pe telefoane înguste.
 
 ## [1.33.2] - 2026-11-26
 
 ### Fixed
-- Sanda Socoliuc È™i Vasile Socoliuc apar ca douÄƒ persoane, fiecare cu pagina ei, nu ca â€žSandaâ€ È™i â€žVasile Socoliucâ€. La fel Simona Vasiliu È™i Dan Vasiliu.
+- Sanda Socoliuc și Vasile Socoliuc apar ca două persoane, fiecare cu pagina ei, nu ca „Sanda” și „Vasile Socoliuc”. La fel Simona Vasiliu și Dan Vasiliu.
 
 ## [1.33.1] - 2026-11-26
 
 ### Fixed
-- Pe telefon, titlul ferestrei â€žNoutÄƒÈ›iâ€ nu se mai rupe Ã®n interiorul cuvÃ¢ntului, iar numÄƒrul de schimbÄƒri nu mai iese din fereastrÄƒ.
+- Pe telefon, titlul ferestrei „Noutăți” nu se mai rupe în interiorul cuvântului, iar numărul de schimbări nu mai iese din fereastră.
 
 ## [1.33.0] - 2026-11-26
 
 ### Added
-- **PoveÈ™ti noi:** 21 de poveÈ™ti È™i 32 de Ã®nregistrÄƒri din fonotecile Radio RomÃ¢nia È™i Radio Moldova È™i de la MiniPoveÈ™ti.
+- **Povești noi:** 21 de povești și 32 de înregistrări din fonotecile Radio România și Radio Moldova și de la MiniPovești.
 
 ### Changed
-- 10 Ã®nregistrÄƒri au Ã®ncÄƒ o adresÄƒ de redare pentru aceeaÈ™i montare.
+- 10 înregistrări au încă o adresă de redare pentru aceeași montare.
 
 ### Removed
-- **PoveÈ™ti scoase:** â€žOiÈ›a cea lacomÄƒâ€ a ieÈ™it din catalog deoarece bÄƒutura este Ã®n centrul poveÈ™tii.
+- **Povești scoase:** „Oița cea lacomă” a ieșit din catalog deoarece băutura este în centrul poveștii.
 
 ## [1.32.7] - 2026-11-25
 
 ### Changed
-- Prima paginÄƒ spune mai clar ce gÄƒseÈ™ti: poveÈ™ti audio de calitate, teatru radiofonic È™i alte poveÈ™ti jucate de actori, cu regie, muzicÄƒ sau efecte sonore.
+- Prima pagină spune mai clar ce găsești: povești audio de calitate, teatru radiofonic și alte povești jucate de actori, cu regie, muzică sau efecte sonore.
 
 ## [1.32.6] - 2026-11-25
 
 ### Changed
-- È˜i Ã®n player, butonul â€žla Ã®ntÃ¢mplareâ€ are fundalul discret de la â€žSurprinde-mÄƒ!â€.
+- Și în player, butonul „la întâmplare” are fundalul discret de la „Surprinde-mă!”.
 
 ## [1.32.5] - 2026-11-25
 
 ### Changed
-- SetÄƒri: butonul â€žToateâ€ a dispÄƒrut; implicit e ales 10, care aratÄƒ toate poveÈ™tile. VÃ¢rstele 3 â€¦ 10 stau pe un singur rÃ¢nd, È™i pe telefon.
-- â€žSurprinde-mÄƒ!â€ stÄƒ la capÄƒtul meniului, lÃ¢ngÄƒ SetÄƒri, cu un fundal discret, ca sÄƒ se deosebeascÄƒ de celelalte butoane.
-- ÃŽnregistrÄƒrile fÄƒrÄƒ copertÄƒ primesc fiecare alt desen, chiar dacÄƒ sunt ale aceleiaÈ™i poveÈ™ti.
-- Teatrul Gong: cele 67 de Ã®nregistrÄƒri â€žPoveÈ™ti È™optiteâ€ care repetau aceeaÈ™i pozÄƒ au acum fiecare desenul ei.
+- Setări: butonul „Toate” a dispărut; implicit e ales 10, care arată toate poveștile. Vârstele 3 … 10 stau pe un singur rând, și pe telefon.
+- „Surprinde-mă!” stă la capătul meniului, lângă Setări, cu un fundal discret, ca să se deosebească de celelalte butoane.
+- Înregistrările fără copertă primesc fiecare alt desen, chiar dacă sunt ale aceleiași povești.
+- Teatrul Gong: cele 67 de înregistrări „Povești șoptite” care repetau aceeași poză au acum fiecare desenul ei.
 
 ### Fixed
-- Butoanele cu sursele unei Ã®nregistrÄƒri Ã®È™i È›in iconiÈ›a pe primul rÃ¢nd cÃ¢nd numele are douÄƒ rÃ¢nduri.
-- Pe pagina unui disc, iconiÈ›a din faÈ›a sursei stÄƒ pe primul rÃ¢nd.
-- Pe telefon, numele temelor din SetÄƒri au cel mult douÄƒ rÃ¢nduri.
+- Butoanele cu sursele unei înregistrări își țin iconița pe primul rând când numele are două rânduri.
+- Pe pagina unui disc, iconița din fața sursei stă pe primul rând.
+- Pe telefon, numele temelor din Setări au cel mult două rânduri.
 
 ## [1.32.4] - 2026-11-25
 
 ### Fixed
-- Pe pagina unei Ã®nregistrÄƒri, â€žUnde se gÄƒseÈ™teâ€ stÄƒ la nivelul primei surse, iar pe telefon fiecare sursÄƒ are butonul de deschis Ã®n afarÄƒ pe acelaÈ™i rÃ¢nd.
+- Pe pagina unei înregistrări, „Unde se găsește” stă la nivelul primei surse, iar pe telefon fiecare sursă are butonul de deschis în afară pe același rând.
 
 ## [1.32.3] - 2026-11-25
 
 ### Changed
-- SetÄƒri: limba stÄƒ pe un singur rÃ¢nd, iar vÃ¢rstele (Toate, 3 â€¦ 10) Ã®ncap pe un rÃ¢nd pe calculator È™i pe tabletÄƒ. RÃ¢ndul cu ce ascunde vÃ¢rsta are litere mai mici È™i nu se mai rupe.
+- Setări: limba stă pe un singur rând, iar vârstele (Toate, 3 … 10) încap pe un rând pe calculator și pe tabletă. Rândul cu ce ascunde vârsta are litere mai mici și nu se mai rupe.
 
 ## [1.32.2] - 2026-11-25
 
 ### Fixed
-- ÃŽn SetÄƒri, la o vÃ¢rstÄƒ care nu ascunde nimic (de exemplu 10 ani), scrie textul obiÈ™nuit, ca la â€žToateâ€.
+- În Setări, la o vârstă care nu ascunde nimic (de exemplu 10 ani), scrie textul obișnuit, ca la „Toate”.
 
 ## [1.32.1] - 2026-11-25
 
 ### Changed
-- ÃŽn SetÄƒri, sub vÃ¢rsta maximÄƒ scrie cÃ¢te poveÈ™ti È™i Ã®nregistrÄƒri ascunde vÃ¢rsta aleasÄƒ.
+- În Setări, sub vârsta maximă scrie câte povești și înregistrări ascunde vârsta aleasă.
 
 ### Fixed
-- Pe calculator, butoanele playerului (pauzÄƒ, Ã®napoi, Ã®nainte, la Ã®ntÃ¢mplare) nu se mai mutÄƒ cÃ¢nd o Ã®nregistrare are mai multe surse sau cÃ¢nd merge temporizatorul. Pe ecrane mai Ã®nguste de 1100 px stau pe un rÃ¢nd al lor, cu bara de derulare Ã®ntreagÄƒ.
+- Pe calculator, butoanele playerului (pauză, înapoi, înainte, la întâmplare) nu se mai mută când o înregistrare are mai multe surse sau când merge temporizatorul. Pe ecrane mai înguste de 1100 px stau pe un rând al lor, cu bara de derulare întreagă.
 - Partea din dreapta a playerului nu mai iese din ecran la 900 px.
-- Finalul paginii nu mai rÄƒmÃ¢ne sub player Ã®n nicio temÄƒ.
-- â€ž618 ascunse de vÃ¢rsta aleasÄƒâ€, fÄƒrÄƒ â€ždeâ€ Ã®n plus.
+- Finalul paginii nu mai rămâne sub player în nicio temă.
+- „618 ascunse de vârsta aleasă”, fără „de” în plus.
 
 ## [1.32.0] - 2026-11-25
 
 ### Added
-- Butonul â€žSetÄƒriâ€ (rotiÈ›a) Ã®nlocuieÈ™te butonul de teme: de acolo alegi limba, vÃ¢rsta maximÄƒ È™i tema.
-- VÃ¢rsta maximÄƒ: poveÈ™tile pentru copii mai mari nu mai apar nicÄƒieri, nici Ã®n â€žSurprinde-mÄƒ!â€, nici Ã®n favorite sau Ã®n istoric. Pe rotiÈ›Äƒ apare vÃ¢rsta aleasÄƒ, iar sursele, discurile, oamenii È™i cÄƒutarea spun cÃ¢te Ã®nregistrÄƒri sunt ascunse.
-- Un link spre o poveste ascunsÄƒ de vÃ¢rstÄƒ spune pentru ce vÃ¢rstÄƒ e È™i are butonul â€žAratÄƒ oricumâ€.
-- Trei teme noi, cu o scenÄƒ 3D care se miÈ™cÄƒ Ã®n spatele paginii È™i rÄƒspunde la atingeri: Ie, Teatru de umbre È™i Radio cu lÄƒmpi.
+- Butonul „Setări” (rotița) înlocuiește butonul de teme: de acolo alegi limba, vârsta maximă și tema.
+- Vârsta maximă: poveștile pentru copii mai mari nu mai apar nicăieri, nici în „Surprinde-mă!”, nici în favorite sau în istoric. Pe rotiță apare vârsta aleasă, iar sursele, discurile, oamenii și căutarea spun câte înregistrări sunt ascunse.
+- Un link spre o poveste ascunsă de vârstă spune pentru ce vârstă e și are butonul „Arată oricum”.
+- Trei teme noi, cu o scenă 3D care se mișcă în spatele paginii și răspunde la atingeri: Ie, Teatru de umbre și Radio cu lămpi.
 
 ### Removed
-- Filtrul de vÃ¢rstÄƒ din ExploreazÄƒ; acum vÃ¢rsta se alege o singurÄƒ datÄƒ, Ã®n SetÄƒri.
+- Filtrul de vârstă din Explorează; acum vârsta se alege o singură dată, în Setări.
 
 ## [1.31.2] - 2026-11-25
 
 ### Removed
-- **PoveÈ™ti scoase:** cele patru poveÈ™ti de searÄƒ de la Radio ZalÄƒu (â€žMoÈ™ Nicolaeâ€, â€žBaba iarna intrÄƒ-n satâ€, â€žDe ce bradul e mereu verdeâ€ È™i â€žBroasca cea fermecatÄƒâ€) È™i cele cinci Ã®nregistrÄƒri ale sursei.
-- Sursa â€žPoveÈ™tile de searÄƒ ale Radio ZalÄƒuâ€ a fost scoasÄƒ din catalog; â€žCenuÈ™Äƒreasaâ€ rÄƒmÃ¢ne cu celelalte Ã®nregistrÄƒri ale ei.
+- **Povești scoase:** cele patru povești de seară de la Radio Zalău („Moș Nicolae”, „Baba iarna intră-n sat”, „De ce bradul e mereu verde” și „Broasca cea fermecată”) și cele cinci înregistrări ale sursei.
+- Sursa „Poveștile de seară ale Radio Zalău” a fost scoasă din catalog; „Cenușăreasa” rămâne cu celelalte înregistrări ale ei.
 
 ## [1.31.1] - 2026-11-25
 
 ### Changed
-- CoperÈ›ile mari (Discogs, Libsyn, CloudFront, eteatru, SRR, Radio Moldova, Radio TÃ¢rgu MureÈ™, MiniPoveÈ™ti, PoveÈ™tile Cristinei) trec prin serviciul de redimensionare; coperÈ›ile de pe YouTube È™i Internet Archive È™i fotografiile oamenilor se Ã®ncarcÄƒ direct de la sursÄƒ.
-- CoperÈ›ile apropiate de ecran Ã®ncep sÄƒ se Ã®ncarce mai devreme, ca sÄƒ nu aparÄƒ cu Ã®ntÃ¢rziere la derulare.
-- Pagina deschide din timp conexiunea cÄƒtre serviciul de redimensionare.
+- Coperțile mari (Discogs, Libsyn, CloudFront, eteatru, SRR, Radio Moldova, Radio Târgu Mureș, MiniPovești, Poveștile Cristinei) trec prin serviciul de redimensionare; coperțile de pe YouTube și Internet Archive și fotografiile oamenilor se încarcă direct de la sursă.
+- Coperțile apropiate de ecran încep să se încarce mai devreme, ca să nu apară cu întârziere la derulare.
+- Pagina deschide din timp conexiunea către serviciul de redimensionare.
 
 ## [1.31.0] - 2026-11-25
 
 ### Added
-- **PoveÈ™ti noi:** 4 poveÈ™ti È™i 5 Ã®nregistrÄƒri de la PoveÈ™tile Cristinei (â€žMi-e dor de tineâ€ cu Florin CoÈ™uleÈ›, â€žÃŽn cÄƒutarea lui MoÈ™ Nicolaeâ€ cu Daniel NiÈ›oiu, â€žArmÄƒsarul nÄƒrÄƒvaÈ™â€ cu Florin Busuioc È™i â€žO girafÄƒ Ã®n spaÈ›iuâ€ Ã®n douÄƒ lecturi, cu Flaviu CriÈ™an È™i Teo Trandafir).
-- Link de rezervÄƒ pe YouTube pentru â€žPovestea Pufosului Mititel ÃŽntunecatâ€ È™i legÄƒturi Wikipedia È™i Goodreads pentru Sorin MisirianÈ›u, Bianca MereuÈ›Äƒ È™i Serenela MureÈ™an.
+- **Povești noi:** 4 povești și 5 înregistrări de la Poveștile Cristinei („Mi-e dor de tine” cu Florin Coșuleț, „În căutarea lui Moș Nicolae” cu Daniel Nițoiu, „Armăsarul nărăvaș” cu Florin Busuioc și „O girafă în spațiu” în două lecturi, cu Flaviu Crișan și Teo Trandafir).
+- Link de rezervă pe YouTube pentru „Povestea Pufosului Mititel Întunecat” și legături Wikipedia și Goodreads pentru Sorin Misirianțu, Bianca Mereuță și Serenela Mureșan.
 
 ### Fixed
-- Am desprins â€žCÄƒlÄƒtorie Ã®n È›ara jucÄƒriilorâ€ (de Cristian Mitescu) Ã®ntr-o poveste proprie, Ã®n locul legÄƒrii greÈ™ite la â€žSpÄƒrgÄƒtorul de nuciâ€, È™i am completat creditele pentru 8 Ã®nregistrÄƒri din arhiva Culturalia.
-- Am adÄƒugat etichetele romÃ¢neÈ™ti È™i englezeÈ™ti pentru originea â€žarmeanÄƒâ€ È™i pentru temele fÄƒrÄƒ traducere din catalog.
+- Am desprins „Călătorie în țara jucăriilor” (de Cristian Mitescu) într-o poveste proprie, în locul legării greșite la „Spărgătorul de nuci”, și am completat creditele pentru 8 înregistrări din arhiva Culturalia.
+- Am adăugat etichetele românești și englezești pentru originea „armeană” și pentru temele fără traducere din catalog.
 
 ## [1.30.0] - 2026-11-25
 
 ### Added
-- **PoveÈ™ti noi:** 27 de poveÈ™ti È™i 47 de Ã®nregistrÄƒri din cinci surse noi: poveÈ™tile Sidoniei DrÄƒguÈ™anu citite la radio de Rodica Mandache, seria â€žPoveÈ™tile de vineri searaâ€ a Radio RomÃ¢nia ActualitÄƒÈ›i, poveÈ™tile originale spuse de actorul Viorel Ionescu, basmele Nektei Ioana Dedu È™i poveÈ™tile de searÄƒ ale Radio ZalÄƒu.
-- Portrete È™i legÄƒturi Wikipedia pentru Clara Cernat È™i Gabriela DancÄƒu, plus credite pentru vocile noilor Ã®nregistrÄƒri.
+- **Povești noi:** 27 de povești și 47 de înregistrări din cinci surse noi: poveștile Sidoniei Drăgușanu citite la radio de Rodica Mandache, seria „Poveștile de vineri seara” a Radio România Actualități, poveștile originale spuse de actorul Viorel Ionescu, basmele Nektei Ioana Dedu și poveștile de seară ale Radio Zalău.
+- Portrete și legături Wikipedia pentru Clara Cernat și Gabriela Dancău, plus credite pentru vocile noilor înregistrări.
 
 ### Changed
-- Am ascultat Ã®nregistrÄƒrile noi È™i am notat vÃ¢rsta, personajele, atmosfera È™i calitatea fiecÄƒreia. Cele de la Radio RomÃ¢nia ActualitÄƒÈ›i se ascultÄƒ direct din arhiva radio, iar restul din YouTube.
+- Am ascultat înregistrările noi și am notat vârsta, personajele, atmosfera și calitatea fiecăreia. Cele de la Radio România Actualități se ascultă direct din arhiva radio, iar restul din YouTube.
 
 ## [1.29.0] - 2026-11-25
 
 ### Changed
-- CoperÈ›ile È™i fotografiile se Ã®ncarcÄƒ mult mai rapid: sunt redimensionate Ã®nainte sÄƒ ajungÄƒ Ã®n paginÄƒ È™i se descarcÄƒ numai cele de lÃ¢ngÄƒ ecran, nu tot raftul.
-- Paginile de poveste È™i de Ã®nregistrare apar imediat; rezumatul, distribuÈ›ia È™i fotografiile se completeazÄƒ imediat dupÄƒ.
-- Catalogul se Ã®ncarcÄƒ asincron, iar rezumatele vin doar Ã®n limba Ã®n care citeÈ™ti.
-- CÄƒutarea porneÈ™te dupÄƒ ce te opreÈ™ti din tastat È™i rÄƒspunde mai repede; listele lungi de filtre nu mai sunt sortate pe telefon.
-- Fonturile au fost tÄƒiate la literele folosite, ca sÄƒ se descarce mai puÈ›in.
-- Fluxurile Radio Moldova folosesc o versiune mai micÄƒ a playerului HLS.
-- Copertele È™i fotografiile trec prin `wsrv.nl` pentru redimensionare; Povesteca nu pÄƒstreazÄƒ nicio copie, iar README explicÄƒ ce date pleacÄƒ acolo.
+- Coperțile și fotografiile se încarcă mult mai rapid: sunt redimensionate înainte să ajungă în pagină și se descarcă numai cele de lângă ecran, nu tot raftul.
+- Paginile de poveste și de înregistrare apar imediat; rezumatul, distribuția și fotografiile se completează imediat după.
+- Catalogul se încarcă asincron, iar rezumatele vin doar în limba în care citești.
+- Căutarea pornește după ce te oprești din tastat și răspunde mai repede; listele lungi de filtre nu mai sunt sortate pe telefon.
+- Fonturile au fost tăiate la literele folosite, ca să se descarce mai puțin.
+- Fluxurile Radio Moldova folosesc o versiune mai mică a playerului HLS.
+- Copertele și fotografiile trec prin `wsrv.nl` pentru redimensionare; Povesteca nu păstrează nicio copie, iar README explică ce date pleacă acolo.
 
 ### Added
-- `robots.txt` È™i `sitemap.xml` pentru motoarele de cÄƒutare.
-- PrevizualizÄƒrile linkurilor au acum adresa completÄƒ a imaginii.
+- `robots.txt` și `sitemap.xml` pentru motoarele de căutare.
+- Previzualizările linkurilor au acum adresa completă a imaginii.
 
 ## [1.28.0] - 2026-11-25
 
 ### Added
-- ÃŽnregistrÄƒrile fÄƒrÄƒ pozÄƒ au acum o copertÄƒ desenatÄƒ pe loc, cu titlul poveÈ™tii pe ea: dealuri, raze, valuri, curcubee, cer de noapte È™i alte desene, Ã®n culori care se potrivesc Ã®ntre ele. La fiecare vizitÄƒ desenele sunt altele.
+- Înregistrările fără poză au acum o copertă desenată pe loc, cu titlul poveștii pe ea: dealuri, raze, valuri, curcubee, cer de noapte și alte desene, în culori care se potrivesc între ele. La fiecare vizită desenele sunt altele.
 
 ## [1.27.0] - 2026-11-25
 
 ### Added
-- **PoveÈ™ti noi:** 28 de poveÈ™ti de la Radio RomÃ¢nia TÃ¢rgu MureÈ™, Culturalia, MiniPoveÈ™ti È™i PoveÈ™tile Cristinei, plus cÃ¢te o montare nouÄƒ pentru â€žLupul PÃ¢rcÄƒlabâ€ È™i â€žSpÄƒrgÄƒtorul de nuciâ€.
+- **Povești noi:** 28 de povești de la Radio România Târgu Mureș, Culturalia, MiniPovești și Poveștile Cristinei, plus câte o montare nouă pentru „Lupul Pârcălab” și „Spărgătorul de nuci”.
 
 ### Fixed
-- Am corectat derularea orizontalÄƒ din tema Cosmos pe telefoanele Ã®nguste.
+- Am corectat derularea orizontală din tema Cosmos pe telefoanele înguste.
 
 ## [1.26.0] - 2026-11-25
 
 ### Added
-- **PoveÈ™ti noi:** 6 poveÈ™ti È™i 8 Ã®nregistrÄƒri noi de la Teatrul Evreiesc de Stat (â€žMÄƒrÈ›iÈ™orâ€ de Sadoveanu, â€žPapagalulâ€ de Isaac Bashevis Singer, â€žUrsul pÄƒcÄƒlit de vulpeâ€ È™i o a doua lecturÄƒ a â€žPoveÈ™tii jucÄƒuÈ™eâ€) È™i Teatrul Municipal Baia Mare (â€žPolul Nordâ€ de Marin Sorescu, â€žPoveste de CrÄƒciunâ€ dupÄƒ Florence Holbrook, â€žAtelierul de jucÄƒrii al lui MoÈ™ CrÄƒciunâ€ È™i â€žMickey Mouse È™i corespondenÈ›a de CrÄƒciunâ€).
-- Linkuri Wikipedia, Goodreads È™i portrete noi pentru autorii Isaac Bashevis Singer, Marin Sorescu È™i Florence Holbrook.
+- **Povești noi:** 6 povești și 8 înregistrări noi de la Teatrul Evreiesc de Stat („Mărțișor” de Sadoveanu, „Papagalul” de Isaac Bashevis Singer, „Ursul păcălit de vulpe” și o a doua lectură a „Poveștii jucăușe”) și Teatrul Municipal Baia Mare („Polul Nord” de Marin Sorescu, „Poveste de Crăciun” după Florence Holbrook, „Atelierul de jucării al lui Moș Crăciun” și „Mickey Mouse și corespondența de Crăciun”).
+- Linkuri Wikipedia, Goodreads și portrete noi pentru autorii Isaac Bashevis Singer, Marin Sorescu și Florence Holbrook.
 
 ### Fixed
-- Verificare completÄƒ pe YouTube pentru toate cele 741 de linkuri din catalog: au fost scoase 5 linkuri secundare trunchiate, nepotrivite ca duratÄƒ sau ascunse, acolo unde existau alte surse complete, È™i au fost completate credite È™i ani verificaÈ›i pentru 4 Ã®nregistrÄƒri È™i 2 poveÈ™ti.
+- Verificare completă pe YouTube pentru toate cele 741 de linkuri din catalog: au fost scoase 5 linkuri secundare trunchiate, nepotrivite ca durată sau ascunse, acolo unde existau alte surse complete, și au fost completate credite și ani verificați pentru 4 înregistrări și 2 povești.
 
 ### Removed
-- **PoveÈ™ti scoase:** â€žPovestea celor trei copÄƒceiâ€ (Itsy Bitsy) a fost eliminatÄƒ, fiind o adaptare cu temÄƒ religioasÄƒ creÈ™tinÄƒ.
+- **Povești scoase:** „Povestea celor trei copăcei” (Itsy Bitsy) a fost eliminată, fiind o adaptare cu temă religioasă creștină.
 
 ## [1.25.5] - 2026-11-25
 
 ### Changed
-- Am verificat toate cele trei surse noi din 1.25.0 (Teatrul Evreiesc de Stat, Teatrul Arlechino BraÈ™ov È™i Teatrul Municipal Baia Mare) È™i am adÄƒugat legÄƒtura Goodreads pentru autorul Petre CrÄƒciun.
+- Am verificat toate cele trei surse noi din 1.25.0 (Teatrul Evreiesc de Stat, Teatrul Arlechino Brașov și Teatrul Municipal Baia Mare) și am adăugat legătura Goodreads pentru autorul Petre Crăciun.
 
 ## [1.25.4] - 2026-11-25
 
 ### Changed
-- Am verificat cele 40 de Ã®nregistrÄƒri adÄƒugate Ã®n 1.25.0 (toate respectÄƒ regulile catalogului È™i merg Ã®n player) È™i am completat rezumate, personaje, teme, ani, dispoziÈ›ii È™i vÃ¢rste pentru 18 dintre poveÈ™tile noi, plus legÄƒtura Wikipedia pentru â€žPasÄƒrea de aurâ€.
+- Am verificat cele 40 de înregistrări adăugate în 1.25.0 (toate respectă regulile catalogului și merg în player) și am completat rezumate, personaje, teme, ani, dispoziții și vârste pentru 18 dintre poveștile noi, plus legătura Wikipedia pentru „Pasărea de aur”.
 
 ### Fixed
-- Am scos din lista de legÄƒturi Wikipedia 11 poveÈ™ti eliminate anterior din catalog.
+- Am scos din lista de legături Wikipedia 11 povești eliminate anterior din catalog.
 
 ## [1.25.3] - 2026-11-25
 
 ### Added
-- ÃŽn â€žNoutÄƒÈ›iâ€ e acum un buton care reÃ®ncarcÄƒ pagina, dacÄƒ lista nu s-a Ã®ncÄƒrcat.
+- În „Noutăți” e acum un buton care reîncarcă pagina, dacă lista nu s-a încărcat.
 
 ### Fixed
-- Pe telefoanele Ã®nguste, â€žNoutÄƒÈ›iâ€ nu mai iese din ecran Ã®n lateral.
+- Pe telefoanele înguste, „Noutăți” nu mai iese din ecran în lateral.
 
 ## [1.25.2] - 2026-11-25
 
 ### Changed
-- Nota de deasupra ferestrei YouTube spune acum cÄƒ poveÈ™tile se pun pe pauzÄƒ cÃ¢nd minimizezi aplicaÈ›ia È™i apare doar pe telefon È™i tabletÄƒ.
+- Nota de deasupra ferestrei YouTube spune acum că poveștile se pun pe pauză când minimizezi aplicația și apare doar pe telefon și tabletă.
 
 ## [1.25.1] - 2026-11-25
 
 ### Added
-- Deasupra ferestrei YouTube scrie acum cÄƒ poveÈ™tile de pe YouTube se opresc dacÄƒ ieÈ™i din aplicaÈ›ie.
+- Deasupra ferestrei YouTube scrie acum că poveștile de pe YouTube se opresc dacă ieși din aplicație.
 
 ## [1.25.0] - 2026-11-25
 
 ### Added
-- **PoveÈ™ti noi:** 32 de poveÈ™ti È™i 40 de Ã®nregistrÄƒri din trei surse noi: â€žRegatul poveÈ™tilorâ€, poveÈ™ti de Petre CrÄƒciun citite de actorii Teatrului Evreiesc de Stat (Ã®ntre ei Maia Morgenstern), â€žO dupÄƒ-amiazÄƒ de povesteâ€ de la Teatrul Arlechino din BraÈ™ov È™i â€žPoveÈ™ti la gura sobeiâ€ de la Teatrul Municipal Baia Mare.
+- **Povești noi:** 32 de povești și 40 de înregistrări din trei surse noi: „Regatul poveștilor”, povești de Petre Crăciun citite de actorii Teatrului Evreiesc de Stat (între ei Maia Morgenstern), „O după-amiază de poveste” de la Teatrul Arlechino din Brașov și „Povești la gura sobei” de la Teatrul Municipal Baia Mare.
 
 ## [1.24.6] - 2026-11-24
 
 ### Fixed
-- CÃ¢nd Ã®nchizi playerul, panoul de filtre din â€žExploreazÄƒâ€ coboarÄƒ din nou pÃ¢nÄƒ jos, fÄƒrÄƒ sÄƒ mai trebuiascÄƒ sÄƒ derulezi.
+- Când închizi playerul, panoul de filtre din „Explorează” coboară din nou până jos, fără să mai trebuiască să derulezi.
 
 ## [1.24.5] - 2026-11-24
 
 ### Fixed
-- ÃŽn tema AbÈ›ibilduri, abÈ›ibildurile mari de pe rafturi nu mai au o bandÄƒ goalÄƒ sub text: poza creÈ™te cÃ¢t sÄƒ le umple.
+- În tema Abțibilduri, abțibildurile mari de pe rafturi nu mai au o bandă goală sub text: poza crește cât să le umple.
 
 ## [1.24.4] - 2026-11-24
 
 ### Added
-- La â€žNoutÄƒÈ›iâ€, versiunile care au scos poveÈ™ti din catalog au acum eticheta â€žPoveÈ™ti scoaseâ€, la fel cum cele cu poveÈ™ti noi au â€žPoveÈ™ti noiâ€.
+- La „Noutăți”, versiunile care au scos povești din catalog au acum eticheta „Povești scoase”, la fel cum cele cu povești noi au „Povești noi”.
 
 ### Fixed
-- Pe calculator, cu playerul pornit, ultimele filtre din â€žExploreazÄƒâ€ nu mai rÄƒmÃ¢n ascunse sub player Ã®nainte sÄƒ derulezi pagina.
+- Pe calculator, cu playerul pornit, ultimele filtre din „Explorează” nu mai rămân ascunse sub player înainte să derulezi pagina.
 
 ## [1.24.3] - 2026-11-24
 
 ### Fixed
-- â€žDarul spiriduÈ™ilorâ€ are din nou pagina ei. E altÄƒ poveste a FraÈ›ilor Grimm decÃ¢t â€žSpiriduÈ™iiâ€ cu cizmarul.
-- â€žZeii din Olimp â€“ Poseidonâ€ are distribuÈ›ia episodului, luatÄƒ de pe eTeatru, nu pe cea a Ã®ntregului serial.
+- „Darul spiridușilor” are din nou pagina ei. E altă poveste a Fraților Grimm decât „Spiridușii” cu cizmarul.
+- „Zeii din Olimp – Poseidon” are distribuția episodului, luată de pe eTeatru, nu pe cea a întregului serial.
 
 ## [1.24.2] - 2026-11-24
 
 ### Changed
-- VÃ¢rstele, tipul producÈ›iei, efectele, muzica, temele, personajele È™i creditele au fost verificate È™i actualizate la sute de poveÈ™ti È™i Ã®nregistrÄƒri, ascultÃ¢nd Ã®nregistrÄƒrile È™i comparÃ¢ndu-le cu sursele.
-- È˜ase poveÈ™ti care erau puse greÈ™it sub alt titlu au acum pagina lor, iar poveÈ™tile din Ã®nregistrÄƒrile cu mai multe poveÈ™ti pornesc È™i se opresc la momentul potrivit.
+- Vârstele, tipul producției, efectele, muzica, temele, personajele și creditele au fost verificate și actualizate la sute de povești și înregistrări, ascultând înregistrările și comparându-le cu sursele.
+- Șase povești care erau puse greșit sub alt titlu au acum pagina lor, iar poveștile din înregistrările cu mai multe povești pornesc și se opresc la momentul potrivit.
 
 ### Fixed
-- DistribuÈ›ii corectate: â€žVulpea albÄƒâ€ are actorii ei, nu pe cei de la â€žOchii mameiâ€, iar la â€žFata din dafinâ€ povestitor e Dinu Ianculescu.
+- Distribuții corectate: „Vulpea albă” are actorii ei, nu pe cei de la „Ochii mamei”, iar la „Fata din dafin” povestitor e Dinu Ianculescu.
 
 ### Removed
-- **PoveÈ™ti scoase:** Au fost scoase 129 de Ã®nregistrÄƒri care nu sunt poveÈ™ti pentru copii de pÃ¢nÄƒ la 10 ani: documentarele â€žRomÃ¢ni de povesteâ€ È™i â€žPatrimoniuâ€, biografii, lecÈ›ii educative, producÈ›ii pentru copii mai mari È™i dubluri.
+- **Povești scoase:** Au fost scoase 129 de înregistrări care nu sunt povești pentru copii de până la 10 ani: documentarele „Români de poveste” și „Patrimoniu”, biografii, lecții educative, producții pentru copii mai mari și dubluri.
 
 ## [1.24.1] - 2026-11-24
 
 ### Changed
-- RegulÄƒ mai clarÄƒ: Ã®n catalog nu intrÄƒ Ã®nregistrÄƒri cu voci generate cu AI, nici mÄƒcar pentru un singur personaj dintr-o producÈ›ie cu actori.
+- Regulă mai clară: în catalog nu intră înregistrări cu voci generate cu AI, nici măcar pentru un singur personaj dintr-o producție cu actori.
 
 ## [1.24.0] - 2026-11-24
 
 ### Added
-- La â€žNoutÄƒÈ›iâ€, lÃ¢ngÄƒ titlu scrie cÃ¢te schimbÄƒri s-au fÄƒcut pÃ¢nÄƒ acum Ã®n aplicaÈ›ie, de exemplu â€žNoutÄƒÈ›i (54 de schimbÄƒri)â€.
+- La „Noutăți”, lângă titlu scrie câte schimbări s-au făcut până acum în aplicație, de exemplu „Noutăți (54 de schimbări)”.
 
 ## [1.23.2] - 2026-11-24
 
 ### Fixed
-- La â€žDistribuÈ›iaâ€ de pe pagina unei Ã®nregistrÄƒri, caseta cu regia, povestitorul È™i ceilalÈ›i nu mai apare goalÄƒ cÃ¢nd Ã®nregistrarea are doar actori, È™i nici lista de actori cÃ¢nd are doar regie sau povestitor.
+- La „Distribuția” de pe pagina unei înregistrări, caseta cu regia, povestitorul și ceilalți nu mai apare goală când înregistrarea are doar actori, și nici lista de actori când are doar regie sau povestitor.
 
 ## [1.23.1] - 2026-11-24
 
 ### Removed
-- Sigla mare de deasupra titlului de pe prima paginÄƒ, Ã®n toate temele: sigla apÄƒrea de douÄƒ ori, o datÄƒ sus, Ã®n meniu, È™i o datÄƒ chiar dedesubt.
+- Sigla mare de deasupra titlului de pe prima pagină, în toate temele: sigla apărea de două ori, o dată sus, în meniu, și o dată chiar dedesubt.
 
 ## [1.23.0] - 2026-11-24
 
 ### Added
-- Zece teme noi, vesele, pentru copii, care schimbÄƒ nu doar culorile, ci È™i locul lucrurilor pe paginÄƒ: PlastilinÄƒ, Caiet, Galerie, AfiÈ™, HartÄƒ, Cosmos, Jeleu, Vinil, HÃ¢rtie È™i AbÈ›ibilduri.
-- ÃŽn Jeleu meniul stÄƒ jos, ca Ã®ntr-o aplicaÈ›ie; Ã®n Cosmos stÄƒ Ã®ntr-o coloanÄƒ Ã®n stÃ¢nga; Ã®n AfiÈ™ poveÈ™tile sunt un program numerotat, Ã®n HartÄƒ o potecÄƒ, Ã®n Vinil discul iese din copertÄƒ È™i se Ã®nvÃ¢rte cÃ¢t timp asculÈ›i.
+- Zece teme noi, vesele, pentru copii, care schimbă nu doar culorile, ci și locul lucrurilor pe pagină: Plastilină, Caiet, Galerie, Afiș, Hartă, Cosmos, Jeleu, Vinil, Hârtie și Abțibilduri.
+- În Jeleu meniul stă jos, ca într-o aplicație; în Cosmos stă într-o coloană în stânga; în Afiș poveștile sunt un program numerotat, în Hartă o potecă, în Vinil discul iese din copertă și se învârte cât timp asculți.
 
 ### Changed
-- ÃŽn meniul â€žTemÄƒâ€, temele stau pe douÄƒ coloane, iar schimbarea limbii e la sfÃ¢rÈ™it, dupÄƒ o linie.
+- În meniul „Temă”, temele stau pe două coloane, iar schimbarea limbii e la sfârșit, după o linie.
 
 ### Removed
-- Temele BÄƒieÈ›i È™i Fete. Cine le alesese vede acum tema ClasicÄƒ.
+- Temele Băieți și Fete. Cine le alesese vede acum tema Clasică.
 
 ## [1.22.1] - 2026-11-24
 
 ### Changed
-- La poveÈ™tile de pe YouTube, video-ul apare acum Ã®ntr-un pÄƒtrat mic, de 200Ã—200, Ã®n dreapta, deasupra playerului. Pe telefon nu mai ocupÄƒ toatÄƒ lÄƒÈ›imea ecranului, iar pe calculator e mai mic decÃ¢t Ã®nainte.
+- La poveștile de pe YouTube, video-ul apare acum într-un pătrat mic, de 200×200, în dreapta, deasupra playerului. Pe telefon nu mai ocupă toată lățimea ecranului, iar pe calculator e mai mic decât înainte.
 
 ## [1.22.0] - 2026-11-24
 
 ### Removed
-- Butonul â€žDe ascultatâ€ de la Ã®nregistrÄƒri È™i lista â€žDe ascultatâ€ din â€žAle meleâ€. Ce vrei sÄƒ pÄƒstrezi pui la favorite, cu â€žSalveazÄƒâ€.
+- Butonul „De ascultat” de la înregistrări și lista „De ascultat” din „Ale mele”. Ce vrei să păstrezi pui la favorite, cu „Salvează”.
 
 ### Fixed
-- Butonul â€žAscultÄƒâ€ e din nou pe pagina unei poveÈ™ti. Versiunea 1.21.2 Ã®l scosese din greÈ™ealÄƒ.
+- Butonul „Ascultă” e din nou pe pagina unei povești. Versiunea 1.21.2 îl scosese din greșeală.
 
 ## [1.21.2] - 2026-11-24
 
 ### Added
-- ÃŽn subsolul paginii, Ã®n dreapta: â€žContact/feedback - liviu.ovhâ€, cu link spre site-ul autorului.
+- În subsolul paginii, în dreapta: „Contact/feedback - liviu.ovh”, cu link spre site-ul autorului.
 
 ### Removed
-- Butonul â€žAscultÄƒâ€ de pe pagina unei poveÈ™ti. Acolo rÄƒmÃ¢ne â€žSalveazÄƒâ€; fiecare Ã®nregistrare din listÄƒ are Ã®n continuare butonul ei â€žAscultÄƒâ€.
+- Butonul „Ascultă” de pe pagina unei povești. Acolo rămâne „Salvează”; fiecare înregistrare din listă are în continuare butonul ei „Ascultă”.
 
 ## [1.21.1] - 2026-11-24
 
 ### Removed
-- **PoveÈ™ti scoase:** Sursa â€žLegendele Dobrogeiâ€ È™i cele 9 legende rÄƒmase de acolo: au fost fÄƒcute pentru publicul larg, nu pentru copii.
+- **Povești scoase:** Sursa „Legendele Dobrogei” și cele 9 legende rămase de acolo: au fost făcute pentru publicul larg, nu pentru copii.
 
 ## [1.21.0] - 2026-11-24
 
 ### Added
-- PoveÈ™tile scrise de mai mulÈ›i autori Ã®i aratÄƒ pe fiecare separat, cu pagina lui, de exemplu Sanda Socoliuc È™i Vasile Socoliuc sau Charles È™i Mary Lamb.
-- 70 de poveÈ™ti care nu aveau rezumat au acum unul, scris dupÄƒ ce s-a ascultat Ã®nregistrarea.
+- Poveștile scrise de mai mulți autori îi arată pe fiecare separat, cu pagina lui, de exemplu Sanda Socoliuc și Vasile Socoliuc sau Charles și Mary Lamb.
+- 70 de povești care nu aveau rezumat au acum unul, scris după ce s-a ascultat înregistrarea.
 
 ### Changed
-- Catalogul e pentru copii de pÃ¢nÄƒ la 10 ani: filtrul de vÃ¢rstÄƒ se opreÈ™te la 10 ani, iar vÃ¢rstele recomandate au fost verificate dupÄƒ sursÄƒ È™i dupÄƒ conÈ›inut (51 corectate).
-- O sursÄƒ trebuie sÄƒ aibÄƒ cel puÈ›in 5 Ã®nregistrÄƒri. â€žTeatru Subtitratâ€ a rÄƒmas cu 4 È™i nu mai apare.
+- Catalogul e pentru copii de până la 10 ani: filtrul de vârstă se oprește la 10 ani, iar vârstele recomandate au fost verificate după sursă și după conținut (51 corectate).
+- O sursă trebuie să aibă cel puțin 5 înregistrări. „Teatru Subtitrat” a rămas cu 4 și nu mai apare.
 
 ### Removed
-- **PoveÈ™ti scoase:** PoveÈ™tile profund religioase: cele despre Iisus, NaÈ™terea Domnului, sfinÈ›i sau alte credinÈ›e (28 de poveÈ™ti).
-- **PoveÈ™ti scoase:** PoveÈ™tile care sunt pentru copii mai mari sau adulÈ›i, dupÄƒ ce au fost verificate: â€žHanul AncuÈ›eiâ€, â€žLuceafÄƒrulâ€, â€žCÄƒlin (file din poveste)â€, â€žCocoÈ™atul de la Notre-Dameâ€, â€žMeÈ™terul Manoleâ€ È™i altele.
-- **PoveÈ™ti scoase:** ÃŽnregistrÄƒrile care nu mai porneau Ã®n player: 14 videoclipuri YouTube care nu mai pot fi redate pe alte site-uri È™i 14 fiÈ™iere LaTimp pe care site-ul lor nu le mai dÄƒ altor site-uri.
+- **Povești scoase:** Poveștile profund religioase: cele despre Iisus, Nașterea Domnului, sfinți sau alte credințe (28 de povești).
+- **Povești scoase:** Poveștile care sunt pentru copii mai mari sau adulți, după ce au fost verificate: „Hanul Ancuței”, „Luceafărul”, „Călin (file din poveste)”, „Cocoșatul de la Notre-Dame”, „Meșterul Manole” și altele.
+- **Povești scoase:** Înregistrările care nu mai porneau în player: 14 videoclipuri YouTube care nu mai pot fi redate pe alte site-uri și 14 fișiere LaTimp pe care site-ul lor nu le mai dă altor site-uri.
 
 ### Fixed
-- 5 Ã®nregistrÄƒri puse de douÄƒ ori È™i 2 poveÈ™ti dublate (de exemplu â€žFeciorul cel vrednicâ€ e â€žZÃ¢na Zorilorâ€) sunt acum una singurÄƒ.
-- 248 de roluri din distribuÈ›ii au acum diacritice, iar cÃ¢teva titluri È™i autori au fost corectaÈ›i.
-- â€žMÄƒrÄƒÈ™eÈ™tiâ€ a revenit: e de pe un disc pentru elevii de clasa a III-a.
+- 5 înregistrări puse de două ori și 2 povești dublate (de exemplu „Feciorul cel vrednic” e „Zâna Zorilor”) sunt acum una singură.
+- 248 de roluri din distribuții au acum diacritice, iar câteva titluri și autori au fost corectați.
+- „Mărășești” a revenit: e de pe un disc pentru elevii de clasa a III-a.
 
 ## [1.20.2] - 2026-11-23
 
 ### Fixed
-- Pe telefon, Ã®n modul â€žVersiune pentru desktopâ€ sau cu pagina mÄƒritÄƒ cu douÄƒ degete, playerul stÄƒ acum jos pe ecran, la mÄƒrimea obiÈ™nuitÄƒ, Ã®n loc sÄƒ disparÄƒ sau sÄƒ se miÈ™te.
+- Pe telefon, în modul „Versiune pentru desktop” sau cu pagina mărită cu două degete, playerul stă acum jos pe ecran, la mărimea obișnuită, în loc să dispară sau să se miște.
 
 ## [1.20.1] - 2026-11-23
 
 ### Removed
-- **PoveÈ™ti scoase:** Au fost scoase 48 de poveÈ™ti nepotrivite pentru copii: satire È™i comedii pentru adulÈ›i, poveÈ™ti despre sinucidere, crimÄƒ sau infidelitate, legende dobrogene prea dure È™i cele opt monologuri 13+ de la 3g RadioActiv.
-- Sursele 3g RadioActiv È™i Teatrul Stela Popescu nu mai apar, pentru cÄƒ au rÄƒmas cu trei Ã®nregistrÄƒri sau mai puÈ›in.
+- **Povești scoase:** Au fost scoase 48 de povești nepotrivite pentru copii: satire și comedii pentru adulți, povești despre sinucidere, crimă sau infidelitate, legende dobrogene prea dure și cele opt monologuri 13+ de la 3g RadioActiv.
+- Sursele 3g RadioActiv și Teatrul Stela Popescu nu mai apar, pentru că au rămas cu trei înregistrări sau mai puțin.
 
 ### Fixed
-- 13 poveÈ™ti care erau de fapt aceeaÈ™i poveste sub alt titlu au fost unite, de exemplu â€žSpiriduÈ™iiâ€ È™i â€žDarul spiriduÈ™ilorâ€ sau â€žRapunzelâ€ È™i â€žSÄƒlÄƒÈ›icaâ€.
-- AcelaÈ™i actor nu mai apare cu douÄƒ nume diferite (de exemplu Florian PittiÈ™ È™i Florian Pitis), iar â€žX È™i alÈ›iiâ€ nu mai e tratat ca un singur nume.
-- Unele Ã®nregistrÄƒri mai grele, ca â€žBarbÄƒ AlbastrÄƒâ€, â€žOliver Twistâ€ sau â€žHanul AncuÈ›eiâ€, au acum o vÃ¢rstÄƒ recomandatÄƒ mai mare.
-- Titluri corectate: â€žCei trei muÈ™chetariâ€, â€žPenelul fermecatâ€ È™i altele.
+- 13 povești care erau de fapt aceeași poveste sub alt titlu au fost unite, de exemplu „Spiridușii” și „Darul spiridușilor” sau „Rapunzel” și „Sălățica”.
+- Același actor nu mai apare cu două nume diferite (de exemplu Florian Pittiș și Florian Pitis), iar „X și alții” nu mai e tratat ca un singur nume.
+- Unele înregistrări mai grele, ca „Barbă Albastră”, „Oliver Twist” sau „Hanul Ancuței”, au acum o vârstă recomandată mai mare.
+- Titluri corectate: „Cei trei mușchetari”, „Penelul fermecat” și altele.
 
 ## [1.20.0] - 2026-11-23
 
 ### Added
-- Butonul â€žSurprinde-mÄƒ!â€ e acum È™i Ã®n bara de sus È™i Ã®n player: porneÈ™te o poveste la Ã®ntÃ¢mplare din tot catalogul.
+- Butonul „Surprinde-mă!” e acum și în bara de sus și în player: pornește o poveste la întâmplare din tot catalogul.
 
 ### Changed
-- Butonul de limbÄƒ (RO/EN) s-a mutat Ã®n meniul â€žTemÄƒâ€.
+- Butonul de limbă (RO/EN) s-a mutat în meniul „Temă”.
 
 ## [1.19.2] - 2026-11-23
 
 ### Removed
-- **PoveÈ™ti scoase:** Au fost eliminate cele 16 Ã®nregistrÄƒri LibriVox Ã®n englezÄƒ, sursa È™i cele 9 poveÈ™ti care nu aveau alte Ã®nregistrÄƒri.
+- **Povești scoase:** Au fost eliminate cele 16 înregistrări LibriVox în engleză, sursa și cele 9 povești care nu aveau alte înregistrări.
 
 ## [1.19.1] - 2026-11-23
 
 ### Fixed
-- AplicaÈ›ia se Ã®ncarcÄƒ È™i cÃ¢nd nu se cunoaÈ™te dispoziÈ›ia unei Ã®nregistrÄƒri; metadatele necunoscute nu mai apar ca rÃ¢nduri goale.
-- Marcajul â€žâ‰ˆâ€ apare pentru clasificÄƒrile estimate din Ã®nregistrÄƒrile noi.
-- Au fost completate rezumate, teme È™i personaje acolo unde sursele le confirmÄƒ.
+- Aplicația se încarcă și când nu se cunoaște dispoziția unei înregistrări; metadatele necunoscute nu mai apar ca rânduri goale.
+- Marcajul „≈” apare pentru clasificările estimate din înregistrările noi.
+- Au fost completate rezumate, teme și personaje acolo unde sursele le confirmă.
 
 ## [1.19.0] - 2026-11-23
 
 ### Added
-- **PoveÈ™ti noi:** 71 de poveÈ™ti È™i 93 de Ã®nregistrÄƒri noi din Gong, Culturalia, LaTimp.eu, PoveÈ™ti Alese, MiniPoveÈ™ti, LibriVox, Teatru pe Vinil, Teatrul Colibri, Teatrul Stela Popescu È™i Internet Archive.
-- 111 linkuri verificate au fost adÄƒugate la Ã®nregistrÄƒri existente.
+- **Povești noi:** 71 de povești și 93 de înregistrări noi din Gong, Culturalia, LaTimp.eu, Povești Alese, MiniPovești, LibriVox, Teatru pe Vinil, Teatrul Colibri, Teatrul Stela Popescu și Internet Archive.
+- 111 linkuri verificate au fost adăugate la înregistrări existente.
 
 ### Removed
-- **PoveÈ™ti scoase:** Au fost scoase sursele cu mai puÈ›in de trei Ã®nregistrÄƒri È™i cele trei Ã®nregistrÄƒri care existau doar acolo.
+- **Povești scoase:** Au fost scoase sursele cu mai puțin de trei înregistrări și cele trei înregistrări care existau doar acolo.
 
 ## [1.18.0] - 2026-11-23
 
 ### Added
-- Filtru nou de duratÄƒ: â€žsub 6 minâ€. OpÈ›iunea â€žsub 15 minâ€ a devenit â€ž6â€“15 minâ€.
+- Filtru nou de durată: „sub 6 min”. Opțiunea „sub 15 min” a devenit „6–15 min”.
 
 ## [1.17.0] - 2026-11-23
 
 ### Changed
-- AplicaÈ›ia porneÈ™te mai repede. Pe un telefon obiÈ™nuit, pagina principalÄƒ apare cu aproape o treime mai devreme, iar dupÄƒ o actualizare a aplicaÈ›iei se descarcÄƒ de zece ori mai puÈ›in, pentru cÄƒ lista poveÈ™tilor rÄƒmÃ¢ne salvatÄƒ Ã®n browser.
-- CÄƒutarea rÄƒspunde pe loc la fiecare literÄƒ, chiar È™i cu greÈ™eli de scriere. PÃ¢nÄƒ acum o literÄƒ putea dura aproape o secundÄƒ.
-- Fonturile vin chiar de pe site-ul Povesteca, nu de la Google. Pagina nu mai aÈ™teaptÄƒ dupÄƒ alt site, iar Google nu mai aflÄƒ cine intrÄƒ. Literele aratÄƒ la fel.
+- Aplicația pornește mai repede. Pe un telefon obișnuit, pagina principală apare cu aproape o treime mai devreme, iar după o actualizare a aplicației se descarcă de zece ori mai puțin, pentru că lista poveștilor rămâne salvată în browser.
+- Căutarea răspunde pe loc la fiecare literă, chiar și cu greșeli de scriere. Până acum o literă putea dura aproape o secundă.
+- Fonturile vin chiar de pe site-ul Povesteca, nu de la Google. Pagina nu mai așteaptă după alt site, iar Google nu mai află cine intră. Literele arată la fel.
 
 ## [1.16.1] - 2026-11-23
 
 ### Added
-- Fotografii noi cu licenÈ›e libere pentru nouÄƒ autori, actori È™i muzicieni din catalog, fiecare cu autor, licenÈ›Äƒ È™i link cÄƒtre sursÄƒ pe pagina persoanei.
+- Fotografii noi cu licențe libere pentru nouă autori, actori și muzicieni din catalog, fiecare cu autor, licență și link către sursă pe pagina persoanei.
 
 ### Changed
-- Pe lÃ¢ngÄƒ licenÈ›ele Creative Commons deja acceptate, pozele pot veni acum È™i sub Public Domain Mark, GFDL, Free Art License sau Open Government Licence.
+- Pe lângă licențele Creative Commons deja acceptate, pozele pot veni acum și sub Public Domain Mark, GFDL, Free Art License sau Open Government Licence.
 
 ## [1.16.0] - 2026-11-23
 
 ### Added
-- **PoveÈ™ti noi:** 35 de poveÈ™ti interpretate de actori, din arhiva Radio RomÃ¢nia de pe LaTimp.eu È™i seria 3g HUB â€žS-a Ã®ntÃ¢mplat Ã®ntr-o joiâ€ (8 piese).
-- ÃŽn Ã®nregistrÄƒrile 3g HUB apare È™i creditul pentru realizarea sunetului.
+- **Povești noi:** 35 de povești interpretate de actori, din arhiva Radio România de pe LaTimp.eu și seria 3g HUB „S-a întâmplat într-o joi” (8 piese).
+- În înregistrările 3g HUB apare și creditul pentru realizarea sunetului.
 
 ### Removed
-- **PoveÈ™ti scoase:** Au fost scoase cele 7 Ã®nregistrÄƒri inCAP care se ascultau doar pe SoundCloud.
+- **Povești scoase:** Au fost scoase cele 7 înregistrări inCAP care se ascultau doar pe SoundCloud.
 
 ## [1.15.7] - 2026-11-23
 
 ### Fixed
-- Cele 19 poveÈ™ti din â€žCutiuÈ›a cu poveÈ™tiâ€ au acum rezumate reale, iar Ã®nregistrÄƒrile au regia, muzica È™i rolurile completate de pe disc; â€žFiii Soareluiâ€ are anul corect, 2005.
+- Cele 19 povești din „Cutiuța cu povești” au acum rezumate reale, iar înregistrările au regia, muzica și rolurile completate de pe disc; „Fiii Soarelui” are anul corect, 2005.
 
 ## [1.15.6] - 2026-11-23
 
 ### Changed
-- Pe pagina Ã®nregistrÄƒrii, nota actualÄƒ È™i stelele pentru vot (â€žCum È›i s-a pÄƒrut?â€) stau acum pe aceeaÈ™i linie pe ecranele late.
+- Pe pagina înregistrării, nota actuală și stelele pentru vot („Cum ți s-a părut?”) stau acum pe aceeași linie pe ecranele late.
 
 ## [1.15.5] - 2026-11-23
 
 ### Changed
-- Internet Archive nu mai este sursa implicitÄƒ atunci cÃ¢nd o Ã®nregistrare existÄƒ È™i ca audio direct sau pe YouTube; sursele de studio pornesc primele, iar Internet Archive rÄƒmÃ¢ne ca rezervÄƒ.
-- La egalitate Ã®ntre mai multe Ã®nregistrÄƒri ale aceleiaÈ™i poveÈ™ti, sursele audio directe È™i YouTube sunt preferate faÈ›Äƒ de Internet Archive.
+- Internet Archive nu mai este sursa implicită atunci când o înregistrare există și ca audio direct sau pe YouTube; sursele de studio pornesc primele, iar Internet Archive rămâne ca rezervă.
+- La egalitate între mai multe înregistrări ale aceleiași povești, sursele audio directe și YouTube sunt preferate față de Internet Archive.
 
 ### Removed
-- RÃ¢ndul â€žRedareâ€ È™i nota despre blocarea ecranului la YouTube au fost scoase de pe pagina Ã®nregistrÄƒrii.
+- Rândul „Redare” și nota despre blocarea ecranului la YouTube au fost scoase de pe pagina înregistrării.
 
 ## [1.15.4] - 2026-11-23
 
 ### Fixed
-- Trei personaje din Ã®nregistrarea â€žAlmaâ€ (Metina, Licia, Khan) adÄƒugate pe pagina poveÈ™tii.
+- Trei personaje din înregistrarea „Alma” (Metina, Licia, Khan) adăugate pe pagina poveștii.
 
  - 2026-11-23
 
 ### Changed
-- Metadatele au fost verificate poveste cu poveste È™i Ã®nregistrare cu Ã®nregistrare: 688 de rezumate, 652 de liste de personaje, 358 de ani de poveste, 286 de ani de Ã®nregistrare È™i 369 de distribuÈ›ii È™i regii completate sau corectate.
-- 350 de Ã®nregistrÄƒri au primit coperta discului sau a videoclipului original.
-- Origini noi Ã®n filtre: slovacÄƒ, olandezÄƒ, galezÄƒ, brazilianÄƒ, letonÄƒ, slovenÄƒ, austriacÄƒ, cipriotÄƒ, mexicanÄƒ, croatÄƒ È™i australianÄƒ.
+- Metadatele au fost verificate poveste cu poveste și înregistrare cu înregistrare: 688 de rezumate, 652 de liste de personaje, 358 de ani de poveste, 286 de ani de înregistrare și 369 de distribuții și regii completate sau corectate.
+- 350 de înregistrări au primit coperta discului sau a videoclipului original.
+- Origini noi în filtre: slovacă, olandeză, galeză, braziliană, letonă, slovenă, austriacă, cipriotă, mexicană, croată și australiană.
 
 ### Fixed
-- Ani greÈ™iÈ›i (â€žFram, ursul polarâ€ 1932, â€žSarea Ã®n bucateâ€ 1887, â€žScufiÈ›a RoÈ™ieâ€ 1961, â€žPalatul de cleÈ™tarâ€ 1884), ani de reeditare confundaÈ›i cu anul producÈ›iei È™i durate de secvenÈ›e.
-- Linkuri moarte È™i un link YouTube care ducea la altÄƒ producÈ›ie.
-- â€žCei doi prieteniâ€ a fost unit cu â€žPrietenul devotatâ€, iar â€žCÃ¢tÄƒ muncÄƒ adunatÄƒ!â€ cu varianta de pe disc.
-- â€žPovestea lui MoÈ™ CrÄƒciunâ€ (1994, de Maria Ioana Vasiloiu) a fost separatÄƒ de adaptarea A Fost OdatÄƒ.
+- Ani greșiți („Fram, ursul polar” 1932, „Sarea în bucate” 1887, „Scufița Roșie” 1961, „Palatul de cleștar” 1884), ani de reeditare confundați cu anul producției și durate de secvențe.
+- Linkuri moarte și un link YouTube care ducea la altă producție.
+- „Cei doi prieteni” a fost unit cu „Prietenul devotat”, iar „Câtă muncă adunată!” cu varianta de pe disc.
+- „Povestea lui Moș Crăciun” (1994, de Maria Ioana Vasiloiu) a fost separată de adaptarea A Fost Odată.
 
 ## [1.15.2] - 2026-11-23
 
 ### Changed
-- Listele â€žAltÄƒ sursÄƒâ€ È™i viteza din player, â€žOrdineâ€ È™i filtrul â€žVÃ¢rstÄƒâ€ se deschid acum Ã®n culorile temei, ca listele din filtre, nu Ã®n lista standard a telefonului.
+- Listele „Altă sursă” și viteza din player, „Ordine” și filtrul „Vârstă” se deschid acum în culorile temei, ca listele din filtre, nu în lista standard a telefonului.
 
 ## [1.15.1] - 2026-11-23
 
 ### Changed
-- Pe telefon, bara de derulare din player ocupÄƒ acum tot rÃ¢ndul, de la stÃ¢nga la dreapta, iar butoanele stau sub ea. E mai uÈ™or sÄƒ sari exact unde vrei Ã®n poveste.
+- Pe telefon, bara de derulare din player ocupă acum tot rândul, de la stânga la dreapta, iar butoanele stau sub ea. E mai ușor să sari exact unde vrei în poveste.
 
 ## [1.15.0] - 2026-11-23
 
 ### Added
-- PoÈ›i pune la favorite È™i **oameni** (autori, actori, regizori), **surse** È™i **discuri sau serii**, cu inima de pe pagina lor. Le gÄƒseÈ™ti Ã®n **Ale mele**, lÃ¢ngÄƒ poveÈ™tile È™i Ã®nregistrÄƒrile salvate. Totul rÄƒmÃ¢ne doar Ã®n browser, fÄƒrÄƒ cont.
-- ÃŽn **Ale mele**, butonul **Surprinde-mÄƒ din favorite** porneÈ™te o Ã®nregistrare la Ã®ntÃ¢mplare din tot ce ai la favorite.
+- Poți pune la favorite și **oameni** (autori, actori, regizori), **surse** și **discuri sau serii**, cu inima de pe pagina lor. Le găsești în **Ale mele**, lângă poveștile și înregistrările salvate. Totul rămâne doar în browser, fără cont.
+- În **Ale mele**, butonul **Surprinde-mă din favorite** pornește o înregistrare la întâmplare din tot ce ai la favorite.
 
 ### Changed
-- 185 de poveÈ™ti au primit rezumate adevÄƒrate, scrise dupÄƒ descrierea de la sursÄƒ sau dupÄƒ textul poveÈ™tii. Rezumatele copiate de pe YouTube (â€žI have no intent to sellâ€¦â€) È™i cele de forma â€žPoveste: â€žTitluâ€.â€ au dispÄƒrut. Unde nu se È™tie despre ce e povestea, pagina nu mai aratÄƒ niciun rezumat.
+- 185 de povești au primit rezumate adevărate, scrise după descrierea de la sursă sau după textul poveștii. Rezumatele copiate de pe YouTube („I have no intent to sell…”) și cele de forma „Poveste: „Titlu”.” au dispărut. Unde nu se știe despre ce e povestea, pagina nu mai arată niciun rezumat.
 - Rezumatele care nu aveau diacritice le au acum.
-- 21 de colecÈ›ii È™i discuri au primit o descriere.
+- 21 de colecții și discuri au primit o descriere.
 
 ### Fixed
-- â€žMoÈ™neagul È™i meriiâ€ (disc) arÄƒta o duratÄƒ de 26 de secunde. Acum aratÄƒ 4 minute, cÃ¢t are Ã®nregistrarea.
-- Originea poveÈ™tilor rrome apare acum ca â€žrromÄƒâ€, nu â€žromaniâ€.
+- „Moșneagul și merii” (disc) arăta o durată de 26 de secunde. Acum arată 4 minute, cât are înregistrarea.
+- Originea poveștilor rrome apare acum ca „rromă”, nu „romani”.
 
 ## [1.14.0] - 2026-11-23
 
 ### Added
-- **PoveÈ™ti noi:** 40 de titluri È™i 42 de Ã®nregistrÄƒri noi, printre care toate cele 20 de spectacole din â€žLegendele Dobrogeiâ€, primele trei episoade din â€žAventurile lui Jonathan Gullibleâ€ È™i seria â€žPrezent! REscrisâ€.
-- â€žPrinÈ›esa Curcubeuâ€, â€žMuntele de sticlÄƒâ€, â€žBroscoiulâ€ È™i alte montÄƒri radiofonice, plus noi linkuri de rezervÄƒ pentru â€žMuck cel micâ€ È™i â€žAventura CÄƒpitanului Vicâ€.
+- **Povești noi:** 40 de titluri și 42 de înregistrări noi, printre care toate cele 20 de spectacole din „Legendele Dobrogei”, primele trei episoade din „Aventurile lui Jonathan Gullible” și seria „Prezent! REscris”.
+- „Prințesa Curcubeu”, „Muntele de sticlă”, „Broscoiul” și alte montări radiofonice, plus noi linkuri de rezervă pentru „Muck cel mic” și „Aventura Căpitanului Vic”.
 
 ### Changed
-- PoveÈ™tile disponibile pe SoundCloud se deschid la sursÄƒ prin butonul â€žDeschide la sursÄƒâ€.
+- Poveștile disponibile pe SoundCloud se deschid la sursă prin butonul „Deschide la sursă”.
 
 ## [1.13.1] - 2026-11-23
 
 ### Added
-- LegÄƒturi noi spre Wikipedia È™i Goodreads pentru poveÈ™ti, autori È™i oamenii din distribuÈ›ie: 296 de poveÈ™ti au acum link Wikipedia (faÈ›Äƒ de 68), 373 au paginÄƒ Goodreads (faÈ›Äƒ de 29), 553 de persoane au articol Wikipedia È™i 202 autori au paginÄƒ Goodreads.
-- 117 fotografii noi cu licenÈ›e permisive pentru autori, actori È™i regizori (405 persoane cu pozÄƒ Ã®n total), din Wikimedia Commons, Arhiva NaÈ›ionalÄƒ de Filme (Culturalia) È™i Flickr, fiecare cu autor, licenÈ›Äƒ È™i link cÄƒtre sursÄƒ la finalul paginii persoanei.
+- Legături noi spre Wikipedia și Goodreads pentru povești, autori și oamenii din distribuție: 296 de povești au acum link Wikipedia (față de 68), 373 au pagină Goodreads (față de 29), 553 de persoane au articol Wikipedia și 202 autori au pagină Goodreads.
+- 117 fotografii noi cu licențe permisive pentru autori, actori și regizori (405 persoane cu poză în total), din Wikimedia Commons, Arhiva Națională de Filme (Culturalia) și Flickr, fiecare cu autor, licență și link către sursă la finalul paginii persoanei.
 
 ### Changed
-- Subsolul paginilor de persoane aratÄƒ acum numele real al sursei fotografiei (Wikimedia Commons, Culturalia, Flickr etc.) È™i licenÈ›a tradusÄƒ corect, iar pozele care nu se mai Ã®ncarcÄƒ se ascund discret.
+- Subsolul paginilor de persoane arată acum numele real al sursei fotografiei (Wikimedia Commons, Culturalia, Flickr etc.) și licența tradusă corect, iar pozele care nu se mai încarcă se ascund discret.
 
 ### Fixed
-- Scoase potriviri greÈ™ite din Wikidata (de exemplu *Dumitru Petrescu* sau *Alexandru Minculescu*) È™i adÄƒugate articole Wikipedia Ã®n limba romÃ¢nÄƒ pentru romÃ¢ni È™i poveÈ™ti romÃ¢neÈ™ti, respectiv englezÄƒ pentru restul.
+- Scoase potriviri greșite din Wikidata (de exemplu *Dumitru Petrescu* sau *Alexandru Minculescu*) și adăugate articole Wikipedia în limba română pentru români și povești românești, respectiv engleză pentru restul.
 
 ## [1.13.0] - 2026-11-23
 
 ### Added
-- **PoveÈ™ti noi:** 85 de Ã®nregistrÄƒri din Fonoteca de Aur **Radio Moldova (Teleradio-Moldova)** â€” 25 de spectacole integrale de teatru radiofonic pentru copii (*Teatru la microfon*, printre care *Aventurile lui Tom Sawyer*, *Insula misterioasÄƒ*, *Peppi Ciorap-Lung*, *Mica VrÄƒjitoare*, *CrÄƒiÈ›a Florilor / DegeÈ›ica*, *Pinguinul Apolodor* È™i *Mowgli*) È™i 60 de poveÈ™ti scurte de searÄƒ din seria *Povestea de searÄƒ* (Spiridon Vangheli cu *GuguÈ›Äƒ*, Grigore Vieru, Ion DruÈ›Äƒ, Ion CreangÄƒ, FraÈ›ii Grimm, Gianni Rodari, Dumitru Matcovschi, Nicolae Dabija, Aureliu Busuioc È™i poveÈ™ti populare).
-- Redare directÄƒ Ã®n paginÄƒ pentru fluxuri audio HLS (`.m3u8`), astfel Ã®ncÃ¢t Ã®nregistrÄƒrile Radio Moldova merg direct Ã®n player, cu derulare, vitezÄƒ È™i temporizator de somn, fÄƒrÄƒ reclame.
-- Cinci colecÈ›ii noi (*Radio Moldova â€“ Teatru la microfon pentru copii*, *Radio Moldova â€“ Povestea de searÄƒ*, *Baba Dochia â€“ Trei legende romÃ¢neÈ™ti*, discul Electrecord `EXC 401` È™i *Povestiri din provincia de altÄƒdatÄƒ*), plus fotografii È™i legÄƒturi noi din Wikidata pentru autorii È™i actorii adÄƒugaÈ›i.
+- **Povești noi:** 85 de înregistrări din Fonoteca de Aur **Radio Moldova (Teleradio-Moldova)** — 25 de spectacole integrale de teatru radiofonic pentru copii (*Teatru la microfon*, printre care *Aventurile lui Tom Sawyer*, *Insula misterioasă*, *Peppi Ciorap-Lung*, *Mica Vrăjitoare*, *Crăița Florilor / Degețica*, *Pinguinul Apolodor* și *Mowgli*) și 60 de povești scurte de seară din seria *Povestea de seară* (Spiridon Vangheli cu *Guguță*, Grigore Vieru, Ion Druță, Ion Creangă, Frații Grimm, Gianni Rodari, Dumitru Matcovschi, Nicolae Dabija, Aureliu Busuioc și povești populare).
+- Redare directă în pagină pentru fluxuri audio HLS (`.m3u8`), astfel încât înregistrările Radio Moldova merg direct în player, cu derulare, viteză și temporizator de somn, fără reclame.
+- Cinci colecții noi (*Radio Moldova – Teatru la microfon pentru copii*, *Radio Moldova – Povestea de seară*, *Baba Dochia – Trei legende românești*, discul Electrecord `EXC 401` și *Povestiri din provincia de altădată*), plus fotografii și legături noi din Wikidata pentru autorii și actorii adăugați.
 
 ### Changed
-- ÃŽnregistrÄƒrile care legau mai multe poveÈ™ti Ã®ntr-un singur fiÈ™ier audio direct au fost Ã®mpÄƒrÈ›ite Ã®n poveÈ™ti separate, cu pornire È™i oprire automatÄƒ la secunda potrivitÄƒ: cele trei legende *Baba Dochia* (*Fata de Ã®mpÄƒrat*, *Soacra È™i nora*, *LÃ¢na albÄƒ*, cu oglinzi YouTube individuale pentru primele douÄƒ È™i regia corectatÄƒ la Vasile Manta), cele patru povestiri de Lev Tolstoi de pe discul `EXC 401` (*Un singur fiu*, *CeaÈ™ca spartÄƒ*, *Bunicul È™i nepotul*, *MoÈ™neagul È™i merii*) È™i cele douÄƒ schiÈ›e de Ion AgÃ¢rbiceanu (*Milionul* È™i *Cum ne Ã®nÈ™elÄƒm*).
+- Înregistrările care legau mai multe povești într-un singur fișier audio direct au fost împărțite în povești separate, cu pornire și oprire automată la secunda potrivită: cele trei legende *Baba Dochia* (*Fata de împărat*, *Soacra și nora*, *Lâna albă*, cu oglinzi YouTube individuale pentru primele două și regia corectată la Vasile Manta), cele patru povestiri de Lev Tolstoi de pe discul `EXC 401` (*Un singur fiu*, *Ceașca spartă*, *Bunicul și nepotul*, *Moșneagul și merii*) și cele două schițe de Ion Agârbiceanu (*Milionul* și *Cum ne înșelăm*).
 
 ### Fixed
-- Pentru poveÈ™tile aflate Ã®n mijlocul unei Ã®nregistrÄƒri mai lungi, playerul porneÈ™te acum sigur de la Ã®nceputul poveÈ™tii alese, aratÄƒ durata È™i progresul ei reale, iar butonul â€žContinuÄƒ de laâ€¦â€ È™i barele din â€žContinuÄƒ sÄƒ asculÈ›iâ€ È™i â€žIstoricâ€ afiÈ™eazÄƒ poziÈ›ia corectÄƒ Ã®n poveste.
+- Pentru poveștile aflate în mijlocul unei înregistrări mai lungi, playerul pornește acum sigur de la începutul poveștii alese, arată durata și progresul ei reale, iar butonul „Continuă de la…” și barele din „Continuă să asculți” și „Istoric” afișează poziția corectă în poveste.
 
 ## [1.12.2] - 2026-11-23
 
 ### Changed
-- Pe pagina poveÈ™tii, personajele È™i genul se pot apÄƒsa, ca originea È™i temele: duc Ã®n **ExploreazÄƒ** la toate poveÈ™tile cu acelaÈ™i personaj sau din acelaÈ™i gen.
-- Pe pagina Ã®nregistrÄƒrii se pot apÄƒsa È™i tipul, interpretarea, muzica, efectele sonore È™i atmosfera.
+- Pe pagina poveștii, personajele și genul se pot apăsa, ca originea și temele: duc în **Explorează** la toate poveștile cu același personaj sau din același gen.
+- Pe pagina înregistrării se pot apăsa și tipul, interpretarea, muzica, efectele sonore și atmosfera.
 
 ### Fixed
-- Paginile unor colecÈ›ii noi (de exemplu *MiniREACTOR & Radio Cluj* sau *Aventurile lui Pippin cel Curios*) rÄƒmÃ¢neau goale. Acum se deschid.
+- Paginile unor colecții noi (de exemplu *MiniREACTOR & Radio Cluj* sau *Aventurile lui Pippin cel Curios*) rămâneau goale. Acum se deschid.
 
 ## [1.12.1] - 2026-11-23
 
 ### Fixed
-- **Surprinde-mÄƒ!** de pe prima paginÄƒ alege acum din toate poveÈ™tile. PÃ¢nÄƒ acum folosea, fÄƒrÄƒ sÄƒ se vadÄƒ, ultimele filtre alese Ã®n **ExploreazÄƒ**, aÈ™a cÄƒ dÄƒdea des aceleaÈ™i cÃ¢teva.
-- Fiecare poveste are aceeaÈ™i È™ansÄƒ, oricÃ¢te Ã®nregistrÄƒri ar avea, iar una nu se repetÄƒ pÃ¢nÄƒ nu le-a dat pe toate. Cele ascultate deja vin la urmÄƒ.
+- **Surprinde-mă!** de pe prima pagină alege acum din toate poveștile. Până acum folosea, fără să se vadă, ultimele filtre alese în **Explorează**, așa că dădea des aceleași câteva.
+- Fiecare poveste are aceeași șansă, oricâte înregistrări ar avea, iar una nu se repetă până nu le-a dat pe toate. Cele ascultate deja vin la urmă.
 
 ## [1.12.0] - 2026-11-23
 
 ### Added
-- Filtrul **DistribuÈ›ie È™i regie** Ã®n **ExploreazÄƒ**: alegi un actor, un narator, un regizor sau compozitorul È™i vezi doar Ã®nregistrÄƒrile la care a lucrat. LÃ¢ngÄƒ fiecare nume scrie la cÃ¢te Ã®nregistrÄƒri apare.
+- Filtrul **Distribuție și regie** în **Explorează**: alegi un actor, un narator, un regizor sau compozitorul și vezi doar înregistrările la care a lucrat. Lângă fiecare nume scrie la câte înregistrări apare.
 
 ### Changed
-- Listele foarte lungi din filtre aratÄƒ primele 300 de nume, ca sÄƒ se deschidÄƒ repede È™i pe telefon. Pe ceilalÈ›i Ã®i gÄƒseÈ™ti scriind cÃ¢teva litere.
+- Listele foarte lungi din filtre arată primele 300 de nume, ca să se deschidă repede și pe telefon. Pe ceilalți îi găsești scriind câteva litere.
 
 ## [1.11.0] - 2026-11-23
 
 ### Added
-- **PoveÈ™ti noi:** 43 de poveÈ™ti È™i 56 de Ã®nregistrÄƒri din cinci surse noi de teatru radiofonic È™i poveÈ™ti dramatizate â€” **MiniREACTOR & Radio Cluj** (6 spectacole radiofonice contemporane Ã®n regia Selmei DragoÈ™), **Teatrul â€žColibriâ€ Craiova** (6 adaptÄƒri de teatru radiofonic de Adriana Ioncu), **AsociaÈ›ia Arteka** (*Aventura CÄƒpitanului Vic Ã®n Lumea RealÄƒ* È™i *Hermann*, audio direct MP3), **CutiuÈ›a cu poveÈ™ti & PoveÈ™ti ascultÄƒtoare** (albumele cu Florin Piersic, Daniela Nane, Florin Piersic Jr., Iurie Darie, Anca Pandrea È™i Damian Victor Oancea) È™i **Pippin cel Curios** (11 poveÈ™ti audio dramatizate pe roluri despre patrimoniu).
-- Spectacolul *Fereastra care n-avea somn* de Selma DragoÈ™ (regia Mihnea Chelaru, 2025) de pe **eTeatru** È™i montarea radiofonicÄƒ *Un PaÈ™te fericit!* (cu Ruxandra Sireteanu, Marius Rizea È™i Mircea Constantinescu).
-- È˜apte colecÈ›ii noi pentru seriile È™i albumele adÄƒugate, plus fotografii È™i legÄƒturi noi din Wikidata pentru actorii È™i autorii noi.
+- **Povești noi:** 43 de povești și 56 de înregistrări din cinci surse noi de teatru radiofonic și povești dramatizate — **MiniREACTOR & Radio Cluj** (6 spectacole radiofonice contemporane în regia Selmei Dragoș), **Teatrul „Colibri” Craiova** (6 adaptări de teatru radiofonic de Adriana Ioncu), **Asociația Arteka** (*Aventura Căpitanului Vic în Lumea Reală* și *Hermann*, audio direct MP3), **Cutiuța cu povești & Povești ascultătoare** (albumele cu Florin Piersic, Daniela Nane, Florin Piersic Jr., Iurie Darie, Anca Pandrea și Damian Victor Oancea) și **Pippin cel Curios** (11 povești audio dramatizate pe roluri despre patrimoniu).
+- Spectacolul *Fereastra care n-avea somn* de Selma Dragoș (regia Mihnea Chelaru, 2025) de pe **eTeatru** și montarea radiofonică *Un Paște fericit!* (cu Ruxandra Sireteanu, Marius Rizea și Mircea Constantinescu).
+- Șapte colecții noi pentru seriile și albumele adăugate, plus fotografii și legături noi din Wikidata pentru actorii și autorii noi.
 
 ### Changed
-- Oglinzi YouTube suplimentare de rezervÄƒ pentru *Papuciada*, *Èšugulea* È™i *Legenda ouÄƒlor roÈ™ii* (completatÄƒ cu anul 1993 È™i restul distribuÈ›iei).
+- Oglinzi YouTube suplimentare de rezervă pentru *Papuciada*, *Țugulea* și *Legenda ouălor roșii* (completată cu anul 1993 și restul distribuției).
 
 ## [1.10.1] - 2026-11-23
 
 ### Changed
-- Pagina **Surse** aratÄƒ sus cÃ¢te surse sunt Ã®n total È™i cÃ¢te poveÈ™ti È™i Ã®nregistrÄƒri au Ã®mpreunÄƒ.
-- Pe telefon, totalurile de sub titluri nu se mai rup Ã®ntre numÄƒr È™i cuvÃ¢nt.
+- Pagina **Surse** arată sus câte surse sunt în total și câte povești și înregistrări au împreună.
+- Pe telefon, totalurile de sub titluri nu se mai rup între număr și cuvânt.
 
 ## [1.10.0] - 2026-11-23
 
 ### Added
-- LÃ¢ngÄƒ fiecare nume din listele de filtre scrie cÃ¢te sunt: cÃ¢te poveÈ™ti are un autor sau un personaj, cÃ¢te Ã®nregistrÄƒri are o sursÄƒ sau un disc.
-- Pagina unei surse aratÄƒ sus cÃ¢te poveÈ™ti È™i cÃ¢te Ã®nregistrÄƒri are.
-- PoveÈ™tile cu mai multe Ã®nregistrÄƒri aratÄƒ pe card cÃ¢te sunt.
-- Titlurile secÈ›iunilor aratÄƒ cÃ¢te elemente au, ca **ÃŽnregistrÄƒri (175)** sau **PoveÈ™ti (33)**, pe paginile surselor, colecÈ›iilor, oamenilor, Ã®n **ExploreazÄƒ** È™i Ã®n **Ale mele**.
+- Lângă fiecare nume din listele de filtre scrie câte sunt: câte povești are un autor sau un personaj, câte înregistrări are o sursă sau un disc.
+- Pagina unei surse arată sus câte povești și câte înregistrări are.
+- Poveștile cu mai multe înregistrări arată pe card câte sunt.
+- Titlurile secțiunilor arată câte elemente au, ca **Înregistrări (175)** sau **Povești (33)**, pe paginile surselor, colecțiilor, oamenilor, în **Explorează** și în **Ale mele**.
 
 ## [1.9.0] - 2026-11-23
 
 ### Added
-- **PoveÈ™ti noi:** pistele individuale de pe discurile Electrecord (*PÄƒsÄƒrile de lut*, *ÃŽntoarcerea cerbilor*, *Oglinda nÄƒzdrÄƒvanÄƒ*, *Alma*, *Voinicul Bob de GrÃ¢u*, *Marele duel Voltaâ€“Galvani*, *IarnÄƒ ca-n poveste*, *O pÄƒÈ›anie cu un toc*, *Guturaiul*, *CÃ¢tÄƒ muncÄƒ adunatÄƒ!*, *Cri-Cri*, *Rodica LÄƒcomica*, *O Ã®ntÃ¢mplare Ã®n pÄƒdure*, *Toomai È™i elefanÈ›ii* È™i *Fata moÈ™ului cea cuminte È™i harnicÄƒ* de FraÈ›ii Grimm), Ã®n locul fiÈ™ierelor lungi Ã®n care erau lipite mai multe poveÈ™ti.
-- Cine citeÈ™te povestea la **A Fost OdatÄƒ** (~170 de Ã®nregistrÄƒri), distribuÈ›iile complete pentru spectacolele Ã®n mai multe episoade de pe **eTeatru** (*CÄƒrÈ›ile de lut*, *Tabloul cel viu*, *Ileana CosÃ¢nzeana È™i IonicÄƒ FÄƒt-Frumos*, *Andilandi*), precum È™i autorii, regizorii È™i adaptatorii lipsÄƒ din fiÈ™ele surselor.
+- **Povești noi:** pistele individuale de pe discurile Electrecord (*Păsările de lut*, *Întoarcerea cerbilor*, *Oglinda năzdrăvană*, *Alma*, *Voinicul Bob de Grâu*, *Marele duel Volta–Galvani*, *Iarnă ca-n poveste*, *O pățanie cu un toc*, *Guturaiul*, *Câtă muncă adunată!*, *Cri-Cri*, *Rodica Lăcomica*, *O întâmplare în pădure*, *Toomai și elefanții* și *Fata moșului cea cuminte și harnică* de Frații Grimm), în locul fișierelor lungi în care erau lipite mai multe povești.
+- Cine citește povestea la **A Fost Odată** (~170 de înregistrări), distribuțiile complete pentru spectacolele în mai multe episoade de pe **eTeatru** (*Cărțile de lut*, *Tabloul cel viu*, *Ileana Cosânzeana și Ionică Făt-Frumos*, *Andilandi*), precum și autorii, regizorii și adaptatorii lipsă din fișele surselor.
 
 ### Changed
-- ÃŽnregistrÄƒrile care adunau mai multe poveÈ™ti pe aceeaÈ™i bandÄƒ (*Recitindu-l pe CreangÄƒ*, *PoveÈ™tile È˜eherezadei*, *PoveÈ™ti despre Iisus*, *CiocÄƒnituri Ã®n fereastrÄƒ È™i O veveriÈ›Äƒ care zboarÄƒ*) sunt acum Ã®mpÄƒrÈ›ite pe fiecare poveste Ã®n parte, iar playerul aratÄƒ È™i redÄƒ doar durata poveÈ™tii alese.
-- Cele 11 lecturi de searÄƒ ale actriÈ›ei **Elena Pop** din *Arhiva Radio RomÃ¢nia* poartÄƒ acum titlurile, autorii È™i anii reali ai fiecÄƒrei poveÈ™ti (*Cine le va gÄƒsi?*, *CocoÈ™elul Timotei*, *Pricoliciul Alandala*, *SpiriduÈ™ul*, *Fluturele*, *FetiÈ›a din ploaie*, *O poveste de necrezut*, *Ciobul de sticlÄƒ*, *Deochiatul*, *Pescarul*, *O faptÄƒ bunÄƒ*).
-- PoveÈ™tile È™i Ã®nregistrÄƒrile dublate dintre surse au fost reunite Ã®ntr-o singurÄƒ intrare cu mai multe linkuri, iar numele actorilor, regizorilor È™i autorilor au fost unificate.
+- Înregistrările care adunau mai multe povești pe aceeași bandă (*Recitindu-l pe Creangă*, *Poveștile Șeherezadei*, *Povești despre Iisus*, *Ciocănituri în fereastră și O veveriță care zboară*) sunt acum împărțite pe fiecare poveste în parte, iar playerul arată și redă doar durata poveștii alese.
+- Cele 11 lecturi de seară ale actriței **Elena Pop** din *Arhiva Radio România* poartă acum titlurile, autorii și anii reali ai fiecărei povești (*Cine le va găsi?*, *Cocoșelul Timotei*, *Pricoliciul Alandala*, *Spiridușul*, *Fluturele*, *Fetița din ploaie*, *O poveste de necrezut*, *Ciobul de sticlă*, *Deochiatul*, *Pescarul*, *O faptă bună*).
+- Poveștile și înregistrările dublate dintre surse au fost reunite într-o singură intrare cu mai multe linkuri, iar numele actorilor, regizorilor și autorilor au fost unificate.
 
 ### Fixed
-- DistribuÈ›iile inversate dintre *David Copperfield* (1954) È™i *Oliver Twist* (1954), precum È™i linkurile amestecate Ã®ntre *PunguÈ›a cu doi bani* (1963 / 2003), *Povestea unui om leneÈ™* È™i *Amintiri din copilÄƒrie* (capitolele 1 È™i 2).
+- Distribuțiile inversate dintre *David Copperfield* (1954) și *Oliver Twist* (1954), precum și linkurile amestecate între *Punguța cu doi bani* (1963 / 2003), *Povestea unui om leneș* și *Amintiri din copilărie* (capitolele 1 și 2).
 
 ### Removed
-- **PoveÈ™ti scoase:** Trei Ã®nregistrÄƒri cu voci sintetice (AI) È™i douÄƒ Ã®nregistrÄƒri de amatori care nu respectau regulile catalogului.
+- **Povești scoase:** Trei înregistrări cu voci sintetice (AI) și două înregistrări de amatori care nu respectau regulile catalogului.
 
 ## [1.8.0] - 2026-11-23
 
 ### Added
-- Filtru dupÄƒ **personaj** Ã®n **ExploreazÄƒ**: Lupul, Capra, Harap-Alb È™i ceilalÈ›i.
-- Filtrul **AratÄƒ**, cu **PoveÈ™ti** sau **ÃŽnregistrÄƒri**, pentru cÃ¢nd vrei sÄƒ vezi doar una dintre ele.
-- ÃŽn listele lungi din filtre (autor, personaj, sursÄƒ, disc, origine) poÈ›i scrie cÃ¢teva litere È™i rÄƒmÃ¢n doar numele potrivite: â€žionâ€ lasÄƒ Ion CreangÄƒ, Ion Luca Caragiale È™i ceilalÈ›i Ion.
+- Filtru după **personaj** în **Explorează**: Lupul, Capra, Harap-Alb și ceilalți.
+- Filtrul **Arată**, cu **Povești** sau **Înregistrări**, pentru când vrei să vezi doar una dintre ele.
+- În listele lungi din filtre (autor, personaj, sursă, disc, origine) poți scrie câteva litere și rămân doar numele potrivite: „ion” lasă Ion Creangă, Ion Luca Caragiale și ceilalți Ion.
 
 ### Changed
-- ÃŽn **ExploreazÄƒ** apar Ã®ntÃ¢i poveÈ™tile, apoi Ã®nregistrÄƒrile. CÃ¢nd cauÈ›i â€žcapraâ€, vezi mai Ã®ntÃ¢i povestea, iar dedesubt toate Ã®nregistrÄƒrile ei.
-- Listele din filtre au culorile temei alese, nu mai sunt lista simplÄƒ a browserului.
-- Butonul **AltÄƒ sursÄƒ** din player deschide lista surselor, ca sÄƒ o alegi direct pe cea doritÄƒ, nu una dupÄƒ alta.
-- Pe tema BÄƒieÈ›i, rezultatele din **ExploreazÄƒ** stau pe douÄƒ coloane lÃ¢ngÄƒ filtre, ca titlurile sÄƒ aibÄƒ loc.
+- În **Explorează** apar întâi poveștile, apoi înregistrările. Când cauți „capra”, vezi mai întâi povestea, iar dedesubt toate înregistrările ei.
+- Listele din filtre au culorile temei alese, nu mai sunt lista simplă a browserului.
+- Butonul **Altă sursă** din player deschide lista surselor, ca să o alegi direct pe cea dorită, nu una după alta.
+- Pe tema Băieți, rezultatele din **Explorează** stau pe două coloane lângă filtre, ca titlurile să aibă loc.
 
 ## [1.7.0] - 2026-11-23
 
 ### Added
-- ÃŽn **ExploreazÄƒ** existÄƒ ordinea **La Ã®ntÃ¢mplare**.
+- În **Explorează** există ordinea **La întâmplare**.
 
 ### Changed
-- **ExploreazÄƒ** se deschide acum cu Ã®nregistrÄƒrile amestecate la Ã®ntÃ¢mplare, Ã®n altÄƒ ordine la fiecare vizitÄƒ, ca sÄƒ dai mereu peste altceva. Ordinea rÄƒmÃ¢ne aceeaÈ™i cÃ¢t rÄƒsfoieÈ™ti, iar cÃ¢nd cauÈ›i ceva, primele sunt tot cele mai potrivite.
+- **Explorează** se deschide acum cu înregistrările amestecate la întâmplare, în altă ordine la fiecare vizită, ca să dai mereu peste altceva. Ordinea rămâne aceeași cât răsfoiești, iar când cauți ceva, primele sunt tot cele mai potrivite.
 
 ## [1.6.1] - 2026-11-23
 
 ### Changed
-- Prima paginÄƒ spune mai clar ce e Povesteca: poveÈ™ti pentru copii fÄƒcute ca sÄƒ fie ascultate, jucate de actori, cu regie, muzicÄƒ È™i efecte sonore.
-- Pe telefon, bara playerului lasÄƒ loc titlului. Celelalte surse ale unei Ã®nregistrÄƒri se aleg de pe pagina ei sau din **Noapte bunÄƒ**.
-- CÃ¢nd o Ã®nregistrare are douÄƒ linkuri pe aceeaÈ™i platformÄƒ, butoanele lor sunt numerotate (â€žInternet Archive 1â€, â€žInternet Archive 2â€).
+- Prima pagină spune mai clar ce e Povesteca: povești pentru copii făcute ca să fie ascultate, jucate de actori, cu regie, muzică și efecte sonore.
+- Pe telefon, bara playerului lasă loc titlului. Celelalte surse ale unei înregistrări se aleg de pe pagina ei sau din **Noapte bună**.
+- Când o înregistrare are două linkuri pe aceeași platformă, butoanele lor sunt numerotate („Internet Archive 1”, „Internet Archive 2”).
 
 ### Fixed
-- Pe pagina poveÈ™tii, etichete ca **Origine** È™i **Despre ce e** stau acum pe acelaÈ™i rÃ¢nd cu valorile lor.
-- Pe tema Fete, un rÃ¢nd de poveÈ™ti care nu e plin stÄƒ centrat, iar iconiÈ›ele de pe Ã®nregistrÄƒri sunt aliniate cu textul.
-- IconiÈ›a de lÃ¢ngÄƒ numele actorilor stÄƒ lÃ¢ngÄƒ primul rÃ¢nd, nu la mijlocul listei.
-- Butoanele de sursÄƒ È™i **AltÄƒ sursÄƒ** se apasÄƒ mai uÈ™or cu degetul.
-- Pe telefoanele de 360 px, **ExploreazÄƒ** È™i **Noapte bunÄƒ** Ã®ncap pe acelaÈ™i rÃ¢nd.
+- Pe pagina poveștii, etichete ca **Origine** și **Despre ce e** stau acum pe același rând cu valorile lor.
+- Pe tema Fete, un rând de povești care nu e plin stă centrat, iar iconițele de pe înregistrări sunt aliniate cu textul.
+- Iconița de lângă numele actorilor stă lângă primul rând, nu la mijlocul listei.
+- Butoanele de sursă și **Altă sursă** se apasă mai ușor cu degetul.
+- Pe telefoanele de 360 px, **Explorează** și **Noapte bună** încap pe același rând.
 
 ## [1.6.0] - 2026-11-23
 
 ### Added
-- **Viteza de redare** Ã®n player: butonul â€ž1Ã—â€, lÃ¢ngÄƒ lunÄƒ, schimbÄƒ viteza de la 0,5Ã— la 2Ã—, din sfert Ã®n sfert. Merge È™i pe YouTube, È™i pe fiÈ™ierele audio, iar viteza aleasÄƒ rÄƒmÃ¢ne È™i la urmÄƒtoarea poveste.
+- **Viteza de redare** în player: butonul „1×”, lângă lună, schimbă viteza de la 0,5× la 2×, din sfert în sfert. Merge și pe YouTube, și pe fișierele audio, iar viteza aleasă rămâne și la următoarea poveste.
 
 ### Changed
-- Pe telefon, butonul â€žAltÄƒ sursÄƒâ€ din player e mai scurt, ca sÄƒ Ã®ncapÄƒ lÃ¢ngÄƒ vitezÄƒ.
+- Pe telefon, butonul „Altă sursă” din player e mai scurt, ca să încapă lângă viteză.
 
 ## [1.5.1] - 2026-11-23
 
 ### Changed
-- Pe prima paginÄƒ, rafturile **Pentru seara asta**, **Teatru radiofonic**, **Cu mulÈ›i actori** È™i **PoveÈ™ti scurte** aratÄƒ alte poveÈ™ti la fiecare vizitÄƒ, alese la Ã®ntÃ¢mplare. CÃ¢t navighezi prin site rÄƒmÃ¢n aceleaÈ™i, ca sÄƒ le gÄƒseÈ™ti cÃ¢nd te Ã®ntorci.
+- Pe prima pagină, rafturile **Pentru seara asta**, **Teatru radiofonic**, **Cu mulți actori** și **Povești scurte** arată alte povești la fiecare vizită, alese la întâmplare. Cât navighezi prin site rămân aceleași, ca să le găsești când te întorci.
 
 ## [1.5.0] - 2026-11-23
 
 ### Added
-- **PoveÈ™ti noi:** catalogul ajunge la 1.178 de poveÈ™ti È™i 1.452 de Ã®nregistrÄƒri din 19 surse gratuite. Au intrat È™ase surse noi â€” Teatrul de PÄƒpuÈ™i â€žPuckâ€ Cluj-Napoca, Teatrul â€žGongâ€ Sibiu (inclusiv *Trilogia CreangÄƒ*, *Trilogia Petre Ispirescu* È™i *PoveÈ™ti de iarnÄƒ* cu Marian RÃ¢lea), *SomnoroÈ™i PoveÈ™ti Audio* (episoadele gratuite cu Mihaela Tatu), Opera ComicÄƒ pentru Copii (*PoveÈ™ti cu Bubu*), Teatrul Ion CreangÄƒ È™i arhiva de teatru radiofonic Ady Magdici â€” plus completÄƒri pe eTeatru, Arhiva Radio RomÃ¢nia, A Fost OdatÄƒ, Oameni mici È™i mari, Teatru Radiofonic, Teatru pe Vinil, Teatru Subtitrat È™i Electrecord.
-- 19 colecÈ›ii noi (Ã®ntre care *Harap-Alb* È™i *Un colind de CrÄƒciun* de la Teatrul â€žPuckâ€, seriile Teatrului â€žGongâ€, *Hanul AncuÈ›ei*, *PoveÈ™ti cu Bubu* È™i seriile Teatrului Ion CreangÄƒ).
-- Pagini È™i legÄƒturi noi cu fotografii, Wikipedia È™i Goodreads pentru actorii, autorii È™i cÄƒrÈ›ile adÄƒugate.
+- **Povești noi:** catalogul ajunge la 1.178 de povești și 1.452 de înregistrări din 19 surse gratuite. Au intrat șase surse noi — Teatrul de Păpuși „Puck” Cluj-Napoca, Teatrul „Gong” Sibiu (inclusiv *Trilogia Creangă*, *Trilogia Petre Ispirescu* și *Povești de iarnă* cu Marian Râlea), *Somnoroși Povești Audio* (episoadele gratuite cu Mihaela Tatu), Opera Comică pentru Copii (*Povești cu Bubu*), Teatrul Ion Creangă și arhiva de teatru radiofonic Ady Magdici — plus completări pe eTeatru, Arhiva Radio România, A Fost Odată, Oameni mici și mari, Teatru Radiofonic, Teatru pe Vinil, Teatru Subtitrat și Electrecord.
+- 19 colecții noi (între care *Harap-Alb* și *Un colind de Crăciun* de la Teatrul „Puck”, seriile Teatrului „Gong”, *Hanul Ancuței*, *Povești cu Bubu* și seriile Teatrului Ion Creangă).
+- Pagini și legături noi cu fotografii, Wikipedia și Goodreads pentru actorii, autorii și cărțile adăugate.
 
 ### Changed
-- 176 de oglinzi de rezervÄƒ adÄƒugate pentru Ã®nregistrÄƒri existente (inclusiv videoclipurile oficiale Electrecord), cu sursele directe fÄƒrÄƒ reclame mereu primele, ca povestea sÄƒ porneascÄƒ È™i cÃ¢nd un link dispare.
+- 176 de oglinzi de rezervă adăugate pentru înregistrări existente (inclusiv videoclipurile oficiale Electrecord), cu sursele directe fără reclame mereu primele, ca povestea să pornească și când un link dispare.
 
 ### Fixed
-- 32 de poveÈ™ti È™i 28 de Ã®nregistrÄƒri duplicate au fost comasate fÄƒrÄƒ sÄƒ se piardÄƒ niciun link, iar titlurile, autorii, originile È™i rezumatele greÈ™ite au fost corectate.
-- Numele de actori È™i autori scrise Ã®n mai multe feluri (cu sau fÄƒrÄƒ diacritice) duc acum la aceeaÈ™i paginÄƒ.
-- Linkurile stricate spre paginile Itsy Bitsy È™i Arhiva Radio RomÃ¢nia din pagina **Surse** au fost reparate.
+- 32 de povești și 28 de înregistrări duplicate au fost comasate fără să se piardă niciun link, iar titlurile, autorii, originile și rezumatele greșite au fost corectate.
+- Numele de actori și autori scrise în mai multe feluri (cu sau fără diacritice) duc acum la aceeași pagină.
+- Linkurile stricate spre paginile Itsy Bitsy și Arhiva Radio România din pagina **Surse** au fost reparate.
 
 ## [1.4.1] - 2026-11-22
 
 ### Changed
-- RegulÄƒ nouÄƒ pentru catalog: aceeaÈ™i Ã®nregistrare gÄƒsitÄƒ È™i pe altÄƒ platformÄƒ se adaugÄƒ ca sursÄƒ Ã®n plus, ca povestea sÄƒ porneascÄƒ È™i cÃ¢nd un link dispare. Primul vine linkul fÄƒrÄƒ reclame.
+- Regulă nouă pentru catalog: aceeași înregistrare găsită și pe altă platformă se adaugă ca sursă în plus, ca povestea să pornească și când un link dispare. Primul vine linkul fără reclame.
 
 ## [1.4.0] - 2026-11-22
 
 ### Added
-- O paginÄƒ pentru fiecare om din catalog: autori, actori, naratori, regizori. AratÄƒ poveÈ™tile scrise È™i Ã®nregistrÄƒrile Ã®n care apare, iar unde se poate, o fotografie cu licenÈ›Äƒ liberÄƒ È™i linkuri spre Wikipedia È™i Goodreads.
-- Fotografii mici lÃ¢ngÄƒ numele din distribuÈ›ie.
-- Linkuri spre carte (Wikipedia, Goodreads) pe pagina poveÈ™tilor care au una.
+- O pagină pentru fiecare om din catalog: autori, actori, naratori, regizori. Arată poveștile scrise și înregistrările în care apare, iar unde se poate, o fotografie cu licență liberă și linkuri spre Wikipedia și Goodreads.
+- Fotografii mici lângă numele din distribuție.
+- Linkuri spre carte (Wikipedia, Goodreads) pe pagina poveștilor care au una.
 
 ### Changed
-- Pagina autorului a devenit pagina omului: aratÄƒ È™i Ã®nregistrÄƒrile Ã®n care autorul joacÄƒ sau regizeazÄƒ.
+- Pagina autorului a devenit pagina omului: arată și înregistrările în care autorul joacă sau regizează.
 
 ## [1.3.0] - 2026-11-22
 
 ### Added
-- O **variantÄƒ Ã®ntunecatÄƒ** pentru toate cele trei teme. PorneÈ™te singurÄƒ cÃ¢nd telefonul sau tableta e pe modul Ã®ntunecat, sau cÃ¢nd foloseÈ™ti extensia Dark Reader, care atunci lasÄƒ pagina Ã®n pace Ã®n loc s-o recoloreze.
+- O **variantă întunecată** pentru toate cele trei teme. Pornește singură când telefonul sau tableta e pe modul întunecat, sau când folosești extensia Dark Reader, care atunci lasă pagina în pace în loc s-o recoloreze.
 
 ### Fixed
-- Cu modul Ã®ntunecat al browserului sau cu Dark Reader, culorile, bara de derulare È™i butoanele nu mai aratÄƒ stricat.
+- Cu modul întunecat al browserului sau cu Dark Reader, culorile, bara de derulare și butoanele nu mai arată stricat.
 
 ## [1.2.3] - 2026-11-22
 
 ### Changed
-- Pe telefon apar acum È™i butoanele **ÃŽnapoi 15 secunde** È™i **ÃŽnainte 30 de secunde** din player.
+- Pe telefon apar acum și butoanele **Înapoi 15 secunde** și **Înainte 30 de secunde** din player.
 
 ### Fixed
-- Bara de derulare din player merge cu degetul È™i pe iPhone È™i iPad: apeÈ™i oriunde pe ea ca sÄƒ sari acolo, sau o tragi. E mai groasÄƒ È™i mai uÈ™or de vÄƒzut, iar cÃ¢t È›ii degetul pe ea nu mai sare Ã®napoi.
+- Bara de derulare din player merge cu degetul și pe iPhone și iPad: apeși oriunde pe ea ca să sari acolo, sau o tragi. E mai groasă și mai ușor de văzut, iar cât ții degetul pe ea nu mai sare înapoi.
 
 ## [1.2.2] - 2026-11-22
 
 ### Changed
-- Pe prima paginÄƒ, **ExploreazÄƒ** stÄƒ acum lÃ¢ngÄƒ **Surprinde-mÄƒ!** È™i **Noapte bunÄƒ**, ca sÄƒ ajungi la toate poveÈ™tile È™i filtrele dintr-o apÄƒsare.
+- Pe prima pagină, **Explorează** stă acum lângă **Surprinde-mă!** și **Noapte bună**, ca să ajungi la toate poveștile și filtrele dintr-o apăsare.
 
 ## [1.2.1] - 2026-11-22
 
 ### Changed
-- Regulile catalogului sunt scrise acum È™i pentru cine lucreazÄƒ la proiect: intrÄƒ doar Ã®nregistrÄƒri jucate de actori, cu linkuri verificate È™i fÄƒrÄƒ date inventate.
+- Regulile catalogului sunt scrise acum și pentru cine lucrează la proiect: intră doar înregistrări jucate de actori, cu linkuri verificate și fără date inventate.
 
 ## [1.2.0] - 2026-11-22
 
 ### Added
-- **PoveÈ™ti noi:** catalogul ajunge la 931 de poveÈ™ti È™i 1070 de Ã®nregistrÄƒri din 13 surse gratuite È™i fÄƒrÄƒ reclame (plus canalele YouTube selectate), acoperind eTeatru (Teatrul NaÈ›ional Radiofonic), Arhiva Radio RomÃ¢nia, arhiva deschisÄƒ Culturalia (â€žPe undeâ€), discuri Electrecord È™i PoveÈ™ti Audio Vinil de pe Internet Archive, A Fost OdatÄƒ, Oameni mici È™i mari, Teatru Subtitrat, Teatru pe Vinil È™i Itsy Bitsy & Leon Magdan.
-- **Redare audio directÄƒ** Ã®n playerul aplicaÈ›iei pentru fiÈ™iere MP3 de la eTeatru, Radio RomÃ¢nia, Culturalia, A Fost OdatÄƒ È™i Oameni mici È™i mari, cu derulare, reluare de unde ai rÄƒmas È™i temporizator cu stingere treptatÄƒ.
-- **PaginÄƒ de autor**: poÈ›i apÄƒsa pe numele autorului pe pagina unei poveÈ™ti sau a unei Ã®nregistrÄƒri ca sÄƒ vezi toate poveÈ™tile lui Ã®ntr-un loc.
-- **Genuri È™i filtre noi** Ã®n **ExploreazÄƒ**: **LegendÄƒ**, **Biografie** È™i filtrul de **Origine** (romÃ¢neascÄƒ, germanÄƒ, francezÄƒ, orientalÄƒ È™i altele).
-- **Anul poveÈ™tii** lÃ¢ngÄƒ **Anul Ã®nregistrÄƒrii**, ca sÄƒ vezi separat cÃ¢nd a fost scrisÄƒ povestea È™i cÃ¢nd a fost jucatÄƒ la radio.
-- **ColecÈ›ii noi** de discuri Electrecord È™i serii complete (*Zeii din Olimp*, *Andilandi*, *Cartea cu jucÄƒrii*, *Noapte bunÄƒ, copii!*, *RomÃ¢ni de poveste*, *Patrimoniu*, *Jules Verne â€“ Teatru Radiofonic*, *Misiunile lui Itsy È™i ale lui Bitsy*).
+- **Povești noi:** catalogul ajunge la 931 de povești și 1070 de înregistrări din 13 surse gratuite și fără reclame (plus canalele YouTube selectate), acoperind eTeatru (Teatrul Național Radiofonic), Arhiva Radio România, arhiva deschisă Culturalia („Pe unde”), discuri Electrecord și Povești Audio Vinil de pe Internet Archive, A Fost Odată, Oameni mici și mari, Teatru Subtitrat, Teatru pe Vinil și Itsy Bitsy & Leon Magdan.
+- **Redare audio directă** în playerul aplicației pentru fișiere MP3 de la eTeatru, Radio România, Culturalia, A Fost Odată și Oameni mici și mari, cu derulare, reluare de unde ai rămas și temporizator cu stingere treptată.
+- **Pagină de autor**: poți apăsa pe numele autorului pe pagina unei povești sau a unei înregistrări ca să vezi toate poveștile lui într-un loc.
+- **Genuri și filtre noi** în **Explorează**: **Legendă**, **Biografie** și filtrul de **Origine** (românească, germană, franceză, orientală și altele).
+- **Anul poveștii** lângă **Anul înregistrării**, ca să vezi separat când a fost scrisă povestea și când a fost jucată la radio.
+- **Colecții noi** de discuri Electrecord și serii complete (*Zeii din Olimp*, *Andilandi*, *Cartea cu jucării*, *Noapte bună, copii!*, *Români de poveste*, *Patrimoniu*, *Jules Verne – Teatru Radiofonic*, *Misiunile lui Itsy și ale lui Bitsy*).
 
 ### Changed
-- **ExploreazÄƒ** È™i paginile surselor Ã®ncarcÄƒ rezultatele Ã®n tranÈ™e de cÃ¢te 48, ca rÄƒsfoirea sÄƒ rÄƒmÃ¢nÄƒ rapidÄƒ È™i dupÄƒ extinderea catalogului.
-- CÃ¢nd aceeaÈ™i Ã®nregistrare apare pe mai multe surse (eTeatru, Internet Archive, Radio RomÃ¢nia sau YouTube), toate oglinzile rÄƒmÃ¢n vizibile È™i pot fi pornite cu un click, cu buton â€žAltÄƒ sursÄƒâ€ direct Ã®n player Ã®n caz cÄƒ una nu merge; eventualele dubluri Ã®ncÄƒrcate separat primesc marcajul â€žPosibil duplicatâ€.
+- **Explorează** și paginile surselor încarcă rezultatele în tranșe de câte 48, ca răsfoirea să rămână rapidă și după extinderea catalogului.
+- Când aceeași înregistrare apare pe mai multe surse (eTeatru, Internet Archive, Radio România sau YouTube), toate oglinzile rămân vizibile și pot fi pornite cu un click, cu buton „Altă sursă” direct în player în caz că una nu merge; eventualele dubluri încărcate separat primesc marcajul „Posibil duplicat”.
 
 ### Fixed
-- CorectÄƒri de diacritice È™i distribuÈ›ii pe Ã®nregistrÄƒrile existente, completate cu distribuÈ›iile originale pentru spectacolele din 1958â€“2003.
-- Verificarea paginilor de poveste nu mai presupune existenÈ›a obligatorie a listei de personaje atunci cÃ¢nd o poveste nu o are.
+- Corectări de diacritice și distribuții pe înregistrările existente, completate cu distribuțiile originale pentru spectacolele din 1958–2003.
+- Verificarea paginilor de poveste nu mai presupune existența obligatorie a listei de personaje atunci când o poveste nu o are.
 
 ## [1.1.0] - 2026-11-22
 
 ### Added
-- Pagina **Surse**, Ã®n meniul de sus, cu arhivele È™i canalele de unde vin poveÈ™tile È™i cu regulile dupÄƒ care intrÄƒ o poveste Ã®n catalog.
-- **NoutÄƒÈ›i**: lista schimbÄƒrilor, deschisÄƒ din subsolul paginii.
+- Pagina **Surse**, în meniul de sus, cu arhivele și canalele de unde vin poveștile și cu regulile după care intră o poveste în catalog.
+- **Noutăți**: lista schimbărilor, deschisă din subsolul paginii.
 
 ### Changed
-- Titlurile folosesc un font care are toate literele romÃ¢neÈ™ti, aÈ™a cÄƒ â€žÄƒâ€, â€žÈ™â€ È™i â€žÈ›â€ nu mai aratÄƒ altfel decÃ¢t restul literelor.
-- Pe pagina **Ale mele**, poveÈ™tile È™i Ã®nregistrÄƒrile salvate stau Ã®ntr-o singurÄƒ listÄƒ, **Salvate**.
-- **ExploreazÄƒ** aratÄƒ o singurÄƒ listÄƒ de rezultate, fÄƒrÄƒ comutatorul Ã®ntre poveÈ™ti È™i Ã®nregistrÄƒri.
-- Prima paginÄƒ nu mai afiÈ™eazÄƒ cÃ¢te poveÈ™ti È™i Ã®nregistrÄƒri sunt.
-- Raftul **Pentru seara asta** È™i pagina deschisÄƒ din **Vezi toate** aratÄƒ aceleaÈ™i poveÈ™ti liniÈ™tite, de la cea mai scurtÄƒ.
-- Pe telefoanele Ã®nguste, butonul de limbÄƒ (EN/RO) se mutÄƒ Ã®n meniul **TemÄƒ**, ca meniul de sus sÄƒ Ã®ncapÄƒ pe ecran.
-- ÃŽnregistrÄƒrile care n-au copertÄƒ la sursÄƒ aratÄƒ iniÈ›iala poveÈ™tii pe un fundal colorat, nu o formÄƒ de undÄƒ neagrÄƒ.
-- Butoanele de filtre, etichetele È™i numele din distribuÈ›ie se apasÄƒ mai uÈ™or pe telefon.
+- Titlurile folosesc un font care are toate literele românești, așa că „ă”, „ș” și „ț” nu mai arată altfel decât restul literelor.
+- Pe pagina **Ale mele**, poveștile și înregistrările salvate stau într-o singură listă, **Salvate**.
+- **Explorează** arată o singură listă de rezultate, fără comutatorul între povești și înregistrări.
+- Prima pagină nu mai afișează câte povești și înregistrări sunt.
+- Raftul **Pentru seara asta** și pagina deschisă din **Vezi toate** arată aceleași povești liniștite, de la cea mai scurtă.
+- Pe telefoanele înguste, butonul de limbă (EN/RO) se mută în meniul **Temă**, ca meniul de sus să încapă pe ecran.
+- Înregistrările care n-au copertă la sursă arată inițiala poveștii pe un fundal colorat, nu o formă de undă neagră.
+- Butoanele de filtre, etichetele și numele din distribuție se apasă mai ușor pe telefon.
 
 ### Fixed
-- Pe pagina unei Ã®nregistrÄƒri, doar butonul principal devine **PauzÄƒ** cÃ¢t timp merge povestea. **De la Ã®nceput** rÄƒmÃ¢ne neschimbat.
-- Listele lungi din filtre (autor, sursÄƒ, disc) Ã®ncap Ã®n panou È™i nu mai trebuie derulat Ã®ntr-o parte.
-- CÃ¢t timp merge o poveste, playerul nu mai acoperÄƒ finalul panoului de filtre.
-- Meniul de sus nu mai iese din ecran pe telefoanele mici È™i la unele lÄƒÈ›imi de tabletÄƒ.
-- Pe telefon, butoanele **ÃŽnainte** È™i **UrmÄƒtoarea** de pe discuri, cu titluri lungi, nu mai ies din ecran.
-- Enter Ã®n cÄƒutarea din **ExploreazÄƒ** nu mai È™terge filtrele alese.
-- Butonul de ascultare merge din nou dupÄƒ ce o Ã®nregistrare n-a pornit.
-- Coperta din player nu mai rÄƒmÃ¢ne goalÄƒ cÃ¢nd treci la altÄƒ poveste.
-- O inimÄƒ sau o schimbare fÄƒcutÄƒ chiar Ã®nainte sÄƒ Ã®nchizi pagina se pÄƒstreazÄƒ.
-- ÃŽn modul **Noapte bunÄƒ**, tastatura rÄƒmÃ¢ne Ã®n fereastra lui È™i revine unde era dupÄƒ Ã®nchidere. Un video YouTube rÄƒmÃ¢ne vizibil deasupra ecranului Ã®ntunecat, cum cer regulile YouTube.
-- Cititoarele de ecran aud numele butoanelor din meniul de sus pe telefon, nu mai citesc toatÄƒ lista la fiecare filtru È™i pornesc de la Ã®nceputul paginii dupÄƒ fiecare schimbare de paginÄƒ.
+- Pe pagina unei înregistrări, doar butonul principal devine **Pauză** cât timp merge povestea. **De la început** rămâne neschimbat.
+- Listele lungi din filtre (autor, sursă, disc) încap în panou și nu mai trebuie derulat într-o parte.
+- Cât timp merge o poveste, playerul nu mai acoperă finalul panoului de filtre.
+- Meniul de sus nu mai iese din ecran pe telefoanele mici și la unele lățimi de tabletă.
+- Pe telefon, butoanele **Înainte** și **Următoarea** de pe discuri, cu titluri lungi, nu mai ies din ecran.
+- Enter în căutarea din **Explorează** nu mai șterge filtrele alese.
+- Butonul de ascultare merge din nou după ce o înregistrare n-a pornit.
+- Coperta din player nu mai rămâne goală când treci la altă poveste.
+- O inimă sau o schimbare făcută chiar înainte să închizi pagina se păstrează.
+- În modul **Noapte bună**, tastatura rămâne în fereastra lui și revine unde era după închidere. Un video YouTube rămâne vizibil deasupra ecranului întunecat, cum cer regulile YouTube.
+- Cititoarele de ecran aud numele butoanelor din meniul de sus pe telefon, nu mai citesc toată lista la fiecare filtru și pornesc de la începutul paginii după fiecare schimbare de pagină.
 
 ### Removed
-- Filtrul **ProducÈ›ii bogate** È™i ordonarea dupÄƒ producÈ›ie. Spuneau acelaÈ™i lucru ca filtrul **Interpretare**, doar mai neclar.
+- Filtrul **Producții bogate** și ordonarea după producție. Spuneau același lucru ca filtrul **Interpretare**, doar mai neclar.
 - Lista de surse din subsolul paginii. Sursele au acum pagina lor.
 
 ## [1.0.0] - 2026-11-22
 
 ### Added
-- BibliotecÄƒ de poveÈ™ti audio Ã®n limba romÃ¢nÄƒ: teatru radiofonic È™i discuri de poveÈ™ti publicate pe Internet Archive È™i YouTube.
-- **PoveÈ™ti noi:** 62 de poveÈ™ti, Ã®n 73 de Ã®nregistrÄƒri, cele mai multe de pe discuri Electrecord digitizate.
-- CÄƒutare care merge È™i fÄƒrÄƒ diacritice, È™i cu mici greÈ™eli de scriere, plus filtre È™i mai multe feluri de ordonare.
-- Player Ã®n paginÄƒ, care È›ine minte unde ai rÄƒmas, È™i modul **Noapte bunÄƒ**, cu temporizator.
-- Favorite, lista **De ascultat** È™i istoric, pÄƒstrate Ã®n browser.
+- Bibliotecă de povești audio în limba română: teatru radiofonic și discuri de povești publicate pe Internet Archive și YouTube.
+- **Povești noi:** 62 de povești, în 73 de înregistrări, cele mai multe de pe discuri Electrecord digitizate.
+- Căutare care merge și fără diacritice, și cu mici greșeli de scriere, plus filtre și mai multe feluri de ordonare.
+- Player în pagină, care ține minte unde ai rămas, și modul **Noapte bună**, cu temporizator.
+- Favorite, lista **De ascultat** și istoric, păstrate în browser.
 - Voturi de la 1 la 5 stele, comune tuturor vizitatorilor.
-- Trei teme (ClasicÄƒ, BÄƒieÈ›i, Fete) È™i interfaÈ›Äƒ Ã®n romÃ¢nÄƒ sau Ã®n englezÄƒ.
+- Trei teme (Clasică, Băieți, Fete) și interfață în română sau în engleză.
