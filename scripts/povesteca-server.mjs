@@ -801,6 +801,8 @@ async function api(req, res, url) {
       ...(provider === 'comfyui' ? {
         resolution:aiSettings.comicImageResolution,
         sampler:aiSettings.comfyuiSampler, scheduler:aiSettings.comfyuiScheduler,
+        timeoutSeconds:aiSettings.comfyuiTimeoutSeconds,
+        refine:aiSettings.comfyuiRefinePass,
       } : {}),
       apiToken:process.env.CLOUDFLARE_API_TOKEN, edenApiKey:process.env.EDEN_AI,
       pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
@@ -986,6 +988,8 @@ async function api(req, res, url) {
       model:aiSettings.imageModel,
       resolution:aiSettings.comicImageResolution,
       sampler:aiSettings.comfyuiSampler, scheduler:aiSettings.comfyuiScheduler,
+      timeoutSeconds:aiSettings.comfyuiTimeoutSeconds,
+      refine:aiSettings.comfyuiRefinePass,
       continuityEnabled:false,
       style:{
         ...style,
@@ -1262,6 +1266,8 @@ async function api(req, res, url) {
               continuityEnabled:jobSettings.comicContinuityEnabled,
               resolution:jobSettings.comicImageResolution,
               sampler:jobSettings.comfyuiSampler, scheduler:jobSettings.comfyuiScheduler,
+              timeoutSeconds:jobSettings.comfyuiTimeoutSeconds,
+              refine:jobSettings.comfyuiRefinePass,
               continuityPrompt:comicContinuityPrompt(comic.continuity, panel),
               tone:{
                 ...getComicTone(targetToneId),

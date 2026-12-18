@@ -2,6 +2,16 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.32] - 2026-12-19
+
+### Added
+- În Administrare poți dezactiva rafinarea în două treceri pentru imaginile FLUX din ComfyUI, ca să le generezi mai repede.
+
+## [1.75.13-cli.31] - 2026-12-19
+
+### Added
+- În Administrare poți seta timpul maxim pentru o imagine ComfyUI (30–3600 de secunde), util la rezoluții mari.
+
 ## [1.75.13-cli.30] - 2026-12-18
 
 ### Changed

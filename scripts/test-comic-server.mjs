@@ -156,6 +156,8 @@ try {
     imageProvider:'cloudflare',
     comfyuiSampler:'euler',
     comfyuiScheduler:'kl_optimal',
+    comfyuiTimeoutSeconds:300,
+    comfyuiRefinePass:true,
     videoProvider:'pollinations',
     videoModel:'kwaivgi/kling-v4.0-flash',
     videoSeconds:5,

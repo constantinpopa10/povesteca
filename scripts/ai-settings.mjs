@@ -37,6 +37,8 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
   comicImageResolution:DEFAULT_COMIC_IMAGE_RESOLUTION,
   comfyuiSampler:DEFAULT_COMFYUI_SAMPLER,
   comfyuiScheduler:DEFAULT_COMFYUI_SCHEDULER,
+  comfyuiRefinePass:true,
+  comfyuiTimeoutSeconds:300,
   comicContinuityEnabled:true,
   comicMergeProofreading:false,
   comicPages:DEFAULT_COMIC_PAGES,
@@ -109,6 +111,9 @@ export function validateAISettings(value) {
         || savedImagePrompt.startsWith('Depict the scene using the exact recurring visual designs')))
     ? DEFAULT_IMAGE_PROMPT : savedImagePrompt ?? DEFAULT_IMAGE_PROMPT;
   const comicImageResolution = value?.comicImageResolution ?? DEFAULT_COMIC_IMAGE_RESOLUTION;
+  const savedComfyuiTimeout = value?.comfyuiTimeoutSeconds;
+  const comfyuiTimeoutSeconds = typeof savedComfyuiTimeout === 'number' || typeof savedComfyuiTimeout === 'string'
+    ? Math.round(Number(savedComfyuiTimeout)) : NaN;
   const comicContinuityEnabled = value?.comicContinuityEnabled ?? true;
   const comicMergeProofreading = value?.comicMergeProofreading ?? false;
   const comicMaxPages = value?.comicMaxPages ?? DEFAULT_COMIC_MAX_PAGES;
@@ -245,6 +250,9 @@ export function validateAISettings(value) {
     comicImageResolution,
     comfyuiSampler:sanitizeComfyUIOption(value?.comfyuiSampler, DEFAULT_COMFYUI_SAMPLER),
     comfyuiScheduler:sanitizeComfyUIOption(value?.comfyuiScheduler, DEFAULT_COMFYUI_SCHEDULER),
+    comfyuiRefinePass:typeof value?.comfyuiRefinePass === 'boolean' ? value.comfyuiRefinePass : DEFAULT_AI_SETTINGS.comfyuiRefinePass,
+    comfyuiTimeoutSeconds:comfyuiTimeoutSeconds >= 30 && comfyuiTimeoutSeconds <= 3600
+      ? comfyuiTimeoutSeconds : DEFAULT_AI_SETTINGS.comfyuiTimeoutSeconds,
     comicContinuityEnabled,
     comicMergeProofreading,
     comicPages,

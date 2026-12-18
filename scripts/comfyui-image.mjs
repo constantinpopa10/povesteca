@@ -38,7 +38,7 @@ export async function hasComfyUIFluxSchnell(getNodeInfo) {
 
 export async function generateComfyUIImage({
   prompt, negativePrompt = '', model, resolution = '1024x1024',
-  sampler, scheduler,
+  sampler, scheduler, refine = true,
   comfyUrl = process.env.COMFYUI_URL || 'http://127.0.0.1:8188', signal, timeoutMs = 300000,
 }) {
   if (signal?.aborted) return { error:'cancelled' };
@@ -46,6 +46,7 @@ export async function generateComfyUIImage({
   const jobSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
   const [width, height] = resolution.split('x').map(Number);
   const flux = model === FLUX_SCHNELL_MODEL;
+  const refineFlux = flux && refine;
   const clip = flux ? ['8', 0] : ['1', 1];
   const sampling = {
     model:['1', 0], positive:['2', 0], negative:['3', 0],
@@ -64,13 +65,13 @@ export async function generateComfyUIImage({
     '5':{ class_type:'KSampler', inputs:{
       ...sampling, latent_image:['4', 0], denoise:1.0,
     } },
-    ...(flux ? {
+    ...(refineFlux ? {
       '10':{ class_type:'LatentUpscale', inputs:{
         samples:['5', 0], upscale_method:'bilinear', width:refineSize(width), height:refineSize(height), crop:'disabled',
       } },
       '11':{ class_type:'KSampler', inputs:{ ...sampling, latent_image:['10', 0], denoise:0.45 } },
     } : {}),
-    '6':{ class_type:'VAEDecode', inputs:{ samples:[flux ? '11' : '5', 0], vae:flux ? ['9', 0] : ['1', 2] } },
+    '6':{ class_type:'VAEDecode', inputs:{ samples:[refineFlux ? '11' : '5', 0], vae:flux ? ['9', 0] : ['1', 2] } },
     [SAVE_NODE]:{ class_type:'SaveImage', inputs:{ images:['6', 0], filename_prefix:`povesteca-${randomBytes(4).toString('hex')}` } },
   };
   const request = async (path, options) => {

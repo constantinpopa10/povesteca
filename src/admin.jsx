@@ -381,6 +381,11 @@ export function AdminPage() {
         </label>
         <p class="muted">{t.adminComicImageResolutionHint}</p>
         {settings.imageProvider === 'comfyui' && <>
+          <label class="admin-checkbox">
+            <input type="checkbox" checked={settings.comfyuiRefinePass}
+              onChange={event => setSettings({ ...settings, comfyuiRefinePass:event.currentTarget.checked })} />
+            <span><strong>{DICT.ro.adminComfyuiRefinePass}</strong><small>{DICT.ro.adminComfyuiRefinePassHint}</small></span>
+          </label>
           {[
             ['comfyuiSampler', DICT.ro.adminComfyuiSampler],
             ['comfyuiScheduler', DICT.ro.adminComfyuiScheduler],
@@ -395,6 +400,14 @@ export function AdminPage() {
           <p class="muted" id="admin-comfyui-sampling-hint">
             {DICT.ro.adminComfyuiSamplingHint}
           </p>
+          <label>
+            <strong>{DICT.ro.adminComfyuiTimeout}</strong>
+            <input type="text" inputMode="numeric" autoComplete="off"
+              value={settings.comfyuiTimeoutSeconds}
+              aria-describedby="admin-comfyui-timeout-hint"
+              onInput={event => setSettings({ ...settings, comfyuiTimeoutSeconds:event.currentTarget.value })} />
+          </label>
+          <p class="muted" id="admin-comfyui-timeout-hint">{DICT.ro.adminComfyuiTimeoutHint}</p>
         </>}
         <h2>{t.adminComicStoryFreedom}</h2>
         <label>

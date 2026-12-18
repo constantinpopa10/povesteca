@@ -87,6 +87,16 @@ async function testAdminPreview() {
   await saveAISettings(settingsFile, { ...DEFAULT_AI_SETTINGS, comfyuiSampler:'  ', comfyuiScheduler:'x'.repeat(65) });
   const { comfyuiSampler, comfyuiScheduler } = await loadAISettings(settingsFile);
   assert.deepEqual({ comfyuiSampler, comfyuiScheduler }, { comfyuiSampler:'euler', comfyuiScheduler:'kl_optimal' });
+  assert.equal((await loadAISettings(settingsFile)).comfyuiRefinePass, true);
+  for (const [value, expected] of [[false, false], [true, true], ['false', true], [0, true], [null, true], [undefined, true]]) {
+    await saveAISettings(settingsFile, { ...DEFAULT_AI_SETTINGS, comfyuiRefinePass:value });
+    assert.equal((await loadAISettings(settingsFile)).comfyuiRefinePass, expected);
+  }
+  for (const [value, expected] of [['abc', 300], [10, 300], [5000, 300], ['', 300], [NaN, 300],
+    [30, 30], [3600, 3600], ['899.6', 900]]) {
+    await saveAISettings(settingsFile, { ...DEFAULT_AI_SETTINGS, comfyuiTimeoutSeconds:value });
+    assert.equal((await loadAISettings(settingsFile)).comfyuiTimeoutSeconds, expected);
+  }
   const port = 27000 + Math.floor(Math.random() * 10000);
   const base = `http://127.0.0.1:${port}`;
   const mockFetch = `
@@ -142,10 +152,14 @@ async function testAdminPreview() {
     const saved = await fetch(settingsUrl, { method:'POST', headers, body:JSON.stringify({
       ...settings, imageProvider:'comfyui', imageModel:fluxModel.id, comicImageResolution:args.resolution,
       comfyuiSampler:` ${customSampling.comfyuiSampler} `, comfyuiScheduler:` ${customSampling.comfyuiScheduler} `,
+      comfyuiTimeoutSeconds:'900',
     }) });
     assert.equal(saved.status, 200);
-    assert.equal((await saved.json()).settings.imageModel, fluxModel.id);
+    const savedSettings = (await saved.json()).settings;
+    assert.equal(savedSettings.imageModel, fluxModel.id);
+    assert.equal(savedSettings.comfyuiTimeoutSeconds, 900);
     const persisted = await loadAISettings(settingsFile);
+    assert.equal(persisted.comfyuiTimeoutSeconds, 900);
     for (const [key, value] of Object.entries(customSampling)) assert.equal(persisted[key], value);
     const previewModel = (model = fluxModel.id) => fetch(`${base}/api/admin/test-image`, {
       method:'POST', headers, body:JSON.stringify({ provider:'comfyui', model, prompt:args.prompt,
@@ -164,6 +178,19 @@ async function testAdminPreview() {
       assert.equal(workflow[node].inputs.sampler_name, customSampling.comfyuiSampler);
       assert.equal(workflow[node].inputs.scheduler, customSampling.comfyuiScheduler);
     }
+    assert.equal(workflow['11'].inputs.denoise, 0.45);
+    const fastSettings = await fetch(settingsUrl, { method:'POST', headers,
+      body:JSON.stringify({ ...savedSettings, comfyuiRefinePass:false }) });
+    assert.equal(fastSettings.status, 200);
+    assert.equal((await fastSettings.json()).settings.comfyuiRefinePass, false);
+    assert.equal((await loadAISettings(settingsFile)).comfyuiRefinePass, false);
+    const fastPreview = await previewModel();
+    assert.equal(fastPreview.status, 200);
+    await fastPreview.json();
+    assert.ok(!Object.hasOwn(workflow, '10') && !Object.hasOwn(workflow, '11'));
+    assert.ok(!Object.values(workflow).some(node => node.class_type === 'LatentUpscale'));
+    assert.equal(Object.values(workflow).filter(node => node.class_type === 'KSampler').length, 1);
+    assert.deepEqual(workflow['6'].inputs, { samples:['5', 0], vae:['9', 0] });
     const checkpointPreview = await previewModel(`comfyui:${checkpoint}`);
     assert.equal(checkpointPreview.status, 200);
     await checkpointPreview.json();
@@ -225,10 +252,22 @@ try {
   assert.deepEqual(image.filter(model => model.provider === 'comfyui').map(model => model.id),
     ['comfyui:default', fluxModel.id]);
 
-  assert.deepEqual(await generateComicImage({
-    story:{ title:'The fox' }, panel:{ scene:args.prompt }, prompt:args.prompt,
-    provider:'comfyui', model:fluxModel.id, resolution:args.resolution,
-  }), { artwork });
+  const originalTimeout = AbortSignal.timeout;
+  const renderBudgets = [];
+  AbortSignal.timeout = ms => {
+    renderBudgets.push(ms);
+    return originalTimeout(ms);
+  };
+  try {
+    assert.deepEqual(await generateComicImage({
+      story:{ title:'The fox' }, panel:{ scene:args.prompt }, prompt:args.prompt,
+      provider:'comfyui', model:fluxModel.id, resolution:args.resolution, timeoutSeconds:900,
+    }), { artwork });
+    assert.ok(renderBudgets.includes(900000), 'the ComfyUI workflow uses the extended render budget');
+    assert.ok(!renderBudgets.includes(300000), 'the default does not replace the explicit budget');
+  } finally {
+    AbortSignal.timeout = originalTimeout;
+  }
   assert.deepEqual(workflow['1'], { class_type:'UnetLoaderGGUF', inputs:{ unet_name:unet } });
   assert.deepEqual(workflow['8'], {
     class_type:'DualCLIPLoaderGGUF', inputs:{ clip_name1:clip, clip_name2:t5, type:'flux' },
