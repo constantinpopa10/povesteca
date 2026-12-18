@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.35] - 2026-12-19
+
+### Fixed
+- Dacă încerci să regenerezi imaginile în timp ce comicul se generează deja, dialogul îți arată acum progresul real în loc de o eroare generală. Mesajele pentru lipsa textului salvat și pentru butonul din engleză au fost corectate.
+
 ## [1.75.13-cli.34] - 2026-12-19
 
 ### Added

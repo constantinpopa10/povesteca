@@ -184,8 +184,19 @@ export function Comic({ story, version, onClose }) {
       });
       const body = await r.json().catch(() => ({}));
       if (!r.ok && r.status !== 202) {
+        if (body.error === 'comic_generating') {
+          const refreshed = await fetch(`/api/comics?story=${encodeURIComponent(story.id)}&style=${encodeURIComponent(styleId)}`);
+          const refreshedBody = await refreshed.json().catch(() => ({}));
+          if (refreshed.ok && refreshedBody.comic?.status === 'generating') {
+            setComic(refreshedBody.comic);
+            return;
+          }
+          setError(ui.comicAlreadyGenerating);
+          return;
+        }
         setError(body.error === 'insufficient_context' ? t.unavailable
             : body.error === 'transcription_required' ? t.sourceUnavailable
+            : body.error === 'no_text_to_reuse' ? ui.comicNoTextToReuse
             : messageFor(body.error, body.diagnostic) || t.error);
         return;
       }
