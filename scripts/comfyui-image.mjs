@@ -13,7 +13,7 @@ export function sanitizeComfyUIOption(value, fallback) {
 
 export const FLUX_SCHNELL_MODEL = 'flux1-schnell-gguf';
 const FLUX_LOADERS = {
-  '1':{ class_type:'UnetLoaderGGUF', inputs:{ unet_name:'flux1-schnell-Q5_K_S.gguf' } },
+  '1':{ class_type:'UnetLoaderGGUF', inputs:{ unet_name:'flux1-schnell-Q4_K_S.gguf' } },
   '8':{ class_type:'DualCLIPLoaderGGUF', inputs:{
     clip_name1:'clip_l.safetensors', clip_name2:'t5-v1_1-xxl-encoder-Q4_K_M.gguf', type:'flux',
   } },

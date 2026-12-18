@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.30] - 2026-12-18
+
+### Changed
+- FLUX revine la varianta Q4_K_S a modelului: pe plăci cu 11 GB de memorie video, varianta Q5 încălcea memoria și încerca generarea de peste 10 ori mai lent. Rămân pașii dublați, rafinarea în două treceri și setările de sampler și scheduler din Administrare.
+
 ## [1.75.13-cli.29] - 2026-12-18
 
 ### Changed

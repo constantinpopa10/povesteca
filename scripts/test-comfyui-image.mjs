@@ -17,7 +17,7 @@ const checkpointModels = [
   { id:`comfyui:${checkpoint}`, provider:'comfyui', name:'folder/Local XL' },
   { id:'comfyui:Another.ckpt', provider:'comfyui', name:'Another.ckpt' },
 ];
-const unet = 'flux1-schnell-Q5_K_S.gguf';
+const unet = 'flux1-schnell-Q4_K_S.gguf';
 const clip = 'clip_l.safetensors';
 const t5 = 't5-v1_1-xxl-encoder-Q4_K_M.gguf';
 const vae = 'ae.safetensors';
