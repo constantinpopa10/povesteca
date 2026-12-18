@@ -1,5 +1,11 @@
 import { DICT } from './i18n.js';
 
+export const COMFYUI_ERRORS = Object.freeze({
+  comfyui_unavailable:'ComfyUI nu răspunde. Verifică dacă este pornit pe calculatorul pe care rulează Povesteca și încearcă din nou.',
+  comfyui_timeout:'ComfyUI nu a terminat imaginea la timp. Încearcă din nou sau alege o rezoluție mai mică în Administrare.',
+  comfyui_error:'ComfyUI nu a putut crea imaginea. Verifică dacă modelul ales în Administrare este instalat în ComfyUI.',
+});
+
 const PROVIDERS = {
   'minimax-coding-plan':'MiniMax',
   nvidia:'NVIDIA',
@@ -16,6 +22,7 @@ function retryHint(seconds, t) {
 }
 
 export function comicErrorMessage(code, lang = 'ro', diagnostic = {}, translations = DICT[lang] || DICT.ro) {
+  if (Object.hasOwn(COMFYUI_ERRORS, code)) return COMFYUI_ERRORS[code];
   if (code === 'not_configured') return translations.comicErrorNoTextConfig;
   if (code === 'image_not_configured') return translations.comicErrorNoImageConfig;
   const attempts = Array.isArray(diagnostic.attempts) ? diagnostic.attempts : [];

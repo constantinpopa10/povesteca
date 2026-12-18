@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.24] - 2026-12-19
+
+### Added
+- Benzile desenate pot fi generate acum și local, prin ComfyUI instalat pe calculator (provider „ComfyUI (local)” în Administrare).
+
 ## [1.75.13-cli.23] - 2026-12-18
 
 ### Changed

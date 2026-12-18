@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { set, useT } from './store.js';
 import { adminFetch } from './admin-auth.js';
+import { COMFYUI_ERRORS } from './comic-errors.js';
 import {
   IMAGE_MODELS, IMAGE_PROVIDERS, TEXT_MODELS, TEXT_PROVIDERS, CLI_TEXT_MODELS,
   TRANSCRIPTION_MODELS, TRANSCRIPTION_PROVIDERS,
@@ -645,7 +646,8 @@ export function AdminPage() {
             {item.pending && <p role="status">{lang === 'en' ? 'Generating…' : 'Se generează…'}</p>}
             {item.artwork && <img src={item.artwork} alt={lang === 'en' ? 'Generated test image' : 'Imagine generată pentru test'} />}
             {item.error && <p role="alert">
-              {lang === 'en' ? `Generation failed: ${item.error}` : `Generarea a eșuat: ${item.error}`}
+              {Object.hasOwn(COMFYUI_ERRORS, item.error) ? COMFYUI_ERRORS[item.error]
+                : lang === 'en' ? `Generation failed: ${item.error}` : `Generarea a eșuat: ${item.error}`}
               {item.providerStatus ? ` (HTTP ${item.providerStatus})` : ''}
             </p>}
           </article>)}

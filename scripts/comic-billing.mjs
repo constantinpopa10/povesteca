@@ -3,6 +3,7 @@ const PLAN_PROVIDERS = new Set(['codex-cli', 'antigravity-cli', 'minimax-coding-
 const PAY_PER_USE_PROVIDERS = new Set(['deepseek']);
 
 export function comicBillingClass(provider, catalogModel = {}, { hasApiKey = false } = {}) {
+  if (provider === 'comfyui') return 'free';
   if (PLAN_PROVIDERS.has(provider)) return 'subscription';
   if (provider === 'pollinations') {
     if (hasApiKey || catalogModel?.paidOnly === true) return 'paid';

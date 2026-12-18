@@ -82,6 +82,7 @@ const validImageModel = (provider, value) => typeof value === 'string' && ({
   pollinations:/^pollinations:[a-z0-9][a-z0-9._:/-]{1,200}$/i,
   minimax:/^minimax:(?:MiniMax-H3-Image(?:-Highspeed)?|image-01)$/i,
   puter:/^puter:(?:[a-z0-9][a-z0-9._-]*\/){1,2}[a-z0-9][a-z0-9._-]*$/i,
+  comfyui:/^comfyui:.+$/,
   'codex-cli':/^codex-image-default$/,
   'antigravity-cli':/^antigravity-image-default$/,
 }[provider]?.test(value) || false);
@@ -118,14 +119,15 @@ export function validateAISettings(value) {
   let imageProvider = value?.imageProvider ?? (imageModel.startsWith('edenai') ? 'edenai'
     : imageModel.startsWith('pollinations:') ? 'pollinations'
       : imageModel.startsWith('minimax:') ? 'minimax'
-        : imageModel.startsWith('puter:') ? 'puter' : 'cloudflare');
+        : imageModel.startsWith('puter:') ? 'puter'
+          : imageModel.startsWith('comfyui:') ? 'comfyui' : 'cloudflare');
   if (!['nvidia', 'cloudflare', 'edenai', 'minimax-coding-plan', 'codex-cli', 'antigravity-cli', 'pollinations', 'deepseek'].includes(textProvider)
       && /^[a-z0-9][a-z0-9-]{0,80}$/i.test(textProvider || '')
       && typeof textModel === 'string' && /^[a-z0-9][a-z0-9._/-]{1,250}$/i.test(textModel)) {
     textProvider = DEFAULT_AI_SETTINGS.textProvider;
     textModel = DEFAULT_AI_SETTINGS.textModel;
   }
-  if (!['cloudflare', 'edenai', 'pollinations', 'minimax', 'puter', 'codex-cli', 'antigravity-cli'].includes(imageProvider)
+  if (!['cloudflare', 'edenai', 'pollinations', 'minimax', 'puter', 'codex-cli', 'antigravity-cli', 'comfyui'].includes(imageProvider)
       && /^[a-z0-9][a-z0-9-]{0,80}$/i.test(imageProvider || '')
       && typeof imageModel === 'string' && /^[a-z0-9][a-z0-9._:/-]{1,250}$/i.test(imageModel)) {
     imageProvider = DEFAULT_AI_SETTINGS.imageProvider;

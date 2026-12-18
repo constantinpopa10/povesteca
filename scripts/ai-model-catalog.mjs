@@ -431,12 +431,27 @@ export async function fetchVideoModelCatalog({ request = fetch, url } = {}) {
   };
 }
 
+export async function fetchComfyUIImageModels({
+  comfyUrl = process.env.COMFYUI_URL || 'http://127.0.0.1:8188', request = fetch,
+} = {}) {
+  try {
+    const data = await getJson(request, `${comfyUrl.replace(/\/+$/, '')}/object_info/CheckpointLoaderSimple`);
+    const files = data?.CheckpointLoaderSimple?.input?.required?.ckpt_name?.[0];
+    if (!Array.isArray(files)) return [];
+    return files.filter(file => typeof file === 'string' && file.length).map(file => ({
+      id:`comfyui:${file}`, provider:'comfyui', name:file.replace(/\.safetensors$/i, ''),
+    }));
+  } catch {
+    return [];
+  }
+}
+
 export async function fetchAIModelCatalog({
   accountId, cloudflareToken, minimaxApiKey, edenApiKey, pollinationsApiKey, deepseekApiKey, request = fetch,
 } = {}) {
   const [nvidiaText, cloudflareText, edenaiText, cloudflareImage, edenai, edenaiUniversal, pollinations,
     minimaxText, cloudflareTranscription, edenaiTranscription, pollinationsTranscription, cliText,
-    pollinationsText, deepseekText] = await Promise.all([
+    pollinationsText, deepseekText, comfyui] = await Promise.all([
     fetchNvidiaTextModels({ request }),
     fetchCloudflareTextModels({ accountId, apiToken:cloudflareToken, request }),
     fetchEdenAITextModels({ request }),
@@ -451,11 +466,13 @@ export async function fetchAIModelCatalog({
     fetchCliTextModels(),
     fetchPollinationsTextModels({ request }),
     fetchDeepSeekTextModels({ deepseekApiKey, request }),
+    fetchComfyUIImageModels({ request }),
   ]);
   return {
     text:[...nvidiaText, ...cloudflareText, ...edenaiText, ...minimaxText, ...cliText, ...pollinationsText,
       ...deepseekText],
     image:[...cloudflareImage, ...edenai, ...edenaiUniversal, ...pollinations,
+      ...(comfyui.length ? comfyui : IMAGE_MODELS.filter(model => model.provider === 'comfyui')),
       ...IMAGE_MODELS.filter(model => ['minimax', 'puter', 'codex-cli', 'antigravity-cli'].includes(model.provider))],
     transcription:[...cloudflareTranscription, ...edenaiTranscription, ...pollinationsTranscription,
       ...TRANSCRIPTION_MODELS.filter(model => model.provider === 'minimax')],

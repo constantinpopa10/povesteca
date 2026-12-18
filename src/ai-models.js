@@ -58,6 +58,7 @@ export const CLI_TEXT_MODELS = Object.freeze([
 ]);
 
 export const IMAGE_PROVIDERS = Object.freeze([
+  { id:'comfyui', name:'ComfyUI (local)' },
   { id:'cloudflare', name:'Cloudflare Workers AI' },
   { id:'edenai', name:'EdenAI' },
   { id:'pollinations', name:'Pollinations AI' },
@@ -131,6 +132,7 @@ export const IMAGE_MODELS = Object.freeze([
   { id:'minimax:image-01', provider:'minimax', name:'Image-01 (legacy)' },
   { id:'codex-image-default', provider:'codex-cli', name:'Codex · imagine implicită' },
   { id:'antigravity-image-default', provider:'antigravity-cli', name:'Antigravity · imagine implicită' },
+  { id:'comfyui:default', provider:'comfyui', name:'ComfyUI — checkpoint local' },
 ]);
 
 export const MINIMAX_TEXT_MODELS = Object.freeze([

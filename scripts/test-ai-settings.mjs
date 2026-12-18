@@ -16,6 +16,12 @@ const legacyFile = path.join(dir, 'legacy-ai-settings.json');
 const legacyQuizFile = path.join(dir, 'legacy-quiz-settings.json');
 try {
   assert.deepEqual(await loadAISettings(file), DEFAULT_AI_SETTINGS);
+  for (const imageModel of ['comfyui:default', 'comfyui:folder/Local XL.safetensors']) {
+    const settings = validateAISettings({ ...DEFAULT_AI_SETTINGS, imageProvider:'comfyui', imageModel });
+    assert.equal(settings?.imageProvider, 'comfyui');
+    assert.equal(settings?.imageModel, imageModel);
+  }
+  assert.equal(validateAISettings({ ...DEFAULT_AI_SETTINGS, imageProvider:'comfyui', imageModel:'comfyui:' }), null);
   assert.equal(validateAISettings({ ...DEFAULT_AI_SETTINGS, textProvider:'codex-cli',
     textModel:'codex-default' })?.textProvider, 'codex-cli');
   assert.equal(validateAISettings({ ...DEFAULT_AI_SETTINGS, textProvider:'pollinations',

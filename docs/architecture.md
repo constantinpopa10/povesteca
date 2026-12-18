@@ -56,6 +56,7 @@ The client is a Preact single-page app. No router library; `src/main.jsx` decide
 | `ai-text-provider.mjs` | text completions over HTTP providers |
 | `cli-ai-provider.mjs` | text and image requests that go through local CLI providers |
 | `cli-image-artifact.mjs` | turns CLI output into image artifacts |
+| `comfyui-image.mjs` | queues a local ComfyUI workflow, polls for completion, and downloads the finished image |
 | `story-transcription.mjs` | speech-to-text for a recording: fetches the audio, calls the ASR provider |
 | `youtube-captions.mjs` | transcript for recordings that only exist on YouTube |
 | `story-comic.mjs` | comic generation: scene script from the text model, panels from the image model, artwork, retries and recovery |
@@ -125,7 +126,7 @@ Provider credentials are **not** in the repository. They come from environment v
 | Role | Candidates |
 |---|---|
 | Text | NVIDIA, Cloudflare Workers AI, EdenAI, MiniMax, DeepSeek, Pollinations, and the local CLI providers Codex CLI and Antigravity CLI |
-| Image | Cloudflare, EdenAI, Pollinations, MiniMax, Puter, and the CLI providers |
+| Image | Cloudflare, EdenAI, Pollinations, MiniMax, Puter, the CLI providers, and local ComfyUI (no API key or per-image charge) |
 | Speech-to-text | Whisper on Cloudflare, EdenAI, MiniMax ASR |
 | Text-to-video | Pollinations, MiniMax, EdenAI, Cloudflare Workers AI; the CLI providers Codex CLI and Antigravity CLI have no text-to-video models |
 | Media | YouTube (captions and playback) |
@@ -175,6 +176,7 @@ sends a recording to a target.
 | `POVESTECA_STORIES` | path to `stories.json` |
 | `POVESTECA_DATA_DIR` | directory with the writable JSON files and the artwork |
 | `POVESTECA_PORT` | listening port (default `8080`) |
+| `COMFYUI_URL` | ComfyUI API base URL on the server (default `http://127.0.0.1:8188`); the fallback model uses `DreamShaperXL_Turbo_dpmppSdeKarras_half_pruned_6.safetensors` |
 | `HOME`, `PREFIX` | Termux home and prefix, used to find the `catt` binary |
 
 ## 5. Keeping this document accurate

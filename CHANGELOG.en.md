@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.13-cli.24] - 2026-12-19
+
+### Added
+- Comics can now also be generated locally through ComfyUI running on your computer (the "ComfyUI (local)" provider in Administration).
+
 ## [1.75.13-cli.23] - 2026-12-18
 
 ### Changed

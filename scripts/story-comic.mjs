@@ -1,5 +1,6 @@
 import { DEFAULT_TEXT_TIMEOUT_SECONDS, requestTextCompletion } from './ai-text-provider.mjs';
 import { requestCliCompletion } from './cli-ai-provider.mjs';
+import { generateComfyUIImage } from './comfyui-image.mjs';
 import { addComicUsage, outputWithReasoning } from './comic-usage.mjs';
 import { DEFAULT_COMIC_IMAGE_RESOLUTION, getComicImageResolution } from '../src/comic-image-resolutions.js';
 import { DEFAULT_COMIC_STORY_FREEDOM, isComicStoryFreedom } from '../src/comic-story-freedom.js';
@@ -818,7 +819,13 @@ export async function generateComicImage({
     const imageProvider = provider || (model.startsWith('edenai:') || model.startsWith('edenai-universal:') ? 'edenai'
       : model.startsWith('pollinations:') ? 'pollinations'
         : model.startsWith('minimax:') ? 'minimax'
-          : model.startsWith('puter:') ? 'puter' : 'cloudflare');
+          : model.startsWith('puter:') ? 'puter'
+            : model.startsWith('comfyui:') ? 'comfyui' : 'cloudflare');
+    if (imageProvider === 'comfyui') {
+      return await generateComfyUIImage({
+        prompt, model:model.replace(/^comfyui:/, ''), resolution:dimensions.id, signal,
+      });
+    }
     if (['codex-cli', 'antigravity-cli'].includes(imageProvider)) {
       return await cliRequest({ provider:imageProvider, kind:'image', prompt,
         timeoutMs:300000, signal });

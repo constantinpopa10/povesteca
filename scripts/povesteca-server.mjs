@@ -288,6 +288,7 @@ function providerForModel(model, provider) {
   if (model?.startsWith('pollinations:')) return 'pollinations';
   if (model?.startsWith('minimax:')) return 'minimax';
   if (model?.startsWith('puter:')) return 'puter';
+  if (model?.startsWith('comfyui:')) return 'comfyui';
   if (model?.startsWith('@cf/')) return 'cloudflare';
   return 'nvidia';
 }
@@ -1269,6 +1270,7 @@ async function api(req, res, url) {
             comic.diagnostic = {
               stage:'image_generation', provider:providerForModel(jobSettings.imageModel, jobSettings.imageProvider),
               model:jobSettings.imageModel, error:result.error,
+              ...(result.error === 'comfyui_error' ? { comfyui:result.diagnostic } : {}),
               ...(result.httpStatus ? { httpStatus:result.httpStatus } : {}),
               ...(result.retryAfterSeconds ? { retryAfterSeconds:result.retryAfterSeconds } : {}),
             };
