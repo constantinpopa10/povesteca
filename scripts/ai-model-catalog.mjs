@@ -3,6 +3,7 @@ import {
   TRANSCRIPTION_MODELS, POLLINATIONS_TEXT_MODELS, DEEPSEEK_TEXT_MODELS,
 } from '../src/ai-models.js';
 import { fetchCliTextModels } from './cli-model-catalog.mjs';
+import { FLUX_SCHNELL_MODEL, hasComfyUIFluxSchnell } from './comfyui-image.mjs';
 import {
   CLOUDFLARE_VIDEO_MODELS, EDENAI_VIDEO_MODELS, MINIMAX_VIDEO_MODELS, POLLINATIONS_VIDEO_MODELS,
   normalizePollinationsVideoModels,
@@ -431,19 +432,30 @@ export async function fetchVideoModelCatalog({ request = fetch, url } = {}) {
   };
 }
 
+const COMFYUI_FLUX_ID = `comfyui:${FLUX_SCHNELL_MODEL}`;
+
 export async function fetchComfyUIImageModels({
   comfyUrl = process.env.COMFYUI_URL || 'http://127.0.0.1:8188', request = fetch,
 } = {}) {
-  try {
-    const data = await getJson(request, `${comfyUrl.replace(/\/+$/, '')}/object_info/CheckpointLoaderSimple`);
-    const files = data?.CheckpointLoaderSimple?.input?.required?.ckpt_name?.[0];
-    if (!Array.isArray(files)) return [];
-    return files.filter(file => typeof file === 'string' && file.length).map(file => ({
+  const getNodeInfo = async node => {
+    try {
+      const data = await getJson(request, `${comfyUrl.replace(/\/+$/, '')}/object_info/${node}`);
+      return data?.[node];
+    } catch {
+      return undefined;
+    }
+  };
+  const [checkpointInfo, fluxAvailable] = await Promise.all([
+    getNodeInfo('CheckpointLoaderSimple'),
+    hasComfyUIFluxSchnell(getNodeInfo),
+  ]);
+  const files = checkpointInfo?.input?.required?.ckpt_name?.[0];
+  const models = Array.isArray(files)
+    ? files.filter(file => typeof file === 'string' && file.length).map(file => ({
       id:`comfyui:${file}`, provider:'comfyui', name:file.replace(/\.safetensors$/i, ''),
-    }));
-  } catch {
-    return [];
-  }
+    })) : [];
+  if (fluxAvailable) models.push({ id:COMFYUI_FLUX_ID, provider:'comfyui', name:'FLUX.1 Schnell (GGUF)' });
+  return models;
 }
 
 export async function fetchAIModelCatalog({
@@ -472,7 +484,9 @@ export async function fetchAIModelCatalog({
     text:[...nvidiaText, ...cloudflareText, ...edenaiText, ...minimaxText, ...cliText, ...pollinationsText,
       ...deepseekText],
     image:[...cloudflareImage, ...edenai, ...edenaiUniversal, ...pollinations,
-      ...(comfyui.length ? comfyui : IMAGE_MODELS.filter(model => model.provider === 'comfyui')),
+      ...(!comfyui.some(model => model.id !== COMFYUI_FLUX_ID)
+        ? IMAGE_MODELS.filter(model => model.provider === 'comfyui') : []),
+      ...comfyui,
       ...IMAGE_MODELS.filter(model => ['minimax', 'puter', 'codex-cli', 'antigravity-cli'].includes(model.provider))],
     transcription:[...cloudflareTranscription, ...edenaiTranscription, ...pollinationsTranscription,
       ...TRANSCRIPTION_MODELS.filter(model => model.provider === 'minimax')],

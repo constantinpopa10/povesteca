@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.26] - 2026-12-18
+
+### Added
+- Poți alege FLUX.1 Schnell pentru ilustrațiile benzilor desenate dacă ai instalat modelul și fișierele necesare în ComfyUI.
+
 ## [1.75.13-cli.25] - 2026-12-19
 
 ### Fixed

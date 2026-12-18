@@ -1,13 +1,34 @@
 import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import { mkdtemp } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { fetchComfyUIImageModels } from './ai-model-catalog.mjs';
+import os from 'node:os';
+import path from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
+import { fetchAIModelCatalog, fetchComfyUIImageModels } from './ai-model-catalog.mjs';
 import { generateComfyUIImage } from './comfyui-image.mjs';
 import { generateComicImage } from './story-comic.mjs';
 
 const checkpoint = 'folder/Local XL.safetensors';
+const fluxModel = { id:'comfyui:flux1-schnell-gguf', provider:'comfyui', name:'FLUX.1 Schnell (GGUF)' };
+const checkpointModels = [
+  { id:`comfyui:${checkpoint}`, provider:'comfyui', name:'folder/Local XL' },
+  { id:'comfyui:Another.ckpt', provider:'comfyui', name:'Another.ckpt' },
+];
+const unet = 'flux1-schnell-Q4_K_S.gguf';
+const clip = 'clip_l.safetensors';
+const t5 = 't5-v1_1-xxl-encoder-Q4_K_M.gguf';
+const vae = 'ae.safetensors';
+const fluxInputs = {
+  UnetLoaderGGUF:{ unet_name:[[unet]] },
+  DualCLIPLoaderGGUF:{ clip_name1:[[clip, t5]], clip_name2:[[clip, t5]], type:[['flux']] },
+  VAELoader:{ vae_name:[[vae]] },
+  EmptySD3LatentImage:{}, CLIPTextEncode:{}, KSampler:{}, VAEDecode:{}, SaveImage:{},
+};
 const artwork = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 let workflow, viewQuery, mode = 'success', polls = 0;
+let checkpointAvailable = true, fluxAvailable = false;
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   const json = body => {
@@ -37,7 +58,12 @@ const server = createServer(async (req, res) => {
     return res.end(artwork);
   }
   if (url.pathname === '/object_info/CheckpointLoaderSimple') {
+    if (!checkpointAvailable) return res.writeHead(500).end();
     return json({ CheckpointLoaderSimple:{ input:{ required:{ ckpt_name:[[checkpoint, 'Another.ckpt']] } } } });
+  }
+  if (fluxAvailable && url.pathname.startsWith('/object_info/')) {
+    const node = url.pathname.split('/').pop();
+    return json(Object.hasOwn(fluxInputs, node) ? { [node]:{ input:{ required:fluxInputs[node] } } } : {});
   }
   res.writeHead(404).end();
 });
@@ -46,6 +72,64 @@ await once(server, 'listening');
 const comfyUrl = `http://127.0.0.1:${server.address().port}`;
 const args = { prompt:'A fox', negativePrompt:'lettering', model:checkpoint, resolution:'512x384', comfyUrl };
 const previousUrl = process.env.COMFYUI_URL;
+
+async function testAdminPreview() {
+  const tempRoot = process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'Temp', 'opencode') : os.tmpdir();
+  const dir = await mkdtemp(path.join(tempRoot, 'povesteca-comfyui-test-'));
+  const port = 27000 + Math.floor(Math.random() * 10000);
+  const base = `http://127.0.0.1:${port}`;
+  const mockFetch = `
+    const request = globalThis.fetch;
+    globalThis.fetch = (url, options) => String(url).startsWith(process.env.COMFYUI_URL + '/')
+      ? request(url, options) : Promise.resolve(new Response(null, { status:503 }));
+  `;
+  const app = spawn(process.execPath, [
+    '--import', `data:text/javascript,${encodeURIComponent(mockFetch)}`, 'scripts/povesteca-server.mjs',
+  ], {
+    env:{ ...process.env, COMFYUI_URL:comfyUrl, POVESTECA_PORT:String(port), POVESTECA_DATA_DIR:dir,
+      POVESTECA_ADMIN_PASSWORD:'test-password', POVESTECA_ROOT:path.resolve('dist'),
+      POVESTECA_CATALOG:path.resolve('catalog/versions.json'),
+      POVESTECA_STORIES:path.resolve('catalog/stories.json') },
+    stdio:['ignore', 'pipe', 'pipe'],
+  });
+  let stderr = '';
+  app.stderr.on('data', chunk => { stderr += chunk; });
+  const exited = once(app, 'exit');
+  try {
+    const ready = await Promise.race([
+      once(app.stdout, 'data').then(([chunk]) => chunk.toString().includes(`0.0.0.0:${port}`)),
+      exited.then(() => false),
+      delay(8000, false, { ref:false }),
+    ]);
+    assert.ok(ready, stderr);
+    const login = await fetch(`${base}/api/admin/login`, {
+      method:'POST', headers:{ 'content-type':'application/json' },
+      body:JSON.stringify({ password:'test-password' }),
+    });
+    const { token } = await login.json();
+    assert.ok(token);
+    const headers = { 'content-type':'application/json', authorization:`Bearer ${token}` };
+    const settingsUrl = `${base}/api/admin/ai-settings`;
+    const { settings } = await (await fetch(settingsUrl, { headers })).json();
+    const catalog = await (await fetch(`${base}/api/admin/ai-models`, { headers })).json();
+    assert.ok(catalog.models.image.some(model => model.id === fluxModel.id));
+    const saved = await fetch(settingsUrl, { method:'POST', headers, body:JSON.stringify({
+      ...settings, imageProvider:'comfyui', imageModel:fluxModel.id, comicImageResolution:args.resolution,
+    }) });
+    assert.equal(saved.status, 200);
+    assert.equal((await saved.json()).settings.imageModel, fluxModel.id);
+    const preview = await fetch(`${base}/api/admin/test-image`, { method:'POST', headers, body:JSON.stringify({
+      provider:'comfyui', model:fluxModel.id, prompt:args.prompt,
+    }) });
+    assert.equal(preview.status, 200);
+    assert.deepEqual(await preview.json(), { artwork:`data:image/png;base64,${artwork.toString('base64')}` });
+    assert.deepEqual(workflow['4'].inputs, { width:512, height:384, batch_size:1 });
+  } finally {
+    app.kill();
+    await exited;
+  }
+}
+
 try {
   assert.deepEqual(await generateComfyUIImage(args), { artwork });
   assert.equal(polls, 2);
@@ -60,11 +144,57 @@ try {
     { steps:4, cfg:1.5, denoise:1.0, sampler_name:'dpmpp_sde', scheduler:'karras' });
   assert.match(workflow['7'].inputs.filename_prefix, /^povesteca-[a-f0-9]{8}$/);
 
-  assert.deepEqual(await fetchComfyUIImageModels({ comfyUrl }), [
-    { id:`comfyui:${checkpoint}`, provider:'comfyui', name:'folder/Local XL' },
-    { id:'comfyui:Another.ckpt', provider:'comfyui', name:'Another.ckpt' },
-  ]);
+  assert.deepEqual(await fetchComfyUIImageModels({ comfyUrl }), checkpointModels);
+  assert.deepEqual(await generateComfyUIImage({ ...args, model:'default' }), { artwork });
+  assert.equal(workflow['1'].inputs.ckpt_name, 'DreamShaperXL_Turbo_dpmppSdeKarras_half_pruned_6.safetensors');
+
+  fluxAvailable = true;
+  assert.deepEqual(await fetchComfyUIImageModels({ comfyUrl }), [...checkpointModels, fluxModel]);
+  for (const [node, input, file] of [
+    ['UnetLoaderGGUF', 'unet_name', unet],
+    ['DualCLIPLoaderGGUF', 'clip_name1', clip],
+    ['DualCLIPLoaderGGUF', 'clip_name2', t5],
+    ['VAELoader', 'vae_name', vae],
+  ]) {
+    const choices = fluxInputs[node][input];
+    fluxInputs[node][input] = [choices[0].filter(choice => choice !== file)];
+    assert.deepEqual(await fetchComfyUIImageModels({ comfyUrl }), checkpointModels);
+    fluxInputs[node][input] = choices;
+  }
+  delete fluxInputs.EmptySD3LatentImage;
+  assert.deepEqual(await fetchComfyUIImageModels({ comfyUrl }), checkpointModels);
+  fluxInputs.EmptySD3LatentImage = {};
+
   process.env.COMFYUI_URL = comfyUrl;
+  checkpointAvailable = false;
+  assert.deepEqual(await fetchComfyUIImageModels({ comfyUrl }), [fluxModel]);
+  const { image } = await fetchAIModelCatalog({
+    request:(url, options) => url.startsWith(comfyUrl + '/') ? fetch(url, options) : new Response(null, { status:503 }),
+  });
+  assert.deepEqual(image.filter(model => model.provider === 'comfyui').map(model => model.id),
+    ['comfyui:default', fluxModel.id]);
+
+  assert.deepEqual(await generateComicImage({
+    story:{ title:'The fox' }, panel:{ scene:args.prompt }, prompt:args.prompt,
+    provider:'comfyui', model:fluxModel.id, resolution:args.resolution,
+  }), { artwork });
+  assert.deepEqual(workflow['1'], { class_type:'UnetLoaderGGUF', inputs:{ unet_name:unet } });
+  assert.deepEqual(workflow['8'], {
+    class_type:'DualCLIPLoaderGGUF', inputs:{ clip_name1:clip, clip_name2:t5, type:'flux' },
+  });
+  assert.deepEqual(workflow['9'], { class_type:'VAELoader', inputs:{ vae_name:vae } });
+  assert.deepEqual(workflow['2'].inputs, { clip:['8', 0], text:args.prompt });
+  assert.deepEqual(workflow['3'].inputs, { clip:['8', 0], text:'' });
+  assert.deepEqual(workflow['4'], { class_type:'EmptySD3LatentImage', inputs:{ width:512, height:384, batch_size:1 } });
+  const { seed, ...sampler } = workflow['5'].inputs;
+  assert.ok(Number.isInteger(seed));
+  assert.deepEqual(sampler, {
+    model:['1', 0], positive:['2', 0], negative:['3', 0], latent_image:['4', 0],
+    steps:4, cfg:1, denoise:1.0, sampler_name:'euler', scheduler:'simple',
+  });
+  assert.deepEqual(workflow['6'].inputs, { samples:['5', 0], vae:['9', 0] });
+  assert.ok(!Object.values(workflow).some(node => node.class_type === 'FluxGuidance'));
+
   assert.deepEqual(await generateComicImage({
     story:{ title:'The fox' }, panel:{ scene:'A fox runs' }, provider:'comfyui', model:`comfyui:${checkpoint}`,
     resolution:'512x384', style:{ imagePrompt:'Watercolor' }, tone:{ imagePrompt:'Playful' },
@@ -73,6 +203,7 @@ try {
   assert.equal(workflow['1'].inputs.ckpt_name, checkpoint);
   for (const text of ['A fox runs', 'Watercolor', 'Playful', 'Red scarf']) assert.ok(workflow['2'].inputs.text.includes(text));
   assert.equal(workflow['3'].inputs.text, '');
+  await testAdminPreview();
 
   mode = 'error';
   assert.deepEqual(await generateComfyUIImage(args), { error:'comfyui_error', diagnostic:{
@@ -94,4 +225,4 @@ try {
 }
 assert.deepEqual(await generateComfyUIImage(args), { error:'comfyui_unavailable' });
 assert.deepEqual(await fetchComfyUIImageModels({ comfyUrl }), []);
-console.log('ComfyUI image tests passed: workflow, artwork, catalog, comic dispatch, workflow error, timeout, cancellation, connection refused.');
+console.log('ComfyUI image tests passed: checkpoint and FLUX workflows, artwork, discovery and fallback, comic dispatch, workflow error, timeout, cancellation, connection refused.');

@@ -785,6 +785,7 @@ async function api(req, res, url) {
     const result = await generateComicImage({
       story:{ title:'Image model test' }, panel:{ scene:body.prompt.trim() }, prompt:body.prompt.trim(),
       model:body.model, provider, accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
+      ...(provider === 'comfyui' ? { resolution:aiSettings.comicImageResolution } : {}),
       apiToken:process.env.CLOUDFLARE_API_TOKEN, edenApiKey:process.env.EDEN_AI,
       pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
       puterAuthToken:process.env.PUTER_AUTH_TOKEN || process.env.PUTER_JS,
@@ -797,7 +798,9 @@ async function api(req, res, url) {
         ...(result.httpStatus ? { providerStatus:result.httpStatus } : {}),
       });
     }
-    return send(res, 200, { artwork:result.artwork });
+    const artwork = Buffer.isBuffer(result.artwork)
+      ? `data:image/png;base64,${result.artwork.toString('base64')}` : result.artwork;
+    return send(res, 200, { artwork });
   }
   if (url.pathname === '/api/transcribe') {
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'POST' });
