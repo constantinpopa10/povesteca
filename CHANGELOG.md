@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.25] - 2026-12-19
+
+### Fixed
+- Ilustrațiile generate prin ComfyUI apar acum în panouri: imaginile erau salvate greșit în fișierul de stare și nu se afișau.
+
 ## [1.75.13-cli.24] - 2026-12-19
 
 ### Added

@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.13-cli.25] - 2026-12-19
+
+### Fixed
+- Illustrations generated through ComfyUI now appear in the panels: the images were saved incorrectly into the state file and did not display.
+
 ## [1.75.13-cli.24] - 2026-12-19
 
 ### Added

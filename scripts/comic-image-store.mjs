@@ -11,6 +11,13 @@ const EXTENSION = Object.freeze({
 });
 const ASSET = /^asset:([a-f0-9]{64})\.(jpg|png|webp|svg)$/;
 
+function byteImageExtension(bytes) {
+  if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return 'png';
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'jpg';
+  if (bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46) return 'webp';
+  return null;
+}
+
 export function comicImageFilename(value) {
   const match = typeof value === 'string' ? value.match(ASSET) : null;
   return match ? `${match[1]}.${match[2]}` : null;
@@ -22,6 +29,10 @@ export function comicImageUrl(value) {
 }
 
 export async function storeComicImage(value, directory) {
+  if (value instanceof Uint8Array) {
+    const extension = byteImageExtension(value);
+    return extension ? storeImageBytes(value, extension, directory) : value;
+  }
   const match = typeof value === 'string' ? value.match(DATA_URI) : null;
   if (!match) return value;
   const mime = match[1].toLowerCase();
@@ -29,6 +40,10 @@ export async function storeComicImage(value, directory) {
   if (!extension) return value;
   const bytes = Buffer.from(match[2], 'base64');
   if (!bytes.length || bytes.length > 6_000_000) return value;
+  return storeImageBytes(bytes, extension, directory);
+}
+
+async function storeImageBytes(bytes, extension, directory) {
   const filename = `${createHash('sha256').update(bytes).digest('hex')}.${extension}`;
   const target = path.join(directory, filename);
   try {
@@ -54,9 +69,19 @@ export async function migrateComicImages(comics, directory) {
     for (const comic of Object.values(variants || {})) {
       for (const page of comic?.pages || []) {
         for (const panel of page?.panels || []) {
-          if (typeof panel?.artwork !== 'string' || !panel.artwork.startsWith('data:image/')) continue;
-          const stored = await storeComicImage(panel.artwork, directory);
-          if (stored !== panel.artwork) {
+          const artwork = panel?.artwork;
+          let input;
+          if (typeof artwork === 'string' && artwork.startsWith('data:image/')) {
+            input = artwork;
+          } else if (artwork && Object.getPrototypeOf(artwork) === Object.prototype
+            && artwork.type === 'Buffer' && Array.isArray(artwork.data)
+            && artwork.data.every(byte => Number.isInteger(byte) && byte >= 0 && byte <= 255)) {
+            input = Buffer.from(artwork.data);
+          } else {
+            continue;
+          }
+          const stored = await storeComicImage(input, directory);
+          if (stored !== input) {
             panel.artwork = stored;
             migrated++;
           }
