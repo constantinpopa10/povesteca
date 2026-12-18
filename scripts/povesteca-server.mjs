@@ -12,7 +12,7 @@ import {
 import { transcribeRecording } from './story-transcription.mjs';
 import { getYouTubeTranscript } from './youtube-captions.mjs';
 import { DEFAULT_AI_SETTINGS, loadAISettings, saveAISettings, validateAISettings } from './ai-settings.mjs';
-import { fetchAIModelCatalog } from './ai-model-catalog.mjs';
+import { fetchAIModelCatalog, fetchComfyUIImageModelChoices } from './ai-model-catalog.mjs';
 import { comicBillingClass } from './comic-billing.mjs';
 import { fetchModelPriceMap, findModelPrice } from './comic-pricing.mjs';
 import { addComicUsage } from './comic-usage.mjs';
@@ -530,9 +530,10 @@ async function getModelPriceMap() {
   }
   return modelPriceMap;
 }
-async function getAIModelCatalog() {
+async function getCachedAIModelCatalog() {
   if (!aiModelCatalog || aiModelCatalogUntil <= Date.now()) {
     aiModelCatalog = await fetchAIModelCatalog({
+      includeComfyUI:false,
       accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
       cloudflareToken:process.env.CLOUDFLARE_API_TOKEN,
       minimaxApiKey:process.env.MINIMAX_API_KEY,
@@ -543,6 +544,13 @@ async function getAIModelCatalog() {
     aiModelCatalogUntil = Date.now() + 60 * 60 * 1000;
   }
   return aiModelCatalog;
+}
+async function getAIModelCatalog({ includeComfyUI = false } = {}) {
+  if (!includeComfyUI) return getCachedAIModelCatalog();
+  const [catalog, localModels] = await Promise.all([
+    getCachedAIModelCatalog(), fetchComfyUIImageModelChoices(),
+  ]);
+  return { ...catalog, image:[...catalog.image, ...localModels] };
 }
 function matchCastContent(contentId) {
   if (typeof contentId !== 'string') return null;
@@ -695,7 +703,9 @@ async function api(req, res, url) {
     });
   }
   if (url.pathname === '/api/admin/ai-models' && req.method === 'GET') {
-    const [models, videoModels] = await Promise.all([getAIModelCatalog(), getVideoModelCatalog()]);
+    const [models, videoModels] = await Promise.all([
+      getAIModelCatalog({ includeComfyUI:true }), getVideoModelCatalog(),
+    ]);
     return send(res, 200, {
       models:{ ...models, video:videoModels.video },
       videoProviders:VIDEO_PROVIDERS.map(provider => ({
@@ -771,11 +781,11 @@ async function api(req, res, url) {
     if (typeof body?.model !== 'string' || typeof body?.prompt !== 'string'
         || body.prompt.trim().length < 3 || body.prompt.length > 2000)
       return send(res, 422, { error:'invalid_prompt' });
-    const catalog = await getAIModelCatalog();
     const provider = typeof body.provider === 'string' ? body.provider
       : IMAGE_MODELS.find(item => item.id === body.model)?.provider;
-    const selectedModel = catalog.image.some(item => item.id === body.model && item.provider === provider);
-    const listedModel = selectedModel;
+    const imageModels = provider === 'comfyui' ? await fetchComfyUIImageModelChoices()
+      : (await getAIModelCatalog()).image;
+    const listedModel = imageModels.some(item => item.id === body.model && item.provider === provider);
     if (!listedModel) return send(res, 422, { error:'invalid_image_model' });
     const who = ipKey(req), now = Date.now();
     const recent = (imageTestRates.get(who) || []).filter(t => t > now - 60 * 60 * 1000);
@@ -1125,7 +1135,10 @@ async function api(req, res, url) {
       comics[body.storyId] ||= {};
       comics[body.storyId][targetStyleId] = comic;
       const [catalog, prices] = await Promise.all([
-        getAIModelCatalog().catch(() => null), needsText ? getModelPriceMap() : null,
+        getAIModelCatalog({
+          includeComfyUI:needsImages && !hasSavedImages && jobSettings.imageProvider === 'comfyui',
+        }).catch(() => null),
+        needsText ? getModelPriceMap() : null,
       ]);
       if (needsText) snapshotComicModel(comic, 'text', jobSettings.textProvider, jobSettings.textModel, catalog, prices);
       if (needsImages && !hasSavedImages) {

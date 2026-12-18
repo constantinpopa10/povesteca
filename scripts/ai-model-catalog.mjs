@@ -458,8 +458,15 @@ export async function fetchComfyUIImageModels({
   return models;
 }
 
+export async function fetchComfyUIImageModelChoices(options) {
+  const models = await fetchComfyUIImageModels(options);
+  return models.some(model => model.id !== COMFYUI_FLUX_ID)
+    ? models : [...IMAGE_MODELS.filter(model => model.provider === 'comfyui'), ...models];
+}
+
 export async function fetchAIModelCatalog({
   accountId, cloudflareToken, minimaxApiKey, edenApiKey, pollinationsApiKey, deepseekApiKey, request = fetch,
+  includeComfyUI = true,
 } = {}) {
   const [nvidiaText, cloudflareText, edenaiText, cloudflareImage, edenai, edenaiUniversal, pollinations,
     minimaxText, cloudflareTranscription, edenaiTranscription, pollinationsTranscription, cliText,
@@ -478,14 +485,12 @@ export async function fetchAIModelCatalog({
     fetchCliTextModels(),
     fetchPollinationsTextModels({ request }),
     fetchDeepSeekTextModels({ deepseekApiKey, request }),
-    fetchComfyUIImageModels({ request }),
+    includeComfyUI ? fetchComfyUIImageModelChoices({ request }) : [],
   ]);
   return {
     text:[...nvidiaText, ...cloudflareText, ...edenaiText, ...minimaxText, ...cliText, ...pollinationsText,
       ...deepseekText],
     image:[...cloudflareImage, ...edenai, ...edenaiUniversal, ...pollinations,
-      ...(!comfyui.some(model => model.id !== COMFYUI_FLUX_ID)
-        ? IMAGE_MODELS.filter(model => model.provider === 'comfyui') : []),
       ...comfyui,
       ...IMAGE_MODELS.filter(model => ['minimax', 'puter', 'codex-cli', 'antigravity-cli'].includes(model.provider))],
     transcription:[...cloudflareTranscription, ...edenaiTranscription, ...pollinationsTranscription,

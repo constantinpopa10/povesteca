@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.27] - 2026-12-18
+
+### Fixed
+- După repornirea ComfyUI, lista de modele și previzualizarea din Administrare funcționează din nou fără să repornești Povesteca.
+
 ## [1.75.13-cli.26] - 2026-12-18
 
 ### Added

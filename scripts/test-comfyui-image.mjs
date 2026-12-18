@@ -28,8 +28,9 @@ const fluxInputs = {
 };
 const artwork = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 let workflow, viewQuery, mode = 'success', polls = 0;
-let checkpointAvailable = true, fluxAvailable = false;
+let checkpointAvailable = true, fluxAvailable = false, comfyAvailable = true;
 const server = createServer(async (req, res) => {
+  if (!comfyAvailable) return res.writeHead(503).end();
   const url = new URL(req.url, 'http://localhost');
   const json = body => {
     res.setHeader('content-type', 'application/json');
@@ -111,16 +112,35 @@ async function testAdminPreview() {
     const headers = { 'content-type':'application/json', authorization:`Bearer ${token}` };
     const settingsUrl = `${base}/api/admin/ai-settings`;
     const { settings } = await (await fetch(settingsUrl, { headers })).json();
-    const catalog = await (await fetch(`${base}/api/admin/ai-models`, { headers })).json();
-    assert.ok(catalog.models.image.some(model => model.id === fluxModel.id));
+    const catalogUrl = `${base}/api/admin/ai-models`;
+    const localModels = async () => {
+      const response = await fetch(catalogUrl, { headers });
+      assert.equal(response.status, 200);
+      const { models } = await response.json();
+      return models.image.filter(model => model.provider === 'comfyui');
+    };
+    comfyAvailable = false;
+    assert.deepEqual((await localModels()).map(model => model.id), ['comfyui:default']);
+    comfyAvailable = true;
+    checkpointAvailable = true;
+    fluxAvailable = true;
+    assert.deepEqual(await localModels(), [...checkpointModels, fluxModel],
+      'Admin catalog should recover after ComfyUI comes back without restarting Povesteca');
     const saved = await fetch(settingsUrl, { method:'POST', headers, body:JSON.stringify({
       ...settings, imageProvider:'comfyui', imageModel:fluxModel.id, comicImageResolution:args.resolution,
     }) });
     assert.equal(saved.status, 200);
     assert.equal((await saved.json()).settings.imageModel, fluxModel.id);
-    const preview = await fetch(`${base}/api/admin/test-image`, { method:'POST', headers, body:JSON.stringify({
+    const previewModel = () => fetch(`${base}/api/admin/test-image`, { method:'POST', headers, body:JSON.stringify({
       provider:'comfyui', model:fluxModel.id, prompt:args.prompt,
     }) });
+    comfyAvailable = false;
+    assert.deepEqual((await localModels()).map(model => model.id), ['comfyui:default']);
+    const offlinePreview = await previewModel();
+    assert.equal(offlinePreview.status, 422);
+    assert.deepEqual(await offlinePreview.json(), { error:'invalid_image_model' });
+    comfyAvailable = true;
+    const preview = await previewModel();
     assert.equal(preview.status, 200);
     assert.deepEqual(await preview.json(), { artwork:`data:image/png;base64,${artwork.toString('base64')}` });
     assert.deepEqual(workflow['4'].inputs, { width:512, height:384, batch_size:1 });
@@ -225,4 +245,4 @@ try {
 }
 assert.deepEqual(await generateComfyUIImage(args), { error:'comfyui_unavailable' });
 assert.deepEqual(await fetchComfyUIImageModels({ comfyUrl }), []);
-console.log('ComfyUI image tests passed: checkpoint and FLUX workflows, artwork, discovery and fallback, comic dispatch, workflow error, timeout, cancellation, connection refused.');
+console.log('ComfyUI image tests passed: checkpoint and FLUX workflows, artwork, discovery and fallback, Admin catalog and preview recovery, comic dispatch, workflow error, timeout, cancellation, connection refused.');
