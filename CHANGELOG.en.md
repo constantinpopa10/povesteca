@@ -2,6 +2,12 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.13-cli.22] - 2026-12-18
+
+### Added
+- On a generated comic, the tone it was made with is ticked in the "Story tone" list.
+- The comic reader shows which model wrote the text and which model drew the illustrations, how each is paid for (subscription, free or per image) and how long the whole generation took. The details are saved with the comic.
+
 ## [1.75.13-cli.21] - 2026-12-18
 
 ### Added

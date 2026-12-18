@@ -4,6 +4,7 @@ import { Cover, Pick } from './ui.jsx';
 import { DEFAULT_COMIC_SORT, sortSavedComicStories } from './comic-sort.js';
 import { getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
 import { getComicImageProgress, getComicProgressTiming, formatComicDuration } from './comic-progress.js';
+import { getComicGenerationInfo } from './comic-generation-info.js';
 import { set, useStore, useT, loadGeneratedComicStories } from './store.js';
 import { play } from './player.jsx';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE } from './comic-styles.js';
@@ -359,6 +360,13 @@ export function Comic({ story, version, onClose }) {
     : isToneRewriting ? ui.comicWaitingTone(comic?.textProvider, comic?.textModel)
     : ui.comicWaitingText(comic?.textProvider, comic?.textModel);
   const preparingElapsed = requestStartedAt ? formatComicDuration(now - requestStartedAt) : '';
+  const info = !loading && comic?.status === 'complete' && comic.pages?.length
+    ? getComicGenerationInfo(comic) : null;
+  const billingLabel = (billing, stage) => ({
+    subscription:ui.comicBillingSubscription,
+    free:ui.comicBillingFree,
+    paid:stage === 'image' ? ui.comicBillingPaidImage : ui.comicBillingPaid,
+  })[billing];
   function messageFor(code, diagnostic = {}) {
     const providerMessage = comicErrorMessage(code, lang, diagnostic, ui);
     if (providerMessage) return providerMessage;
@@ -475,10 +483,14 @@ export function Comic({ story, version, onClose }) {
             <select id="comic-tone-choice" value={selectedToneId} disabled={working}
               onChange={event => setSelectedToneId(event.currentTarget.value)}>
               {availableTones.map(tone =>
-                <option value={tone.id} key={tone.id}>{lang === 'en' ? tone.en : tone.ro}</option>)}
+                <option value={tone.id} key={tone.id}>
+                  {comic?.pages?.length && comic.toneId === tone.id ? '✓ ' : ''}{lang === 'en' ? tone.en : tone.ro}
+                </option>)}
             </select>
           </div>
           <small>{selectedTone?.[lang === 'en' ? 'descriptionEn' : 'descriptionRo']}</small>
+          {!!comic?.pages?.length && availableTones.some(tone => tone.id === comic.toneId) &&
+            <small>{ui.comicToneUsedMarker}</small>}
           <label for="comic-story-freedom-choice"><strong>{ui.adminComicStoryFreedom}</strong></label>
           <div class="comic-style-picker">
             <select id="comic-story-freedom-choice" value={storyFreedom} disabled={working || !availableStoryFreedoms.length}
@@ -509,6 +521,18 @@ export function Comic({ story, version, onClose }) {
           {lang === 'en' ? 'Delete generated images' : t.deleteImages}
         </button>}
       </div>}
+      {info && <section class="comic-generation-info" aria-label={ui.comicGenerationInfoTitle}>
+        {info.text && <p class="comic-credit"><strong>{ui.comicInfoText}:</strong>{' '}
+          {[info.text.model, info.text.provider].filter(Boolean).join(' · ')}
+          {info.text.billing && <><br />{billingLabel(info.text.billing, 'text')}</>}
+        </p>}
+        {info.image && <p class="comic-credit"><strong>{ui.comicInfoImages}:</strong>{' '}
+          {[info.image.model, info.image.provider].filter(Boolean).join(' · ')}
+          {info.image.billing && <><br />{billingLabel(info.image.billing, 'image')}</>}
+        </p>}
+        {info.durationMs !== null && <p class="comic-credit comic-progress-time"><strong>{ui.comicInfoTime}:</strong> {formatComicDuration(info.durationMs)}</p>}
+        {info.missing && <p class="comic-credit">{ui.comicInfoMissing}</p>}
+      </section>}
       {pageData && <section class={`comic-page comic-style--${comic?.styleId || DEFAULT_COMIC_STYLE}`} aria-label={t.page(pageIndex + 1, pageTotal)}>
         <div class="comic-panels">
           {pageData.panels.map((panel, i) => <article class="comic-panel" key={`${pageIndex}-${i}`}>

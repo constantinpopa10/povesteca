@@ -785,6 +785,8 @@ body:has(.night) .dock-bar { display: none; }
 .comic-style--gravura .comic-panel { border-style: double; border-width: 4px; border-radius: 2px; }
 .comic-style--somn .comic-panel { border-color: var(--muted); border-radius: 18px; }
 .comic-credit { color: var(--muted); font-size: .75rem; overflow-wrap: anywhere; }
+.comic-generation-info { display: grid; gap: .3rem; margin-block: .6rem; }
+.comic-generation-info .comic-credit { font-size: .8333em; }
 .comic-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: .8rem; }
 .comic-nav button { min-width: 44px; min-height: 44px; }
 .comic-saved-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .6rem; padding: 0; list-style: none; }

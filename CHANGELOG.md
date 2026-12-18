@@ -2,6 +2,12 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.22] - 2026-12-18
+
+### Added
+- La o bandă desenată generată, tonul cu care a fost făcută apare bifat în lista „Tonul poveștii”.
+- Cititorul de benzi desenate arată ce model a scris textul și ce model a desenat ilustrațiile, cum este plătit fiecare (în abonament, gratuit sau per imagine) și cât a durat generarea în total. Detaliile se salvează odată cu banda desenată.
+
 ## [1.75.13-cli.21] - 2026-12-18
 
 ### Added

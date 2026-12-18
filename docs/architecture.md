@@ -109,7 +109,7 @@ Writable state, all JSON files under `POVESTECA_DATA_DIR`:
 | `admin-auth.json` | admin password hash |
 | `cast-sessions.json` | remembered cast targets |
 | `shared-library.json` | favourites, history, positions, comic style likes |
-| `comics.json` | generated comics, per story and per style, with pages and panels |
+| `comics.json` | generated comics, per story and per style, with pages and panels, text and image model IDs, their saved display names and billing classes, and timing marks (`startedAt`, `textFinishedAt`, `finishedAt`, accumulated `durationMs`) |
 | `videos.json` | generated story videos, per story and per style, with clips, status, stage timings and diagnostic |
 | `quizzes.json` | generated quizzes |
 | `transcripts.json` | cached transcripts |

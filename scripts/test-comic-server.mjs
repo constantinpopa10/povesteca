@@ -4,6 +4,7 @@ import { DEFAULT_AI_SETTINGS } from './ai-settings.mjs';
 import { copyFile, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 
 // Isolated server and temporary data only. No provider calls are made.
 const dir = await mkdtemp(path.join(process.env.LOCALAPPDATA || process.env.TMP, 'Temp', 'opencode', 'comic-test-'));
@@ -57,8 +58,39 @@ await writeFile(path.join(dir, 'transcripts.json'), JSON.stringify({
   [storedVersion.id]:savedTranscript,
 }));
 const port = 19120 + Math.floor(Math.random() * 500);
+const mockProviders = !liveText && !liveYoutube && !resumeFile;
+const mockHook = path.join(dir, 'mock-comic-providers.mjs');
+const mockImageModel = 'black-forest-labs/flux.1-schnell';
+if (mockProviders) await writeFile(mockHook, `
+const localFetch = globalThis.fetch;
+const panel = ${JSON.stringify({ ...panel(), visual:'A small snowdrop grows in a garden.' })};
+const panels = Array.from({ length:4 }, () => panel);
+globalThis.fetch = async (input, options) => {
+  const url = new URL(input);
+  if (url.hostname === '127.0.0.1') return localFetch(input, options);
+  if (url.href === 'https://api.deepseek.com/v1/chat/completions') {
+    const body = JSON.parse(options.body);
+    let requestPanels;
+    try { requestPanels = JSON.parse(body.messages[1].content).panels; } catch {}
+    const result = requestPanels ? { panels:requestPanels } : { pages:[{ panels }] };
+    return Response.json({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(result) } }] });
+  }
+  if (url.href === 'https://gen.pollinations.ai/image/models')
+    return Response.json([{
+      name:${JSON.stringify(mockImageModel)}, title:'Mock Flux', paid_only:true, flat_rate:false,
+      category:'image', input_modalities:['text'], output_modalities:['image'], supported_endpoints:['/image/{prompt}'],
+    }]);
+  if (url.hostname === 'gen.pollinations.ai' && url.pathname.startsWith('/image/'))
+    return new Response(Buffer.from('/9j/AAAA', 'base64'), { headers:{ 'content-type':'image/jpeg' } });
+  return new Response(null, { status:503 });
+};
+`);
 const env = {
   ...process.env, NVIDIA_API_KEY:liveText ? process.env.NVIDIA_API_KEY : '',
+  ...(mockProviders ? {
+    DEEPSEEK_API_KEY:'mock-deepseek', POLLINATIONS_AI:'mock-pollinations',
+    NODE_OPTIONS:[process.env.NODE_OPTIONS, `--import=${pathToFileURL(mockHook).href}`].filter(Boolean).join(' '),
+  } : {}),
   PUTER_AUTH_TOKEN:'', PUTER_JS:'',
   CLOUDFLARE_API_TOKEN:'', CLOUDFLARE_ACCOUNT_ID:'',
   POVESTECA_PORT:String(port), POVESTECA_DATA_DIR:dir, POVESTECA_ADMIN_PASSWORD:'test-password',
@@ -474,12 +506,46 @@ try {
   }
   const saved = JSON.parse(await readFile(path.join(dir, 'comics.json'), 'utf8'));
   assert.equal(saved[storyId].acuarela.status, 'failed');
+  assert.ok(saved[storyId].acuarela.finishedAt >= saved[storyId].acuarela.startedAt);
+  assert.ok(saved[storyId].acuarela.durationMs > 0);
   if (!liveText && !resumeFile)
     assert.match(saved[storyId].acuarela.pages[0].panels[0].artwork, /^asset:[a-f0-9]{64}\.jpg$/);
   const comicLibrary = await (await fetch(base + '/api/comics')).json();
   assert.ok(comicLibrary.comics.some(item => item.storyId === storedStoryId));
   assert.ok(comicLibrary.comics.every(item => item.sourceVersionId),
     'the saved-comic list includes a recording ID so its story can be replayed');
+  if (mockProviders) {
+    const settings = await fetch(base + '/api/admin/ai-settings', {
+      method:'POST', headers:adminHeaders({ 'content-type':'application/json' }),
+      body:JSON.stringify({
+        ...customSettings, textProvider:'deepseek', textModel:'deepseek-flash',
+        imageProvider:'pollinations', imageModel:`pollinations:${mockImageModel}`,
+        comicContinuityEnabled:false,
+      }),
+    });
+    assert.equal(settings.status, 200);
+    const generated = await fetch(base + '/api/comics', {
+      method:'POST', headers:{ 'content-type':'application/json' },
+      body:JSON.stringify({ storyId, versionId, styleId:'pixel', pages:1, storyFreedom:'unrelated' }),
+    });
+    assert.equal(generated.status, 202);
+    let completed;
+    for (let i = 0; i < 50; i++) {
+      const records = JSON.parse(await readFile(path.join(dir, 'comics.json'), 'utf8'));
+      completed = records[storyId].pixel;
+      if (completed && completed.status !== 'generating') break;
+      await wait(100);
+    }
+    assert.equal(completed?.status, 'complete', JSON.stringify(completed?.diagnostic));
+    assert.ok(completed.textFinishedAt >= completed.startedAt);
+    assert.ok(completed.finishedAt >= completed.textFinishedAt);
+    assert.equal(completed.durationMs, completed.finishedAt - completed.startedAt);
+    assert.ok(completed.durationMs > 0);
+    assert.equal(completed.textModelName, 'DeepSeek Flash');
+    assert.equal(completed.imageModelName, 'Mock Flux');
+    assert.equal(completed.textBilling, 'paid');
+    assert.equal(completed.imageBilling, 'paid');
+  }
   const logout = await fetch(base + '/api/admin/logout', { method:'POST', headers:adminHeaders() });
   assert.equal(logout.status, 200);
   assert.equal((await fetch(base + '/api/admin/ai-settings', { headers:adminHeaders() })).status, 401,

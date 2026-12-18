@@ -145,7 +145,11 @@ function normalizePollinationsModels(data) {
         || !/^[a-z0-9][a-z0-9._:/-]{1,200}$/i.test(id)
         || !model.input_modalities?.includes('text') || !model.output_modalities?.includes('image')
         || !model.supported_endpoints?.includes('/image/{prompt}')) return [];
-    return [{ id:`pollinations:${id}`, provider:'pollinations', name:model.title || id }];
+    return [{
+      id:`pollinations:${id}`, provider:'pollinations', name:model.title || id,
+      ...(typeof model.paid_only === 'boolean' ? { paidOnly:model.paid_only } : {}),
+      ...(typeof model.flat_rate === 'boolean' ? { flatRate:model.flat_rate } : {}),
+    }];
   }).sort((a, b) => a.name.localeCompare(b.name));
 }
 

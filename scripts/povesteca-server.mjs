@@ -13,6 +13,7 @@ import { transcribeRecording } from './story-transcription.mjs';
 import { getYouTubeTranscript } from './youtube-captions.mjs';
 import { DEFAULT_AI_SETTINGS, loadAISettings, saveAISettings, validateAISettings } from './ai-settings.mjs';
 import { fetchAIModelCatalog } from './ai-model-catalog.mjs';
+import { comicBillingClass } from './comic-billing.mjs';
 import { requestTextCompletion } from './ai-text-provider.mjs';
 import { loadAdminPassword, verifyAdminPassword } from './admin-auth.mjs';
 import { IMAGE_MODELS } from '../src/ai-models.js';
@@ -373,6 +374,22 @@ function appendComicLog(comic, event) {
   comic.logs ||= [];
   comic.logs.push({ at:Date.now(), ...event });
   if (comic.logs.length > 80) comic.logs.splice(0, comic.logs.length - 80);
+}
+// Ends one run and adds its elapsed time to the comic's total.
+function closeComicRun(comic, now = Date.now()) {
+  const started = Number(comic.startedAt);
+  comic.finishedAt = now;
+  if (Number.isFinite(started) && started > 0 && now >= started)
+    comic.durationMs = (Number(comic.durationMs) || 0) + (now - started);
+}
+function snapshotComicModel(comic, stage, provider, id, catalog) {
+  const model = catalog?.[stage].find(entry => entry.provider === provider && entry.id === id);
+  const prefix = { 'codex-cli':'Codex — ', 'antigravity-cli':'Antigravity — ' }[provider];
+  const name = model?.name;
+  comic[`${stage}Provider`] = provider;
+  comic[`${stage}Model`] = id;
+  comic[`${stage}ModelName`] = prefix && name?.startsWith(prefix) ? name.slice(prefix.length) : name;
+  comic[`${stage}Billing`] = comicBillingClass(provider, model);
 }
 function comicArtworks(comic) {
   return (comic?.pages || []).flatMap(page => (page.panels || [])
@@ -1051,6 +1068,7 @@ async function api(req, res, url) {
       return send(res, 202, { comic:comicView(existing) });
     }
     const hadCompleteComic = existing?.status === 'complete';
+    const previousComplete = hadCompleteComic ? { ...existing } : null;
     const replacedArtworks = regenerate ? comicArtworks(existing) : [];
     const controller = new AbortController();
     const pending = (async () => {
@@ -1060,19 +1078,27 @@ async function api(req, res, url) {
       };
       comic.sourceVersionId ||= version.id;
       comic.styleId = targetStyleId;
-      comic.textModel = jobSettings.textModel;
-      comic.textProvider = jobSettings.textProvider;
-      comic.imageModel = jobSettings.imageModel;
-      comic.imageProvider = jobSettings.imageProvider;
-      comic.imageResolution = jobSettings.comicImageResolution;
+      const needsText = regenerate || !comic.pages.length;
+      const needsImages = needsText || comic.pages.some(page => page.panels.some(panel => !panel.artwork));
+      const hasSavedImages = !needsText && comicArtworks(comic).length > 0;
+      if (needsImages) comic.imageResolution = jobSettings.comicImageResolution;
       if (regenerate) comic.logs = [];
       comic.diagnostic = null;
       comic.status = 'generating'; comic.error = null;
       comic.startedAt = Date.now(); comic.stepStartedAt = comic.startedAt;
+      comic.finishedAt = null;
+      comic.textFinishedAt = null;
+      if (regenerate) comic.durationMs = 0;
       comics[body.storyId] ||= {};
       comics[body.storyId][targetStyleId] = comic;
+      const catalog = await getAIModelCatalog().catch(() => null);
+      if (needsText) snapshotComicModel(comic, 'text', jobSettings.textProvider, jobSettings.textModel, catalog);
+      if (needsImages && !hasSavedImages) {
+        snapshotComicModel(comic, 'image', jobSettings.imageProvider, jobSettings.imageModel, catalog);
+      }
       await persistComics();
-      if (regenerate || !comic.pages.length) {
+      if (controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
+      if (needsText) {
         const result = await generateComic({
           story, transcript:body.transcript, provider:jobSettings.textProvider,
           apiKey:process.env.NVIDIA_API_KEY, edenApiKey:process.env.EDEN_AI,
@@ -1129,8 +1155,7 @@ async function api(req, res, url) {
             model:jobSettings.textModel, error:result.error,
             phase:comic.phase, attempt:comic.attempt, totalAttempts:comic.totalAttempts,
           };
-          appendComicLog(comic, { event:'failed', ...comic.diagnostic });
-          await persistComics();
+         appendComicLog(comic, { event:'failed', ...comic.diagnostic });
           throw new Error(result.error);
         }
          comic.styleId = targetStyleId;
@@ -1146,6 +1171,7 @@ async function api(req, res, url) {
         comic.continuity = jobSettings.comicContinuityEnabled ? result.comic.continuity || [] : [];
         comic.panelCount = comic.pages.reduce((sum, page) => sum + page.panels.length, 0);
         comic.phase = 'illustrating';
+        comic.textFinishedAt = Date.now();
         comic.currentImage = null;
         comic.stepStartedAt = Date.now();
         await persistComics();
@@ -1190,6 +1216,18 @@ async function api(req, res, url) {
             if (controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
             if (result.artwork) {
               panel.artwork = await storeComicImage(result.artwork, COMIC_IMAGES_DIR);
+              if (hasSavedImages) {
+                // A single credit cannot describe illustrations drawn by different models.
+                if (comic.imageProvider !== jobSettings.imageProvider || comic.imageModel !== jobSettings.imageModel) {
+                  comic.imageProvider = comic.imageModel = comic.imageModelName = undefined;
+                  comic.imageBilling = null;
+                } else {
+                  const model = catalog?.image.find(entry => entry.provider === jobSettings.imageProvider
+                    && entry.id === jobSettings.imageModel);
+                  if (comic.imageBilling !== comicBillingClass(jobSettings.imageProvider, model))
+                    comic.imageBilling = null;
+                }
+              }
               comic.currentImage = null;
               comic.updatedAt = Date.now();
               await persistComics();
@@ -1203,25 +1241,35 @@ async function api(req, res, url) {
               ...(result.retryAfterSeconds ? { retryAfterSeconds:result.retryAfterSeconds } : {}),
             };
             appendComicLog(comic, { event:'failed', ...comic.diagnostic });
-            await persistComics();
             throw new Error(result.error);
           }
         }
       }
       if (controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
       comic.status = 'complete'; comic.phase = 'complete'; comic.currentImage = null; comic.updatedAt = Date.now();
+      closeComicRun(comic);
       await persistComics();
       return comic;
     })().catch(async e => {
       const comic = comics[body.storyId]?.[targetStyleId];
-      if (comic && comic.status === 'generating') {
-        if (controller.signal.aborted || e.name === 'AbortError') {
+      if (comic) {
+        if (comic.finishedAt == null) closeComicRun(comic);
+        if (previousComplete && comic.pages === previousComplete.pages) {
+          // A replacement that never produced text must not relabel the old pages.
+          comic.error ||= controller.signal.aborted ? 'cancelled' : 'provider_unavailable';
+          for (const field of ['startedAt', 'textFinishedAt', 'finishedAt', 'durationMs',
+            'textModel', 'textProvider', 'textModelName', 'textBilling',
+            'imageModel', 'imageProvider', 'imageModelName', 'imageBilling', 'imageResolution']) {
+            comic[field] = previousComplete[field];
+          }
+          comic.status = 'complete';
+        } else if (comic.status === 'generating' && (controller.signal.aborted || e.name === 'AbortError')) {
           comic.status = 'cancelled';
           comic.error = 'cancelled';
           comic.phase = 'cancelled';
           comic.currentImage = null;
           appendComicLog(comic, { event:'cancelled', phase:comic.phase });
-        } else {
+        } else if (comic.status === 'generating') {
           comic.status = 'failed'; comic.error = 'provider_unavailable'; comic.updatedAt = Date.now();
           comic.diagnostic = {
             stage:comic.phase === 'illustrating' ? 'image_generation' : 'text_generation',
