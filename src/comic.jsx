@@ -9,6 +9,7 @@ import { set, useStore, useT, loadGeneratedComicStories } from './store.js';
 import { play } from './player.jsx';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE } from './comic-styles.js';
 import { COMIC_TONES, DEFAULT_COMIC_TONE } from './comic-tones.js';
+import { pickComicToneId } from './comic-tone-default.js';
 import { orderComicStylesByLikes, toggleComicStyleLike } from './comic-style-likes.js';
 import { comicStyleSampleSrc } from './comic-style-samples.js';
 import { comicErrorMessage, comicStoryTooShortMessage, comicStructureTimeoutMessage } from './comic-errors.js';
@@ -55,6 +56,7 @@ export function Comic({ story, version, onClose }) {
   const [comic, setComic] = useState(null);
   const [selectedStyleId, setSelectedStyleId] = useState(DEFAULT_COMIC_STYLE);
   const [selectedToneId, setSelectedToneId] = useState(DEFAULT_COMIC_TONE);
+  const [defaultToneId, setDefaultToneId] = useState(DEFAULT_COMIC_TONE);
   const [availableStyles, setAvailableStyles] = useState(COMIC_STYLES);
   const [availableTones, setAvailableTones] = useState(COMIC_TONES);
   const [storyFreedom, setStoryFreedom] = useState(DEFAULT_COMIC_STORY_FREEDOM);
@@ -112,8 +114,7 @@ export function Comic({ story, version, onClose }) {
         const enabledFreedoms = new Set(Array.isArray(settings.comicEnabledStoryFreedoms)
           ? settings.comicEnabledStoryFreedoms : COMIC_STORY_FREEDOM_LEVELS.map(level => level.id));
         const freedoms = COMIC_STORY_FREEDOM_LEVELS.filter(level => enabledFreedoms.has(level.id));
-        const configuredDefaultTone = COMIC_TONES.some(tone => tone.id === settings.defaultComicTone)
-          ? settings.defaultComicTone : DEFAULT_COMIC_TONE;
+        const configuredDefaultTone = pickComicToneId(settings);
         const settingsMaxPages = isComicPages(settings.comicMaxPages) ? settings.comicMaxPages : DEFAULT_COMIC_MAX_PAGES;
         const settingsPages = isComicPages(settings.comicPages, settingsMaxPages)
           ? settings.comicPages : Math.min(DEFAULT_COMIC_PAGES, settingsMaxPages);
@@ -131,7 +132,8 @@ export function Comic({ story, version, onClose }) {
           .filter(([, savedComic]) => savedComic?.pages?.length).map(([styleId]) => styleId));
         setSelectedStyleId(initialStyle);
         setComic(initialComic);
-        setSelectedToneId(initialComic?.toneId || configuredDefaultTone);
+        setDefaultToneId(configuredDefaultTone);
+        setSelectedToneId(configuredDefaultTone);
         setLoading(false);
         setError(messageFor(initialComic?.error, initialComic?.diagnostic));
       } catch { if (active) { setLoading(false); setError(t.error); } }
@@ -191,6 +193,7 @@ export function Comic({ story, version, onClose }) {
 
   async function selectStyle(styleId) {
     setSelectedStyleId(styleId);
+    setSelectedToneId(defaultToneId);
     setPage(0);
     setError('');
     setLoading(true);
@@ -524,11 +527,18 @@ export function Comic({ story, version, onClose }) {
       {info && <section class="comic-generation-info" aria-label={ui.comicGenerationInfoTitle}>
         {info.text && <p class="comic-credit"><strong>{ui.comicInfoText}:</strong>{' '}
           {[info.text.model, info.text.provider].filter(Boolean).join(' · ')}
-          {info.text.billing && <><br />{billingLabel(info.text.billing, 'text')}</>}
+          {info.text.usage && <><br /><small>{ui.comicInfoTokens(info.text.usage.input,
+            ui.comicInfoCache(info.text.usage.cachedInput ?? 0), info.text.usage.output)}</small></>}
+          {info.text.apiCostUsd !== undefined && <><br /><small>{ui.comicInfoApiCost(
+            info.text.apiCostUsd.toLocaleString(lang, { maximumFractionDigits:10 }))}</small></>}
+          {info.text.billing && (info.text.apiCostUsd === undefined || info.text.billing === 'subscription' ||
+            comic.textProvider === 'deepseek') && <><br />{billingLabel(info.text.billing, 'text')}</>}
         </p>}
         {info.image && <p class="comic-credit"><strong>{ui.comicInfoImages}:</strong>{' '}
           {[info.image.model, info.image.provider].filter(Boolean).join(' · ')}
-          {info.image.billing && <><br />{billingLabel(info.image.billing, 'image')}</>}
+          {info.image.pollenCost ? <><br />{ui.comicInfoImagesCost(info.image.pollenCost.count,
+            info.image.pollenCost.unit, info.image.pollenCost.total)}</>
+            : info.image.billing && <><br />{billingLabel(info.image.billing, 'image')}</>}
         </p>}
         {info.durationMs !== null && <p class="comic-credit comic-progress-time"><strong>{ui.comicInfoTime}:</strong> {formatComicDuration(info.durationMs)}</p>}
         {info.missing && <p class="comic-credit">{ui.comicInfoMissing}</p>}
