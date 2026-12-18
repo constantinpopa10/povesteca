@@ -9,6 +9,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { fetchAIModelCatalog, fetchComfyUIImageModels } from './ai-model-catalog.mjs';
 import { generateComfyUIImage } from './comfyui-image.mjs';
 import { generateComicImage } from './story-comic.mjs';
+import { DEFAULT_AI_SETTINGS, loadAISettings, saveAISettings } from './ai-settings.mjs';
 
 const checkpoint = 'folder/Local XL.safetensors';
 const fluxModel = { id:'comfyui:flux1-schnell-gguf', provider:'comfyui', name:'FLUX.1 Schnell (GGUF)' };
@@ -16,7 +17,7 @@ const checkpointModels = [
   { id:`comfyui:${checkpoint}`, provider:'comfyui', name:'folder/Local XL' },
   { id:'comfyui:Another.ckpt', provider:'comfyui', name:'Another.ckpt' },
 ];
-const unet = 'flux1-schnell-Q4_K_S.gguf';
+const unet = 'flux1-schnell-Q5_K_S.gguf';
 const clip = 'clip_l.safetensors';
 const t5 = 't5-v1_1-xxl-encoder-Q4_K_M.gguf';
 const vae = 'ae.safetensors';
@@ -24,8 +25,13 @@ const fluxInputs = {
   UnetLoaderGGUF:{ unet_name:[[unet]] },
   DualCLIPLoaderGGUF:{ clip_name1:[[clip, t5]], clip_name2:[[clip, t5]], type:[['flux']] },
   VAELoader:{ vae_name:[[vae]] },
-  EmptySD3LatentImage:{}, CLIPTextEncode:{}, KSampler:{}, VAEDecode:{}, SaveImage:{},
+  EmptySD3LatentImage:{}, CLIPTextEncode:{}, LatentUpscale:{}, VAEDecode:{}, SaveImage:{},
+  KSampler:{ sampler_name:[['heun', 'euler']], scheduler:[['custom_scheduler', 'kl_optimal']] },
 };
+const fallbackSamplers = ['euler', 'lcm', 'dpmpp_sde', 'dpmpp_2m', 'uni_pc', 'ddim'];
+const fallbackSchedulers = ['simple', 'sgm_uniform', 'karras', 'exponential', 'beta', 'normal',
+  'ddim_uniform', 'linear_quadratic', 'kl_optimal'];
+const customSampling = { comfyuiSampler:'heun', comfyuiScheduler:'custom_scheduler' };
 const artwork = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 let workflow, viewQuery, mode = 'success', polls = 0;
 let checkpointAvailable = true, fluxAvailable = false, comfyAvailable = true;
@@ -77,6 +83,10 @@ const previousUrl = process.env.COMFYUI_URL;
 async function testAdminPreview() {
   const tempRoot = process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'Temp', 'opencode') : os.tmpdir();
   const dir = await mkdtemp(path.join(tempRoot, 'povesteca-comfyui-test-'));
+  const settingsFile = path.join(dir, 'ai-settings.json');
+  await saveAISettings(settingsFile, { ...DEFAULT_AI_SETTINGS, comfyuiSampler:'  ', comfyuiScheduler:'x'.repeat(65) });
+  const { comfyuiSampler, comfyuiScheduler } = await loadAISettings(settingsFile);
+  assert.deepEqual({ comfyuiSampler, comfyuiScheduler }, { comfyuiSampler:'euler', comfyuiScheduler:'kl_optimal' });
   const port = 27000 + Math.floor(Math.random() * 10000);
   const base = `http://127.0.0.1:${port}`;
   const mockFetch = `
@@ -113,10 +123,13 @@ async function testAdminPreview() {
     const settingsUrl = `${base}/api/admin/ai-settings`;
     const { settings } = await (await fetch(settingsUrl, { headers })).json();
     const catalogUrl = `${base}/api/admin/ai-models`;
-    const localModels = async () => {
+    const localModels = async (online = false) => {
       const response = await fetch(catalogUrl, { headers });
       assert.equal(response.status, 200);
-      const { models } = await response.json();
+      const { models, comfyuiSamplers, comfyuiSchedulers } = await response.json();
+      assert.deepEqual(comfyuiSamplers, online ? ['heun', ...fallbackSamplers] : fallbackSamplers);
+      assert.deepEqual(comfyuiSchedulers, online
+        ? ['custom_scheduler', 'kl_optimal', ...fallbackSchedulers.slice(0, -1)] : fallbackSchedulers);
       return models.image.filter(model => model.provider === 'comfyui');
     };
     comfyAvailable = false;
@@ -124,15 +137,18 @@ async function testAdminPreview() {
     comfyAvailable = true;
     checkpointAvailable = true;
     fluxAvailable = true;
-    assert.deepEqual(await localModels(), [...checkpointModels, fluxModel],
+    assert.deepEqual(await localModels(true), [...checkpointModels, fluxModel],
       'Admin catalog should recover after ComfyUI comes back without restarting Povesteca');
     const saved = await fetch(settingsUrl, { method:'POST', headers, body:JSON.stringify({
       ...settings, imageProvider:'comfyui', imageModel:fluxModel.id, comicImageResolution:args.resolution,
+      comfyuiSampler:` ${customSampling.comfyuiSampler} `, comfyuiScheduler:` ${customSampling.comfyuiScheduler} `,
     }) });
     assert.equal(saved.status, 200);
     assert.equal((await saved.json()).settings.imageModel, fluxModel.id);
-    const previewModel = () => fetch(`${base}/api/admin/test-image`, { method:'POST', headers, body:JSON.stringify({
-      provider:'comfyui', model:fluxModel.id, prompt:args.prompt,
+    const persisted = await loadAISettings(settingsFile);
+    for (const [key, value] of Object.entries(customSampling)) assert.equal(persisted[key], value);
+    const previewModel = (model = fluxModel.id) => fetch(`${base}/api/admin/test-image`, {
+      method:'POST', headers, body:JSON.stringify({ provider:'comfyui', model, prompt:args.prompt,
     }) });
     comfyAvailable = false;
     assert.deepEqual((await localModels()).map(model => model.id), ['comfyui:default']);
@@ -144,10 +160,27 @@ async function testAdminPreview() {
     assert.equal(preview.status, 200);
     assert.deepEqual(await preview.json(), { artwork:`data:image/png;base64,${artwork.toString('base64')}` });
     assert.deepEqual(workflow['4'].inputs, { width:512, height:384, batch_size:1 });
+    for (const node of ['5', '11']) {
+      assert.equal(workflow[node].inputs.sampler_name, customSampling.comfyuiSampler);
+      assert.equal(workflow[node].inputs.scheduler, customSampling.comfyuiScheduler);
+    }
+    const checkpointPreview = await previewModel(`comfyui:${checkpoint}`);
+    assert.equal(checkpointPreview.status, 200);
+    await checkpointPreview.json();
+    assertCheckpointSampling(customSampling.comfyuiSampler, customSampling.comfyuiScheduler);
   } finally {
     app.kill();
     await exited;
   }
+}
+
+function assertCheckpointSampling(sampler, schedule) {
+  const { steps, cfg, denoise, sampler_name, scheduler } = workflow['5'].inputs;
+  assert.deepEqual({ steps, cfg, denoise, sampler_name, scheduler },
+    { steps:4, cfg:1.5, denoise:1.0, sampler_name:sampler, scheduler:schedule });
+  assert.equal(Object.values(workflow).filter(node => node.class_type === 'KSampler').length, 1);
+  assert.ok(!Object.values(workflow).some(node => node.class_type === 'LatentUpscale'));
+  assert.deepEqual(workflow['6'].inputs.samples, ['5', 0]);
 }
 
 try {
@@ -159,9 +192,7 @@ try {
   assert.equal(workflow['2'].inputs.text, args.prompt);
   assert.equal(workflow['3'].inputs.text, args.negativePrompt);
   assert.deepEqual(workflow['4'].inputs, { width:512, height:384, batch_size:1 });
-  const { steps, cfg, denoise, sampler_name, scheduler } = workflow['5'].inputs;
-  assert.deepEqual({ steps, cfg, denoise, sampler_name, scheduler },
-    { steps:4, cfg:1.5, denoise:1.0, sampler_name:'dpmpp_sde', scheduler:'karras' });
+  assertCheckpointSampling('euler', 'kl_optimal');
   assert.match(workflow['7'].inputs.filename_prefix, /^povesteca-[a-f0-9]{8}$/);
 
   assert.deepEqual(await fetchComfyUIImageModels({ comfyUrl }), checkpointModels);
@@ -210,9 +241,15 @@ try {
   assert.ok(Number.isInteger(seed));
   assert.deepEqual(sampler, {
     model:['1', 0], positive:['2', 0], negative:['3', 0], latent_image:['4', 0],
-    steps:4, cfg:1, denoise:1.0, sampler_name:'euler', scheduler:'simple',
+    steps:8, cfg:1, denoise:1.0, sampler_name:'euler', scheduler:'kl_optimal',
   });
-  assert.deepEqual(workflow['6'].inputs, { samples:['5', 0], vae:['9', 0] });
+  assert.deepEqual(workflow['10'], { class_type:'LatentUpscale', inputs:{
+    samples:['5', 0], upscale_method:'bilinear', width:768, height:576, crop:'disabled',
+  } });
+  assert.deepEqual(workflow['11'], { class_type:'KSampler', inputs:{
+    ...sampler, seed, latent_image:['10', 0], denoise:0.45,
+  } });
+  assert.deepEqual(workflow['6'].inputs, { samples:['11', 0], vae:['9', 0] });
   assert.ok(!Object.values(workflow).some(node => node.class_type === 'FluxGuidance'));
 
   assert.deepEqual(await generateComicImage({

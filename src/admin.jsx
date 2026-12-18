@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { set, useT } from './store.js';
+import { DICT } from './i18n.js';
 import { adminFetch } from './admin-auth.js';
 import { COMFYUI_ERRORS } from './comic-errors.js';
 import {
@@ -35,6 +36,7 @@ export function AdminPage() {
     text:[...TEXT_MODELS, ...CLI_TEXT_MODELS], image:IMAGE_MODELS, transcription:TRANSCRIPTION_MODELS,
   });
   const [videoProviders, setVideoProviders] = useState([]);
+  const [comfyuiOptions, setComfyuiOptions] = useState({ comfyuiSampler:[], comfyuiScheduler:[] });
   const [videoCatalogLoaded, setVideoCatalogLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
   const [structureText, setStructureText] = useState({ maxPages:'', pages:'', panelsPerPage:'' });
@@ -94,6 +96,9 @@ export function AdminPage() {
         throw new Error('models');
       if (active) {
         setModels(body.models);
+        setComfyuiOptions({
+          comfyuiSampler:body.comfyuiSamplers || [], comfyuiScheduler:body.comfyuiSchedulers || [],
+        });
         if (Array.isArray(body.videoProviders)) setVideoProviders(body.videoProviders);
       }
     }).catch(() => {}).finally(() => { if (active) setVideoCatalogLoaded(true); });
@@ -375,6 +380,22 @@ export function AdminPage() {
           </select>
         </label>
         <p class="muted">{t.adminComicImageResolutionHint}</p>
+        {settings.imageProvider === 'comfyui' && <>
+          {[
+            ['comfyuiSampler', DICT.ro.adminComfyuiSampler],
+            ['comfyuiScheduler', DICT.ro.adminComfyuiScheduler],
+          ].map(([key, label]) => <label key={key}>
+            <strong>{label}</strong>
+            <select value={settings[key]} aria-describedby="admin-comfyui-sampling-hint"
+              onChange={event => setSettings({ ...settings, [key]:event.currentTarget.value })}>
+              {withSelected(comfyuiOptions[key].map(id => ({ id, name:id })), settings[key]).map(option =>
+                <option value={option.id} key={option.id}>{option.name}</option>)}
+            </select>
+          </label>)}
+          <p class="muted" id="admin-comfyui-sampling-hint">
+            {DICT.ro.adminComfyuiSamplingHint}
+          </p>
+        </>}
         <h2>{t.adminComicStoryFreedom}</h2>
         <label>
           <strong>{t.adminComicStoryFreedomDefault}</strong>

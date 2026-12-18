@@ -434,6 +434,22 @@ export async function fetchVideoModelCatalog({ request = fetch, url } = {}) {
 
 const COMFYUI_FLUX_ID = `comfyui:${FLUX_SCHNELL_MODEL}`;
 
+export async function fetchComfyUISamplerOptions({
+  comfyUrl = process.env.COMFYUI_URL || 'http://127.0.0.1:8188', request = fetch,
+} = {}) {
+  try {
+    const data = await getJson(request, `${comfyUrl.replace(/\/+$/, '')}/object_info/KSampler`);
+    const inputs = data?.KSampler?.input?.required;
+    const samplers = inputs?.sampler_name?.[0];
+    const schedulers = inputs?.scheduler?.[0];
+    if ([samplers, schedulers].every(options => Array.isArray(options)
+        && options.every(option => typeof option === 'string'))) return { samplers, schedulers };
+  } catch {
+    // The local service may not be running.
+  }
+  return { samplers:[], schedulers:[] };
+}
+
 export async function fetchComfyUIImageModels({
   comfyUrl = process.env.COMFYUI_URL || 'http://127.0.0.1:8188', request = fetch,
 } = {}) {

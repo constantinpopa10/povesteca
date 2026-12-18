@@ -51,7 +51,7 @@ The client is a Preact single-page app. No router library; `src/main.jsx` decide
 |---|---|
 | `povesteca-server.mjs` | HTTP server: static files from `POVESTECA_ROOT` plus every `/api` route; admin sessions; rate limiting; pending-job maps for transcription, comics, quizzes and videos |
 | `admin-auth.mjs` | admin password hashing, verification and session tokens |
-| `ai-settings.mjs` | validates and persists the provider settings, including the video provider, model and total seconds; per-provider model-id rules |
+| `ai-settings.mjs` | validates and persists the provider settings, including the video provider, model and total seconds; per-provider model-id rules. The per-instance ComfyUI sampler and scheduler settings also apply to both passes of the FLUX workflow: base generation and refinement of the upscaled latent. |
 | `ai-model-catalog.mjs` | fetches and caches the model list of each provider, including the text-to-video models |
 | `ai-text-provider.mjs` | text completions over HTTP providers |
 | `cli-ai-provider.mjs` | text and image requests that go through local CLI providers |

@@ -154,6 +154,8 @@ try {
     textProvider:'nvidia',
     imageModel:'@cf/black-forest-labs/flux-1-schnell',
     imageProvider:'cloudflare',
+    comfyuiSampler:'euler',
+    comfyuiScheduler:'kl_optimal',
     videoProvider:'pollinations',
     videoModel:'kwaivgi/kling-v4.0-flash',
     videoSeconds:5,

@@ -12,7 +12,7 @@ import {
 import { transcribeRecording } from './story-transcription.mjs';
 import { getYouTubeTranscript } from './youtube-captions.mjs';
 import { DEFAULT_AI_SETTINGS, loadAISettings, saveAISettings, validateAISettings } from './ai-settings.mjs';
-import { fetchAIModelCatalog, fetchComfyUIImageModelChoices } from './ai-model-catalog.mjs';
+import { fetchAIModelCatalog, fetchComfyUIImageModelChoices, fetchComfyUISamplerOptions } from './ai-model-catalog.mjs';
 import { comicBillingClass } from './comic-billing.mjs';
 import { fetchModelPriceMap, findModelPrice } from './comic-pricing.mjs';
 import { addComicUsage } from './comic-usage.mjs';
@@ -703,11 +703,14 @@ async function api(req, res, url) {
     });
   }
   if (url.pathname === '/api/admin/ai-models' && req.method === 'GET') {
-    const [models, videoModels] = await Promise.all([
-      getAIModelCatalog({ includeComfyUI:true }), getVideoModelCatalog(),
+    const [models, videoModels, { samplers, schedulers }] = await Promise.all([
+      getAIModelCatalog({ includeComfyUI:true }), getVideoModelCatalog(), fetchComfyUISamplerOptions(),
     ]);
     return send(res, 200, {
       models:{ ...models, video:videoModels.video },
+      comfyuiSamplers:[...new Set([...samplers, 'euler', 'lcm', 'dpmpp_sde', 'dpmpp_2m', 'uni_pc', 'ddim'])],
+      comfyuiSchedulers:[...new Set([...schedulers, 'simple', 'sgm_uniform', 'karras', 'exponential',
+        'beta', 'normal', 'ddim_uniform', 'linear_quadratic', 'kl_optimal'])],
       videoProviders:VIDEO_PROVIDERS.map(provider => ({
         id:provider.id, name:provider.name, configured:videoProviderConfigured(provider.id),
         models:videoModels.video.filter(model => model.provider === provider.id).length,
@@ -795,7 +798,10 @@ async function api(req, res, url) {
     const result = await generateComicImage({
       story:{ title:'Image model test' }, panel:{ scene:body.prompt.trim() }, prompt:body.prompt.trim(),
       model:body.model, provider, accountId:process.env.CLOUDFLARE_ACCOUNT_ID,
-      ...(provider === 'comfyui' ? { resolution:aiSettings.comicImageResolution } : {}),
+      ...(provider === 'comfyui' ? {
+        resolution:aiSettings.comicImageResolution,
+        sampler:aiSettings.comfyuiSampler, scheduler:aiSettings.comfyuiScheduler,
+      } : {}),
       apiToken:process.env.CLOUDFLARE_API_TOKEN, edenApiKey:process.env.EDEN_AI,
       pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
       puterAuthToken:process.env.PUTER_AUTH_TOKEN || process.env.PUTER_JS,
@@ -979,6 +985,7 @@ async function api(req, res, url) {
       puterAuthToken:process.env.PUTER_AUTH_TOKEN || process.env.PUTER_JS,
       model:aiSettings.imageModel,
       resolution:aiSettings.comicImageResolution,
+      sampler:aiSettings.comfyuiSampler, scheduler:aiSettings.comfyuiScheduler,
       continuityEnabled:false,
       style:{
         ...style,
@@ -1254,6 +1261,7 @@ async function api(req, res, url) {
               textOptions,
               continuityEnabled:jobSettings.comicContinuityEnabled,
               resolution:jobSettings.comicImageResolution,
+              sampler:jobSettings.comfyuiSampler, scheduler:jobSettings.comfyuiScheduler,
               continuityPrompt:comicContinuityPrompt(comic.continuity, panel),
               tone:{
                 ...getComicTone(targetToneId),

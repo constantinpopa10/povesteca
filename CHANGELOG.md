@@ -2,6 +2,12 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.29] - 2026-12-18
+
+### Changed
+- În Administrare poți alege samplerul și schedulerul pentru imaginile generate cu ComfyUI.
+- FLUX folosește modelul Q5: desenează mai întâi panoul, apoi îl mărește și îl rafinează într-o a doua trecere.
+
 ## [1.75.13-cli.28] - 2026-12-18
 
 ### Changed

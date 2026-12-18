@@ -3,10 +3,17 @@ import { setTimeout as delay } from 'node:timers/promises';
 
 const SAVE_NODE = '7';
 const DEFAULT_CHECKPOINT = 'DreamShaperXL_Turbo_dpmppSdeKarras_half_pruned_6.safetensors';
+export const DEFAULT_COMFYUI_SAMPLER = 'euler';
+export const DEFAULT_COMFYUI_SCHEDULER = 'kl_optimal';
+
+export function sanitizeComfyUIOption(value, fallback) {
+  const trimmed = typeof value === 'string' ? value.trim() : '';
+  return trimmed && trimmed.length <= 64 ? trimmed : fallback;
+}
 
 export const FLUX_SCHNELL_MODEL = 'flux1-schnell-gguf';
 const FLUX_LOADERS = {
-  '1':{ class_type:'UnetLoaderGGUF', inputs:{ unet_name:'flux1-schnell-Q4_K_S.gguf' } },
+  '1':{ class_type:'UnetLoaderGGUF', inputs:{ unet_name:'flux1-schnell-Q5_K_S.gguf' } },
   '8':{ class_type:'DualCLIPLoaderGGUF', inputs:{
     clip_name1:'clip_l.safetensors', clip_name2:'t5-v1_1-xxl-encoder-Q4_K_M.gguf', type:'flux',
   } },
@@ -23,7 +30,7 @@ export async function hasComfyUIFluxSchnell(getNodeInfo) {
         return Array.isArray(choices) && choices.includes(value);
       });
     }),
-    ...[FLUX_LATENT, 'CLIPTextEncode', 'KSampler', 'VAEDecode', 'SaveImage']
+    ...[FLUX_LATENT, 'CLIPTextEncode', 'KSampler', 'LatentUpscale', 'VAEDecode', 'SaveImage']
       .map(async node => Boolean(await getNodeInfo(node))),
   ]);
   return checks.every(Boolean);
@@ -31,7 +38,8 @@ export async function hasComfyUIFluxSchnell(getNodeInfo) {
 
 export async function generateComfyUIImage({
   prompt, negativePrompt = '', model, resolution = '1024x1024',
-  comfyUrl = process.env.COMFYUI_URL || 'http://127.0.0.1:8188', signal, timeoutMs = 180000,
+  sampler, scheduler,
+  comfyUrl = process.env.COMFYUI_URL || 'http://127.0.0.1:8188', signal, timeoutMs = 300000,
 }) {
   if (signal?.aborted) return { error:'cancelled' };
   const timeout = AbortSignal.timeout(timeoutMs);
@@ -39,6 +47,13 @@ export async function generateComfyUIImage({
   const [width, height] = resolution.split('x').map(Number);
   const flux = model === FLUX_SCHNELL_MODEL;
   const clip = flux ? ['8', 0] : ['1', 1];
+  const sampling = {
+    model:['1', 0], positive:['2', 0], negative:['3', 0],
+    seed:randomInt(2 ** 32), steps:flux ? 8 : 4, cfg:flux ? 1 : 1.5,
+    sampler_name:sanitizeComfyUIOption(sampler, DEFAULT_COMFYUI_SAMPLER),
+    scheduler:sanitizeComfyUIOption(scheduler, DEFAULT_COMFYUI_SCHEDULER),
+  };
+  const refineSize = size => Math.ceil(size * 1.5 / 16) * 16;
   const workflow = {
     ...(flux ? FLUX_LOADERS : {
       '1':{ class_type:'CheckpointLoaderSimple', inputs:{ ckpt_name:model === 'default' ? DEFAULT_CHECKPOINT : model } },
@@ -47,11 +62,15 @@ export async function generateComfyUIImage({
     '3':{ class_type:'CLIPTextEncode', inputs:{ clip, text:flux ? '' : negativePrompt } },
     '4':{ class_type:flux ? FLUX_LATENT : 'EmptyLatentImage', inputs:{ width, height, batch_size:1 } },
     '5':{ class_type:'KSampler', inputs:{
-      model:['1', 0], positive:['2', 0], negative:['3', 0], latent_image:['4', 0],
-      seed:randomInt(2 ** 32), steps:4, cfg:flux ? 1 : 1.5, denoise:1.0,
-      sampler_name:flux ? 'euler' : 'dpmpp_sde', scheduler:flux ? 'simple' : 'karras',
+      ...sampling, latent_image:['4', 0], denoise:1.0,
     } },
-    '6':{ class_type:'VAEDecode', inputs:{ samples:['5', 0], vae:flux ? ['9', 0] : ['1', 2] } },
+    ...(flux ? {
+      '10':{ class_type:'LatentUpscale', inputs:{
+        samples:['5', 0], upscale_method:'bilinear', width:refineSize(width), height:refineSize(height), crop:'disabled',
+      } },
+      '11':{ class_type:'KSampler', inputs:{ ...sampling, latent_image:['10', 0], denoise:0.45 } },
+    } : {}),
+    '6':{ class_type:'VAEDecode', inputs:{ samples:[flux ? '11' : '5', 0], vae:flux ? ['9', 0] : ['1', 2] } },
     [SAVE_NODE]:{ class_type:'SaveImage', inputs:{ images:['6', 0], filename_prefix:`povesteca-${randomBytes(4).toString('hex')}` } },
   };
   const request = async (path, options) => {
