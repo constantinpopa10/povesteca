@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { readCliImage } from './cli-image-artifact.mjs';
 
 // The caller chooses when the configured provider is invoked.
+import { addComicUsage, outputWithReasoning } from './comic-usage.mjs';
 // https://developers.openai.com/codex/cli/reference
 // https://antigravity.google/docs/cli/headless
 // The CLI owns its authentication; this module never reads credential files.
@@ -114,7 +115,7 @@ export async function requestCliCompletion(options = {}) {
     }
     let args, input;
     if (provider === 'codex-cli') {
-      args = ['exec', '--skip-git-repo-check', '--ignore-user-config', '--ephemeral',
+      args = ['exec', '--json', '--skip-git-repo-check', '--ignore-user-config', '--ephemeral',
         ...(androidCodex ? ['--dangerously-bypass-approvals-and-sandbox'] : ['--sandbox', 'read-only']),
         '-c', 'forced_login_method="chatgpt"', '-c', 'model_provider="openai"'];
       if (model) args.push('--model', model);
@@ -130,9 +131,25 @@ export async function requestCliCompletion(options = {}) {
     const output = await runStep(args, input);
     if (output.error) return { error:output.error };
     if (output.code !== 0) return { error:'cli_failed' };
-    let text;
-    if (provider === 'codex-cli') text = output.stdout.trim();
-    else {
+    let text, usage;
+    if (provider === 'codex-cli') {
+      let lastMessage, finalMessage;
+      for (const line of output.stdout.split(/\r?\n/).filter(line => line.trim())) {
+        let event;
+        try { event = JSON.parse(line); } catch { return { error:'invalid_output' }; }
+        if (event?.type === 'item.completed' && event.item?.type === 'agent_message' &&
+            typeof event.item.text === 'string') {
+          lastMessage = event.item.text;
+          if (event.item.phase === 'final_answer') finalMessage = lastMessage;
+        }
+        if (event?.type === 'turn.completed' && event.usage) {
+          const u = event.usage;
+          usage = addComicUsage(usage, { input:u.input_tokens, cachedInput:u.cached_input_tokens,
+            cacheWrite:u.cache_write_input_tokens, output:u.output_tokens, reasoningOutput:u.reasoning_output_tokens });
+        }
+      }
+      text = (finalMessage ?? lastMessage)?.trim();
+    } else {
       let result;
       try {
         const events = output.stdout.split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
@@ -145,13 +162,17 @@ export async function requestCliCompletion(options = {}) {
       if (result.status !== 'SUCCESS') return { error:'cli_failed' };
       if (typeof result.response !== 'string') return { error:'invalid_output' };
       text = result.response.trim();
+      const u = result.usage;
+      if (u) usage = addComicUsage(undefined, { input:u.input_tokens, cachedInput:u.cache_read_tokens,
+        output:outputWithReasoning(u.output_tokens, u.thinking_tokens), reasoningOutput:u.thinking_tokens });
     }
     if (kind === 'image') {
       const artwork = await readCliImage(job);
       return artwork ? { artwork } : { error:'invalid_image' };
     }
     if (!text) return { error:'empty_output' };
-    return { text, ...(provider === 'antigravity-cli' ? { auth:'signed_in_subscription_unverified' } : {}),
+    return { text, ...(usage ? { usage } : {}),
+      ...(provider === 'antigravity-cli' ? { auth:'signed_in_subscription_unverified' } : {}),
       response:new Response(JSON.stringify({ choices:[{ message:{ role:'assistant', content:text },
         finish_reason:'stop' }] }), { status:200, headers:{ 'content-type':'application/json' } }) };
   } catch {

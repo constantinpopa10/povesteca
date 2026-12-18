@@ -1,5 +1,6 @@
 import { DEFAULT_TEXT_TIMEOUT_SECONDS, requestTextCompletion } from './ai-text-provider.mjs';
 import { requestCliCompletion } from './cli-ai-provider.mjs';
+import { addComicUsage, outputWithReasoning } from './comic-usage.mjs';
 import { DEFAULT_COMIC_IMAGE_RESOLUTION, getComicImageResolution } from '../src/comic-image-resolutions.js';
 import { DEFAULT_COMIC_STORY_FREEDOM, isComicStoryFreedom } from '../src/comic-story-freedom.js';
 import {
@@ -361,6 +362,8 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
   const structureReminder = targetPanels === 16 ? '' : ` Returnează exact ${targetPanels} panouri, aranjate în ${pages} pagini cu câte ${panelsPerPage} panouri pe pagină.`;
   const strictSystem = `${baseSystem}\n\n${format.trim()}\n\n${validationRules}${continuityRules}${toneWritingPrompt}${structureRules}`;
   let messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
+  let usage;
+  const withUsage = result => usage ? { ...result, usage } : result;
   const send = async (attempt, phase, currentMessages, progressTotal = totalAttempts, panels = targetPanels) => {
     await onProgress({ phase, attempt, totalAttempts:progressTotal });
     const diagnostic = { stage:'text_generation', provider:providerName, model, phase, attempt, totalAttempts:progressTotal };
@@ -398,6 +401,12 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
         };
       }
       const data = await response.json();
+      const u = data?.usage;
+      const reasoningOutput = u?.completion_tokens_details?.reasoning_tokens ?? u?.reasoning_tokens;
+      usage = addComicUsage(usage, providerRequest.usage ?? (u && {
+        input:u.prompt_tokens, cachedInput:u.prompt_cache_hit_tokens ?? u.prompt_tokens_details?.cached_tokens,
+        output:outputWithReasoning(u.completion_tokens, reasoningOutput), reasoningOutput,
+      }));
       const choice = data && typeof data === 'object' ? data.choices?.[0] : null;
       const rawContent = typeof choice?.message?.content === 'string' ? choice.message.content : '';
       const { content, removed:thinkBlocksRemoved } = removeThinkBlocks(rawContent);
@@ -703,7 +712,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
         timeoutRetries++;
         continue;
       }
-      return { ...result, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs, ...structureDiagnostic } };
+      return withUsage({ ...result, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs, ...structureDiagnostic } });
     }
     if (result.diagnostic.reason === 'response_truncated') {
       attemptLogs.push({ ...result.diagnostic, schemaValid:false });
@@ -714,7 +723,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
         ...result.diagnostic, schemaValid:Boolean(comic),
         ...(!comic ? { validation:inspected.validation, ...responseExcerpt(result.content, transcript) } : {}),
       });
-      if (comic) return await finishComic(comic);
+      if (comic) return withUsage(await finishComic(comic));
     } else {
       attemptLogs.push({ ...result.diagnostic, schemaValid:false, reason:'model_declined' });
     }
@@ -749,7 +758,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
   const finalResult = await send(totalAttempts, 'final-attempt', finalMessages);
   if (finalResult.error) {
     attemptLogs.push(finalResult.diagnostic);
-    return { ...finalResult, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs, ...structureDiagnostic } };
+    return withUsage({ ...finalResult, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs, ...structureDiagnostic } });
   }
   const inspectedFinal = inspectComic(finalResult.parsed, { requireContinuity:continuityEnabled, pages, panelsPerPage });
   const shorterComic = finalResult.diagnostic.reason === 'response_truncated' ? null : inspectedFinal.comic;
@@ -757,14 +766,14 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
     ...finalResult.diagnostic, schemaValid:Boolean(shorterComic),
     ...(!shorterComic ? { validation:inspectedFinal.validation, ...responseExcerpt(finalResult.content, transcript) } : {}),
   });
-  if (shorterComic) return finishComic(shorterComic);
+  if (shorterComic) return withUsage(await finishComic(shorterComic));
   const declined = finalResult.diagnostic.reason !== 'response_truncated' && finalResult.parsed?.unavailable === true;
   // Another structure may fail because the story has fewer moments than the requested panels; the reader
   // can then choose fewer pages. A sixteen-panel comic keeps its original outcome.
   const tooShort = targetPanels !== 16 && (declined || attemptLogs.some(attempt =>
     attempt.reason === 'model_declined' || attempt.validation?.reason === 'too_few_panels'));
   const error = tooShort ? 'story_too_short' : declined ? 'insufficient_context' : 'invalid_response';
-  return {
+  return withUsage({
     error,
     diagnostic:{
       stage:'text_generation', provider:providerName, model, error,
@@ -772,7 +781,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
       reason:tooShort ? 'story_too_short_for_structure' : declined ? 'model_declined' : 'invalid_json_or_comic_schema',
       ...(targetPanels !== 16 ? { structure:{ pages, panelsPerPage, panels:targetPanels } } : {}),
     },
-  };
+  });
 }
 export async function generateComicImage({
   story, panel, prompt:promptOverride, promptTemplate = DEFAULT_IMAGE_PROMPT, provider, accountId, apiToken,

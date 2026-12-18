@@ -2,6 +2,14 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.13-cli.23] - 2026-12-18
+
+### Changed
+- The comic reader shows the tokens the text model used and their cost at API prices, and Pollinations illustrations show their real price in Pollen instead of the wrong "Free" label.
+
+### Fixed
+- The "Story tone" selector uses the default tone chosen in Administration for a new comic again; the saved comic's tone is only the ticked marker in the list.
+
 ## [1.75.13-cli.22] - 2026-12-18
 
 ### Added

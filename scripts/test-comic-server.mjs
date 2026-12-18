@@ -29,12 +29,14 @@ else await writeFile(path.join(dir, 'comics.json'), JSON.stringify(liveText ? {}
     acuarela:{
       storyId:storedStoryId, storyTitle:'Comic persistent', sourceVersionId:storedVersion.id,
       styleId:'acuarela', status:'complete', error:'invalid_response', phase:'shorter-comic',
+      imageProvider:'pollinations', imageBilling:'free',
       attempt:5, totalAttempts:5, updatedAt:Date.now(),
       pages:[{ panels:[{ ...panel(), artwork:'data:image/jpeg;base64,/9j/AAAA' }] }],
     },
     manga:{
       storyId:storedStoryId, storyTitle:'Comic persistent', sourceVersionId:storedVersion.id,
       styleId:'manga', status:'complete', updatedAt:Date.now(),
+      imageProvider:'cloudflare', imageBilling:'free',
       pages:[{ panels:[{ ...panel(), artwork:'data:image/jpeg;base64,/9j/AAAB' }] }],
     },
   },
@@ -73,11 +75,21 @@ globalThis.fetch = async (input, options) => {
     let requestPanels;
     try { requestPanels = JSON.parse(body.messages[1].content).panels; } catch {}
     const result = requestPanels ? { panels:requestPanels } : { pages:[{ panels }] };
-    return Response.json({ choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(result) } }] });
+    return Response.json({
+      choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(result) } }],
+      usage:requestPanels
+        ? { prompt_tokens:30, completion_tokens:6, completion_tokens_details:{ reasoning_tokens:2 }, prompt_cache_hit_tokens:10 }
+        : { prompt_tokens:100, completion_tokens:20, prompt_tokens_details:{ cached_tokens:40 } },
+    });
   }
+  if (url.href === 'https://models.dev/api.json')
+    return Response.json({ deepseek:{ models:{ 'deepseek-flash':{
+      cost:{ input:0.15, output:0.6, cache_read:0.003 },
+    } } } });
   if (url.href === 'https://gen.pollinations.ai/image/models')
     return Response.json([{
-      name:${JSON.stringify(mockImageModel)}, title:'Mock Flux', paid_only:true, flat_rate:false,
+      name:${JSON.stringify(mockImageModel)}, title:'Mock Flux', paid_only:false, flat_rate:true,
+      pricing:{ completionImageTokens:'0.002' },
       category:'image', input_modalities:['text'], output_modalities:['image'], supported_endpoints:['/image/{prompt}'],
     }]);
   if (url.hostname === 'gen.pollinations.ai' && url.pathname.startsWith('/image/'))
@@ -109,6 +121,11 @@ try {
   }
   assert.ok(ready, 'Isolated server did not start: ' + stderr);
   const health = await fetch(base + '/api/health');
+  if (mockProviders) {
+    const records = JSON.parse(await readFile(path.join(dir, 'comics.json'), 'utf8'));
+    assert.equal(records[storedStoryId].acuarela.imageBilling, null);
+    assert.equal(records[storedStoryId].manga.imageBilling, 'free');
+  }
   assert.deepEqual(await health.json(), { ok:true, version:appVersion });
   const styleSample = await fetch(base + '/comic-style-samples/acuarela.jpg');
   assert.equal(styleSample.status, 200, 'style samples ship in the application build');
@@ -545,6 +562,9 @@ try {
     assert.equal(completed.imageModelName, 'Mock Flux');
     assert.equal(completed.textBilling, 'paid');
     assert.equal(completed.imageBilling, 'paid');
+    assert.deepEqual(completed.textUsage, { input:190, cachedInput:70, cacheWrite:0, output:44, reasoningOutput:6 });
+    assert.deepEqual(completed.textPrice, { input:0.15, output:0.6, cacheRead:0.003, cacheWrite:0, currency:'USD' });
+    assert.deepEqual(completed.imageUnitPrice, { amount:0.002, currency:'pollen', per:'image' });
   }
   const logout = await fetch(base + '/api/admin/logout', { method:'POST', headers:adminHeaders() });
   assert.equal(logout.status, 200);

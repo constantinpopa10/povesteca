@@ -25,6 +25,29 @@ function timestamp(value) {
 export function getComicGenerationInfo(comic = {}) {
   const text = getStage(comic, 'text', TEXT_PROVIDERS);
   const image = getStage(comic, 'image', IMAGE_PROVIDERS);
+  if (text) {
+    const { textUsage:usage, textPrice:price } = comic;
+    if (usage) text.usage = usage;
+    if (price) text.price = price;
+    if (usage && price) {
+      const { input, cachedInput = 0, cacheWrite = 0, output } = usage;
+      const nonCached = Math.max(0, input - cachedInput);
+      const cost = (nonCached * price.input + cachedInput * price.cacheRead +
+        cacheWrite * price.cacheWrite + output * price.output) / 1e6;
+      if (Number.isFinite(cost)) text.apiCostUsd = cost;
+    }
+  }
+  if (image && comic.imageUnitPrice) {
+    const unitPrice = comic.imageUnitPrice;
+    const count = Array.isArray(comic.pages) && comic.pages.length
+      ? comic.pages.reduce((sum, page) => sum + (page.panels || []).filter(panel => panel.artwork).length, 0)
+      : comic.panelCount;
+    image.unitPrice = unitPrice;
+    if (Number.isFinite(count)) image.imageCount = count;
+    if (Number.isFinite(unitPrice.amount) && count > 0) {
+      image.pollenCost = { count, unit:unitPrice.amount, total:count * unitPrice.amount };
+    }
+  }
   const total = Number(comic.durationMs);
   const started = timestamp(comic.startedAt);
   const finished = timestamp(comic.finishedAt);

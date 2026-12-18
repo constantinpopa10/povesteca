@@ -2,6 +2,14 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.23] - 2026-12-18
+
+### Changed
+- Cititorul de benzi desenate arată tokenii consumați de modelul de text și costul calculat la prețul API, iar ilustrațiile Pollinations arată prețul real în Pollen în locul etichetei greșite „Gratuit”.
+
+### Fixed
+- Selectorul „Tonul poveștii” folosește din nou tonul implicit ales în Administrare la generarea unei benzi desenate noi; tonul comicului salvat rămâne doar marcajul bifat din listă.
+
 ## [1.75.13-cli.22] - 2026-12-18
 
 ### Added

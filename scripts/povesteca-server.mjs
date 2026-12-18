@@ -14,6 +14,8 @@ import { getYouTubeTranscript } from './youtube-captions.mjs';
 import { DEFAULT_AI_SETTINGS, loadAISettings, saveAISettings, validateAISettings } from './ai-settings.mjs';
 import { fetchAIModelCatalog } from './ai-model-catalog.mjs';
 import { comicBillingClass } from './comic-billing.mjs';
+import { fetchModelPriceMap, findModelPrice } from './comic-pricing.mjs';
+import { addComicUsage } from './comic-usage.mjs';
 import { requestTextCompletion } from './ai-text-provider.mjs';
 import { loadAdminPassword, verifyAdminPassword } from './admin-auth.mjs';
 import { IMAGE_MODELS } from '../src/ai-models.js';
@@ -64,6 +66,7 @@ let quizStories = new Map();
 let aiSettings = { ...DEFAULT_AI_SETTINGS };
 let aiModelCatalog = null;
 let aiModelCatalogUntil = 0;
+let modelPriceMap, modelPriceMapUntil = 0;
 const quizPending = new Map();
 const transcriptionPending = new Map();
 const comicPending = new Map();
@@ -130,7 +133,16 @@ async function loadState() {
     }
   }
   const migratedImages = await migrateComicImages(comics, COMIC_IMAGES_DIR);
-  if (migratedImages) await persistComics();
+  let migratedBilling = false;
+  for (const variants of Object.values(comics)) {
+    for (const comic of Object.values(variants || {})) {
+      if (comic?.imageProvider === 'pollinations' && comic.imageBilling === 'free') {
+        comic.imageBilling = null;
+        migratedBilling = true;
+      }
+    }
+  }
+  if (migratedImages || migratedBilling) await persistComics();
   try { quizzes = JSON.parse(await fs.readFile(QUIZZES_FILE, 'utf8')); }
   catch (e) { if (e.code !== 'ENOENT') console.error('Quiz data unreadable:', e.message); }
   try {
@@ -284,6 +296,8 @@ function comicView(comic) {
   const view = {
     ...comic,
     styleId:comic.styleId || DEFAULT_COMIC_STYLE,
+    ...(comic.imageProvider === 'pollinations' && comic.imageBilling === 'free' && process.env.POLLINATIONS_AI
+      ? { imageBilling:null } : {}),
     ...(Array.isArray(comic.pages) ? {
       pages:comic.pages.map(page => ({
         ...page,
@@ -382,14 +396,19 @@ function closeComicRun(comic, now = Date.now()) {
   if (Number.isFinite(started) && started > 0 && now >= started)
     comic.durationMs = (Number(comic.durationMs) || 0) + (now - started);
 }
-function snapshotComicModel(comic, stage, provider, id, catalog) {
+function snapshotComicModel(comic, stage, provider, id, catalog, prices) {
   const model = catalog?.[stage].find(entry => entry.provider === provider && entry.id === id);
   const prefix = { 'codex-cli':'Codex — ', 'antigravity-cli':'Antigravity — ' }[provider];
   const name = model?.name;
   comic[`${stage}Provider`] = provider;
   comic[`${stage}Model`] = id;
   comic[`${stage}ModelName`] = prefix && name?.startsWith(prefix) ? name.slice(prefix.length) : name;
-  comic[`${stage}Billing`] = comicBillingClass(provider, model);
+  comic[`${stage}Billing`] = comicBillingClass(provider, model, {
+    hasApiKey:provider === 'pollinations' && Boolean(process.env.POLLINATIONS_AI),
+  });
+  if (stage === 'text') comic.textPrice = findModelPrice(prices, provider, id);
+  if (stage === 'image') comic.imageUnitPrice = provider === 'pollinations' && Number.isFinite(model?.pricePerImage)
+    ? { amount:model.pricePerImage, currency:'pollen', per:'image' } : null;
 }
 function comicArtworks(comic) {
   return (comic?.pages || []).flatMap(page => (page.panels || [])
@@ -502,6 +521,13 @@ function mediaUrl(link) {
   }
   if (link.type === 'audio' && typeof link.url === 'string') return link.url;
   return null;
+}
+async function getModelPriceMap() {
+  if (modelPriceMapUntil <= Date.now()) {
+    modelPriceMap = fetchModelPriceMap().catch(() => ({}));
+    modelPriceMapUntil = Date.now() + 60 * 60 * 1000;
+  }
+  return modelPriceMap;
 }
 async function getAIModelCatalog() {
   if (!aiModelCatalog || aiModelCatalogUntil <= Date.now()) {
@@ -1088,11 +1114,16 @@ async function api(req, res, url) {
       comic.startedAt = Date.now(); comic.stepStartedAt = comic.startedAt;
       comic.finishedAt = null;
       comic.textFinishedAt = null;
-      if (regenerate) comic.durationMs = 0;
+      if (regenerate) {
+        comic.durationMs = 0;
+        delete comic.textUsage;
+      }
       comics[body.storyId] ||= {};
       comics[body.storyId][targetStyleId] = comic;
-      const catalog = await getAIModelCatalog().catch(() => null);
-      if (needsText) snapshotComicModel(comic, 'text', jobSettings.textProvider, jobSettings.textModel, catalog);
+      const [catalog, prices] = await Promise.all([
+        getAIModelCatalog().catch(() => null), needsText ? getModelPriceMap() : null,
+      ]);
+      if (needsText) snapshotComicModel(comic, 'text', jobSettings.textProvider, jobSettings.textModel, catalog, prices);
       if (needsImages && !hasSavedImages) {
         snapshotComicModel(comic, 'image', jobSettings.imageProvider, jobSettings.imageModel, catalog);
       }
@@ -1144,6 +1175,7 @@ async function api(req, res, url) {
           },
         });
         if (controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
+        if (result.usage) comic.textUsage = addComicUsage(comic.textUsage, result.usage);
         if (!result.comic) {
           comic.status = hadCompleteComic ? 'complete' : 'failed';
           comic.error = result.error; comic.updatedAt = Date.now();
@@ -1258,8 +1290,8 @@ async function api(req, res, url) {
           // A replacement that never produced text must not relabel the old pages.
           comic.error ||= controller.signal.aborted ? 'cancelled' : 'provider_unavailable';
           for (const field of ['startedAt', 'textFinishedAt', 'finishedAt', 'durationMs',
-            'textModel', 'textProvider', 'textModelName', 'textBilling',
-            'imageModel', 'imageProvider', 'imageModelName', 'imageBilling', 'imageResolution']) {
+            'textModel', 'textProvider', 'textModelName', 'textBilling', 'textPrice', 'textUsage',
+            'imageModel', 'imageProvider', 'imageModelName', 'imageBilling', 'imageResolution', 'imageUnitPrice']) {
             comic[field] = previousComplete[field];
           }
           comic.status = 'complete';

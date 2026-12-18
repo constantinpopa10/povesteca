@@ -30,12 +30,22 @@ const agyStatus = finish('Signed in as test@example.invalid (Google OAuth).\n');
 const base = { provider:'codex-cli', prompt:'hello', timeoutMs:1000, platform:'linux' };
 const env = { HOME:'/home/test', PATH:'/bin', OPENAI_API_KEY:'secret', CODEX_API_KEY:'secret',
   GOOGLE_APPLICATION_CREDENTIALS:'/secret', GOOGLE_API_KEY:'secret', OTHER_TOKEN:'secret', NODE_OPTIONS:'bad' };
+const jsonl = (...events) => events.map(event => JSON.stringify(event)).join('\n') + '\n';
+const message = (text, phase) => ({ type:'item.completed', item:{ type:'agent_message', text, phase } });
+const turn = usage => ({ type:'turn.completed', usage });
 const calls = [];
-const result = await requestCliCompletion({ ...base, env, spawn:fakeSpawn([codexStatus, finish('  Answer\n', 'progress')], calls) });
+const result = await requestCliCompletion({ ...base, env, spawn:fakeSpawn([codexStatus, finish(jsonl(
+  message('  Answer\n', 'final_answer'),
+  turn({ input_tokens:10, cached_input_tokens:3, cache_write_input_tokens:2, output_tokens:4, reasoning_output_tokens:1 }),
+  message('Later commentary', 'commentary'),
+  turn({ input_tokens:5, cached_input_tokens:2, cache_write_input_tokens:1, output_tokens:3, reasoning_output_tokens:2 }),
+), 'progress')], calls) });
 assert.equal(result.text, 'Answer');
+assert.deepEqual(result.usage, { input:15, cachedInput:5, cacheWrite:3, output:7, reasoningOutput:3 });
 assert.equal((await result.response.json()).choices[0].message.content, 'Answer');
 assert.deepEqual(calls[0].args, ['login', 'status']);
 assert.equal(calls[1].command, 'codex');
+assert.ok(calls[1].args.includes('--json'));
 for (const call of calls) {
   assert.equal(call.options.shell, false);
   assert.notEqual(call.options.cwd, process.cwd());
@@ -53,8 +63,9 @@ await assert.rejects(access(calls[0].options.cwd));
 
 const androidCalls = [];
 const androidResult = await requestCliCompletion({ ...base, platform:'android', env,
-  spawn:fakeSpawn([codexStatus, finish('answer')], androidCalls) });
+  spawn:fakeSpawn([codexStatus, finish(jsonl(message('earlier'), message('answer')))], androidCalls) });
 assert.equal(androidResult.text, 'answer');
+assert.equal(Object.hasOwn(androidResult, 'usage'), false);
 assert.equal(androidCalls[0].command, 'proot-distro');
 assert.deepEqual(androidCalls[0].args.slice(0, 3), ['login', '-w', androidCalls[0].options.cwd]);
 assert.ok(androidCalls[0].args.includes('HOME=/home/test'));
@@ -65,8 +76,10 @@ assert.ok(!androidCalls[1].args.includes('--sandbox'));
 
 const agyCalls = [];
 const agy = await requestCliCompletion({ ...base, provider:'antigravity-cli', env,
-  spawn:fakeSpawn([agyStatus, finish('{"event":"result","result":{"status":"SUCCESS","response":"Hi!"}}\n')], agyCalls) });
+  spawn:fakeSpawn([agyStatus, finish(jsonl({ event:'result', result:{ status:'SUCCESS', response:'Hi!',
+    usage:{ input_tokens:7790, output_tokens:21, thinking_tokens:19, cache_read_tokens:0, total_tokens:7811 } } }))], agyCalls) });
 assert.equal(agy.text, 'Hi!');
+assert.deepEqual(agy.usage, { input:7790, cachedInput:0, cacheWrite:0, output:40, reasoningOutput:19 });
 assert.deepEqual(agyCalls[0].args, ['login', '--status']);
 assert.ok(agyCalls[1].args.includes('--sandbox'));
 assert.equal(JSON.parse(agyCalls[1].input()).message.content, 'hello');
@@ -89,7 +102,7 @@ for (const provider of ['codex-cli', 'antigravity-cli']) {
   const output = await requestCliCompletion({ ...base, provider, kind:'image', env,
     spawn:fakeSpawn([provider === 'codex-cli' ? codexStatus : agyStatus, (child, call) => {
       writeFileSync(path.join(call.options.cwd, 'result.png'), png);
-      finish(provider === 'codex-cli' ? 'Saved' : '{"event":"result","result":{"status":"SUCCESS","response":"Saved"}}\n')(child);
+      finish(provider === 'codex-cli' ? jsonl(message('Saved')) : '{"event":"result","result":{"status":"SUCCESS","response":"Saved"}}\n')(child);
     }], seen) });
   assert.match(output.artwork, /^data:image\/png;base64,/);
   assert.ok(seen[1].input().includes('result.png'));

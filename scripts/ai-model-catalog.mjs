@@ -149,6 +149,9 @@ function normalizePollinationsModels(data) {
       id:`pollinations:${id}`, provider:'pollinations', name:model.title || id,
       ...(typeof model.paid_only === 'boolean' ? { paidOnly:model.paid_only } : {}),
       ...(typeof model.flat_rate === 'boolean' ? { flatRate:model.flat_rate } : {}),
+      ...(/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(model.pricing?.completionImageTokens)
+        && Number.isFinite(Number(model.pricing.completionImageTokens))
+        ? { pricePerImage:Number(model.pricing.completionImageTokens) } : {}),
     }];
   }).sort((a, b) => a.name.localeCompare(b.name));
 }
