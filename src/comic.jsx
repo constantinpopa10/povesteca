@@ -142,18 +142,20 @@ export function Comic({ story, version, onClose }) {
     return () => { active = false; dialog?.close(); };
   }, [story.id]);
 
-  async function start({ regenerate = false, styleId = selectedStyleId, toneId = selectedToneId } = {}) {
+  async function start({ action, styleId = selectedStyleId, toneId = selectedToneId } = {}) {
     setError('');
+    const reimages = action === 'reimages';
     const pages = parseComicCount(pageCountText);
-    if (pages === null || !isComicPages(pages, maxPages)) {
+    if (!reimages && (pages === null || !isComicPages(pages, maxPages))) {
       setPageCountTouched(true);
       return;
     }
     setWorking(true);
     setRequestStartedAt(Date.now());
     setPreparingPhase('starting');
-    let transcript = storyFreedom === 'unrelated' ? '' : getTranscript(sourceVersion?.id)?.text || '';
-    if (storyFreedom !== 'unrelated' && (regenerate || comic?.styleId !== styleId || comicToneId !== toneId || !comic?.pages?.length)) {
+    let transcript = reimages || storyFreedom === 'unrelated' ? '' : getTranscript(sourceVersion?.id)?.text || '';
+    if (!reimages && storyFreedom !== 'unrelated'
+        && (action === 'regenerate' || comic?.styleId !== styleId || comicToneId !== toneId || !comic?.pages?.length)) {
       if (!sourceVersion) {
         setError(t.sourceUnavailable); setWorking(false); setPreparingPhase('starting'); return;
       }
@@ -174,9 +176,10 @@ export function Comic({ story, version, onClose }) {
       const r = await fetch('/api/comics', {
         method:'POST', headers:{ 'content-type':'application/json' },
         body:JSON.stringify({
-          storyId:story.id, versionId:sourceVersion?.id, transcript,
-          styleId, toneId, storyFreedom, pages,
-          ...(regenerate ? { action:'regenerate' } : {}),
+          storyId:story.id, versionId:sourceVersion?.id,
+          styleId, toneId, storyFreedom,
+          ...(reimages ? {} : { transcript, pages }),
+          ...(action ? { action } : {}),
         }),
       });
       const body = await r.json().catch(() => ({}));
@@ -244,7 +247,7 @@ export function Comic({ story, version, onClose }) {
     if (working || !window.confirm(lang === 'en'
       ? 'The script and all illustrations will be regenerated in the selected style and tone. This makes new AI calls, which may cost money. Continue?'
       : t.confirmRegenerate)) return;
-    await start({ regenerate:true });
+    await start({ action:'regenerate' });
   }
 
   async function generateSelectedComic() {
@@ -517,6 +520,10 @@ export function Comic({ story, version, onClose }) {
           {comic?.status !== 'generating' &&
             <button type="button" class="btn primary comic-start" disabled={working} onClick={generateSelectedComic}>
               {ui.comicGenerateStyleTone}
+            </button>}
+          {comic?.status !== 'generating' && (imageProgress.generated > 0 || comic?.pages?.some(page => page.panels?.length)) &&
+            <button type="button" class="btn primary comic-start" disabled={working} onClick={() => start({ action:'reimages' })}>
+              {ui.comicRegenerateImages}
             </button>}
         </div>}
       {!loading && comic && comic.status !== 'generating' && <div class="comic-actions">

@@ -832,7 +832,7 @@ export async function generateComicImage({
   edenApiKey, pollinationsApiKey, minimaxApiKey, puterAuthToken, puterClient, style,
   tone, continuityPrompt = '', continuityEnabled = true, resolution = DEFAULT_COMIC_IMAGE_RESOLUTION,
   sampler, scheduler, timeoutSeconds, refine,
-  request = fetch, model = COMIC_IMAGE_MODEL, signal, cliRequest = requestCliCompletion, textOptions,
+  request = fetch, model = COMIC_IMAGE_MODEL, signal, cliRequest = requestCliCompletion, textOptions, reuseImagePrompt = false,
 }) {
   if (signal?.aborted) return { error:'cancelled' };
   if (!continuityEnabled && promptTemplate === DEFAULT_IMAGE_PROMPT)
@@ -840,7 +840,9 @@ export async function generateComicImage({
   if (!continuityEnabled) continuityPrompt = '';
   const hasPromptOverride = typeof promptOverride === 'string' && Boolean(promptOverride.trim());
   const hasContinuityPlaceholder = !hasPromptOverride && promptTemplate.includes('{{continuity}}');
-  const englishScene = hasPromptOverride ? '' : await englishImageScene(panel, continuityPrompt, textOptions, request, signal);
+  const cachedScene = reuseImagePrompt && typeof panel.imagePrompt === 'string' ? panel.imagePrompt.trim() : '';
+  const englishScene = hasPromptOverride ? ''
+    : reuseImagePrompt ? cachedScene : await englishImageScene(panel, continuityPrompt, textOptions, request, signal);
   if (signal?.aborted) return { error:'cancelled' };
   // Normalization can populate search from the Romanian scene when no anchor was supplied.
   const anchor = hasPromptOverride ? ''

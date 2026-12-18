@@ -32,6 +32,8 @@ for (const id of ['admin-comic-max-pages', 'admin-comic-pages', 'admin-comic-pan
 assert.equal(/<select value=\{settings\.comic(MaxPages|Pages|PanelsPerPage)\}/.test(admin), false,
   'the administration no longer uses lists for pages and panels');
 assert.match(comic, /type="text" id="comic-pages-choice"/, 'the generation window lets the reader type the number of pages');
+assert.match(strings, /comicRegenerateImages:'Regenerează imaginile'/);
+assert.match(comic, /onClick=\{\(\) => start\(\{ action:'reimages' \}\)\}>\s*\{ui\.comicRegenerateImages\}/);
 assert.equal(comic.includes('<select id="comic-pages-choice"'), false,
   'the generation window no longer uses a list for pages');
 

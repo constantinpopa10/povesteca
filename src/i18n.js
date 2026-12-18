@@ -314,6 +314,7 @@ const RO = {
   adminComicToneHint:'Alege tonul implicit și ordonează tonurile din selectorul benzii desenate.',
   adminComicToneDefault:'Ton implicit',
   comicGenerateStyleTone:'(Re)generează în stilul și tonul alese',
+  comicRegenerateImages:'Regenerează imaginile',
   comicReplayAudio:'Ascultă povestea de la început', comicViewSaved:'Vezi banda desenată', comicViewShort:'Vezi',
   comicSorts: { noi:'Cele mai noi', vechi:'Cele mai vechi', 'stiluri-multe':'Cele mai multe stiluri', 'stiluri-putine':'Cele mai puține stiluri', lungi:'Cele mai lungi povești', scurte:'Cele mai scurte povești' },
   comicGeneratedMarker:'✓ înseamnă că acest stil are deja un comic salvat.',

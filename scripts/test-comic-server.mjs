@@ -63,14 +63,20 @@ const port = 19120 + Math.floor(Math.random() * 500);
 const mockProviders = !liveText && !liveYoutube && !resumeFile;
 const mockHook = path.join(dir, 'mock-comic-providers.mjs');
 const mockImageModel = 'black-forest-labs/flux.1-schnell';
+const mockTextCalls = path.join(dir, 'mock-comic-text-calls');
 if (mockProviders) await writeFile(mockHook, `
+import { appendFile } from 'node:fs/promises';
 const localFetch = globalThis.fetch;
 const panel = ${JSON.stringify({ ...panel(), visual:'A small snowdrop grows in a garden.' })};
-const panels = Array.from({ length:4 }, () => panel);
+const panels = Array.from({ length:4 }, (_, i) => i ? panel : {
+  ...panel, imagePrompt:'A close-up of the first spring flower.', dialogue:['Ana: Ce frumos!'],
+});
+let imageNumber = 0;
 globalThis.fetch = async (input, options) => {
   const url = new URL(input);
   if (url.hostname === '127.0.0.1') return localFetch(input, options);
   if (url.href === 'https://api.deepseek.com/v1/chat/completions') {
+    await appendFile(${JSON.stringify(mockTextCalls)}, 'text\\n');
     const body = JSON.parse(options.body);
     let requestPanels;
     try { requestPanels = JSON.parse(body.messages[1].content).panels; } catch {}
@@ -92,8 +98,10 @@ globalThis.fetch = async (input, options) => {
       pricing:{ completionImageTokens:'0.002' },
       category:'image', input_modalities:['text'], output_modalities:['image'], supported_endpoints:['/image/{prompt}'],
     }]);
-  if (url.hostname === 'gen.pollinations.ai' && url.pathname.startsWith('/image/'))
-    return new Response(Buffer.from('/9j/AAAA', 'base64'), { headers:{ 'content-type':'image/jpeg' } });
+  if (url.hostname === 'gen.pollinations.ai' && url.pathname.startsWith('/image/')) {
+    await new Promise(resolve => setTimeout(resolve, 80));
+    return new Response(Buffer.from([255, 216, 255, 7, ++imageNumber]), { headers:{ 'content-type':'image/jpeg' } });
+  }
   return new Response(null, { status:503 });
 };
 `);
@@ -569,6 +577,53 @@ try {
     assert.deepEqual(completed.textUsage, { input:190, cachedInput:70, cacheWrite:0, output:44, reasoningOutput:6 });
     assert.deepEqual(completed.textPrice, { input:0.15, output:0.6, cacheRead:0.003, cacheWrite:0, currency:'USD' });
     assert.deepEqual(completed.imageUnitPrice, { amount:0.002, currency:'pollen', per:'image' });
+    const requestReimages = (styleId, extra = {}) => fetch(base + '/api/comics', {
+      method:'POST', headers:{ 'content-type':'application/json' },
+      body:JSON.stringify({ storyId, versionId, styleId, action:'reimages', ...extra }),
+    });
+    const missing = await requestReimages('retro');
+    assert.equal(missing.status, 409);
+    assert.deepEqual(await missing.json(), { error:'no_text_to_reuse' });
+
+    const transcriptFile = path.join(dir, 'transcripts.json');
+    const transcriptsBefore = await readFile(transcriptFile, 'utf8');
+    const textCallsBefore = await readFile(mockTextCalls, 'utf8');
+    const oldPanels = completed.pages.flatMap(page => page.panels);
+    const oldImages = oldPanels.map(panel => panel.artwork.replace('asset:', '/api/comic-images/'));
+    const reimages = await requestReimages('pixel', { transcript:'Text care nu trebuie salvat drept transcriere.' });
+    assert.equal(reimages.status, 202);
+    const started = (await reimages.json()).comic;
+    assert.equal(started.status, 'generating');
+    assert.equal(started.phase, 'illustrating');
+    assert.deepEqual(started.logs, []);
+    const busy = await requestReimages('pixel');
+    assert.equal(busy.status, 409);
+    assert.deepEqual(await busy.json(), { error:'comic_generating' });
+    assert.equal((await fetch(base + oldImages[0])).status, 200, 'old artwork survives while replacements are generated');
+
+    let replaced;
+    for (let i = 0; i < 50; i++) {
+      replaced = (await (await fetch(base + '/api/comics?story=' + encodeURIComponent(storyId) + '&style=pixel')).json()).comic;
+      if (replaced.status !== 'generating') break;
+      await wait(100);
+    }
+    assert.equal(replaced.status, 'complete', JSON.stringify(replaced.diagnostic));
+    const withoutArtwork = pages => pages.map(page => ({
+      ...page, panels:page.panels.map(({ artwork, ...text }) => text),
+    }));
+    assert.equal(JSON.stringify(withoutArtwork(replaced.pages)), JSON.stringify(withoutArtwork(completed.pages)));
+    for (const field of ['textUsage', 'textPrice', 'textProvider', 'textModel', 'textModelName',
+      'textBilling', 'textFinishedAt', 'toneId', 'continuity'])
+      assert.deepEqual(replaced[field], completed[field], field);
+    assert.equal(await readFile(transcriptFile, 'utf8'), transcriptsBefore);
+    assert.equal(await readFile(mockTextCalls, 'utf8'), textCallsBefore);
+    const newImages = replaced.pages.flatMap(page => page.panels.map(panel => panel.artwork));
+    assert.equal(newImages.length, oldImages.length);
+    for (const url of newImages) {
+      assert.ok(url && !oldImages.includes(url), 'each panel gets fresh artwork');
+      assert.equal((await fetch(base + url)).status, 200);
+    }
+    for (const url of oldImages) assert.equal((await fetch(base + url)).status, 404, 'replaced files are cleaned up');
   }
   const logout = await fetch(base + '/api/admin/logout', { method:'POST', headers:adminHeaders() });
   assert.equal(logout.status, 200);

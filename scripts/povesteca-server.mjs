@@ -1086,7 +1086,7 @@ async function api(req, res, url) {
       await removeUnreferencedComicImages(removedArtworks, comics, COMIC_IMAGES_DIR);
       return send(res, 200, { comic:comicView(comic) });
     }
-    if (body.action && !['regenerate', 'retone'].includes(body.action)) return send(res, 400, { error:'bad' });
+    if (body.action && !['regenerate', 'retone', 'reimages'].includes(body.action)) return send(res, 400, { error:'bad' });
     const storyFreedom = body.storyFreedom === undefined ? aiSettings.comicStoryFreedom : body.storyFreedom;
     if (!isComicStoryFreedom(storyFreedom) || !aiSettings.comicEnabledStoryFreedoms.includes(storyFreedom))
       return send(res, 400, { error:'bad_story_freedom' });
@@ -1096,8 +1096,10 @@ async function api(req, res, url) {
       return send(res, 400, { error:'bad_pages' });
     // Keep retone as an alias for older clients, but always regenerate all artwork.
     const regenerate = body.action === 'regenerate' || body.action === 'retone';
+    const reimages = body.action === 'reimages';
+    const replaceImages = regenerate || reimages;
     const jobSettings = { ...aiSettings, comicStoryFreedom:storyFreedom };
-    if (jobSettings.comicStoryFreedom !== 'unrelated' && typeof body.transcript === 'string') {
+    if (!reimages && jobSettings.comicStoryFreedom !== 'unrelated' && typeof body.transcript === 'string') {
       try {
         await saveTranscript(version, body.transcript, version.links.some(link => link.type === 'youtube')
           && !version.links.some(link => link.type === 'audio' || link.type === 'archive')
@@ -1108,9 +1110,11 @@ async function api(req, res, url) {
       }
     }
     const existing = comics[body.storyId]?.[targetStyleId];
-    if (existing?.status === 'complete' && !regenerate) return send(res, 200, { comic:comicView(existing) });
-    if (regenerate && existing?.status === 'generating') return send(res, 409, { error:'comic_generating' });
-    if (jobSettings.comicStoryFreedom !== 'unrelated' && (regenerate || !existing?.pages?.length)
+    if (existing?.status === 'complete' && !replaceImages) return send(res, 200, { comic:comicView(existing) });
+    if (replaceImages && existing?.status === 'generating') return send(res, 409, { error:'comic_generating' });
+    if (reimages && !existing?.pages?.some(page => page.panels?.length))
+      return send(res, 409, { error:'no_text_to_reuse' });
+    if (!reimages && jobSettings.comicStoryFreedom !== 'unrelated' && (regenerate || !existing?.pages?.length)
         && (typeof body.transcript !== 'string'
         || body.transcript.length < 40 || body.transcript.length > 100000))
       return send(res, 422, { error:'transcription_required' });
@@ -1120,7 +1124,8 @@ async function api(req, res, url) {
     }
     const hadCompleteComic = existing?.status === 'complete';
     const previousComplete = hadCompleteComic ? { ...existing } : null;
-    const replacedArtworks = regenerate ? comicArtworks(existing) : [];
+    const beforeReimages = reimages ? { ...existing } : null;
+    const replacedArtworks = replaceImages ? comicArtworks(existing) : [];
     const controller = new AbortController();
     const pending = (async () => {
       let comic = comics[body.storyId]?.[targetStyleId] || {
@@ -1129,16 +1134,23 @@ async function api(req, res, url) {
       };
       comic.sourceVersionId ||= version.id;
       comic.styleId = targetStyleId;
-      const needsText = regenerate || !comic.pages.length;
-      const needsImages = needsText || comic.pages.some(page => page.panels.some(panel => !panel.artwork));
+      const needsText = !reimages && (regenerate || !comic.pages.length);
+      const needsImages = reimages || needsText || comic.pages.some(page => page.panels.some(panel => !panel.artwork));
+      if (reimages) {
+        comic.pages = comic.pages.map(page => ({
+          ...page, panels:page.panels.map(({ artwork, ...panel }) => panel),
+        }));
+        comic.phase = 'illustrating';
+        comic.currentImage = null;
+      }
       const hasSavedImages = !needsText && comicArtworks(comic).length > 0;
       if (needsImages) comic.imageResolution = jobSettings.comicImageResolution;
-      if (regenerate) comic.logs = [];
+      if (replaceImages) comic.logs = [];
       comic.diagnostic = null;
       comic.status = 'generating'; comic.error = null;
       comic.startedAt = Date.now(); comic.stepStartedAt = comic.startedAt;
       comic.finishedAt = null;
-      comic.textFinishedAt = null;
+      if (!reimages) comic.textFinishedAt = null;
       if (regenerate) {
         comic.durationMs = 0;
         delete comic.textUsage;
@@ -1262,7 +1274,8 @@ async function api(req, res, url) {
               pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
               puterAuthToken:process.env.PUTER_AUTH_TOKEN || process.env.PUTER_JS,
               model:jobSettings.imageModel, promptTemplate:jobSettings.imagePrompt,
-              textOptions,
+               textOptions:reimages ? undefined : textOptions,
+               reuseImagePrompt:reimages,
               continuityEnabled:jobSettings.comicContinuityEnabled,
               resolution:jobSettings.comicImageResolution,
               sampler:jobSettings.comfyuiSampler, scheduler:jobSettings.comfyuiScheduler,
@@ -1317,12 +1330,26 @@ async function api(req, res, url) {
       comic.status = 'complete'; comic.phase = 'complete'; comic.currentImage = null; comic.updatedAt = Date.now();
       closeComicRun(comic);
       await persistComics();
+      if (reimages && replacedArtworks.length) {
+        try { await removeUnreferencedComicImages(replacedArtworks, comics, COMIC_IMAGES_DIR); }
+        catch (error) { console.error('Could not clean replaced comic images:', error.message); }
+      }
       return comic;
     })().catch(async e => {
       const comic = comics[body.storyId]?.[targetStyleId];
       if (comic) {
         if (comic.finishedAt == null) closeComicRun(comic);
-        if (previousComplete && comic.pages === previousComplete.pages) {
+        if (beforeReimages) {
+          const replacements = comicArtworks(comic);
+          const error = comic.error || (controller.signal.aborted ? 'cancelled' : 'provider_unavailable');
+          const restored = { ...beforeReimages, error, diagnostic:comic.diagnostic, logs:comic.logs };
+          comics[body.storyId][targetStyleId] = restored;
+          try {
+            await persistComics();
+            await removeUnreferencedComicImages(replacements, comics, COMIC_IMAGES_DIR);
+          } catch (error) { console.error('Could not restore comic images:', error.message); }
+          throw e;
+        } else if (previousComplete && comic.pages === previousComplete.pages) {
           // A replacement that never produced text must not relabel the old pages.
           comic.error ||= controller.signal.aborted ? 'cancelled' : 'provider_unavailable';
           for (const field of ['startedAt', 'textFinishedAt', 'finishedAt', 'durationMs',
