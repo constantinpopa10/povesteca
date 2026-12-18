@@ -92,8 +92,8 @@ async function testAdminPreview() {
     await saveAISettings(settingsFile, { ...DEFAULT_AI_SETTINGS, comfyuiRefinePass:value });
     assert.equal((await loadAISettings(settingsFile)).comfyuiRefinePass, expected);
   }
-  for (const [value, expected] of [['abc', 300], [10, 300], [5000, 300], ['', 300], [NaN, 300],
-    [30, 30], [3600, 3600], ['899.6', 900]]) {
+  for (const [value, expected] of [['abc', 300], [0, 300], [-100, 300], ['', 300], [NaN, 300],
+    [10, 10], [5000, 5000], [7200, 7200], [30, 30], [3600, 3600], ['899.6', 900]]) {
     await saveAISettings(settingsFile, { ...DEFAULT_AI_SETTINGS, comfyuiTimeoutSeconds:value });
     assert.equal((await loadAISettings(settingsFile)).comfyuiTimeoutSeconds, expected);
   }

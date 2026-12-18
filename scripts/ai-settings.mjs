@@ -251,7 +251,7 @@ export function validateAISettings(value) {
     comfyuiSampler:sanitizeComfyUIOption(value?.comfyuiSampler, DEFAULT_COMFYUI_SAMPLER),
     comfyuiScheduler:sanitizeComfyUIOption(value?.comfyuiScheduler, DEFAULT_COMFYUI_SCHEDULER),
     comfyuiRefinePass:typeof value?.comfyuiRefinePass === 'boolean' ? value.comfyuiRefinePass : DEFAULT_AI_SETTINGS.comfyuiRefinePass,
-    comfyuiTimeoutSeconds:comfyuiTimeoutSeconds >= 30 && comfyuiTimeoutSeconds <= 3600
+    comfyuiTimeoutSeconds:comfyuiTimeoutSeconds >= 1
       ? comfyuiTimeoutSeconds : DEFAULT_AI_SETTINGS.comfyuiTimeoutSeconds,
     comicContinuityEnabled,
     comicMergeProofreading,
