@@ -996,6 +996,99 @@ const funnyTone = COMIC_TONES.find(tone => tone.id === 'amuzant');
 const isProofreadingRequest = body => body.messages[0].content.includes('Ești corector de limbă română');
 const isToneRequest = body => body.messages[0].content.includes('Ești autor român de benzi desenate');
 const textReply = content => ({ ok:true, json:async () => ({ choices:[{ finish_reason:'stop', message:{ content } }] }) });
+
+const englishScene = 'Itsi and Bitsi squeeze through a crack in the foothills. The camera frames their faces.';
+const legacyPanel = {
+  ...comic.pages[0].panels[0],
+  scene:'La poalele munților, Iți și Biți se strecoară printr-o crăpătură',
+  visual:'Crăpătura încadrează antenele și fețele copiilor în prim-plan',
+  description:'Copiii privesc printre stânci',
+};
+const fourPanelComic = { continuity, pages:[{ panels:comic.pages[0].panels.map(panel => ({
+  ...panel, ...legacyPanel, imagePrompt:`  ${englishScene}  `,
+})) }] };
+const fourPanelPhases = [];
+const englishComic = await generateComic({
+  story, transcript, apiKey:'test', pages:1, panelsPerPage:4, tone:funnyTone,
+  onProgress:item => fourPanelPhases.push(item.phase),
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (!isProofreadingRequest(body) && !isToneRequest(body))
+      assert.match(body.messages[0].content, /include an "imagePrompt" string/);
+    return mockedTextResponse(body, fourPanelComic);
+  },
+});
+assert.ok(fourPanelPhases.includes('4-panels'));
+assert.ok(fourPanelPhases.includes('proofreading'));
+assert.ok(fourPanelPhases.includes('tone-rewrite'));
+const generatedPanel = englishComic.comic.pages[0].panels[0];
+assert.equal(generatedPanel.imagePrompt, englishScene);
+assert.equal(generatedPanel.scene, legacyPanel.scene);
+
+async function illustrate(panel, { translate = () => textReply(englishScene), prompt } = {}) {
+  let translationCalls = 0, imagePrompt;
+  const result = await generateComicImage({
+    story, panel, prompt, accountId, apiToken:'test-token', style:COMIC_STYLES[0],
+    continuityPrompt:'Itsi and Bitsi are small children with antennae.',
+    textOptions:{ provider:'nvidia', model:COMIC_MODEL, apiKey:'test-text', timeoutSeconds:10 },
+    request:async (url, opts) => {
+      const body = JSON.parse(opts.body);
+      if (new URL(url).hostname === 'integrate.api.nvidia.com') {
+        translationCalls++;
+        assert.equal(body.model, COMIC_MODEL);
+        assert.equal(opts.headers.authorization, 'Bearer test-text');
+        assert.match(body.messages[0].content, /Translate the Romanian scene/);
+        assert.ok(JSON.parse(body.messages[1].content).scene.includes(legacyPanel.scene));
+        assert.match(JSON.parse(body.messages[1].content).continuityNotes, /Itsi and Bitsi/);
+        return translate();
+      }
+      imagePrompt = body.prompt;
+      return { ok:true, json:async () => ({ success:true, result:{ image:jpeg } }) };
+    },
+  });
+  assert.ok(result.artwork, 'illustration completes even when the translation fails');
+  return { translationCalls, imagePrompt };
+}
+const freshImage = await illustrate(generatedPanel);
+assert.equal(freshImage.translationCalls, 0);
+assert.ok(freshImage.imagePrompt.includes(`Scene: ${englishScene}`));
+assert.ok(freshImage.imagePrompt.includes(`Scene details: ${englishScene}`));
+assert.ok(freshImage.imagePrompt.includes(`Supporting visual anchor: ${legacyPanel.search}`));
+for (const field of ['scene', 'visual', 'description'])
+  assert.ok(!freshImage.imagePrompt.includes(legacyPanel[field]));
+
+const resumedPanel = { ...legacyPanel, search:legacyPanel.scene };
+const translatedImage = await illustrate(resumedPanel);
+assert.equal(translatedImage.translationCalls, 1);
+assert.ok(translatedImage.imagePrompt.includes(englishScene));
+assert.ok(!translatedImage.imagePrompt.includes(legacyPanel.scene));
+assert.equal(resumedPanel.imagePrompt, englishScene);
+assert.equal((await illustrate(resumedPanel)).translationCalls, 0, 'cached translation survives image retries');
+
+const invalidEnglish = { ...legacyPanel, imagePrompt:'IȚI trece prin crăpătură.' };
+assert.equal((await illustrate(invalidEnglish)).translationCalls, 1);
+assert.equal(invalidEnglish.imagePrompt, englishScene);
+
+for (const translate of [
+  () => ({ ok:false, status:503 }),
+  () => { throw new DOMException('Timed out', 'TimeoutError'); },
+  () => textReply('  '),
+  () => textReply('Copiii trec prin crăpătură.'),
+]) {
+  const panel = { ...legacyPanel };
+  const fallback = await illustrate(panel, { translate });
+  assert.equal(fallback.translationCalls, 1);
+  assert.ok(fallback.imagePrompt.includes(`Scene: ${legacyPanel.visual}`));
+  assert.ok(fallback.imagePrompt.includes(`Scene details: ${legacyPanel.scene}`));
+  assert.deepEqual(panel, legacyPanel);
+}
+const rewardPanel = { ...legacyPanel };
+const override = await illustrate(rewardPanel, { prompt:'An English quiz reward illustration.' });
+assert.equal(override.translationCalls, 0);
+assert.match(override.imagePrompt, /An English quiz reward illustration\./);
+assert.ok(!override.imagePrompt.includes(legacyPanel.scene));
+assert.deepEqual(rewardPanel, legacyPanel);
+
 let separateProofreadingRequests = 0, separateToneRequests = 0;
 const separateToned = await generateComic({
   story, transcript, apiKey:'test', tone:funnyTone,

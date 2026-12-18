@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.28] - 2026-12-18
+
+### Changed
+- Ilustrațiile primesc acum descrierea scenei în engleză, pentru ca modelul de imagini să nu mai primească text în română.
+
 ## [1.75.13-cli.27] - 2026-12-18
 
 ### Fixed

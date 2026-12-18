@@ -225,6 +225,8 @@ function inspectComic(value, { requireContinuity = false, pages = DEFAULT_COMIC_
       search:clean(panel.search, 120) ? panel.search.trim() : panel.scene.trim(),
       continuityRefs:validateContinuityRefs ? [...new Set(continuityRefs)] : [],
       ...(clean(panel.visual, 400) ? { visual:panel.visual.trim() } : {}),
+      ...(typeof panel.imagePrompt === 'string' && panel.imagePrompt.trim()
+        ? { imagePrompt:panel.imagePrompt.trim() } : {}),
     });
   }
   if (failureReason) return { comic:null, validation:{ ...validation, reason:failureReason } };
@@ -361,7 +363,8 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
   // structure, the requested one is stated last, with its own numbers, and overrides every other count.
   const structureRules = targetPanels === 16 ? '' : `\n\n### STRUCTURĂ OBLIGATORIE A COMICULUI (înlocuiește orice alt număr de panouri sau de pagini menționat mai sus).\nReturnează exact ${targetPanels} panouri distincte, în ordinea poveștii; aplicația le va aranja în ${pages} pagini, cu câte ${panelsPerPage} panouri pe pagină. Nu returna alt număr de panouri și nu adăuga un array "pages". ${splitMomentsRule(targetPanels, creative)}`;
   const structureReminder = targetPanels === 16 ? '' : ` Returnează exact ${targetPanels} panouri, aranjate în ${pages} pagini cu câte ${panelsPerPage} panouri pe pagină.`;
-  const strictSystem = `${baseSystem}\n\n${format.trim()}\n\n${validationRules}${continuityRules}${toneWritingPrompt}${structureRules}`;
+  const imageSceneRules = 'In every panel JSON object, include an "imagePrompt" string as the sole exception to the Romanian language rule. Describe only what is seen (characters, action, setting, and camera framing) in 1–4 sentences of plain English. Use the English names or keys from the continuity notes (e.g. Itsi, Bitsi), with no Romanian words or letters. Do not include style, mood, lettering instructions, or meta commentary. Keep reader-facing fields in Romanian.';
+  const strictSystem = `${baseSystem}\n\n${format.trim()}\n\n${validationRules}${continuityRules}${toneWritingPrompt}${structureRules}\n\n${imageSceneRules}`;
   let messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
   let usage;
   const withUsage = result => usage ? { ...result, usage } : result;
@@ -784,11 +787,51 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
     },
   });
 }
+const romanianDiacritics = /[ăâîșțşţ]/iu;
+const usableImageScene = value => typeof value === 'string' && Boolean(value.trim())
+  && !romanianDiacritics.test(value.normalize('NFC'));
+
+async function englishImageScene(panel, continuityPrompt, textOptions, request, signal) {
+  if (usableImageScene(panel.imagePrompt)) return panel.imagePrompt.trim();
+  const scene = [panel.visual, panel.scene, panel.description]
+    .filter(value => typeof value === 'string' && value.trim()).join('\n');
+  if (!textOptions || !scene) return '';
+  const { timeoutSeconds, provider, model } = textOptions;
+  try {
+    const result = await requestTextCompletion({
+      request, ...textOptions, signal,
+      timeoutSeconds:Math.min(30, timeoutSeconds > 0 ? timeoutSeconds : DEFAULT_TEXT_TIMEOUT_SECONDS),
+      body:{
+        stream:false, temperature:0.2,
+        ...(provider === 'minimax-coding-plan' ? {
+          max_completion_tokens:1024, reasoning_split:true,
+          ...(model === 'MiniMax-M3' ? { thinking:{ type:'disabled' } } : {}),
+        } : { max_tokens:1024 }),
+        ...(provider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:false } } : {}),
+        messages:[
+          { role:'system', content:'Translate the Romanian scene into 1–4 sentences of plain English describing only what is visible: characters, action, setting, and camera framing. Use the English names or keys from the continuity notes. Output only the description, with no Romanian words or letters, style, mood, lettering instructions, or commentary.' },
+          { role:'user', content:JSON.stringify({ scene, continuityNotes:continuityPrompt }) },
+        ],
+      },
+    });
+    if (result.error || !result.response?.ok) return '';
+    const choice = (await result.response.json())?.choices?.[0];
+    const raw = choice?.message?.content;
+    if (choice?.finish_reason !== 'length' && typeof raw === 'string') {
+      const { content } = removeThinkBlocks(raw);
+      if (usableImageScene(content)) return (panel.imagePrompt = content.trim());
+    }
+  } catch {
+    // Translation is best-effort; legacy scene fields still work for illustration.
+  }
+  return '';
+}
+
 export async function generateComicImage({
   story, panel, prompt:promptOverride, promptTemplate = DEFAULT_IMAGE_PROMPT, provider, accountId, apiToken,
   edenApiKey, pollinationsApiKey, minimaxApiKey, puterAuthToken, puterClient, style,
   tone, continuityPrompt = '', continuityEnabled = true, resolution = DEFAULT_COMIC_IMAGE_RESOLUTION,
-  request = fetch, model = COMIC_IMAGE_MODEL, signal, cliRequest = requestCliCompletion,
+  request = fetch, model = COMIC_IMAGE_MODEL, signal, cliRequest = requestCliCompletion, textOptions,
 }) {
   if (signal?.aborted) return { error:'cancelled' };
   if (!continuityEnabled && promptTemplate === DEFAULT_IMAGE_PROMPT)
@@ -796,12 +839,18 @@ export async function generateComicImage({
   if (!continuityEnabled) continuityPrompt = '';
   const hasPromptOverride = typeof promptOverride === 'string' && Boolean(promptOverride.trim());
   const hasContinuityPlaceholder = !hasPromptOverride && promptTemplate.includes('{{continuity}}');
+  const englishScene = hasPromptOverride ? '' : await englishImageScene(panel, continuityPrompt, textOptions, request, signal);
+  if (signal?.aborted) return { error:'cancelled' };
+  // Normalization can populate search from the Romanian scene when no anchor was supplied.
+  const anchor = hasPromptOverride ? ''
+    : englishScene && (!usableImageScene(panel.search) || panel.search === panel.scene)
+      ? englishScene : panel.search || panel.visual || panel.scene || '';
   let prompt = hasPromptOverride
     ? promptOverride.trim()
     : promptTemplate.replaceAll('{{story_title}}', String(story.title || ''))
-      .replaceAll('{{scene}}', String(panel.scene || ''))
-      .replaceAll('{{visual}}', String(panel.visual || panel.search || panel.scene || ''))
-      .replaceAll('{{search}}', String(panel.search || panel.visual || panel.scene || ''))
+      .replaceAll('{{scene}}', String(englishScene || panel.scene || ''))
+      .replaceAll('{{visual}}', String(englishScene || panel.visual || panel.search || panel.scene || ''))
+      .replaceAll('{{search}}', String(anchor))
       .replaceAll('{{continuity}}', String(continuityPrompt || ''))
       .replaceAll('{{style}}', String(style?.imagePrompt || ''))
       .replaceAll('{{tone}}', String(tone?.imagePrompt || ''));
@@ -810,7 +859,7 @@ export async function generateComicImage({
   if (tone?.imagePrompt && (hasPromptOverride || !promptTemplate.includes('{{tone}}')))
     prompt += ` Image mood: ${tone.imagePrompt}`;
   if (style?.imagePrompt) {
-    const visual = String(panel.visual || panel.scene || panel.search || '').trim();
+    const visual = String(englishScene || panel.visual || panel.scene || panel.search || '').trim();
     const sceneFirst = !hasPromptOverride && visual ? ` Scene: ${visual}.` : '';
     prompt = `Visual style: ${style.imagePrompt.trim()}${sceneFirst} ${prompt}`;
   }

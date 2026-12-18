@@ -1146,16 +1146,19 @@ async function api(req, res, url) {
       }
       await persistComics();
       if (controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
+      const textOptions = {
+        provider:jobSettings.textProvider, model:jobSettings.textModel,
+        apiKey:process.env.NVIDIA_API_KEY, edenApiKey:process.env.EDEN_AI,
+        minimaxApiKey:process.env.MINIMAX_API_KEY, pollinationsApiKey:process.env.POLLINATIONS_AI,
+        deepseekApiKey:process.env.DEEPSEEK_API_KEY,
+        cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
+        cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
+        timeoutSeconds:jobSettings.textTimeoutSeconds,
+      };
       if (needsText) {
         const result = await generateComic({
-          story, transcript:body.transcript, provider:jobSettings.textProvider,
-          apiKey:process.env.NVIDIA_API_KEY, edenApiKey:process.env.EDEN_AI,
-          minimaxApiKey:process.env.MINIMAX_API_KEY, pollinationsApiKey:process.env.POLLINATIONS_AI,
-          deepseekApiKey:process.env.DEEPSEEK_API_KEY,
-          cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
-          cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
-            model:jobSettings.textModel, retries:jobSettings.comicRetries,
-            timeoutSeconds:jobSettings.textTimeoutSeconds, systemPrompt:jobSettings.comicPrompt,
+          story, transcript:body.transcript, ...textOptions,
+            retries:jobSettings.comicRetries, systemPrompt:jobSettings.comicPrompt,
              pages:requestedPages, panelsPerPage:aiSettings.comicPanelsPerPage,
              continuityEnabled:jobSettings.comicContinuityEnabled,
              storyFreedom:jobSettings.comicStoryFreedom,
@@ -1248,6 +1251,7 @@ async function api(req, res, url) {
               pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
               puterAuthToken:process.env.PUTER_AUTH_TOKEN || process.env.PUTER_JS,
               model:jobSettings.imageModel, promptTemplate:jobSettings.imagePrompt,
+              textOptions,
               continuityEnabled:jobSettings.comicContinuityEnabled,
               resolution:jobSettings.comicImageResolution,
               continuityPrompt:comicContinuityPrompt(comic.continuity, panel),
