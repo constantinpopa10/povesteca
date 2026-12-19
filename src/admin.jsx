@@ -27,6 +27,12 @@ const COMFYUI_PRESETS = {
   lcm:[['lcm', 'sgm_uniform', 8, 1.5], ['lcm', 'simple', 6, 1.2], ['euler', 'sgm_uniform', 8, 1.5]],
 };
 
+// The saved preset rank is remembered per model family: flux checkpoints and LCM keep their own choices.
+function comfyuiPresetFamily(model) {
+  const name = String(model || '').toLowerCase();
+  return name.includes('flux1-schnell') ? 'flux' : name.includes('lcm') ? 'lcm' : 'xlturbo';
+}
+
 // The saved settings always carry the comic structure; older servers or files fall back to the defaults.
 function comicStructureFrom(saved) {
   const maxPages = isComicPages(saved?.comicMaxPages) ? saved.comicMaxPages : DEFAULT_COMIC_MAX_PAGES;
@@ -427,17 +433,20 @@ export function AdminPage() {
           <div class="admin-comic-style-controls">
             <label>
               <strong>{DICT.ro.adminComfyuiPresets}</strong>
-              <select value={Number(settings.comfyuiPresetRank) || 1}
-                onChange={event => setSettings({ ...settings, comfyuiPresetRank:Number(event.currentTarget.value) })}>
+              <select value={(settings.comfyuiPresetRanks || {})[comfyuiPresetFamily(settings.imageModel)] || 1}
+                onChange={event => setSettings(current => ({
+                  ...current,
+                  comfyuiPresetRanks:{ flux:1, xlturbo:1, lcm:1, ...(current.comfyuiPresetRanks || {}),
+                    [comfyuiPresetFamily(current.imageModel)]:Number(event.currentTarget.value) },
+                }))}>
                 {DICT.ro.adminComfyuiPresetRanks.map((label, index) =>
                   <option value={index + 1} key={index + 1}>{label}</option>)}
               </select>
             </label>
             <button type="button" class="btn ghost" onClick={() => setSettings(current => {
               if (current.imageProvider !== 'comfyui') return current;
-              const model = current.imageModel.toLowerCase();
-              const family = model.includes('flux1-schnell') ? 'flux' : model.includes('lcm') ? 'lcm' : 'xlturbo';
-              const rank = (Number(current.comfyuiPresetRank) || 1) - 1;
+              const family = comfyuiPresetFamily(current.imageModel);
+              const rank = ((current.comfyuiPresetRanks || {})[family] || 1) - 1;
               const [comfyuiSampler, comfyuiScheduler, comfyuiSteps, comfyuiCfg] = COMFYUI_PRESETS[family][rank];
               return { ...current, comfyuiSampler, comfyuiScheduler, comfyuiSteps, comfyuiCfg };
             })}>{DICT.ro.adminComfyuiLoadPreset}</button>

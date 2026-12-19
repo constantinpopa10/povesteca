@@ -167,7 +167,7 @@ try {
     comfyuiScheduler:'kl_optimal',
     comfyuiSteps:8,
     comfyuiCfg:2,
-    comfyuiPresetRank:1,
+    comfyuiPresetRanks:{ flux:1, xlturbo:1, lcm:1 },
     comfyuiTimeoutSeconds:300,
     comfyuiRefinePass:true,
     videoProvider:'pollinations',

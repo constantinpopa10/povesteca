@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.40] - 2026-12-19
+
+### Changed
+- Fiecare model își amintește propriul loc din configurațiile recomandate (FLUX, DreamShaperXL și LCM păstrează fiecare alegerea făcută).
+
 ## [1.75.13-cli.39] - 2026-12-19
 
 ### Fixed
