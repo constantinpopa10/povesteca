@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.41] - 2026-12-19
+
+### Changed
+- Erorile benzilor desenate arată acum cauza reală (întrerupere de server, problemă de rețea, cod intern), în locul mesajului general „încearcă mai târziu".
+
 ## [1.75.13-cli.40] - 2026-12-19
 
 ### Changed

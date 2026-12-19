@@ -210,8 +210,9 @@ export function Comic({ story, version, onClose }) {
         return;
       }
       setComic(body.comic || { status:'generating', pages:[] });
-    } catch { setError(t.error); }
-    finally { setWorking(false); setPreparingPhase('starting'); }
+    } catch {
+      setError(ui.comicNetworkError || t.error);
+    } finally { setWorking(false); setPreparingPhase('starting'); }
   }
 
   async function selectStyle(styleId) {
@@ -410,7 +411,12 @@ export function Comic({ story, version, onClose }) {
     if (code === 'image_filtered') return t.filtered;
     if (code === 'cancelled') return ui.comicCancelled;
     if (['image_timeout', 'image_provider_unavailable', 'invalid_image'].includes(code)) return t.imageError;
-    return code ? t.error : '';
+    if (code === 'interrupted') return ui.comicInterrupted
+      || (lang === 'en' ? 'The server restarted during generation. Nothing was lost — start the comic again.'
+        : 'Serverul a fost repornit în timpul generării. Nu s-a pierdut nimic — pornește comicul din nou.');
+    return code ? (lang === 'en'
+      ? `Generation failed: ${code}${typeof diagnostic?.reason === 'string' && diagnostic.reason ? ` (${diagnostic.reason})` : ''}.`
+      : `Generarea a eșuat: ${code}${typeof diagnostic?.reason === 'string' && diagnostic.reason ? ` (${diagnostic.reason})` : ''}.`) : '';
   }
   return (
     <dialog ref={ref} class="comic-dialog" aria-labelledby="comic-title"
