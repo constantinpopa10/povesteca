@@ -132,6 +132,13 @@ async function testAdminPreview() {
     const headers = { 'content-type':'application/json', authorization:`Bearer ${token}` };
     const settingsUrl = `${base}/api/admin/ai-settings`;
     const { settings } = await (await fetch(settingsUrl, { headers })).json();
+    const presetRanks = { flux:3, xlturbo:2, lcm:1, zimage:2, animagine:3, sd35:2, lightning:3, fluxdev:2 };
+    const savedRanks = await fetch(settingsUrl, { method:'POST', headers,
+      body:JSON.stringify({ ...settings, comfyuiPresetRanks:presetRanks }) });
+    assert.equal(savedRanks.status, 200);
+    assert.deepEqual((await savedRanks.json()).settings.comfyuiPresetRanks, presetRanks);
+    assert.deepEqual((await (await fetch(settingsUrl, { headers })).json()).settings.comfyuiPresetRanks, presetRanks);
+    assert.deepEqual((await loadAISettings(settingsFile)).comfyuiPresetRanks, presetRanks);
     const catalogUrl = `${base}/api/admin/ai-models`;
     const localModels = async (online = false) => {
       const response = await fetch(catalogUrl, { headers });

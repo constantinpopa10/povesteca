@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.16] - 2026-12-19
+
+### Fixed
+- Alegerea configurației recomandate se păstrează după salvare și pentru modelele ComfyUI noi.
+
 ## [1.75.15] - 2026-12-19
 
 ### Changed

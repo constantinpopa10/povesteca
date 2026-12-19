@@ -135,6 +135,10 @@ export function validateAISettings(value) {
     xlturbo:sanitizeComfyuiPresetRank(savedComfyuiPresetRanks.xlturbo ?? savedComfyuiPresetRank),
     lcm:sanitizeComfyuiPresetRank(savedComfyuiPresetRanks.lcm ?? savedComfyuiPresetRank),
   };
+  for (const family of ['zimage', 'animagine', 'sd35', 'lightning', 'fluxdev']) {
+    if (Object.hasOwn(savedComfyuiPresetRanks, family))
+      comfyuiPresetRanks[family] = sanitizeComfyuiPresetRank(savedComfyuiPresetRanks[family]);
+  }
   const comicContinuityEnabled = value?.comicContinuityEnabled ?? true;
   const comicMergeProofreading = value?.comicMergeProofreading ?? false;
   const comicMaxPages = value?.comicMaxPages ?? DEFAULT_COMIC_MAX_PAGES;
