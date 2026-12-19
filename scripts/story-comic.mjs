@@ -831,7 +831,7 @@ export async function generateComicImage({
   story, panel, prompt:promptOverride, promptTemplate = DEFAULT_IMAGE_PROMPT, provider, accountId, apiToken,
   edenApiKey, pollinationsApiKey, minimaxApiKey, puterAuthToken, puterClient, style,
   tone, continuityPrompt = '', continuityEnabled = true, resolution = DEFAULT_COMIC_IMAGE_RESOLUTION,
-  sampler, scheduler, timeoutSeconds, refine,
+  sampler, scheduler, steps, cfg, timeoutSeconds, refine,
   request = fetch, model = COMIC_IMAGE_MODEL, signal, cliRequest = requestCliCompletion, textOptions, reuseImagePrompt = false,
 }) {
   if (signal?.aborted) return { error:'cancelled' };
@@ -875,7 +875,8 @@ export async function generateComicImage({
             : model.startsWith('comfyui:') ? 'comfyui' : 'cloudflare');
     if (imageProvider === 'comfyui') {
       return await generateComfyUIImage({
-        prompt, model:model.replace(/^comfyui:/, ''), resolution:dimensions.id, sampler, scheduler, refine, signal,
+        prompt, model:model.replace(/^comfyui:/, ''), resolution:dimensions.id,
+        sampler, scheduler, steps, cfg, refine, signal,
         timeoutMs:Number.isFinite(timeoutSeconds) && timeoutSeconds > 0 ? timeoutSeconds * 1000 : undefined,
       });
     }

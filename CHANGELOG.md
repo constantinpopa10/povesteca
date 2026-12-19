@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.37] - 2026-12-19
+
+### Added
+- În Administrare poți schimba numărul de pași și, pentru modelele checkpoint, valoarea CFG. Butonul „Încarcă configurația” completează samplerul, schedulerul, pașii și CFG cu una dintre cele trei configurații recomandate pentru modelul ales.
+
 ## [1.75.13-cli.36] - 2026-12-19
 
 ### Added

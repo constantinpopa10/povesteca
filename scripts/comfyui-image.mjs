@@ -5,6 +5,24 @@ const SAVE_NODE = '7';
 const DEFAULT_CHECKPOINT = 'DreamShaperXL_Turbo_dpmppSdeKarras_half_pruned_6.safetensors';
 export const DEFAULT_COMFYUI_SAMPLER = 'euler';
 export const DEFAULT_COMFYUI_SCHEDULER = 'kl_optimal';
+export const DEFAULT_COMFYUI_STEPS = 8;
+export const DEFAULT_COMFYUI_CFG = 2;
+
+function samplingNumber(value) {
+  return typeof value === 'number' || typeof value === 'string' ? Number(value) : NaN;
+}
+
+export function sanitizeComfyUISteps(value) {
+  const steps = Math.round(samplingNumber(value));
+  return Number.isFinite(steps) && steps >= 1 ? steps : DEFAULT_COMFYUI_STEPS;
+}
+
+export function sanitizeComfyUICfg(value) {
+  const cfg = samplingNumber(value);
+  if (!Number.isFinite(cfg) || cfg <= 0) return DEFAULT_COMFYUI_CFG;
+  const rounded = Number(cfg.toFixed(2));
+  return rounded > 0 ? rounded : DEFAULT_COMFYUI_CFG;
+}
 
 export function sanitizeComfyUIOption(value, fallback) {
   const trimmed = typeof value === 'string' ? value.trim() : '';
@@ -38,7 +56,7 @@ export async function hasComfyUIFluxSchnell(getNodeInfo) {
 
 export async function generateComfyUIImage({
   prompt, negativePrompt = '', model, resolution = '1024x1024',
-  sampler, scheduler, refine = true,
+  sampler, scheduler, steps, cfg, refine = true,
   comfyUrl = process.env.COMFYUI_URL || 'http://127.0.0.1:8188', signal, timeoutMs = 300000,
 }) {
   if (signal?.aborted) return { error:'cancelled' };
@@ -50,7 +68,7 @@ export async function generateComfyUIImage({
   const clip = flux ? ['8', 0] : ['1', 1];
   const sampling = {
     model:['1', 0], positive:['2', 0], negative:['3', 0],
-    seed:randomInt(2 ** 32), steps:flux ? 8 : 4, cfg:flux ? 1 : 1.5,
+    seed:randomInt(2 ** 32), steps:sanitizeComfyUISteps(steps), cfg:flux ? 1.0 : sanitizeComfyUICfg(cfg),
     sampler_name:sanitizeComfyUIOption(sampler, DEFAULT_COMFYUI_SAMPLER),
     scheduler:sanitizeComfyUIOption(scheduler, DEFAULT_COMFYUI_SCHEDULER),
   };

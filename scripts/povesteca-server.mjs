@@ -806,6 +806,7 @@ async function api(req, res, url) {
       ...(provider === 'comfyui' ? {
         resolution:aiSettings.comicImageResolution,
         sampler:aiSettings.comfyuiSampler, scheduler:aiSettings.comfyuiScheduler,
+        steps:aiSettings.comfyuiSteps, cfg:aiSettings.comfyuiCfg,
         timeoutSeconds:aiSettings.comfyuiTimeoutSeconds,
         refine:aiSettings.comfyuiRefinePass,
       } : {}),
@@ -993,6 +994,7 @@ async function api(req, res, url) {
       model:aiSettings.imageModel,
       resolution:aiSettings.comicImageResolution,
       sampler:aiSettings.comfyuiSampler, scheduler:aiSettings.comfyuiScheduler,
+      steps:aiSettings.comfyuiSteps, cfg:aiSettings.comfyuiCfg,
       timeoutSeconds:aiSettings.comfyuiTimeoutSeconds,
       refine:aiSettings.comfyuiRefinePass,
       continuityEnabled:false,
@@ -1284,6 +1286,7 @@ async function api(req, res, url) {
               continuityEnabled:jobSettings.comicContinuityEnabled,
               resolution:jobSettings.comicImageResolution,
               sampler:jobSettings.comfyuiSampler, scheduler:jobSettings.comfyuiScheduler,
+              steps:jobSettings.comfyuiSteps, cfg:jobSettings.comfyuiCfg,
               timeoutSeconds:jobSettings.comfyuiTimeoutSeconds,
               refine:jobSettings.comfyuiRefinePass,
               continuityPrompt:comicContinuityPrompt(comic.continuity, panel),

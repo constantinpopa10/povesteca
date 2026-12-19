@@ -20,6 +20,13 @@ import {
   findVideoModel, formatVideoCost, planVideoClips,
 } from './video-models.js';
 
+// Each preset stores sampler, scheduler, steps and checkpoint CFG, in that order.
+const COMFYUI_PRESETS = {
+  flux:[['euler', 'kl_optimal', 8, 2], ['euler', 'beta', 8, 2], ['euler', 'simple', 4, 2]],
+  xlturbo:[['dpmpp_sde', 'karras', 8, 2], ['dpmpp_sde', 'normal', 6, 2], ['dpmpp_2m_sde', 'karras', 25, 6]],
+  lcm:[['lcm', 'sgm_uniform', 8, 1.5], ['lcm', 'simple', 6, 1.2], ['euler', 'sgm_uniform', 8, 1.5]],
+};
+
 // The saved settings always carry the comic structure; older servers or files fall back to the defaults.
 function comicStructureFrom(saved) {
   const maxPages = isComicPages(saved?.comicMaxPages) ? saved.comicMaxPages : DEFAULT_COMIC_MAX_PAGES;
@@ -37,6 +44,7 @@ export function AdminPage() {
   });
   const [videoProviders, setVideoProviders] = useState([]);
   const [comfyuiOptions, setComfyuiOptions] = useState({ comfyuiSampler:[], comfyuiScheduler:[] });
+  const [comfyuiPresetRank, setComfyuiPresetRank] = useState(0);
   const [videoCatalogLoaded, setVideoCatalogLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
   const [structureText, setStructureText] = useState({ maxPages:'', pages:'', panelsPerPage:'' });
@@ -405,6 +413,35 @@ export function AdminPage() {
           <p class="muted" id="admin-comfyui-sampling-hint">
             {DICT.ro.adminComfyuiSamplingHint}
           </p>
+          <label>
+            <strong>{DICT.ro.adminComfyuiSteps}</strong>
+            <input type="text" inputMode="numeric" autoComplete="off" value={settings.comfyuiSteps}
+              onInput={event => setSettings({ ...settings, comfyuiSteps:event.currentTarget.value })} />
+          </label>
+          <label>
+            <strong>{DICT.ro.adminComfyuiCfg}</strong>
+            <input type="text" inputMode="decimal" autoComplete="off" value={settings.comfyuiCfg}
+              aria-describedby="admin-comfyui-cfg-hint"
+              onInput={event => setSettings({ ...settings, comfyuiCfg:event.currentTarget.value })} />
+          </label>
+          <p class="muted" id="admin-comfyui-cfg-hint">{DICT.ro.adminComfyuiCfgHint}</p>
+          <div class="admin-comic-style-controls">
+            <label>
+              <strong>{DICT.ro.adminComfyuiPresets}</strong>
+              <select value={comfyuiPresetRank}
+                onChange={event => setComfyuiPresetRank(Number(event.currentTarget.value))}>
+                {DICT.ro.adminComfyuiPresetRanks.map((label, rank) =>
+                  <option value={rank} key={rank}>{label}</option>)}
+              </select>
+            </label>
+            <button type="button" class="btn ghost" onClick={() => setSettings(current => {
+              if (current.imageProvider !== 'comfyui') return current;
+              const model = current.imageModel.toLowerCase();
+              const family = model.includes('flux1-schnell') ? 'flux' : model.includes('lcm') ? 'lcm' : 'xlturbo';
+              const [comfyuiSampler, comfyuiScheduler, comfyuiSteps, comfyuiCfg] = COMFYUI_PRESETS[family][comfyuiPresetRank];
+              return { ...current, comfyuiSampler, comfyuiScheduler, comfyuiSteps, comfyuiCfg };
+            })}>{DICT.ro.adminComfyuiLoadPreset}</button>
+          </div>
           <label>
             <strong>{DICT.ro.adminComfyuiTimeout}</strong>
             <input type="text" inputMode="numeric" autoComplete="off"

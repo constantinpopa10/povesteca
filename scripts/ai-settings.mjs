@@ -10,7 +10,10 @@ import {
   DEFAULT_QUIZ_PROMPT, DEFAULT_QUIZ_RULES_PROMPT, LEGACY_DEFAULT_QUIZ_PROMPT, QUIZ_MODEL,
 } from './story-quiz.mjs';
 import { DEFAULT_TEXT_TIMEOUT_SECONDS } from './ai-text-provider.mjs';
-import { DEFAULT_COMFYUI_SAMPLER, DEFAULT_COMFYUI_SCHEDULER, sanitizeComfyUIOption } from './comfyui-image.mjs';
+import {
+  DEFAULT_COMFYUI_SAMPLER, DEFAULT_COMFYUI_SCHEDULER, DEFAULT_COMFYUI_STEPS, DEFAULT_COMFYUI_CFG,
+  sanitizeComfyUIOption, sanitizeComfyUISteps, sanitizeComfyUICfg,
+} from './comfyui-image.mjs';
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE_PROMPTS, isComicStyle } from '../src/comic-styles.js';
 import {
   DEFAULT_VIDEO_MODEL, DEFAULT_VIDEO_PROVIDER, DEFAULT_VIDEO_SECONDS, isVideoProvider, isVideoSeconds,
@@ -38,6 +41,8 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
   comicImageResolution:DEFAULT_COMIC_IMAGE_RESOLUTION,
   comfyuiSampler:DEFAULT_COMFYUI_SAMPLER,
   comfyuiScheduler:DEFAULT_COMFYUI_SCHEDULER,
+  comfyuiSteps:DEFAULT_COMFYUI_STEPS,
+  comfyuiCfg:DEFAULT_COMFYUI_CFG,
   comfyuiRefinePass:true,
   comfyuiTimeoutSeconds:300,
   comicContinuityEnabled:true,
@@ -252,6 +257,8 @@ export function validateAISettings(value) {
     comicImageResolution,
     comfyuiSampler:sanitizeComfyUIOption(value?.comfyuiSampler, DEFAULT_COMFYUI_SAMPLER),
     comfyuiScheduler:sanitizeComfyUIOption(value?.comfyuiScheduler, DEFAULT_COMFYUI_SCHEDULER),
+    comfyuiSteps:sanitizeComfyUISteps(value?.comfyuiSteps),
+    comfyuiCfg:sanitizeComfyUICfg(value?.comfyuiCfg),
     comfyuiRefinePass:typeof value?.comfyuiRefinePass === 'boolean' ? value.comfyuiRefinePass : DEFAULT_AI_SETTINGS.comfyuiRefinePass,
     comfyuiTimeoutSeconds:comfyuiTimeoutSeconds >= 1
       ? comfyuiTimeoutSeconds : DEFAULT_AI_SETTINGS.comfyuiTimeoutSeconds,

@@ -204,7 +204,7 @@ async function testAdminPreview() {
 function assertCheckpointSampling(sampler, schedule) {
   const { steps, cfg, denoise, sampler_name, scheduler } = workflow['5'].inputs;
   assert.deepEqual({ steps, cfg, denoise, sampler_name, scheduler },
-    { steps:4, cfg:1.5, denoise:1.0, sampler_name:sampler, scheduler:schedule });
+    { steps:8, cfg:2, denoise:1.0, sampler_name:sampler, scheduler:schedule });
   assert.equal(Object.values(workflow).filter(node => node.class_type === 'KSampler').length, 1);
   assert.ok(!Object.values(workflow).some(node => node.class_type === 'LatentUpscale'));
   assert.deepEqual(workflow['6'].inputs.samples, ['5', 0]);
