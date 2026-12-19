@@ -314,6 +314,7 @@ export function Comic({ story, version, onClose }) {
         const body = await r.json();
         if (!active) return;
         setComic(body.comic || null);
+        setError('');
         if (body.comic?.pages?.length)
           setGeneratedStyleIds(current => current.includes(selectedStyleId) ? current : [...current, selectedStyleId]);
         if (body.comic?.status === 'generating') timer = setTimeout(poll, 1200);
@@ -357,7 +358,10 @@ export function Comic({ story, version, onClose }) {
   const pageData = comic?.error === 'verification_failed' ? null : comic?.pages?.[pageIndex];
   const imageProgress = getComicImageProgress(comic);
   const textAttempts = Math.max(1, comic?.totalAttempts || comic?.attempt || 1);
-  const currentAttempt = Math.min(textAttempts, Math.max(1, comic?.attempt || 1));
+  // Tone-rewrite and proofreading passes number their attempts beyond the text budget,
+  // so their labels show the raw attempt without a denominator.
+  const rawAttempt = Math.max(1, comic?.attempt || 1);
+  const currentAttempt = Math.min(textAttempts, rawAttempt);
   const completedTextAttempts = Math.max(0, currentAttempt - 1);
   const isIllustrating = comic?.phase === 'illustrating';
   const isToneRewriting = comic?.phase === 'tone-rewrite' || comic?.phase === 'tone-review';
@@ -366,8 +370,8 @@ export function Comic({ story, version, onClose }) {
     ? imageProgress.currentImage
       ? ui.comicImageCurrent(imageProgress.currentImage, imageProgress.total)
       : ui.comicImageWorking
-    : isToneRewriting ? ui.comicToneRewriting
-    : isProofreading ? ui.comicProofreading
+    : isToneRewriting ? ui.comicToneRewriting(rawAttempt)
+    : isProofreading ? ui.comicProofreading(rawAttempt)
     : comic?.phase === 'shorter-comic'
       ? ui.comicFallbackAttempt(currentAttempt, textAttempts)
       : ui.comicAttempt(currentAttempt, textAttempts);

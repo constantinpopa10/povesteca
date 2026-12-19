@@ -1,9 +1,9 @@
 import {
   CLOUDFLARE_TEXT_MODELS, IMAGE_MODELS, MINIMAX_TEXT_MODELS, TEXT_MODELS,
-  TRANSCRIPTION_MODELS, POLLINATIONS_TEXT_MODELS, DEEPSEEK_TEXT_MODELS,
+  TRANSCRIPTION_MODELS, POLLINATIONS_TEXT_MODELS, DEEPSEEK_TEXT_MODELS, GLM_TEXT_MODELS,
 } from '../src/ai-models.js';
 import { fetchCliTextModels } from './cli-model-catalog.mjs';
-import { FLUX_SCHNELL_MODEL, hasComfyUIFluxSchnell } from './comfyui-image.mjs';
+import { FLUX_SCHNELL_MODEL, Z_IMAGE_MODEL, FLUXDEV_MODEL, hasComfyUIFluxSchnell, hasComfyUIZImage, hasComfyUIFluxDev } from './comfyui-image.mjs';
 import {
   CLOUDFLARE_VIDEO_MODELS, EDENAI_VIDEO_MODELS, MINIMAX_VIDEO_MODELS, POLLINATIONS_VIDEO_MODELS,
   normalizePollinationsVideoModels,
@@ -461,9 +461,11 @@ export async function fetchComfyUIImageModels({
       return undefined;
     }
   };
-  const [checkpointInfo, fluxAvailable] = await Promise.all([
+  const [checkpointInfo, fluxAvailable, zImageAvailable, fluxDevAvailable] = await Promise.all([
     getNodeInfo('CheckpointLoaderSimple'),
     hasComfyUIFluxSchnell(getNodeInfo),
+    hasComfyUIZImage(getNodeInfo),
+    hasComfyUIFluxDev(getNodeInfo),
   ]);
   const files = checkpointInfo?.input?.required?.ckpt_name?.[0];
   const models = Array.isArray(files)
@@ -471,6 +473,8 @@ export async function fetchComfyUIImageModels({
       id:`comfyui:${file}`, provider:'comfyui', name:file.replace(/\.safetensors$/i, ''),
     })) : [];
   if (fluxAvailable) models.push({ id:COMFYUI_FLUX_ID, provider:'comfyui', name:'FLUX.1 Schnell (GGUF)' });
+  if (zImageAvailable) models.push({ id:`comfyui:${Z_IMAGE_MODEL}`, provider:'comfyui', name:'Z-Image Turbo (GGUF)' });
+  if (fluxDevAvailable) models.push({ id:`comfyui:${FLUXDEV_MODEL}`, provider:'comfyui', name:'FLUX.1 Dev (GGUF)' });
   return models;
 }
 
@@ -505,7 +509,7 @@ export async function fetchAIModelCatalog({
   ]);
   return {
     text:[...nvidiaText, ...cloudflareText, ...edenaiText, ...minimaxText, ...cliText, ...pollinationsText,
-      ...deepseekText],
+      ...deepseekText, ...GLM_TEXT_MODELS],
     image:[...cloudflareImage, ...edenai, ...edenaiUniversal, ...pollinations,
       ...comfyui,
       ...IMAGE_MODELS.filter(model => ['minimax', 'puter', 'codex-cli', 'antigravity-cli'].includes(model.provider))],

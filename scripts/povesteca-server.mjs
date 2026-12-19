@@ -158,6 +158,8 @@ async function loadState() {
       if (comic?.status === 'generating') {
         comic.status = 'failed';
         comic.error = 'interrupted';
+        comic.currentImage = null;
+        comic.imageProgress = null;
         comic.updatedAt = Date.now();
       }
   try { videos = JSON.parse(await fs.readFile(VIDEOS_FILE, 'utf8')); }
@@ -277,6 +279,7 @@ function textModelConfigured(provider) {
   if (['codex-cli', 'antigravity-cli'].includes(provider)) return true;
   if (provider === 'pollinations') return Boolean(process.env.POLLINATIONS_AI);
   if (provider === 'deepseek') return Boolean(process.env.DEEPSEEK_API_KEY);
+  if (provider === 'glm') return Boolean(process.env.GLM_API_KEY);
   if (provider === 'cloudflare')
     return Boolean(process.env.CLOUDFLARE_API_TOKEN && /^[a-f0-9]{32}$/i.test(process.env.CLOUDFLARE_ACCOUNT_ID || ''));
   if (provider === 'edenai') return Boolean(process.env.EDEN_AI);
@@ -752,6 +755,7 @@ async function api(req, res, url) {
         apiKey:process.env.NVIDIA_API_KEY, edenApiKey:process.env.EDEN_AI,
         minimaxApiKey:process.env.MINIMAX_API_KEY, pollinationsApiKey:process.env.POLLINATIONS_AI,
         deepseekApiKey:process.env.DEEPSEEK_API_KEY,
+        glmApiKey:process.env.GLM_API_KEY,
         cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
         cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
         timeoutSeconds:aiSettings.textTimeoutSeconds,
@@ -932,6 +936,7 @@ async function api(req, res, url) {
           apiKey:process.env.NVIDIA_API_KEY, edenApiKey:process.env.EDEN_AI,
           minimaxApiKey:process.env.MINIMAX_API_KEY, pollinationsApiKey:process.env.POLLINATIONS_AI,
           deepseekApiKey:process.env.DEEPSEEK_API_KEY,
+          glmApiKey:process.env.GLM_API_KEY,
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN, model:aiSettings.textModel,
           timeoutSeconds:aiSettings.textTimeoutSeconds, systemPrompt:aiSettings.quizPrompt,
@@ -1155,6 +1160,7 @@ async function api(req, res, url) {
       if (replaceImages) comic.logs = [];
       comic.diagnostic = null;
       comic.status = 'generating'; comic.error = null;
+      comic.imageProgress = null;
       comic.startedAt = Date.now(); comic.stepStartedAt = comic.startedAt;
       comic.finishedAt = null;
       if (!reimages) comic.textFinishedAt = null;
@@ -1181,6 +1187,7 @@ async function api(req, res, url) {
         apiKey:process.env.NVIDIA_API_KEY, edenApiKey:process.env.EDEN_AI,
         minimaxApiKey:process.env.MINIMAX_API_KEY, pollinationsApiKey:process.env.POLLINATIONS_AI,
         deepseekApiKey:process.env.DEEPSEEK_API_KEY,
+        glmApiKey:process.env.GLM_API_KEY,
         cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
         cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
         timeoutSeconds:jobSettings.textTimeoutSeconds,
@@ -1318,11 +1325,16 @@ async function api(req, res, url) {
                 }
               }
               comic.currentImage = null;
+              comic.imageProgress = {
+                done:comic.pages.reduce((sum, page) => sum + page.panels.filter(panel => panel.artwork).length, 0),
+                total:comic.pages.reduce((sum, page) => sum + page.panels.length, 0),
+              };
               comic.updatedAt = Date.now();
               await persistComics();
               continue;
             }
             comic.status = 'failed'; comic.error = result.error; comic.updatedAt = Date.now();
+            comic.imageProgress = null;
             comic.diagnostic = {
               stage:'image_generation', provider:providerForModel(jobSettings.imageModel, jobSettings.imageProvider),
               model:jobSettings.imageModel, error:result.error,
@@ -1336,7 +1348,7 @@ async function api(req, res, url) {
         }
       }
       if (controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
-      comic.status = 'complete'; comic.phase = 'complete'; comic.currentImage = null; comic.updatedAt = Date.now();
+      comic.status = 'complete'; comic.phase = 'complete'; comic.currentImage = null; comic.imageProgress = null; comic.updatedAt = Date.now();
       closeComicRun(comic);
       await persistComics();
       if (reimages && replacedArtworks.length) {
@@ -1361,7 +1373,7 @@ async function api(req, res, url) {
         } else if (previousComplete && comic.pages === previousComplete.pages) {
           // A replacement that never produced text must not relabel the old pages.
           comic.error ||= controller.signal.aborted ? 'cancelled' : 'provider_unavailable';
-          for (const field of ['startedAt', 'textFinishedAt', 'finishedAt', 'durationMs',
+          for (const field of ['startedAt', 'textFinishedAt', 'finishedAt', 'durationMs', 'imageProgress',
             'textModel', 'textProvider', 'textModelName', 'textBilling', 'textPrice', 'textUsage',
             'imageModel', 'imageProvider', 'imageModelName', 'imageBilling', 'imageResolution', 'imageUnitPrice']) {
             comic[field] = previousComplete[field];
@@ -1372,9 +1384,11 @@ async function api(req, res, url) {
           comic.error = 'cancelled';
           comic.phase = 'cancelled';
           comic.currentImage = null;
+          comic.imageProgress = null;
           appendComicLog(comic, { event:'cancelled', phase:comic.phase });
         } else if (comic.status === 'generating') {
           comic.status = 'failed'; comic.error = 'provider_unavailable'; comic.updatedAt = Date.now();
+          comic.imageProgress = null;
           comic.diagnostic = {
             stage:comic.phase === 'illustrating' ? 'image_generation' : 'text_generation',
             provider:providerForModel(comic.phase === 'illustrating' ? comic.imageModel : comic.textModel,
@@ -1555,6 +1569,7 @@ async function api(req, res, url) {
           apiKey:process.env.NVIDIA_API_KEY, edenApiKey:process.env.EDEN_AI,
           minimaxApiKey:process.env.MINIMAX_API_KEY, pollinationsApiKey:process.env.POLLINATIONS_AI,
           deepseekApiKey:process.env.DEEPSEEK_API_KEY,
+          glmApiKey:process.env.GLM_API_KEY,
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
           retries:jobSettings.comicRetries, timeoutSeconds:jobSettings.textTimeoutSeconds,

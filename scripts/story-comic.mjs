@@ -266,7 +266,7 @@ function responseExcerpt(content, transcript) {
   };
 }
 export async function generateComic({
-  story, transcript, provider, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey,
+  story, transcript, provider, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
   cloudflareAccountId, cloudflareApiToken,
   request = fetch, model = COMIC_MODEL, retries = 3, timeoutSeconds,
   continuityEnabled = true, storyFreedom = DEFAULT_COMIC_STORY_FREEDOM,
@@ -310,6 +310,7 @@ export async function generateComic({
   provider ||= model.startsWith('@cf/') ? 'cloudflare'
     : model.startsWith('edenai:') ? 'edenai' : 'nvidia';
   const configured = ['codex-cli', 'antigravity-cli'].includes(provider) ? true
+    : provider === 'glm' ? Boolean(glmApiKey)
     : provider === 'cloudflare' ? Boolean(cloudflareAccountId && cloudflareApiToken)
     : provider === 'minimax-coding-plan' ? Boolean(minimaxApiKey)
     : provider === 'pollinations' ? Boolean(pollinationsApiKey)
@@ -374,7 +375,7 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
     const diagnostic = { stage:'text_generation', provider:providerName, model, phase, attempt, totalAttempts:progressTotal };
     try {
       const providerRequest = await requestTextCompletion({
-        provider, model, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey,
+        provider, model, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
         cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds:requestTimeoutSeconds(panels), signal, cliRequest,
         body:{
           stream:false, temperature:0.2,

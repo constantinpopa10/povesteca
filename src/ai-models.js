@@ -9,6 +9,11 @@ export const TEXT_PROVIDERS = Object.freeze([
   { id:'codex-cli', name:'Codex CLI' },
   { id:'antigravity-cli', name:'Antigravity CLI' },
   { id:'pollinations', name:'Pollinations AI' },
+  { id:'glm', name:'GLM (Z.ai)' },
+]);
+export const GLM_TEXT_MODELS = Object.freeze([
+  { id:'glm-5.3-flash', provider:'glm', name:'GLM-5.3 Flash' },
+  { id:'glm-5.4', provider:'glm', name:'GLM 5.4' },
 ]);
 export const POLLINATIONS_TEXT_MODELS = Object.freeze([
   { id:'openai/gpt-6.1-sol', provider:'pollinations', name:'GPT-6.1 Sol' },

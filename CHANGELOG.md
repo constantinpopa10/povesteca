@@ -2,6 +2,17 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.43] - 2026-12-19
+
+### Added
+- Modele noi locale în ComfyUI: Z-Image Turbo (GGUF), FLUX.1 Dev (GGUF), Animagine XL 3.1, SD 3.5 Medium (Comfy-Org all-in-one) și DreamShaperXL Lightning (Civitai) — apar automat în Administrare când fișierele sunt pe server, cu preseturile recomandate încărcabile cu un click.
+- Providerul de text GLM (Z.ai), cu modelele GLM-5.3 Flash și GLM 5.4, poate fi ales în Administrare pentru comicuri, quiz-uri și clipuri.
+
+### Fixed
+- Progresul imaginilor comicului se actualizează acum la fiecare panou terminat, nu doar la final, și dispare când generarea se oprește.
+- O eroare veche nu mai rămâne pe ecran când generarea continuă și merge bine.
+- În timpul corecturii și al rescrierii în tonul ales, progresul arată doar încercarea („Rescriere ton · încercarea 9”), fără un „din N” imposibil.
+
 ## [1.75.13-cli.41] - 2026-12-19
 
 ### Changed

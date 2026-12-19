@@ -25,12 +25,25 @@ const COMFYUI_PRESETS = {
   flux:[['euler', 'kl_optimal', 8, 2], ['euler', 'beta', 8, 2], ['euler', 'simple', 4, 2]],
   xlturbo:[['dpmpp_sde', 'karras', 8, 2], ['dpmpp_sde', 'normal', 6, 2], ['dpmpp_2m_sde', 'karras', 25, 6]],
   lcm:[['lcm', 'sgm_uniform', 8, 1.5], ['lcm', 'simple', 6, 1.2], ['euler', 'sgm_uniform', 8, 1.5]],
+  zimage:[['res_multistep', 'simple', 8, 1], ['euler', 'simple', 8, 1], ['euler', 'beta', 8, 1]],
+  animagine:[['euler_ancestral', 'normal', 28, 5], ['euler_ancestral', 'normal', 20, 5.5], ['dpmpp_2m_sde', 'karras', 20, 5.5]],
+  sd35:[['euler', 'simple', 24, 4], ['dpmpp_2m_sde', 'karras', 20, 4], ['euler', 'simple', 12, 3.5]],
+  lightning:[['dpmpp_sde', 'karras', 6, 2], ['dpmpp_sde', 'normal', 4, 2], ['dpmpp_sde', 'karras', 4, 1.5]],
+  fluxdev:[['euler', 'simple', 24, 1], ['euler', 'simple', 20, 1], ['euler', 'simple', 28, 1]],
 };
 
-// The saved preset rank is remembered per model family: flux checkpoints and LCM keep their own choices.
+// The saved preset rank is remembered per model family: each ComfyUI model family has its own presets.
 function comfyuiPresetFamily(model) {
   const name = String(model || '').toLowerCase();
-  return name.includes('flux1-schnell') ? 'flux' : name.includes('lcm') ? 'lcm' : 'xlturbo';
+  if (name.includes('z-image-turbo')) return 'zimage';
+  if (name.includes('animagine')) return 'animagine';
+  if (name.includes('sd3.5_medium') || name.includes('sd3_5_medium')) return 'sd35';
+  if (name.includes('lightning')) return 'lightning';
+  if (name.includes('flux1-dev')) return 'fluxdev';
+  if (name.includes('flux1-schnell')) return 'flux';
+  if (name.includes('lcm')) return 'lcm';
+  return 'xlturbo';
+}
 }
 
 // The saved settings always carry the comic structure; older servers or files fall back to the defaults.

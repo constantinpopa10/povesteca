@@ -81,7 +81,7 @@ function removeThinkBlocks(content) {
   return { content:cleaned, removed };
 }
 export async function generateQuiz({
-  story, version, transcript, provider, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey,
+  story, version, transcript, provider, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
   cloudflareAccountId, cloudflareApiToken,
   request = fetch, model = QUIZ_MODEL, timeoutSeconds, systemPrompt = DEFAULT_QUIZ_PROMPT,
   rulesPrompt = DEFAULT_QUIZ_RULES_PROMPT, cliRequest,
@@ -94,6 +94,7 @@ export async function generateQuiz({
     : provider === 'minimax-coding-plan' ? Boolean(minimaxApiKey)
     : provider === 'pollinations' ? Boolean(pollinationsApiKey)
     : provider === 'deepseek' ? Boolean(deepseekApiKey)
+    : provider === 'glm' ? Boolean(glmApiKey)
       : provider === 'edenai' ? Boolean(edenApiKey) : Boolean(apiKey);
   if (!configured)
     return { error:'not_configured' };
@@ -113,7 +114,7 @@ export async function generateQuiz({
     let providerRequest;
     try {
       providerRequest = await requestTextCompletion({
-        provider, model, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey,
+        provider, model, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
         cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds, cliRequest,
         body:{
           stream:false, temperature:0.1,

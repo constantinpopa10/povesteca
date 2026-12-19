@@ -5,6 +5,7 @@ const TEXT_ENDPOINTS = Object.freeze({
   edenai:'https://api.edenai.run/v3/chat/completions',
   'minimax-coding-plan':'https://api.minimax.io/v1/chat/completions',
   deepseek:'https://api.deepseek.com/v1/chat/completions',
+  glm:'https://api.z.ai/api/coding/paas/v4/chat/completions',
   pollinations:'https://gen.pollinations.ai/v1/chat/completions',
 });
 export const DEFAULT_TEXT_TIMEOUT_SECONDS = 90;
@@ -15,7 +16,7 @@ function combinedSignal(signal, timeoutMs) {
 }
 
 export async function requestTextCompletion({
-  provider, model, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey,
+  provider, model, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
   cloudflareAccountId, cloudflareApiToken, request = fetch, body,
   timeoutSeconds = DEFAULT_TEXT_TIMEOUT_SECONDS, signal, cliRequest = requestCliCompletion,
 }) {
@@ -46,6 +47,7 @@ export async function requestTextCompletion({
   const key = resolvedProvider === 'minimax-coding-plan' ? minimaxApiKey
     : resolvedProvider === 'deepseek' ? deepseekApiKey
     : resolvedProvider === 'pollinations' ? pollinationsApiKey
+    : resolvedProvider === 'glm' ? glmApiKey
     : resolvedProvider === 'edenai' ? edenApiKey : apiKey;
   const endpoint = TEXT_ENDPOINTS[resolvedProvider];
   if (!endpoint) return { error:'invalid_text_provider' };
