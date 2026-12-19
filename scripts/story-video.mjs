@@ -88,11 +88,11 @@ export function inspectVideoScript(value, clipCount) {
 const scriptTokens = clipCount => Math.min(16000, 1200 + 500 * clipCount);
 
 async function requestScript({
-  messages, clipCount, diagnostic, provider, model, keys, request, timeoutSeconds, signal, cliRequest,
+  messages, clipCount, diagnostic, provider, model, keys, request, timeoutSeconds, signal, cliRequest, maxOutputTokens,
 }) {
   try {
     const providerRequest = await requestTextCompletion({
-      provider, model, ...keys, request, timeoutSeconds, signal, cliRequest,
+      provider, model, ...keys, request, timeoutSeconds, signal, cliRequest, maxOutputTokens,
       body:{
         stream:false, temperature:0.2,
         ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:scriptTokens(clipCount) }
@@ -148,7 +148,7 @@ export async function generateVideoScript({
   story, transcript, clipCount, clipSeconds, provider, model,
   apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
   cloudflareAccountId, cloudflareApiToken,
-  request = fetch, retries = 3, timeoutSeconds, signal, cliRequest,
+  request = fetch, retries = 3, timeoutSeconds, signal, cliRequest, maxOutputTokens,
   onProgress = async () => {},
 }) {
   if (!Number.isInteger(clipCount) || clipCount < 1 || clipCount > VIDEO_MAX_CLIPS)
@@ -180,7 +180,7 @@ export async function generateVideoScript({
     await onProgress({ phase:'script', attempt, totalAttempts });
     const diagnostic = { stage:'text_generation', provider, model, phase:'script', attempt, totalAttempts };
     const result = await requestScript({
-      messages, clipCount, diagnostic, provider, model, keys, request, timeoutSeconds, signal, cliRequest,
+      messages, clipCount, diagnostic, provider, model, keys, request, timeoutSeconds, signal, cliRequest, maxOutputTokens,
     });
     attempts.push(result.diagnostic);
     if (result.error) return { error:result.error, diagnostic:{ ...result.diagnostic, attempts } };

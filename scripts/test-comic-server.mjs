@@ -161,6 +161,7 @@ try {
     adminRequirePassword:true,
     textModel:'nvidia/nemotron-3.5-bolt-e4b',
     textProvider:'nvidia',
+    textTokenLimits:{},
     imageModel:'@cf/black-forest-labs/flux-1-schnell',
     imageProvider:'cloudflare',
     comfyuiSampler:'euler',

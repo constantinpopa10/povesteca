@@ -18,11 +18,14 @@ function combinedSignal(signal, timeoutMs) {
 export async function requestTextCompletion({
   provider, model, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
   cloudflareAccountId, cloudflareApiToken, request = fetch, body,
-  timeoutSeconds = DEFAULT_TEXT_TIMEOUT_SECONDS, signal, cliRequest = requestCliCompletion,
+  timeoutSeconds = DEFAULT_TEXT_TIMEOUT_SECONDS, signal, cliRequest = requestCliCompletion, maxOutputTokens,
 }) {
   const resolvedProvider = provider || (model?.startsWith('@cf/') ? 'cloudflare'
     : model?.startsWith('edenai:') ? 'edenai' : 'nvidia');
+  if (maxOutputTokens !== undefined && (!Number.isSafeInteger(maxOutputTokens) || maxOutputTokens < 1))
+    return { error:'invalid_request' };
   if (resolvedProvider === 'codex-cli' || resolvedProvider === 'antigravity-cli') {
+    if (maxOutputTokens !== undefined) return { error:'token_limit_unsupported' };
     if (!Array.isArray(body?.messages) || !body.messages.length
         || body.messages.some(message => !['system', 'user', 'assistant'].includes(message?.role)
           || typeof message.content !== 'string')) return { error:'invalid_request' };
@@ -32,6 +35,10 @@ export async function requestTextCompletion({
       model:!model || ['codex-default', 'antigravity-default'].includes(model) ? undefined : model, prompt,
       timeoutMs:timeoutSeconds * 1000, signal });
   }
+  const requestBody = maxOutputTokens === undefined ? body : { ...body,
+    ...(resolvedProvider === 'minimax-coding-plan'
+      ? { max_completion_tokens:maxOutputTokens } : { max_tokens:maxOutputTokens }),
+  };
   if (resolvedProvider === 'cloudflare') {
     if (!cloudflareAccountId || !/^[a-f0-9]{32}$/i.test(cloudflareAccountId)
         || !cloudflareApiToken) return { error:'not_configured' };
@@ -40,7 +47,7 @@ export async function requestTextCompletion({
       method:'POST',
       headers:{ 'content-type':'application/json', authorization:`Bearer ${cloudflareApiToken}` },
       signal:combinedSignal(signal, timeoutSeconds * 1000),
-      body:JSON.stringify({ ...body, model }),
+      body:JSON.stringify({ ...requestBody, model }),
     });
     return { response };
   }
@@ -58,7 +65,7 @@ export async function requestTextCompletion({
     method:'POST',
     headers:{ 'content-type':'application/json', authorization:`Bearer ${key}` },
     signal:combinedSignal(signal, timeoutSeconds * 1000),
-    body:JSON.stringify({ ...body, model:providerModel }),
+    body:JSON.stringify({ ...requestBody, model:providerModel }),
   });
   return { response };
 }

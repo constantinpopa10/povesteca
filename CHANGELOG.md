@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.18] - 2026-12-19
+
+### Added
+- Poți seta în Administrare limita de tokeni generați pentru fiecare model text, separat de celelalte modele.
+
 ## [1.75.17] - 2026-12-19
 
 ### Fixed

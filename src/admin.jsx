@@ -4,6 +4,7 @@ import { DICT } from './i18n.js';
 import { adminFetch } from './admin-auth.js';
 import { COMFYUI_ERRORS } from './comic-errors.js';
 import { sortComfyuiByEstimatedSpeed } from './comfyui-model-order.js';
+import { supportsTextTokenLimit } from './text-token-limits.js';
 import {
   IMAGE_MODELS, IMAGE_PROVIDERS, TEXT_MODELS, TEXT_PROVIDERS, CLI_TEXT_MODELS,
   TRANSCRIPTION_MODELS, TRANSCRIPTION_PROVIDERS,
@@ -140,6 +141,19 @@ export function AdminPage() {
       setMessage('structure-invalid');
       return;
     }
+    const textTokenLimits = {};
+    for (const [provider, entries] of Object.entries(settings.textTokenLimits || {})) {
+      textTokenLimits[provider] = {};
+      for (const [model, raw] of Object.entries(entries)) {
+        const n = Number(raw);
+        if (!/^[0-9]+$/.test(String(raw)) || !Number.isSafeInteger(n) || n < 1) {
+          setFailed(true);
+          setMessage('token-limit-invalid');
+          return;
+        }
+        Object.defineProperty(textTokenLimits[provider], model, { value:n, enumerable:true });
+      }
+    }
     setBusy(true);
     setMessage('');
     setFailed(false);
@@ -149,6 +163,7 @@ export function AdminPage() {
         headers:{ 'content-type':'application/json' },
         body:JSON.stringify({
           ...settings,
+          textTokenLimits,
           comicMaxPages:typedMaxPages, comicPages:typedPages, comicPanelsPerPage:typedPanelsPerPage,
           comicRetries:Number(settings.comicRetries),
         }),
@@ -366,7 +381,8 @@ export function AdminPage() {
           <button type="submit" class="btn primary" disabled={busy}>{busy ? t.adminSaving : t.adminSave}</button>
           {message && <span role={failed ? 'alert' : 'status'}>
             {message === 'saved' ? t.adminSaved : message === 'load-error' ? t.adminLoadError
-              : message === 'structure-invalid' ? t.adminComicStructureInvalid : t.adminSaveError}
+              : message === 'structure-invalid' ? t.adminComicStructureInvalid
+                : message === 'token-limit-invalid' ? t.adminTextTokenLimitInvalid : t.adminSaveError}
           </span>}
         </div>
         <label class="admin-checkbox">
@@ -388,6 +404,27 @@ export function AdminPage() {
             {withSelected(textModels, settings.textModel).map(model =>
               <option value={model.id} key={model.id}>{textModelName(model)}</option>)}
           </select>
+        </label>
+        <label>
+          <strong>{t.adminTextTokenLimit}</strong>
+          <input type="text" inputMode="numeric" autoComplete="off"
+            disabled={!supportsTextTokenLimit(settings.textProvider)}
+            value={settings.textTokenLimits?.[settings.textProvider]?.[settings.textModel] ?? ''}
+            placeholder={t.adminTextTokenLimitAutomatic}
+            onInput={event => {
+              const value = event.currentTarget.value;
+              const provider = settings.textProvider;
+              const model = settings.textModel;
+              setSettings(current => {
+                const limits = { ...(current.textTokenLimits || {}) };
+                const entries = { ...(limits[provider] || {}) };
+                if (value === '') delete entries[model];
+                else Object.defineProperty(entries, model, { value, enumerable:true, configurable:true, writable:true });
+                limits[provider] = entries;
+                return { ...current, textTokenLimits:limits };
+              });
+            }} />
+          <small>{supportsTextTokenLimit(settings.textProvider) ? t.adminTextTokenLimitHint : t.adminTextTokenLimitUnsupported}</small>
         </label>
         <label>
           <strong>{t.adminImageProvider}</strong>

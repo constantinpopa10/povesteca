@@ -268,7 +268,7 @@ function responseExcerpt(content, transcript) {
 export async function generateComic({
   story, transcript, provider, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
   cloudflareAccountId, cloudflareApiToken,
-  request = fetch, model = COMIC_MODEL, retries = 3, timeoutSeconds,
+  request = fetch, model = COMIC_MODEL, retries = 3, timeoutSeconds, maxOutputTokens,
   continuityEnabled = true, storyFreedom = DEFAULT_COMIC_STORY_FREEDOM,
   pages = DEFAULT_COMIC_PAGES, panelsPerPage = DEFAULT_COMIC_PANELS_PER_PAGE,
   systemPrompt = DEFAULT_COMIC_PROMPT, rulesPrompt = DEFAULT_COMIC_RULES_PROMPT,
@@ -377,6 +377,7 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
       const providerRequest = await requestTextCompletion({
         provider, model, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
         cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds:requestTimeoutSeconds(panels), signal, cliRequest,
+        maxOutputTokens,
         body:{
           stream:false, temperature:0.2,
           ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:outputTokens(12000) }

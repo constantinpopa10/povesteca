@@ -1,4 +1,5 @@
 import { dirname } from 'node:path';
+import { textTokenLimit } from '../src/text-token-limits.js';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import {
   COMIC_IMAGE_MODEL, COMIC_MODEL, DEFAULT_COMIC_FORMAT_PROMPT, DEFAULT_COMIC_FINAL_PROMPT,
@@ -32,6 +33,7 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
   adminRequirePassword:true,
   textModel:QUIZ_MODEL || COMIC_MODEL,
   textProvider:'nvidia',
+  textTokenLimits:{},
   imageModel:COMIC_IMAGE_MODEL,
   imageProvider:'cloudflare',
   videoProvider:DEFAULT_VIDEO_PROVIDER,
@@ -108,6 +110,22 @@ const validTranscriptionModel = (provider, value) => typeof value === 'string' &
 }[provider]?.test(value) || false);
 
 export function validateAISettings(value) {
+  const textTokenLimits = {};
+  const rawTokenLimits = value?.textTokenLimits;
+  if (rawTokenLimits != null) {
+    if (typeof rawTokenLimits !== 'object' || Array.isArray(rawTokenLimits)) return null;
+    for (const [provider, entries] of Object.entries(rawTokenLimits)) {
+      if (!['nvidia', 'cloudflare', 'edenai', 'minimax-coding-plan', 'glm', 'pollinations', 'deepseek'].includes(provider)
+          || !entries || typeof entries !== 'object' || Array.isArray(entries)) return null;
+      const cleanEntries = {};
+      for (const [model, limit] of Object.entries(entries)) {
+        if (!validTextModel(provider, model) || textTokenLimit({ [provider]:{ [model]:limit } }, provider, model) === undefined)
+          return null;
+        Object.defineProperty(cleanEntries, model, { value:limit, enumerable:true });
+      }
+      textTokenLimits[provider] = cleanEntries;
+    }
+  }
   let textModel = typeof value?.textModel === 'string' ? value.textModel : '';
   let imageModel = typeof value?.imageModel === 'string' ? value.imageModel : '';
   const savedImagePrompt = value?.imagePrompt;
@@ -278,7 +296,7 @@ export function validateAISettings(value) {
     comfyuiScheduler:sanitizeComfyUIOption(value?.comfyuiScheduler, DEFAULT_COMFYUI_SCHEDULER),
     comfyuiSteps:sanitizeComfyUISteps(value?.comfyuiSteps),
     comfyuiCfg:sanitizeComfyUICfg(value?.comfyuiCfg),
-    comfyuiPresetRanks,
+    comfyuiPresetRanks, textTokenLimits,
     comfyuiRefinePass:typeof value?.comfyuiRefinePass === 'boolean' ? value.comfyuiRefinePass : DEFAULT_AI_SETTINGS.comfyuiRefinePass,
     comfyuiTimeoutSeconds:comfyuiTimeoutSeconds >= 1
       ? comfyuiTimeoutSeconds : DEFAULT_AI_SETTINGS.comfyuiTimeoutSeconds,

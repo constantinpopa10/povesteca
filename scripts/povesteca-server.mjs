@@ -19,6 +19,7 @@ import { addComicUsage } from './comic-usage.mjs';
 import { requestTextCompletion } from './ai-text-provider.mjs';
 import { loadAdminPassword, verifyAdminPassword } from './admin-auth.mjs';
 import { IMAGE_MODELS } from '../src/ai-models.js';
+import { textTokenLimit } from '../src/text-token-limits.js';
 import { DEFAULT_COMIC_STYLE, getComicStyle, isComicStyle } from '../src/comic-styles.js';
 import { DEFAULT_COMIC_TONE, getComicTone, isComicTone } from '../src/comic-tones.js';
 import { isComicStoryFreedom } from '../src/comic-story-freedom.js';
@@ -759,6 +760,7 @@ async function api(req, res, url) {
         cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
         cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
         timeoutSeconds:aiSettings.textTimeoutSeconds,
+        maxOutputTokens:textTokenLimit(aiSettings.textTokenLimits, body.provider, body.model),
         body:{
           stream:false, max_tokens:body.provider === 'deepseek' ? 8000 : 2000,
           messages:[{ role:'system', content:'You are a helpful assistant. Reply to the user in the language they use.' },
@@ -940,6 +942,7 @@ async function api(req, res, url) {
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN, model:aiSettings.textModel,
           timeoutSeconds:aiSettings.textTimeoutSeconds, systemPrompt:aiSettings.quizPrompt,
+          maxOutputTokens:textTokenLimit(aiSettings.textTokenLimits, aiSettings.textProvider, aiSettings.textModel),
           rulesPrompt:aiSettings.quizRulesPrompt,
         });
         quizPending.set(cacheKey, pending);
@@ -1191,6 +1194,7 @@ async function api(req, res, url) {
         cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
         cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
         timeoutSeconds:jobSettings.textTimeoutSeconds,
+        maxOutputTokens:textTokenLimit(jobSettings.textTokenLimits, jobSettings.textProvider, jobSettings.textModel),
       };
       if (needsText) {
         const result = await generateComic({
@@ -1573,6 +1577,7 @@ async function api(req, res, url) {
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
           retries:jobSettings.comicRetries, timeoutSeconds:jobSettings.textTimeoutSeconds,
+          maxOutputTokens:textTokenLimit(jobSettings.textTokenLimits, jobSettings.textProvider, jobSettings.textModel),
           signal:controller.signal,
           onProgress:async progress => {
             video.attempt = progress.attempt;

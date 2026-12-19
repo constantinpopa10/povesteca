@@ -83,7 +83,7 @@ function removeThinkBlocks(content) {
 export async function generateQuiz({
   story, version, transcript, provider, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
   cloudflareAccountId, cloudflareApiToken,
-  request = fetch, model = QUIZ_MODEL, timeoutSeconds, systemPrompt = DEFAULT_QUIZ_PROMPT,
+  request = fetch, model = QUIZ_MODEL, timeoutSeconds, maxOutputTokens, systemPrompt = DEFAULT_QUIZ_PROMPT,
   rulesPrompt = DEFAULT_QUIZ_RULES_PROMPT, cliRequest,
 }) {
   if (!clean(transcript, 100000) || transcript.trim().length < 40) return { error:'insufficient_context' };
@@ -115,7 +115,7 @@ export async function generateQuiz({
     try {
       providerRequest = await requestTextCompletion({
         provider, model, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
-        cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds, cliRequest,
+        cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds, cliRequest, maxOutputTokens,
         body:{
           stream:false, temperature:0.1,
           ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:6000 } : {
