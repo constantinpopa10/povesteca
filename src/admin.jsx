@@ -484,6 +484,11 @@ export function AdminPage() {
             onChange={event => setSettings({ ...settings, comicMergeProofreading:event.currentTarget.checked })} />
           <span><strong>{t.adminComicMergeProofreading}</strong><small>{t.adminComicMergeProofreadingHint}</small></span>
         </label>
+        <label class="admin-checkbox">
+          <input type="checkbox" checked={settings.comicShowTextOnVerifyFail !== false}
+            onChange={event => setSettings({ ...settings, comicShowTextOnVerifyFail:event.currentTarget.checked })} />
+          <span><strong>{DICT.ro.adminComicShowTextOnVerifyFail}</strong><small>{DICT.ro.adminComicShowTextOnVerifyFailHint}</small></span>
+        </label>
         <section class="admin-comic-styles" aria-labelledby="admin-comic-structure-title">
           <h2 id="admin-comic-structure-title">{t.adminComicStructureTitle}</h2>
           <p class="muted">{t.adminComicStructureHint}</p>

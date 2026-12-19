@@ -15,6 +15,7 @@ import { comicStyleSampleSrc } from './comic-style-samples.js';
 import { comicErrorMessage, comicStoryTooShortMessage, comicStructureTimeoutMessage } from './comic-errors.js';
 import { COMIC_STORY_FREEDOM_LEVELS, DEFAULT_COMIC_STORY_FREEDOM } from './comic-story-freedom.js';
 import { DEFAULT_COMIC_MAX_PAGES, DEFAULT_COMIC_PAGES, isComicPages, parseComicCount } from './comic-structure.js';
+import { DICT } from './i18n.js';
 
 const COPY = {
     title:'Povestea în imagini', open:'Citește povestea în imagini', close:'Închide',
@@ -71,6 +72,7 @@ export function Comic({ story, version, onClose }) {
   const [preparingPhase, setPreparingPhase] = useState('starting');
   const [error, setError] = useState('');
   const [logsOpen, setLogsOpen] = useState(false);
+  const [dismissedToneNotice, setDismissedToneNotice] = useState(null);
   const [now, setNow] = useState(() => Date.now());
   const [requestStartedAt, setRequestStartedAt] = useState(0);
   const [page, setPage] = useState(0);
@@ -82,6 +84,13 @@ export function Comic({ story, version, onClose }) {
   const selectedStyle = availableStyles.find(style => style.id === selectedStyleId);
   const selectedTone = availableTones.find(tone => tone.id === selectedToneId) || availableTones[0];
   const comicToneId = comic?.toneId || DEFAULT_COMIC_TONE;
+  const toneDiagnostic = comic?.toneRewriteDiagnostic;
+  const toneNoticeKey = JSON.stringify([comic?.styleId, comicToneId, comic?.startedAt]);
+  const toneNotice = error || !toneDiagnostic ? null
+    : comic.toneRewriteSkipped ? DICT.ro.comicToneRewriteSkippedNotice(
+      COMIC_TONES.find(tone => tone.id === comicToneId)?.ro || comicToneId,
+      toneDiagnostic.attempts?.at(-1)?.attempt ?? toneDiagnostic.attempts?.length ?? 0)
+    : toneDiagnostic.partial ? DICT.ro.comicToneRewritePartialNotice(toneDiagnostic.keptPanels.join(', ')) : null;
   const youtubeCaptions = usesYouTubeCaptions(sourceVersion);
   const t = {
     ...COPY,
@@ -344,7 +353,7 @@ export function Comic({ story, version, onClose }) {
   const pageTotal = comic?.pages?.length || 0;
   // A regenerated comic can have fewer pages than the one being read.
   const pageIndex = Math.min(page, Math.max(0, pageTotal - 1));
-  const pageData = comic?.pages?.[pageIndex];
+  const pageData = comic?.error === 'verification_failed' ? null : comic?.pages?.[pageIndex];
   const imageProgress = getComicImageProgress(comic);
   const textAttempts = Math.max(1, comic?.totalAttempts || comic?.attempt || 1);
   const currentAttempt = Math.min(textAttempts, Math.max(1, comic?.attempt || 1));
@@ -385,6 +394,7 @@ export function Comic({ story, version, onClose }) {
     paid:stage === 'image' ? ui.comicBillingPaidImage : ui.comicBillingPaid,
   })[billing];
   function messageFor(code, diagnostic = {}) {
+    if (code === 'verification_failed') return DICT.ro.comicVerificationFailed;
     const providerMessage = comicErrorMessage(code, lang, diagnostic, ui);
     if (providerMessage) return providerMessage;
     if (code === 'insufficient_context') return t.unavailable;
@@ -432,39 +442,19 @@ export function Comic({ story, version, onClose }) {
       </section>}
       {error && <p role="alert">{error}</p>}
       {comic?.proofreadingSkipped && <p role="status">{ui.comicProofreadingSkipped}</p>}
-      {comic?.toneRewriteSkipped && <p role="status">{ui.comicToneRewriteSkipped}</p>}
-      {((error && comic?.diagnostic) || comic?.toneRewriteSkipped || comic?.proofreadingSkipped) && <>
+      {comic?.toneRewriteSkipped && !toneDiagnostic && <p role="status">{ui.comicToneRewriteSkipped}</p>}
+      {toneNotice && dismissedToneNotice !== toneNoticeKey && <p class="muted">
+        <small role="status">{toneNotice}</small>{' '}
+        <button type="button" class="btn ghost small" aria-label={DICT.ro.dismissTranscriptNotice}
+          onClick={() => setDismissedToneNotice(toneNoticeKey)}>×</button>
+      </p>}
+      {((error && comic?.diagnostic) || toneDiagnostic || comic?.toneRewriteSkipped || comic?.proofreadingSkipped) && <>
         <button type="button" class="btn ghost comic-log-toggle" aria-expanded={logsOpen}
           onClick={() => setLogsOpen(!logsOpen)}>
           {lang === 'en' ? (logsOpen ? 'Hide technical logs' : 'Show technical logs')
             : (logsOpen ? t.hideLogs : t.viewLogs)}
         </button>
         {logsOpen && <div role="region" aria-label={lang === 'en' ? 'Comic generation logs' : 'Loguri de generare comic'}>
-          {comic.toneRewriteSkipped && !comic.toneRewriteDiagnostic &&
-            <p>{lang === 'en'
-              ? 'Details were not saved for this older attempt. They cannot be recovered.'
-              : 'Detaliile nu au fost salvate pentru această încercare mai veche și nu pot fi recuperate.'}</p>}
-          {comic.toneRewriteDiagnostic?.attempts?.map((attempt, index) =>
-            <section key={index}>
-              <p>{lang === 'en'
-                ? `Attempt ${attempt.attempt}, panels ${attempt.firstPanel}–${attempt.lastPanel}: ${attempt.reason}`
-                : `Încercarea ${attempt.attempt}, panourile ${attempt.firstPanel}–${attempt.lastPanel}: ${attempt.reason}`}</p>
-              {attempt.issues?.map((issue, j) => <p key={j}>
-                {issue.panel ? (lang === 'en' ? `Panel ${issue.panel}` : `Panoul ${issue.panel}`) : ''}
-                {issue.field ? ` · ${issue.field}` : ''}: {({
-                  rhyme_mismatch:lang === 'en' ? 'the verse endings do not rhyme' : 'finalurile versurilor nu rimează',
-                  poetry_review_rejected:lang === 'en' ? 'the poetry reviewer rejected this text' : 'verificatorul de poezie a respins textul',
-                  poetry_review_unavailable:lang === 'en' ? 'the poetry review could not be completed' : 'verificarea poeziei nu a putut fi efectuată',
-                  missing_verse_lines:lang === 'en' ? 'at least two lines are required' : 'sunt necesare cel puțin două versuri',
-                  invalid_tone_evidence:lang === 'en' ? 'the quoted evidence does not match the text' : 'fragmentul de verificare nu corespunde textului',
-                  dialogue_count_mismatch:lang === 'en' ? 'the number of dialogue lines changed' : 'numărul replicilor s-a schimbat',
-                  invalid_panel_count:lang === 'en' ? 'incorrect number of panels' : 'număr incorect de panouri',
-                  invalid_panel:lang === 'en' ? 'invalid panel format' : 'format invalid al panoului',
-                })[issue.reason] || issue.reason}
-                {issue.detail && <span> — {issue.detail}</span>}
-                {issue.text && <span> — {issue.text}</span>}
-              </p>)}
-            </section>)}
           <pre class="comic-logs">{JSON.stringify({ diagnostic:comic.diagnostic, toneRewriteDiagnostic:comic.toneRewriteDiagnostic || null, events:comic.logs || [] }, null, 2)}</pre>
         </div>}
       </>}

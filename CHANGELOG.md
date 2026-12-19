@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.38] - 2026-12-19
+
+### Changed
+- La rescrierea în tonul ales, aplicația reîncearcă doar panourile care nu au trecut verificarea și arată în jurnal exact ce replică sau text de narator a avut probleme. Textul rămâne vizibil, cu o notificare discretă. Poți schimba acest comportament din Administrare.
+
 ## [1.75.13-cli.37] - 2026-12-19
 
 ### Added

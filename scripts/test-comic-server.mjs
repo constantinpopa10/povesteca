@@ -176,6 +176,7 @@ try {
       comicImageResolution:DEFAULT_AI_SETTINGS.comicImageResolution,
        comicContinuityEnabled:DEFAULT_AI_SETTINGS.comicContinuityEnabled,
        comicMergeProofreading:DEFAULT_AI_SETTINGS.comicMergeProofreading,
+       comicShowTextOnVerifyFail:DEFAULT_AI_SETTINGS.comicShowTextOnVerifyFail,
         comicStoryFreedom:DEFAULT_AI_SETTINGS.comicStoryFreedom,
         comicEnabledStoryFreedoms:DEFAULT_AI_SETTINGS.comicEnabledStoryFreedoms,
     transcriptionModel:'@cf/openai/whisper-large-v3-turbo',
@@ -577,7 +578,7 @@ try {
     assert.equal(completed.imageModelName, 'Mock Flux');
     assert.equal(completed.textBilling, 'paid');
     assert.equal(completed.imageBilling, 'paid');
-    assert.deepEqual(completed.textUsage, { input:190, cachedInput:70, cacheWrite:0, output:44, reasoningOutput:6 });
+    assert.deepEqual(completed.textUsage, { input:220, cachedInput:80, cacheWrite:0, output:52, reasoningOutput:8 });
     assert.deepEqual(completed.textPrice, { input:0.15, output:0.6, cacheRead:0.003, cacheWrite:0, currency:'USD' });
     assert.deepEqual(completed.imageUnitPrice, { amount:0.002, currency:'pollen', per:'image' });
     const requestReimages = (styleId, extra = {}) => fetch(base + '/api/comics', {

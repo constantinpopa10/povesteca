@@ -509,7 +509,7 @@ const tonedComic = await generateComic({
     return mockedTextResponse(body);
   },
 });
-assert.deepEqual(tonedComic, { comic });
+assert.deepEqual(tonedComic.comic.pages, comic.pages);
 assert.match(toneSystemPrompt, /TON AMUZANT/);
 assert.match(toneSystemPrompt, /FIECĂRUI panou/);
 assert.match(toneSystemPrompt, /CERINȚĂ OBLIGATORIE, NU SUGESTIE/,
@@ -560,11 +560,11 @@ const rejectedToneRewrite = await generateComic({
     };
   },
 });
-assert.equal(invalidToneEvidenceCalls, 2, 'invalid tone evidence gets one focused retry');
-assert.equal(rejectedToneRewrite.comic.toneRewriteSkipped, true,
+assert.equal(invalidToneEvidenceCalls, 8, 'invalid tone evidence gets one retry in each batch');
+assert.equal(rejectedToneRewrite.comic.toneRewriteDiagnostic.partial, true,
   'a rewrite without humorous evidence is not silently treated as a successful tone pass');
 assert.equal(rejectedToneRewrite.comic.pages[0].panels[0].caption, comic.pages[0].panels[0].caption,
-  'a failed batch does not partially replace the original script');
+  'an unrepaired panel retains its original text');
 const poeticTone = COMIC_TONES.find(tone => tone.id === 'poetic');
 assert.match(poeticTone.textPrompt, /versuri scurte/);
 assert.match(poeticTone.textPrompt, /rimă/);
@@ -655,7 +655,7 @@ const creativeTonedComic = await generateComic({
     return mockedTextResponse(body);
   },
 });
-assert.deepEqual(creativeTonedComic, { comic });
+assert.deepEqual(creativeTonedComic.comic.pages, comic.pages);
 assert.match(creativeTonePrompt, /TON AMUZANT/);
 assert.match(creativeTonePrompt, /CERINȚĂ OBLIGATORIE, NU SUGESTIE/,
   'creative stories must obey the same strong selected-tone requirement');
@@ -1099,7 +1099,7 @@ const separateToned = await generateComic({
     return mockedTextResponse(body);
   },
 });
-assert.deepEqual(separateToned, { comic });
+assert.deepEqual(separateToned.comic.pages, comic.pages);
 assert.equal(separateProofreadingRequests, 2,
   'the option is off by default: proofreading still runs before and after the tone rewrite');
 assert.equal(separateToneRequests, 4);
@@ -1118,7 +1118,7 @@ const mergedToned = await generateComic({
     return mockedTextResponse(body);
   },
 });
-assert.deepEqual(mergedToned, { comic });
+assert.deepEqual(mergedToned.comic.pages, comic.pages);
 assert.equal(mergedProofreadingRequests, 0, 'merged mode makes no separate proofreading request');
 assert.equal(mergedToneRequests, 4, 'the tone rewrite still works in four-panel batches');
 assert.match(mergedTonePrompt, /CORECTURĂ OBLIGATORIE ÎN ACELAȘI PAS/);
@@ -1153,13 +1153,13 @@ const mergedFallback = await generateComic({
     return mockedTextResponse(body);
   },
 });
-assert.equal(failedToneRequests, 2, 'a rejected tone batch is retried once');
-assert.equal(fallbackProofreadingRequests, 1,
-  'a failed tone rewrite falls back to separate proofreading of the script');
-assert.equal(mergedFallback.comic.toneRewriteSkipped, true);
+assert.equal(failedToneRequests, 8, 'each rejected tone batch is retried once');
+assert.equal(fallbackProofreadingRequests, 0,
+  'validation failures keep unrepaired text without separate proofreading in merged mode');
+assert.equal(mergedFallback.comic.toneRewriteDiagnostic.partial, true);
 assert.equal(mergedFallback.comic.proofreadingSkipped, undefined);
-assert.equal(mergedFallback.comic.toneRewriteDiagnostic.attempts.length, 2);
-assert.equal(mergedFallback.comic.pages[0].panels[0].caption, 'Text corectat separat.');
+assert.equal(mergedFallback.comic.toneRewriteDiagnostic.attempts.length, 8);
+assert.equal(mergedFallback.comic.pages[0].panels[0].caption, comic.pages[0].panels[0].caption);
 assert.equal(mergedFallback.comic.pages[0].panels[1].caption, comic.pages[0].panels[1].caption);
 let creativeProofreadingRequests = 0;
 const mergedCreative = await generateComic({

@@ -1200,6 +1200,7 @@ async function api(req, res, url) {
            finalPrompt:jobSettings.comicFinalPrompt,
            proofreadingPrompt:jobSettings.comicProofreadingPrompt,
            mergeProofreading:jobSettings.comicMergeProofreading,
+           showTextOnVerifyFail:jobSettings.comicShowTextOnVerifyFail,
           signal:controller.signal,
           style:{ ...getComicStyle(targetStyleId), ...{
             textPrompt:jobSettings.comicStylePrompts[targetStyleId].text,
@@ -1227,11 +1228,11 @@ async function api(req, res, url) {
         if (controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
         if (result.usage) comic.textUsage = addComicUsage(comic.textUsage, result.usage);
         if (!result.comic) {
-          comic.status = hadCompleteComic ? 'complete' : 'failed';
+          comic.status = hadCompleteComic && result.error !== 'verification_failed' ? 'complete' : 'failed';
           comic.error = result.error; comic.updatedAt = Date.now();
           comic.proofreadingSkipped = false;
           comic.toneRewriteSkipped = false;
-          comic.toneRewriteDiagnostic = null;
+          comic.toneRewriteDiagnostic = result.toneRewriteDiagnostic || null;
           comic.diagnostic = result.diagnostic || {
             stage:'text_generation', provider:providerForModel(jobSettings.textModel, jobSettings.textProvider),
             model:jobSettings.textModel, error:result.error,
@@ -1365,7 +1366,7 @@ async function api(req, res, url) {
             'imageModel', 'imageProvider', 'imageModelName', 'imageBilling', 'imageResolution', 'imageUnitPrice']) {
             comic[field] = previousComplete[field];
           }
-          comic.status = 'complete';
+          if (comic.error !== 'verification_failed') comic.status = 'complete';
         } else if (comic.status === 'generating' && (controller.signal.aborted || e.name === 'AbortError')) {
           comic.status = 'cancelled';
           comic.error = 'cancelled';

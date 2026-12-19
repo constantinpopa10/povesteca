@@ -277,6 +277,7 @@ export async function generateComic({
   continuityPrompt = DEFAULT_COMIC_CONTINUITY_PROMPT,
   proofreadingPrompt = DEFAULT_COMIC_PROOFREADING_PROMPT,
   mergeProofreading = false,
+  showTextOnVerifyFail = true,
   style, tone, signal, cliRequest,
   onProgress = async () => {},
 }) {
@@ -440,21 +441,46 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
       };
     }
   };
-  const hasToneEvidence = panel => {
+  const panelTextIssues = (panel, original, number, requireToneEvidence) => {
+    const issues = [];
+    const add = (field, reason, text, line) => issues.push({
+      panel:number, field, ...(line === undefined ? {} : { line }), reason,
+      excerpt:typeof text === 'string' ? text.slice(0, 100) : '',
+    });
+    const check = (field, text, evidence, max, line) => {
+      if (typeof text !== 'string' || !text.trim()) add(field, 'invalid_text', text, line);
+      else if (text.length > max) add(field, 'length_violation', text, line);
+      else if (requireToneEvidence && (typeof evidence !== 'string'
+        || evidence.trim().length < 2 || !text.includes(evidence.trim())))
+        add(field, 'invalid_tone_evidence', text, line);
+    };
+    const dialogue = Array.isArray(panel?.dialogue) ? panel.dialogue : [];
     const evidence = panel?.toneEvidence;
-    return Boolean(typeof panel?.caption === 'string' && Array.isArray(panel.dialogue)
-      && panel.dialogue.every(line => typeof line === 'string')
-      && evidence && typeof evidence.caption === 'string'
-      && evidence.caption.trim().length >= 2 && panel.caption.includes(evidence.caption.trim())
-      && Array.isArray(evidence.dialogue) && evidence.dialogue.length === panel.dialogue.length
-      && evidence.dialogue.every((phrase, line) => typeof phrase === 'string'
-        && phrase.trim().length >= 2 && panel.dialogue[line].includes(phrase.trim())));
+    check('caption', panel?.caption, evidence?.caption, 240);
+    if (!Array.isArray(panel?.dialogue) && !original.dialogue.length)
+      add('dialogue', 'invalid_text', panel?.dialogue);
+    for (let index = Math.min(dialogue.length, original.dialogue.length);
+      index < Math.max(dialogue.length, original.dialogue.length); index++)
+      add('dialogue', 'dialogue_count_mismatch', dialogue[index] ?? original.dialogue[index], index + 1);
+    if (requireToneEvidence) {
+      if (!Array.isArray(evidence?.dialogue) && !dialogue.length)
+        add('dialogue', 'invalid_tone_evidence', '');
+      else if (Array.isArray(evidence?.dialogue)) {
+        for (let index = dialogue.length; index < evidence.dialogue.length; index++)
+          add('dialogue', 'invalid_tone_evidence', '', index + 1);
+      }
+    }
+    dialogue.forEach((text, index) => check('dialogue', text,
+      Array.isArray(evidence?.dialogue) ? evidence.dialogue[index] : undefined, 120, index + 1));
+    return issues;
   };
+  const verificationFailed = toneRewriteDiagnostic => ({ error:'verification_failed', toneRewriteDiagnostic });
   const proofreadComic = async (comic, {
     attemptStart = totalAttempts + 1,
     progressTotal = totalAttempts,
     optional = false,
     requireToneEvidence = false,
+    grammarOnly = false,
     toneEvidence = [],
   } = {}) => {
     const originalPanels = comic.pages.flatMap(page => page.panels);
@@ -467,7 +493,9 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
       {
         role:'system',
         content:`${creative ? withStructure(CREATIVE_PROOFREADING_PROMPT, { ...structure, creative:true })
-          : withStructure(proofreadingPrompt, structure).trim()}${toneProofreadingPrompt}${evidencePrompt}${proofreadingStructure}`
+          : withStructure(proofreadingPrompt, structure).trim()}${grammarOnly
+          ? '\n\nCorectează numai greșelile de limbă. Nu rescrie tonul și nu adăuga toneEvidence.'
+          : toneProofreadingPrompt}${evidencePrompt}${proofreadingStructure}`
       },
       {
         role:'user',
@@ -481,6 +509,7 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
       },
     ];
     let correctedPanels;
+    const proofreadingAttempts = [];
     for (let correctionAttempt = 0; correctionAttempt < 2; correctionAttempt++) {
       if (signal?.aborted) return { error:'cancelled' };
       const proofread = await send(attemptStart + correctionAttempt, 'proofreading', proofreadMessages, progressTotal, originalPanels.length);
@@ -497,17 +526,20 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
       correctedPanels = proofread.parsed?.panels;
       const validCorrection = proofread.diagnostic.reason !== 'response_truncated'
         && Array.isArray(correctedPanels) && correctedPanels.length === originalPanels.length
-        && correctedPanels.every((panel, index) =>
-          panel && typeof panel.caption === 'string' && panel.caption.trim().length > 0
-          && panel.caption.length <= 240
-          && Array.isArray(panel.dialogue) && panel.dialogue.length === originalPanels[index].dialogue.length
-          && panel.dialogue.every(line => typeof line === 'string' && line.trim().length > 0 && line.length <= 120)
-          && (!requireToneEvidence || hasToneEvidence(panel)));
+        && !correctedPanels.some((panel, index) =>
+          panelTextIssues(panel, originalPanels[index], index + 1, requireToneEvidence).length);
       attemptLogs.push({
         ...proofread.diagnostic, schemaValid:validCorrection,
         ...(!validCorrection ? { reason:proofread.diagnostic.reason || 'invalid_proofreading_response' } : {}),
       });
       if (validCorrection) break;
+      proofreadingAttempts.push({
+        ...attemptLogs.at(-1),
+        ...(Array.isArray(correctedPanels) ? {
+          issues:originalPanels.flatMap((panel, index) =>
+            panelTextIssues(correctedPanels[index], panel, index + 1, requireToneEvidence)),
+        } : {}),
+      });
       correctedPanels = null;
       if (correctionAttempt === 0) {
         const content = JSON.parse(proofreadMessages[1].content);
@@ -518,7 +550,12 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
       }
     }
     if (signal?.aborted) return { error:'cancelled' };
-    if (!correctedPanels) return { comic:{ ...comic, proofreadingSkipped:true } };
+    if (!correctedPanels) {
+      const toneRewriteDiagnostic = { attempts:[], ...comic.toneRewriteDiagnostic,
+        proofreadingAttempts:[...(comic.toneRewriteDiagnostic?.proofreadingAttempts || []), ...proofreadingAttempts] };
+      if (showTextOnVerifyFail === false) return verificationFailed(toneRewriteDiagnostic);
+      return { comic:{ ...comic, proofreadingSkipped:true, toneRewriteDiagnostic } };
+    }
     let correctedIndex = 0;
     return {
       comic:{
@@ -548,7 +585,8 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
     const progressTotal = totalAttempts + batchCount * (tone.id === 'poetic' ? toneRevisionAttempts : 2)
       + (merged ? 0 : 2);
     let nextAttempt = totalAttempts + (merged ? 1 : 2);
-    const rewrittenPanels = [];
+    const rewrittenPanels = originalPanels.slice();
+    const keptPanels = [];
     const toneAttempts = [];
     const toneSpecificRule = tone.id === 'poetic'
       ? 'Scrie FIECARE caption și FIECARE replică în cel puțin două versuri scurte, separate prin \\n în JSON. Ultimele cuvinte ale versurilor din fiecare text trebuie să rimeze între ele. Nu scrie proză, nu baza rima pe alte panouri sau pe alte replici. Păstrează sensul și faptele fără completări inventate.'
@@ -563,21 +601,17 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
     const naturalTextRule = tone.id === 'amuzant'
       ? 'Preferă o glumă scurtă și firească în locul unei metafore complicate.'
       : 'Preferă formulări scurte, firești și potrivite tonului în locul unei metafore complicate.';
-    const revisionFeedback = tone.id === 'poetic'
-      ? 'Fiecare caption și fiecare replică trebuie să aibă cel puțin două versuri separate prin \\n în JSON, cu rimă între ultimele cuvinte. toneEvidence trebuie să fie un fragment exact din text. Păstrează faptele și numărul replicilor.'
-      : tone.id === 'amuzant'
-      ? 'Răspunsul precedent a eșuat: fiecare caption și fiecare replică trebuie să aibă umor limpede și firesc, iar toneEvidence trebuie să citeze exact o expresie amuzantă din fiecare linie. Corectează toate liniile acestei serii, păstrând faptele și numărul replicilor.'
-      : `Răspunsul precedent a eșuat: fiecare caption și fiecare replică trebuie să exprime limpede tonul ${tone.id}, iar toneEvidence trebuie să citeze exact o expresie care îl arată. Corectează toate liniile acestei serii, păstrând faptele și numărul replicilor.`;
+    const revisionFeedback = 'Repară numai panourile și câmpurile sau replicile enumerate în validationIssues. Păstrează textele și dovezile valide din previousRevision, dacă există. Returnează aceeași structură JSON, cu toate câmpurile, dar numai pentru panourile primite, în ordinea lor.';
     // Merged mode has not proofread the script yet, so a failed tone rewrite is followed by the
     // separate proofreading the option skipped.
     const skipToneRewrite = async () => {
-      const skipped = { comic:{ ...comic, toneRewriteSkipped:true, toneRewriteDiagnostic:{ attempts:toneAttempts } } };
+      const skipped = { comic:{ ...comic, toneRewriteSkipped:true,
+        toneRewriteDiagnostic:{ ...comic.toneRewriteDiagnostic, attempts:toneAttempts } } };
       if (!merged) return skipped;
-      const proofread = await proofreadComic(comic, {
+      const proofread = await proofreadComic(skipped.comic, {
         attemptStart:nextAttempt, progressTotal:nextAttempt + 1, optional:true,
       });
-      if (!proofread.comic) return proofread;
-      return { comic:{ ...proofread.comic, toneRewriteSkipped:true, toneRewriteDiagnostic:{ attempts:toneAttempts } } };
+      return proofread;
     };
     // Merged mode makes the tone rewrite the proofreading pass as well, so it corrects every mistake
     // in the text it returns.
@@ -588,98 +622,90 @@ Textul pe care îl returnezi este varianta finală, citită de copii: corecteaz�
 `
       : '';
     for (let start = 0; start < originalPanels.length; start += batchSize) {
-      const batch = originalPanels.slice(start, start + batchSize);
-      const toneMessages = [
+      let pending = originalPanels.slice(start, start + batchSize).map((_, index) => ({ index:start + index }));
+      const toneMessages = (feedback, validationIssues) => [
         {
           role:'system',
           content:`Ești autor român de benzi desenate pentru copii și editor de română. Tonul ales este ${tone.id.toUpperCase()}: ${tone.textPrompt}
-Rescrie fiecare caption și fiecare replică din aceste ${batch.length} panouri. ${toneSpecificRule}
+${feedback || `Rescrie fiecare caption și fiecare replică din aceste ${pending.length} panouri.`} ${toneSpecificRule}
 Scrie română idiomatică, simplă și corectă: fără calcuri din engleză, cuvinte inventate, acorduri greșite sau formulări pe care un vorbitor nativ nu le-ar spune. ${naturalTextRule} ${toneRewriteExample}
 ${mergedProofreadingRule}Păstrează intenția fiecărui vorbitor, sensul, faptele și numărul/ordinea replicilor. Nu adăuga personaje, evenimente, reacții, obiecte concrete sau informații noi. Dacă o replică este neutră, reformuleaz-o în tonul selectat fără să schimbi ce comunică.
 ${evidenceRule}
-Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["..."],"toneEvidence":{"caption":"expresie exactă","dialogue":["expresie exactă"]}}]}. Returnează exact ${batch.length} panouri și exact același număr și aceeași ordine a replicilor ca în intrare.`,
+Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["..."],"toneEvidence":{"caption":"expresie exactă","dialogue":["expresie exactă"]}}]}. Returnează exact ${pending.length} panouri și exact același număr și aceeași ordine a replicilor ca în intrare.`,
         },
         {
           role:'user',
           content:JSON.stringify({
             ...(!creative ? { title:story.title, transcript:transcript.trim() } : {}),
-            panels:batch.map(({ scene, caption, dialogue }) => ({ scene, caption, dialogue })),
+            panels:pending.map(({ index, previousRevision }) => {
+              const { scene, caption, dialogue } = originalPanels[index];
+              return { panel:index + 1, scene, caption, dialogue, previousRevision };
+            }),
+            ...(feedback ? { feedback, validationIssues } : {}),
           }),
         },
       ];
-      let acceptedPanels;
-      for (let revisionAttempt = 0; revisionAttempt < toneRevisionAttempts; revisionAttempt++) {
+      let issues = [];
+      for (let revisionAttempt = 0; pending.length && revisionAttempt < toneRevisionAttempts; revisionAttempt++) {
         if (signal?.aborted) return { error:'cancelled' };
-        const revised = await send(nextAttempt++, 'tone-rewrite', toneMessages, progressTotal, batch.length);
+        const revised = await send(nextAttempt++, 'tone-rewrite',
+          toneMessages(revisionAttempt ? revisionFeedback : undefined, issues), progressTotal, pending.length);
         if (signal?.aborted) return { error:'cancelled' };
+        const attemptedPanels = pending.map(({ index }) => index + 1);
+        const attempt = { attempt:revisionAttempt + 1, firstPanel:attemptedPanels[0],
+          lastPanel:attemptedPanels.at(-1), panels:attemptedPanels };
         if (revised.error) {
           attemptLogs.push({ ...revised.diagnostic, schemaValid:false, reason:'tone_revision_failed' });
-          toneAttempts.push({ attempt:revisionAttempt + 1, firstPanel:start + 1, lastPanel:start + batch.length,
+          toneAttempts.push({ ...attempt,
             reason:'provider_error', providerReason:revised.diagnostic?.reason || revised.error });
           return skipToneRewrite();
         }
         const candidate = revised.parsed?.panels;
-        const issues = [];
-        if (!Array.isArray(candidate) || candidate.length !== batch.length)
-          issues.push({ reason:'invalid_panel_count', expected:batch.length, actual:Array.isArray(candidate) ? candidate.length : null });
-        if (Array.isArray(candidate)) candidate.slice(0, batch.length).forEach((panel, index) => {
-          if (!panel || typeof panel.caption !== 'string' || !Array.isArray(panel.dialogue)) {
-            issues.push({ panel:start + index + 1, reason:'invalid_panel' });
-            return;
-          }
-          if (panel.dialogue.length !== batch[index].dialogue.length)
-            issues.push({ panel:start + index + 1, field:'dialogue', reason:'dialogue_count_mismatch' });
-          if (!panel.dialogue.every(line => typeof line === 'string'))
-            issues.push({ panel:start + index + 1, field:'dialogue', reason:'invalid_dialogue_text' });
-          if (!hasToneEvidence(panel))
-            issues.push({ panel:start + index + 1, reason:'invalid_tone_evidence' });
-        });
-        let validRevision = revised.diagnostic.reason !== 'response_truncated'
-          && Array.isArray(candidate) && candidate.length === batch.length
-          && issues.length === 0
-          && candidate.every((panel, index) => {
-            if (!panel || typeof panel.caption !== 'string' || !panel.caption.trim()
-              || panel.caption.length > 240 || !Array.isArray(panel.dialogue)
-              || panel.dialogue.length !== batch[index].dialogue.length
-              || !panel.dialogue.every(line => typeof line === 'string' && line.trim() && line.length <= 120))
-              return false;
-            const evidence = panel.toneEvidence;
-            return evidence && typeof evidence.caption === 'string'
-              && evidence.caption.trim().length >= 2 && panel.caption.includes(evidence.caption.trim())
-              && Array.isArray(evidence.dialogue) && evidence.dialogue.length === panel.dialogue.length
-              && evidence.dialogue.every((phrase, line) => typeof phrase === 'string'
-                && phrase.trim().length >= 2 && panel.dialogue[line].includes(phrase.trim()));
+        issues = [];
+        const batchIssue = revised.diagnostic.reason === 'response_truncated' ? 'response_truncated'
+          : (!Array.isArray(candidate) || candidate.length !== pending.length) ? 'invalid_panel_count' : null;
+        if (batchIssue) {
+          // A malformed envelope cannot reliably map output positions to original panel numbers.
+          issues = pending.map(({ index }) => ({
+            panel:index + 1, field:'caption', reason:batchIssue, excerpt:originalPanels[index].caption.slice(0, 100),
+          }));
+        } else {
+          pending = pending.flatMap(({ index }, position) => {
+            const panel = candidate[position];
+            const panelIssues = panelTextIssues(panel, originalPanels[index], index + 1, true);
+            if (panelIssues.length) {
+              issues.push(...panelIssues);
+              return [{ index, previousRevision:panel }];
+            }
+            rewrittenPanels[index] = panel;
+            return [];
           });
+        }
+        const validRevision = pending.length === 0;
         attemptLogs.push({
           ...revised.diagnostic, schemaValid:validRevision,
           ...(!validRevision ? { reason:revised.diagnostic.reason || 'invalid_tone_revision_or_evidence' } : {}),
         });
-        toneAttempts.push({ attempt:revisionAttempt + 1, firstPanel:start + 1, lastPanel:start + batch.length,
+        toneAttempts.push({ ...attempt,
           reason:validRevision ? 'accepted' : revised.diagnostic.reason || 'invalid_tone_revision',
           jsonParsed:revised.diagnostic.jsonParsed, finishReason:revised.diagnostic.finishReason,
           ...(issues.length ? { issues } : {}) });
-        if (validRevision) {
-          acceptedPanels = candidate;
-          break;
-        }
-        if (revisionAttempt + 1 < toneRevisionAttempts) {
-          const content = JSON.parse(toneMessages[1].content);
-          toneMessages[1] = {
-            role:'user',
-            content:JSON.stringify({ ...content, feedback:revisionFeedback, validationIssues:issues }),
-          };
-        }
       }
-      if (!acceptedPanels) return skipToneRewrite();
-      rewrittenPanels.push(...acceptedPanels);
+      keptPanels.push(...pending.map(({ index }) => index + 1));
     }
+    const toneRewriteDiagnostic = { ...comic.toneRewriteDiagnostic, attempts:toneAttempts,
+      ...(keptPanels.length ? { partial:true, keptPanels } : {}) };
+    if (keptPanels.length && showTextOnVerifyFail === false) return verificationFailed(toneRewriteDiagnostic);
     let rewrittenIndex = 0;
     const rewrittenComic = {
       ...comic,
+      toneRewriteSkipped:false,
+      toneRewriteDiagnostic,
       pages:comic.pages.map(page => ({
         ...page,
         panels:page.panels.map(panel => {
           const rewrite = rewrittenPanels[rewrittenIndex++];
+          if (rewrite === panel) return panel;
           return {
             ...panel,
             caption:rewrite.caption.trim(),
@@ -696,7 +722,8 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
       attemptStart:nextAttempt,
       progressTotal,
       optional:true,
-      requireToneEvidence:true,
+      requireToneEvidence:keptPanels.length === 0,
+      grammarOnly:keptPanels.length > 0,
       toneEvidence:rewrittenPanels.map(panel => panel.toneEvidence),
     });
   };
