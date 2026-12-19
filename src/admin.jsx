@@ -44,7 +44,6 @@ function comfyuiPresetFamily(model) {
   if (name.includes('lcm')) return 'lcm';
   return 'xlturbo';
 }
-}
 
 // The saved settings always carry the comic structure; older servers or files fall back to the defaults.
 function comicStructureFrom(saved) {
