@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.13-cli.39] - 2026-12-19
+
+### Fixed
+- Comboboxul cu configurațiile recomandate își amintește acum selecția după reîncărcarea paginii.
+
 ## [1.75.13-cli.38] - 2026-12-19
 
 ### Changed
