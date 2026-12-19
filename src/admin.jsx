@@ -339,6 +339,11 @@ export function AdminPage() {
               : message === 'structure-invalid' ? t.adminComicStructureInvalid : t.adminSaveError}
           </span>}
         </div>
+        <label class="admin-checkbox">
+          <input type="checkbox" checked={settings.adminRequirePassword !== false}
+            onChange={event => setSettings({ ...settings, adminRequirePassword:event.currentTarget.checked })} />
+          <span><strong>{DICT.ro.adminRequirePassword}</strong><small>{DICT.ro.adminRequirePasswordHint}</small></span>
+        </label>
         <label>
           <strong>{t.adminTextProvider}</strong>
           <select value={settings.textProvider}

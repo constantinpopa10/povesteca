@@ -26,6 +26,7 @@ import {
 } from '../src/comic-structure.js';
 
 export const DEFAULT_AI_SETTINGS = Object.freeze({
+  adminRequirePassword:true,
   textModel:QUIZ_MODEL || COMIC_MODEL,
   textProvider:'nvidia',
   imageModel:COMIC_IMAGE_MODEL,
@@ -239,6 +240,7 @@ export function validateAISettings(value) {
       || typeof showActivitiesEarly !== 'boolean')
     return null;
   return {
+    adminRequirePassword:value?.adminRequirePassword !== false,
     textModel,
     textProvider,
     imageModel,

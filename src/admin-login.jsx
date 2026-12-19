@@ -15,7 +15,8 @@ export function AdminGate({ children }) {
     let active = true;
     const check = () => getAdminSession().then(session => {
       if (!active) return;
-      setStatus(!session.configured ? 'unconfigured' : session.authenticated ? 'ready' : 'login');
+      setStatus(session.passwordRequired === false ? 'ready'
+        : !session.configured ? 'unconfigured' : session.authenticated ? 'ready' : 'login');
     }).catch(() => { if (active) setStatus('login'); });
     check();
     const unauthorized = () => { setPassword(''); setError(''); setStatus('login'); };

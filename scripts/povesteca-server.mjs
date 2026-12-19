@@ -268,6 +268,7 @@ function adminAuthenticated(req) {
   return Boolean(token && adminSessions.has(token));
 }
 function requireAdmin(req, res) {
+  if (aiSettings.adminRequirePassword === false) return true;
   if (!adminAuth) { send(res, 503, { error:'admin_not_configured' }); return false; }
   if (!adminAuthenticated(req)) { send(res, 401, { error:'admin_authentication_required' }); return false; }
   return true;
@@ -637,7 +638,11 @@ async function api(req, res, url) {
       e => { if (e) console.error('Story video response error:', e.message); });
   }
   if (url.pathname === '/api/admin/session' && req.method === 'GET')
-    return send(res, 200, { configured:Boolean(adminAuth), authenticated:adminAuthenticated(req) });
+    return send(res, 200, {
+      configured:Boolean(adminAuth),
+      authenticated:adminAuthenticated(req) || aiSettings.adminRequirePassword === false,
+      passwordRequired:aiSettings.adminRequirePassword !== false,
+    });
   if (url.pathname === '/api/admin/login') {
     if (req.method !== 'POST') return send(res, 405, { error:'method' }, { allow:'POST' });
     const origin = req.headers.origin;

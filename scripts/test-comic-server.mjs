@@ -139,7 +139,7 @@ try {
   assert.equal(styleSample.status, 200, 'style samples ship in the application build');
   assert.equal(styleSample.headers.get('content-type'), 'image/jpeg');
   assert.deepEqual(await (await fetch(base + '/api/admin/session')).json(),
-    { configured:true, authenticated:false });
+    { configured:true, authenticated:false, passwordRequired:true });
   const unauthorizedSettings = await fetch(base + '/api/admin/ai-settings');
   assert.equal(unauthorizedSettings.status, 401, 'administration data requires authentication');
   const wrongLogin = await fetch(base + '/api/admin/login', {
@@ -154,10 +154,11 @@ try {
   assert.match(adminToken, /^[a-f0-9]{64}$/);
   const adminHeaders = (headers = {}) => ({ authorization:`Bearer ${adminToken}`, ...headers });
   assert.deepEqual(await (await fetch(base + '/api/admin/session', { headers:adminHeaders() })).json(),
-    { configured:true, authenticated:true });
+    { configured:true, authenticated:true, passwordRequired:true });
   const defaultSettingsResponse = await fetch(base + '/api/admin/ai-settings', { headers:adminHeaders() });
   assert.equal(defaultSettingsResponse.status, 200);
   assert.deepEqual((await defaultSettingsResponse.json()).settings, {
+    adminRequirePassword:true,
     textModel:'nvidia/nemotron-3.5-bolt-e4b',
     textProvider:'nvidia',
     imageModel:'@cf/black-forest-labs/flux-1-schnell',

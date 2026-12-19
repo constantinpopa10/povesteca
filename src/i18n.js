@@ -253,6 +253,8 @@ const RO = {
   adminImagePrompt:'Prompt pentru ilustrații', adminImagePromptHint:'Șablonul general al imaginilor. Poți folosi {{scene}}, {{visual}}, {{search}}, {{continuity}} și {{style}}; stilul ales adaugă oricum propriile instrucțiuni.',
   adminComicImageResolution:'Rezoluția imaginilor pentru benzi desenate',
   adminComfyuiSampler:'Sampler (ComfyUI)',
+  adminRequirePassword:'Cere parola pentru Administrare',
+  adminRequirePasswordHint:'Dacă debifezi, oricine din rețeaua locală poate schimba setările AI și porni generări cu plată.',
   adminComfyuiScheduler:'Scheduler (ComfyUI)',
   adminComfyuiRefinePass:'Rafinare în două treceri',
   adminComfyuiRefinePassHint:'Cu opțiunea activată, FLUX desenează imaginea, apoi o mărește de 1,5× și o rafinează pentru mai multe detalii. Dezactivată, imaginea se generează într-o singură trecere, mai rapid.',
