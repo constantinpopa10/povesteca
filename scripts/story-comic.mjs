@@ -380,7 +380,7 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
         body:{
           stream:false, temperature:0.2,
           ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:outputTokens(12000) }
-            : provider === 'deepseek' ? { max_tokens:outputTokens(16000) } : { max_tokens:outputTokens(3500) }),
+            : provider === 'deepseek' ? { max_tokens:64000 } : { max_tokens:outputTokens(3500) }),
           ...(provider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:false } } : {}),
           ...(provider === 'minimax-coding-plan' ? {
             reasoning_split:true,

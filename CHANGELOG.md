@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.17] - 2026-12-19
+
+### Fixed
+- DeepSeek are mai mult spațiu pentru raționament și pentru răspunsul benzii desenate.
+
 ## [1.75.16] - 2026-12-19
 
 ### Fixed
