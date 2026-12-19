@@ -43,6 +43,7 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
   comfyuiScheduler:DEFAULT_COMFYUI_SCHEDULER,
   comfyuiSteps:DEFAULT_COMFYUI_STEPS,
   comfyuiCfg:DEFAULT_COMFYUI_CFG,
+  comfyuiPresetRank:1,
   comfyuiRefinePass:true,
   comfyuiTimeoutSeconds:300,
   comicContinuityEnabled:true,
@@ -121,6 +122,9 @@ export function validateAISettings(value) {
   const savedComfyuiTimeout = value?.comfyuiTimeoutSeconds;
   const comfyuiTimeoutSeconds = typeof savedComfyuiTimeout === 'number' || typeof savedComfyuiTimeout === 'string'
     ? Math.round(Number(savedComfyuiTimeout)) : NaN;
+  const savedComfyuiPresetRank = value?.comfyuiPresetRank;
+  const comfyuiPresetRank = typeof savedComfyuiPresetRank === 'number' || typeof savedComfyuiPresetRank === 'string'
+    ? Math.round(Number(savedComfyuiPresetRank)) : NaN;
   const comicContinuityEnabled = value?.comicContinuityEnabled ?? true;
   const comicMergeProofreading = value?.comicMergeProofreading ?? false;
   const comicMaxPages = value?.comicMaxPages ?? DEFAULT_COMIC_MAX_PAGES;
@@ -260,6 +264,7 @@ export function validateAISettings(value) {
     comfyuiScheduler:sanitizeComfyUIOption(value?.comfyuiScheduler, DEFAULT_COMFYUI_SCHEDULER),
     comfyuiSteps:sanitizeComfyUISteps(value?.comfyuiSteps),
     comfyuiCfg:sanitizeComfyUICfg(value?.comfyuiCfg),
+    comfyuiPresetRank:[1, 2, 3].includes(comfyuiPresetRank) ? comfyuiPresetRank : 1,
     comfyuiRefinePass:typeof value?.comfyuiRefinePass === 'boolean' ? value.comfyuiRefinePass : DEFAULT_AI_SETTINGS.comfyuiRefinePass,
     comfyuiTimeoutSeconds:comfyuiTimeoutSeconds >= 1
       ? comfyuiTimeoutSeconds : DEFAULT_AI_SETTINGS.comfyuiTimeoutSeconds,

@@ -44,7 +44,6 @@ export function AdminPage() {
   });
   const [videoProviders, setVideoProviders] = useState([]);
   const [comfyuiOptions, setComfyuiOptions] = useState({ comfyuiSampler:[], comfyuiScheduler:[] });
-  const [comfyuiPresetRank, setComfyuiPresetRank] = useState(0);
   const [videoCatalogLoaded, setVideoCatalogLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
   const [structureText, setStructureText] = useState({ maxPages:'', pages:'', panelsPerPage:'' });
@@ -428,17 +427,18 @@ export function AdminPage() {
           <div class="admin-comic-style-controls">
             <label>
               <strong>{DICT.ro.adminComfyuiPresets}</strong>
-              <select value={comfyuiPresetRank}
-                onChange={event => setComfyuiPresetRank(Number(event.currentTarget.value))}>
-                {DICT.ro.adminComfyuiPresetRanks.map((label, rank) =>
-                  <option value={rank} key={rank}>{label}</option>)}
+              <select value={Number(settings.comfyuiPresetRank) || 1}
+                onChange={event => setSettings({ ...settings, comfyuiPresetRank:Number(event.currentTarget.value) })}>
+                {DICT.ro.adminComfyuiPresetRanks.map((label, index) =>
+                  <option value={index + 1} key={index + 1}>{label}</option>)}
               </select>
             </label>
             <button type="button" class="btn ghost" onClick={() => setSettings(current => {
               if (current.imageProvider !== 'comfyui') return current;
               const model = current.imageModel.toLowerCase();
               const family = model.includes('flux1-schnell') ? 'flux' : model.includes('lcm') ? 'lcm' : 'xlturbo';
-              const [comfyuiSampler, comfyuiScheduler, comfyuiSteps, comfyuiCfg] = COMFYUI_PRESETS[family][comfyuiPresetRank];
+              const rank = (Number(current.comfyuiPresetRank) || 1) - 1;
+              const [comfyuiSampler, comfyuiScheduler, comfyuiSteps, comfyuiCfg] = COMFYUI_PRESETS[family][rank];
               return { ...current, comfyuiSampler, comfyuiScheduler, comfyuiSteps, comfyuiCfg };
             })}>{DICT.ro.adminComfyuiLoadPreset}</button>
           </div>
