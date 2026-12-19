@@ -208,6 +208,7 @@ function assertCheckpointSampling(sampler, schedule) {
   assert.equal(Object.values(workflow).filter(node => node.class_type === 'KSampler').length, 1);
   assert.ok(!Object.values(workflow).some(node => node.class_type === 'LatentUpscale'));
   assert.deepEqual(workflow['6'].inputs.samples, ['5', 0]);
+  assert.deepEqual(workflow['6'].inputs.vae, ['1', 2], 'checkpoint decoder must use checkpoint VAE');
 }
 
 try {
@@ -290,6 +291,17 @@ try {
   } });
   assert.deepEqual(workflow['6'].inputs, { samples:['11', 0], vae:['9', 0] });
   assert.ok(!Object.values(workflow).some(node => node.class_type === 'FluxGuidance'));
+
+  assert.deepEqual(await generateComfyUIImage({ ...args, model:'z-image-turbo-gguf' }), { artwork });
+  const [clipNode] = workflow['2'].inputs.clip;
+  assert.equal(workflow[clipNode].class_type, 'CLIPLoader', 'Z-Image text encoder must not be overwritten by latent');
+  assert.equal(workflow['4'].class_type, 'EmptySD3LatentImage');
+  assert.deepEqual(workflow['6'].inputs.vae, ['9', 0]);
+
+  assert.deepEqual(await generateComfyUIImage({ ...args, model:'flux1-dev-gguf' }), { artwork });
+  assert.equal(workflow['4'].class_type, 'EmptySD3LatentImage');
+  assert.deepEqual(workflow['6'].inputs.vae, ['9', 0]);
+  assert.equal(workflow['16'].class_type, 'FluxGuidance');
 
   assert.deepEqual(await generateComicImage({
     story:{ title:'The fox' }, panel:{ scene:'A fox runs' }, provider:'comfyui', model:`comfyui:${checkpoint}`,

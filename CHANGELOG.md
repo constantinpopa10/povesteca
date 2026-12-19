@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.14] - 2026-12-19
+
+### Fixed
+- Am corectat conexiunile pentru generarea imaginilor cu modelele ComfyUI, inclusiv Animagine și Z-Image Turbo.
+
 ## [1.75.13-cli.43] - 2026-12-19
 
 ### Added

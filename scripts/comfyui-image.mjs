@@ -42,7 +42,7 @@ const FLUXDEV_LOADERS = {
 };
 const Z_IMAGE_LOADERS = {
   '1':{ class_type:'UnetLoaderGGUF', inputs:{ unet_name:'z-image-turbo-Q6_K.gguf' } },
-  '4':{ class_type:'CLIPLoader', inputs:{ clip_name:'qwen_3_4b_fp8_mixed.safetensors', type:'lumina2' } },
+  '8':{ class_type:'CLIPLoader', inputs:{ clip_name:'qwen_3_4b_fp8_mixed.safetensors', type:'lumina2' } },
   '9':{ class_type:'VAELoader', inputs:{ vae_name:'ae_z_image.safetensors' } },
   '12':{ class_type:'ModelSamplingAuraFlow', inputs:{ model:['1', 0], shift:3 } },
   // ConditioningZeroOut turns the prompt encoding into the empty negative that CFG 1.0 sampling expects.
@@ -119,11 +119,11 @@ export async function generateComfyUIImage({
   const zimage = model === Z_IMAGE_MODEL;
   const fluxdev = model === FLUXDEV_MODEL;
   const refineFlux = (flux || zimage || fluxdev) && refine;
-  const clip = fluxdev ? ['8', 0] : zimage ? ['4', 0] : flux ? ['8', 0] : ['1', 1];
+  const clip = flux || zimage || fluxdev ? ['8', 0] : ['1', 1];
   const negative = zimage ? ['15', 0] : ['3', 0];
   const positive = fluxdev ? ['16', 0] : ['2', 0];
   const modelInput = zimage ? ['12', 0] : ['1', 0];
-  const vae = zimage ? ['9', 0] : ['9', 0];
+  const vae = flux || zimage || fluxdev ? ['9', 0] : ['1', 2];
   const sampling = {
     model:modelInput, positive, negative,
     seed:randomInt(2 ** 32), steps:sanitizeComfyUISteps(steps), cfg:flux || zimage || fluxdev ? 1.0 : sanitizeComfyUICfg(cfg),
@@ -136,8 +136,8 @@ export async function generateComfyUIImage({
       '1':{ class_type:'CheckpointLoaderSimple', inputs:{ ckpt_name:model === 'default' ? DEFAULT_CHECKPOINT : model } },
     }),
     '2':{ class_type:'CLIPTextEncode', inputs:{ clip, text:prompt } },
-    '3':{ class_type:'CLIPTextEncode', inputs:{ clip, text:flux ? '' : negativePrompt } },
-    '4':{ class_type:flux || zimage ? FLUX_LATENT : 'EmptyLatentImage', inputs:{ width, height, batch_size:1 } },
+    ...(zimage ? {} : { '3':{ class_type:'CLIPTextEncode', inputs:{ clip, text:flux ? '' : negativePrompt } } }),
+    '4':{ class_type:flux || zimage || fluxdev ? FLUX_LATENT : 'EmptyLatentImage', inputs:{ width, height, batch_size:1 } },
     '5':{ class_type:'KSampler', inputs:{
       ...sampling, latent_image:['4', 0], denoise:1.0,
     } },
