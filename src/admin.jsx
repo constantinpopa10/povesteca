@@ -3,6 +3,7 @@ import { set, useT } from './store.js';
 import { DICT } from './i18n.js';
 import { adminFetch } from './admin-auth.js';
 import { COMFYUI_ERRORS } from './comic-errors.js';
+import { sortComfyuiByEstimatedSpeed } from './comfyui-model-order.js';
 import {
   IMAGE_MODELS, IMAGE_PROVIDERS, TEXT_MODELS, TEXT_PROVIDERS, CLI_TEXT_MODELS,
   TRANSCRIPTION_MODELS, TRANSCRIPTION_PROVIDERS,
@@ -199,11 +200,15 @@ export function AdminPage() {
   const availableTextModels = provider => models.text.filter(model => model.provider === provider);
   const availableImageModels = provider => models.image.filter(model => model.provider === provider);
   const textModels = availableTextModels(settings?.textProvider);
-  const imageModels = availableImageModels(settings?.imageProvider);
+  const imageModels = settings?.imageProvider === 'comfyui'
+    ? sortComfyuiByEstimatedSpeed(availableImageModels(settings.imageProvider))
+    : availableImageModels(settings?.imageProvider);
   const transcriptionModels = models.transcription.filter(model =>
     model.provider === settings?.transcriptionProvider);
   const testTextModels = availableTextModels(textTestProvider);
-  const testImageModels = availableImageModels(imageTestProvider);
+  const testImageModels = imageTestProvider === 'comfyui'
+    ? sortComfyuiByEstimatedSpeed(availableImageModels(imageTestProvider))
+    : availableImageModels(imageTestProvider);
   const textModelName = model => `${model.name}${model.isFree
     ? (lang === 'en' ? ' · Free' : ' · Gratuit') : ''}`;
   const imageModelName = model => `${model.name}${model.isFree
@@ -398,6 +403,7 @@ export function AdminPage() {
             {withSelected(imageModels, settings.imageModel).map(model =>
               <option value={model.id} key={model.id}>{imageModelName(model)}</option>)}
           </select>
+          {settings.imageProvider === 'comfyui' && <small>{t.adminComfyuiSpeedOrder}</small>}
         </label>
         <label>
           <strong>{t.adminComicImageResolution}</strong>

@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.15] - 2026-12-19
+
+### Changed
+- Modelele ComfyUI apar în ordinea estimată a vitezei, de la cele mai rapide la cele mai lente.
+
 ## [1.75.14] - 2026-12-19
 
 ### Fixed
