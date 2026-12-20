@@ -55,6 +55,7 @@ export function Comic({ story, version, onClose }) {
   const store = useStore();
   const ref = useRef();
   const [selectedStyleId, setSelectedStyleId] = useState(DEFAULT_COMIC_STYLE);
+  const [stylePickerOpen, setStylePickerOpen] = useState(false);
   const [styleStates, setStyleStates] = useState({});
   const [initialLoading, setInitialLoading] = useState(true);
   const requestSequences = useRef({});
@@ -553,7 +554,18 @@ export function Comic({ story, version, onClose }) {
           <label for="comic-style-choice"><strong>{ui.comicStyleLabel}</strong></label>
           <div class="comic-style-picker">
             <select id="comic-style-choice" value={selectedStyleId}
-              onChange={event => selectStyle(event.currentTarget.value)}>
+              size={stylePickerOpen ? Math.min(8, orderedAvailableStyles.length) : 1}
+              onFocus={() => setStylePickerOpen(true)}
+              onBlur={() => setStylePickerOpen(false)}
+              onKeyDown={event => {
+                if (event.key === 'Escape' && stylePickerOpen) {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  setStylePickerOpen(false);
+                  event.currentTarget.blur();
+                }
+              }}
+              onChange={event => { void selectStyle(event.currentTarget.value); }}>
               {orderedAvailableStyles.map(style =>
                 <option value={style.id} key={style.id}>
                   {generatedStyleIds.includes(style.id) ? '✓ ' : ''}{likedStyles.has(style.id) ? '★ ' : ''}{lang === 'en' ? style.en : style.ro}

@@ -753,6 +753,7 @@ body:has(.night) .dock-bar { display: none; }
 .comic-style-select { display: grid; gap: .35rem; width: min(100%, 34rem); margin-block: .7rem; }
 .comic-style-picker { display: flex; flex-wrap: wrap; gap: .45rem; }
 .comic-style-picker select { flex: 1 1 14rem; min-width: 0; min-height: 44px; padding: .45rem .7rem; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--ink); }
+.comic-style-picker select[size]:not([size="1"]) { max-height: min(50vh, 22rem); overflow-y: auto; }
 .comic-style-picker input { flex: 0 1 9rem; min-width: 0; min-height: 44px; padding: .45rem .7rem; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--ink); }
 .comic-style-picker input[aria-invalid='true'] { border-color: var(--focus); }
 .comic-tone-picker { width: 100%; }
