@@ -473,6 +473,9 @@ export function Comic({ story, version, onClose }) {
   const preparingElapsed = requestStartedAt ? formatComicDuration(now - requestStartedAt) : '';
   const info = !loading && comic?.status === 'complete' && comic.pages?.length
     ? getComicGenerationInfo(comic) : null;
+  const recommendedTokens = error ? Math.max(0, ...[
+    comic?.diagnostic, ...(comic?.diagnostic?.attempts || []),
+  ].flatMap(item => Number.isInteger(item?.recommendedMaxOutputTokens) ? [item.recommendedMaxOutputTokens] : [])) : 0;
   const billingLabel = (billing, stage) => ({
     subscription:ui.comicBillingSubscription,
     free:ui.comicBillingFree,
@@ -531,6 +534,7 @@ export function Comic({ story, version, onClose }) {
         </button>
       </section>}
       {error && <p role="alert">{error}</p>}
+      {recommendedTokens > 0 && <p class="muted"><small>{ui.comicTokenLimitHint(recommendedTokens)}</small></p>}
       {comic?.proofreadingSkipped && <p role="status">{ui.comicProofreadingSkipped}</p>}
       {comic?.toneRewriteSkipped && !toneDiagnostic && <p role="status">{ui.comicToneRewriteSkipped}</p>}
       {toneNotice && dismissedToneNotice !== toneNoticeKey && <p class="muted">

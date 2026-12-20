@@ -374,6 +374,9 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
   const send = async (attempt, phase, currentMessages, progressTotal = totalAttempts, panels = targetPanels) => {
     await onProgress({ phase, attempt, totalAttempts:progressTotal });
     const diagnostic = { stage:'text_generation', provider:providerName, model, phase, attempt, totalAttempts:progressTotal };
+    const structureTokenBudget = provider === 'minimax-coding-plan' ? outputTokens(12000)
+      : provider === 'deepseek' ? 64000 : outputTokens(3500);
+    const configuredTokenBudget = Number.isInteger(maxOutputTokens) ? maxOutputTokens : null;
     try {
       const providerRequest = await requestTextCompletion({
         provider, model, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
@@ -381,8 +384,8 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
         maxOutputTokens,
         body:{
           stream:false, temperature:0.2,
-          ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:outputTokens(12000) }
-            : provider === 'deepseek' ? { max_tokens:64000 } : { max_tokens:outputTokens(3500) }),
+          ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:structureTokenBudget }
+            : provider === 'deepseek' ? { max_tokens:structureTokenBudget } : { max_tokens:structureTokenBudget }),
           ...(provider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:false } } : {}),
           ...(provider === 'minimax-coding-plan' ? {
             reasoning_split:true,
@@ -431,6 +434,11 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
       diagnostic.jsonParsed = parsed !== null;
       if (diagnostic.finishReason === 'length') {
         diagnostic.reason = 'response_truncated';
+        // Say whether the administration's per-model limit, rather than the comic's own budget,
+        // cut the answer short, and what limit would leave room for this structure.
+        diagnostic.configuredMaxOutputTokens = configuredTokenBudget;
+        diagnostic.recommendedMaxOutputTokens = Math.min(32000,
+          Math.max(structureTokenBudget, (configuredTokenBudget ?? structureTokenBudget) * 2));
         Object.assign(diagnostic, responseExcerpt(content, transcript));
       } else if (!parsed) Object.assign(diagnostic, responseExcerpt(content, transcript));
       return { parsed, content, diagnostic };
@@ -782,6 +790,10 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
         ...(Array.isArray(validation?.panelIssues) && validation.panelIssues.length
           ? { panelIssues:validation.panelIssues.slice(0, 3) } : {}),
         ...(result.diagnostic.finishReason ? { finishReason:result.diagnostic.finishReason } : {}),
+        ...(result.diagnostic.recommendedMaxOutputTokens ? {
+          configuredMaxOutputTokens:result.diagnostic.configuredMaxOutputTokens,
+          recommendedMaxOutputTokens:result.diagnostic.recommendedMaxOutputTokens,
+        } : {}),
         jsonParsed:result.diagnostic.jsonParsed === true,
         ...(Number.isInteger(result.diagnostic.responseCharacters)
           ? { responseCharacters:result.diagnostic.responseCharacters } : {}),
