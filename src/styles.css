@@ -758,6 +758,24 @@ body:has(.night) .dock-bar { display: none; }
 .comic-style-picker input[aria-invalid='true'] { border-color: var(--focus); }
 .comic-tone-picker { width: 100%; }
 .comic-style-like { min-height: 44px; }
+.comic-waiting-bubble { display: grid; gap: .4rem; justify-items: start; width: fit-content; max-width: 100%;
+  padding: .6rem .75rem; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
+.comic-waiting-line { display: flex; align-items: center; gap: .45rem; margin: 0; }
+.comic-typing { display: inline-flex; gap: 3px; }
+.comic-typing i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .35;
+  animation: comic-typing 1.2s infinite ease-in-out; }
+.comic-typing i:nth-child(2) { animation-delay: .15s; }
+.comic-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes comic-typing {
+  0%, 80%, 100% { opacity: .3; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .comic-typing i { animation: none; opacity: .7; }
+}
+.comic-waiting-meta { margin: 0; color: var(--muted); font-size: .85em; overflow-wrap: anywhere; }
+.comic-request { display: grid; gap: .35rem; width: 100%; }
+.comic-request-log { max-height: 22rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 .comic-style-select small { color: var(--muted); }
 .comic-style-select .comic-field-error { color: var(--ink); font-weight: 800; }
 .comic-style-sample { display: grid; gap: .3rem; width: min(100%, 38rem); margin: .25rem 0 .75rem; }

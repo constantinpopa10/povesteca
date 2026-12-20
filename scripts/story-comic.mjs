@@ -376,7 +376,9 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
   let usage;
   const withUsage = result => usage ? { ...result, usage } : result;
   const send = async (attempt, phase, currentMessages, progressTotal = totalAttempts, panels = targetPanels) => {
-    await onProgress({ phase, attempt, totalAttempts:progressTotal });
+    // The sent messages travel with the progress event so the server can show what is
+    // being awaited; they are kept in memory only, never saved with the comic.
+    await onProgress({ phase, attempt, totalAttempts:progressTotal, request:{ messages:currentMessages } });
     const diagnostic = { stage:'text_generation', provider:providerName, model, phase, attempt, totalAttempts:progressTotal };
     const structureTokenBudget = provider === 'minimax-coding-plan' ? outputTokens(12000)
       : provider === 'deepseek' ? 64000 : outputTokens(3500);

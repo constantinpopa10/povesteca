@@ -77,6 +77,8 @@ const quizPending = new Map();
 const transcriptionPending = new Map();
 const comicPending = new Map();
 const comicControllers = new Map();
+// The messages of the attempt in flight, for the waiting panel; memory only.
+const comicPrompts = new Map();
 const videoPending = new Map();
 const videoControllers = new Map();
 const videoReservations = new Set();
@@ -1069,6 +1071,13 @@ async function api(req, res, url) {
     }
     return send(res, 200, { artwork:result.artwork });
   }
+  if (url.pathname === '/api/comics/prompt' && req.method === 'GET') {
+    const storyId = url.searchParams.get('story');
+    const styleId = url.searchParams.get('style');
+    if (!storyId || !styleId || !isComicStyle(styleId)) return send(res, 400, { error:'bad' });
+    const saved = comicPrompts.get(comicKey(storyId, styleId));
+    return send(res, 200, { request:saved ? { at:saved.at, messages:saved.messages } : null });
+  }
   if (url.pathname === '/api/comics') {
     if (req.method === 'GET') {
       const storyId = url.searchParams.get('story');
@@ -1275,6 +1284,12 @@ async function api(req, res, url) {
             comic.attempt = progress.attempt;
             comic.totalAttempts = progress.totalAttempts;
             comic.stepStartedAt = Date.now();
+            if (Array.isArray(progress.request?.messages)) {
+              const promptCharacters = progress.request.messages.reduce((sum, message) =>
+                sum + (typeof message?.content === 'string' ? message.content.length : 0), 0);
+              comic.currentRequest = { at:Date.now(), messageCount:progress.request.messages.length, promptCharacters };
+              comicPrompts.set(pendingKey, { at:Date.now(), messages:progress.request.messages });
+            }
             appendComicLog(comic, {
               stage:'text_generation', provider:providerForModel(jobSettings.textModel, jobSettings.textProvider),
               model:jobSettings.textModel, phase:progress.phase,
@@ -1469,6 +1484,7 @@ async function api(req, res, url) {
     pending.finally(() => {
       comicPending.delete(pendingKey);
       comicControllers.delete(pendingKey);
+      comicPrompts.delete(pendingKey);
     }).catch(() => {});
     pending.catch(e => console.error('Comic generation failed:', e.message));
     return send(res, 202, { comic:comicView(comics[body.storyId]?.[targetStyleId]) });

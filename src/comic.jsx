@@ -87,6 +87,9 @@ export function Comic({ story, version, onClose }) {
   const [availableStoryFreedoms, setAvailableStoryFreedoms] = useState(COMIC_STORY_FREEDOM_LEVELS);
   const [generatedStyleIds, setGeneratedStyleIds] = useState([]);
   const [logsOpen, setLogsOpen] = useState(false);
+  const [requestOpen, setRequestOpen] = useState(false);
+  const [requestMessages, setRequestMessages] = useState(null);
+  const [requestLoading, setRequestLoading] = useState(false);
   const [dismissedToneNotice, setDismissedToneNotice] = useState(null);
   const [now, setNow] = useState(() => Date.now());
   const previousImageStep = useRef({});
@@ -255,6 +258,8 @@ export function Comic({ story, version, onClose }) {
     setSelectedToneId(defaultToneId);
     setPage(0);
     setLogsOpen(false);
+    setRequestOpen(false);
+    setRequestMessages(null);
     if (busyStyles.current.has(styleId)) return;
     const sequence = invalidateRequests(styleId);
     updateStyle(styleId, { error:'', loading:true });
@@ -270,6 +275,19 @@ export function Comic({ story, version, onClose }) {
     } catch {
       if (requestSequences.current[styleId] === sequence) updateStyle(styleId, { loading:false, error:t.error });
     }
+  }
+
+  // The messages of the attempt in flight are kept by the server in memory only.
+  async function toggleRequest() {
+    if (requestOpen) { setRequestOpen(false); return; }
+    setRequestOpen(true);
+    setRequestLoading(true);
+    try {
+      const response = await fetch(`/api/comics/prompt?story=${encodeURIComponent(story.id)}&style=${encodeURIComponent(selectedStyleId)}`);
+      const body = await response.json().catch(() => ({}));
+      setRequestMessages(Array.isArray(body.request?.messages) ? body.request.messages : null);
+    } catch { setRequestMessages(null); }
+    finally { setRequestLoading(false); }
   }
 
   async function cancelGeneration() {
@@ -527,7 +545,30 @@ export function Comic({ story, version, onClose }) {
           value={isIllustrating ? imageProgress.generated : completedTextAttempts}
           aria-label={comicProgress} />
         <p class="comic-progress-detail">{comicProgressDetail}</p>
-        <p class="comic-progress-detail">{waitingText}</p>
+        <div class="comic-waiting-bubble">
+          <p class="comic-waiting-line">
+            <span class="comic-typing" aria-hidden="true"><i /><i /><i /></span>
+            <span>{waitingText}</span>
+          </p>
+          <p class="comic-waiting-meta">{[isIllustrating ? comic?.imageProvider : comic?.textProvider,
+            isIllustrating ? comic?.imageModel : comic?.textModel, comic?.phase,
+            comic?.attempt && comic?.totalAttempts ? `${comic.attempt}/${comic.totalAttempts}` : '',
+          ].filter(Boolean).join(' · ')}</p>
+          {!isIllustrating && comic?.currentRequest && <>
+            <button type="button" class="btn ghost small" aria-expanded={requestOpen}
+              onClick={toggleRequest}>
+              {requestOpen ? ui.comicRequestHide : ui.comicRequestShow}
+            </button>
+            {requestOpen && <div class="comic-request">
+              {requestLoading ? <p class="muted">{ui.comicRequestLoading}</p>
+                : requestMessages
+                  ? <pre class="comic-logs comic-request-log">{requestMessages.map(message =>
+                    `${String(message?.role || '').toUpperCase()}:\n${typeof message?.content === 'string'
+                      ? message.content : JSON.stringify(message?.content)}`).join('\n\n────\n\n')}</pre>
+                  : <p class="muted">{ui.comicRequestUnavailable}</p>}
+            </div>}
+          </>}
+        </div>
         {elapsedText && <p class="comic-progress-detail comic-progress-time" aria-live="off">{elapsedText}</p>}
         <button type="button" class="btn ghost comic-cancel" disabled={cancelling} onClick={cancelGeneration}>
           {cancelling ? ui.comicCancelling : ui.comicCancel}

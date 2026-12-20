@@ -138,6 +138,10 @@ try {
   const styleSample = await fetch(base + '/comic-style-samples/acuarela.jpg');
   assert.equal(styleSample.status, 200, 'style samples ship in the application build');
   assert.equal(styleSample.headers.get('content-type'), 'image/jpeg');
+  assert.deepEqual(await (await fetch(base + '/api/comics/prompt?story='
+    + encodeURIComponent(storedStoryId) + '&style=acuarela')).json(), { request:null },
+  'no in-flight prompt is reported for an idle style');
+  assert.equal((await fetch(base + '/api/comics/prompt?story=x&style=not-a-style')).status, 400);
   assert.deepEqual(await (await fetch(base + '/api/admin/session')).json(),
     { configured:true, authenticated:false, passwordRequired:true });
   const unauthorizedSettings = await fetch(base + '/api/admin/ai-settings');
