@@ -2,6 +2,14 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.20] - 2026-12-20
+
+### Fixed
+- Very large ComfyUI timeouts are no longer treated as immediately expired.
+
+### Changed
+- ComfyUI panels show real sampling progress when the server sends WebSocket events.
+
 ## [1.75.19] - 2026-12-20
 
 ### Added

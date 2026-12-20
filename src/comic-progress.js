@@ -62,6 +62,8 @@ export function getComicPanelProgress(comic, panelIndex, now, estimateMs) {
   if (panel?.artwork) return 100;
   if (comic?.status !== 'generating' || comic?.phase !== 'illustrating'
       || comic?.currentImage !== panelIndex + 1) return 0;
+  if (Number.isFinite(comic.currentImageProgress))
+    return Math.max(0, Math.min(99, Math.floor(comic.currentImageProgress)));
   const startedAt = Number(comic?.stepStartedAt);
   if (!Number.isFinite(startedAt) || startedAt <= 0) return 0;
   return Math.min(95, Math.floor(Math.max(0, now - startedAt) / estimateMs * 100));

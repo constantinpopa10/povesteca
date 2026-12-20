@@ -861,7 +861,7 @@ export async function generateComicImage({
   edenApiKey, pollinationsApiKey, minimaxApiKey, puterAuthToken, puterClient, style,
   tone, continuityPrompt = '', continuityEnabled = true, resolution = DEFAULT_COMIC_IMAGE_RESOLUTION,
   sampler, scheduler, steps, cfg, timeoutSeconds, refine,
-  request = fetch, model = COMIC_IMAGE_MODEL, signal, cliRequest = requestCliCompletion, textOptions, reuseImagePrompt = false,
+  request = fetch, model = COMIC_IMAGE_MODEL, signal, onProgress, cliRequest = requestCliCompletion, textOptions, reuseImagePrompt = false,
 }) {
   if (signal?.aborted) return { error:'cancelled' };
   if (!continuityEnabled && promptTemplate === DEFAULT_IMAGE_PROMPT)
@@ -906,6 +906,7 @@ export async function generateComicImage({
       return await generateComfyUIImage({
         prompt, model:model.replace(/^comfyui:/, ''), resolution:dimensions.id,
         sampler, scheduler, steps, cfg, refine, signal,
+        onProgress,
         timeoutMs:Number.isFinite(timeoutSeconds) && timeoutSeconds > 0 ? timeoutSeconds * 1000 : undefined,
       });
     }

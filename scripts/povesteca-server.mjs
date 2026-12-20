@@ -1283,6 +1283,7 @@ async function api(req, res, url) {
           panelNumber++;
           if (!panel.artwork) {
             comic.currentImage = panelNumber;
+            comic.currentImageProgress = null;
             comic.updatedAt = Date.now();
             comic.stepStartedAt = comic.updatedAt;
             await persistComics();
@@ -1307,8 +1308,12 @@ async function api(req, res, url) {
                 textPrompt:jobSettings.comicTonePrompts[targetToneId].text,
                 imagePrompt:jobSettings.comicTonePrompts[targetToneId].image,
               },
-              signal:controller.signal,
-              style:{
+               signal:controller.signal,
+               onProgress:progress => {
+                 if (Number.isFinite(progress?.percent))
+                   comic.currentImageProgress = Math.max(comic.currentImageProgress || 0, progress.percent);
+               },
+               style:{
                 ...getComicStyle(targetStyleId),
                 imagePrompt:jobSettings.comicStylePrompts[targetStyleId].image,
               },
@@ -1329,6 +1334,7 @@ async function api(req, res, url) {
                 }
               }
               comic.currentImage = null;
+              comic.currentImageProgress = null;
               comic.imageProgress = {
                 done:comic.pages.reduce((sum, page) => sum + page.panels.filter(panel => panel.artwork).length, 0),
                 total:comic.pages.reduce((sum, page) => sum + page.panels.length, 0),
@@ -1338,6 +1344,7 @@ async function api(req, res, url) {
               continue;
             }
             comic.status = 'failed'; comic.error = result.error; comic.updatedAt = Date.now();
+            comic.currentImageProgress = null;
             comic.imageProgress = null;
             comic.diagnostic = {
               stage:'image_generation', provider:providerForModel(jobSettings.imageModel, jobSettings.imageProvider),

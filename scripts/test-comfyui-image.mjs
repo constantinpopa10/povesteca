@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdtemp } from 'node:fs/promises';
@@ -7,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fetchAIModelCatalog, fetchComfyUIImageModels } from './ai-model-catalog.mjs';
-import { generateComfyUIImage } from './comfyui-image.mjs';
+import { comfyUIImageProgressPercent, generateComfyUIImage, safeComfyTimeoutMs } from './comfyui-image.mjs';
 import { generateComicImage } from './story-comic.mjs';
 import { DEFAULT_AI_SETTINGS, loadAISettings, saveAISettings } from './ai-settings.mjs';
 
@@ -32,8 +33,17 @@ const fallbackSamplers = ['euler', 'lcm', 'dpmpp_sde', 'dpmpp_2m', 'uni_pc', 'dd
 const fallbackSchedulers = ['simple', 'sgm_uniform', 'karras', 'exponential', 'beta', 'normal',
   'ddim_uniform', 'linear_quadratic', 'kl_optimal'];
 const customSampling = { comfyuiSampler:'heun', comfyuiScheduler:'custom_scheduler' };
+assert.equal(comfyUIImageProgressPercent('5', 1, 4, false), 25);
+assert.equal(comfyUIImageProgressPercent('5', 1, 4, true), 12);
+assert.equal(comfyUIImageProgressPercent('11', 2, 4, true), 75);
+assert.equal(comfyUIImageProgressPercent('11', 0, 0, true), null);
+assert.equal(comfyUIImageProgressPercent('6', 0, 0, true), 98);
+assert.equal(comfyUIImageProgressPercent('5', 1, 0, false), null);
+assert.equal(safeComfyTimeoutMs(3_000_000_000), 0x7fffffff,
+  'very large configured timeouts stay below the Node timer overflow boundary');
+assert.equal(safeComfyTimeoutMs(-1), 300_000);
 const artwork = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
-let workflow, viewQuery, mode = 'success', polls = 0;
+let workflow, viewQuery, mode = 'success', polls = 0, progressSocket;
 let checkpointAvailable = true, fluxAvailable = false, comfyAvailable = true;
 const server = createServer(async (req, res) => {
   if (!comfyAvailable) return res.writeHead(503).end();
@@ -46,6 +56,13 @@ const server = createServer(async (req, res) => {
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
     workflow = JSON.parse(Buffer.concat(chunks).toString()).prompt;
+    if (progressSocket && !progressSocket.destroyed) {
+      const frame = JSON.stringify({ type:'progress', data:{ prompt_id:'job', node:'5', value:1, max:4 } });
+      setTimeout(() => {
+        if (!progressSocket?.destroyed)
+          progressSocket.write(Buffer.concat([Buffer.from([0x81, frame.length]), Buffer.from(frame)]));
+      }, 20);
+    }
     return json({ prompt_id:'job' });
   }
   if (url.pathname === '/history/job') {
@@ -75,10 +92,24 @@ const server = createServer(async (req, res) => {
   res.writeHead(404).end();
 });
 server.listen(0, '127.0.0.1');
+server.on('upgrade', (req, socket) => {
+  const accept = createHash('sha1').update(`${req.headers['sec-websocket-key']}258EAFA5-E914-47DA-95CA-C5AB0DC85B11`)
+    .digest('base64');
+  socket.write(`HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${accept}\r\n\r\n`);
+  progressSocket = socket;
+  socket.on('error', () => {});
+});
 await once(server, 'listening');
 const comfyUrl = `http://127.0.0.1:${server.address().port}`;
 const args = { prompt:'A fox', negativePrompt:'lettering', model:checkpoint, resolution:'512x384', comfyUrl };
 const previousUrl = process.env.COMFYUI_URL;
+
+async function testComfyProgress() {
+  const progress = [];
+  polls = 0;
+  assert.deepEqual(await generateComfyUIImage({ ...args, onProgress:item => progress.push(item) }), { artwork });
+  assert.ok(progress.some(item => item.percent === 25), 'ComfyUI websocket sampling events reach image progress');
+}
 
 async function testAdminPreview() {
   const tempRoot = process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'Temp', 'opencode') : os.tmpdir();
@@ -220,6 +251,7 @@ function assertCheckpointSampling(sampler, schedule) {
 
 try {
   assert.deepEqual(await generateComfyUIImage(args), { artwork });
+  await testComfyProgress();
   assert.equal(polls, 2);
   assert.deepEqual(viewQuery, { filename:'a & b.png', subfolder:'sub folder', type:'output' });
   assert.equal(workflow['1'].class_type, 'CheckpointLoaderSimple');

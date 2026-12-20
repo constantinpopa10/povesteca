@@ -29,6 +29,20 @@ export function sanitizeComfyUIOption(value, fallback) {
   return trimmed && trimmed.length <= 64 ? trimmed : fallback;
 }
 
+export function comfyUIImageProgressPercent(node, value, max, refine) {
+  if (node === '6') return 98;
+  if (!['5', '11'].includes(node) || !Number.isFinite(value) || !Number.isFinite(max) || max <= 0) return null;
+  const fraction = Math.max(0, Math.min(1, value / max));
+  if (node === '11') return 50 + Math.floor(fraction * 50);
+  return Math.floor(fraction * (refine ? 50 : 100));
+}
+
+export function safeComfyTimeoutMs(timeoutMs) {
+  const parsed = Number(timeoutMs);
+  return Number.isFinite(parsed) && parsed > 0
+    ? Math.min(Math.round(parsed), 0x7fffffff) : 300_000;
+}
+
 export const FLUX_SCHNELL_MODEL = 'flux1-schnell-gguf';
 export const Z_IMAGE_MODEL = 'z-image-turbo-gguf';
 export const FLUXDEV_MODEL = 'flux1-dev-gguf';
@@ -109,10 +123,10 @@ export async function hasComfyUIFluxDev(getNodeInfo) {
 export async function generateComfyUIImage({
   prompt, negativePrompt = '', model, resolution = '1024x1024',
   sampler, scheduler, steps, cfg, refine = true,
-  comfyUrl = process.env.COMFYUI_URL || 'http://127.0.0.1:8188', signal, timeoutMs = 300000,
+  comfyUrl = process.env.COMFYUI_URL || 'http://127.0.0.1:8188', signal, timeoutMs = 300000, onProgress,
 }) {
   if (signal?.aborted) return { error:'cancelled' };
-  const timeout = AbortSignal.timeout(timeoutMs);
+  const timeout = AbortSignal.timeout(safeComfyTimeoutMs(timeoutMs));
   const jobSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
   const [width, height] = resolution.split('x').map(Number);
   const flux = model === FLUX_SCHNELL_MODEL;
@@ -158,15 +172,59 @@ export async function generateComfyUIImage({
     }
     return response;
   };
+  const clientId = randomBytes(16).toString('hex');
+  let promptId = null, progressSocket;
   try {
+    if (typeof onProgress === 'function' && typeof WebSocket === 'function') {
+      try {
+        const wsUrl = new URL(comfyUrl);
+        wsUrl.protocol = wsUrl.protocol === 'https:' ? 'wss:' : 'ws:';
+        wsUrl.pathname = '/ws';
+        wsUrl.search = new URLSearchParams({ clientId }).toString();
+        progressSocket = new WebSocket(wsUrl.toString());
+        progressSocket.addEventListener('error', () => {}, { once:true });
+        progressSocket.addEventListener('message', event => {
+          try {
+            const message = JSON.parse(event.data);
+            const data = message?.data || {};
+            if (data.prompt_id !== promptId) return;
+            const percent = message.type === 'progress'
+              ? comfyUIImageProgressPercent(String(data.node || ''), Number(data.value), Number(data.max), refineFlux)
+              : message.type === 'executing' && String(data.node) === '11' ? 50
+                : message.type === 'executing' && String(data.node) === '6' ? 98 : null;
+            if (percent !== null) onProgress({ percent });
+          } catch { /* Progress is advisory; the history poll remains authoritative. */ }
+        });
+        const ready = await new Promise(resolve => {
+          let settled = false;
+          const finish = value => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            resolve(value);
+          };
+          const timer = setTimeout(() => finish(false), 1200);
+          progressSocket.addEventListener('open', () => finish(true), { once:true });
+          progressSocket.addEventListener('error', () => finish(false), { once:true });
+          if (progressSocket.readyState === WebSocket.OPEN) finish(true);
+        });
+        if (!ready) {
+          progressSocket.close();
+          progressSocket = null;
+        }
+      } catch {
+        try { progressSocket?.close(); } catch {}
+        progressSocket = null;
+      }
+    }
     const queued = await (await request('/prompt', {
-      method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ prompt:workflow }),
+      method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ prompt:workflow, client_id:clientId }),
     })).json();
-    const id = queued?.prompt_id;
-    if (typeof id !== 'string' || !id) return { error:'comfyui_error', diagnostic:{ reason:'missing_prompt_id' } };
+    promptId = queued?.prompt_id;
+    if (typeof promptId !== 'string' || !promptId) return { error:'comfyui_error', diagnostic:{ reason:'missing_prompt_id' } };
     while (true) {
-      const history = await (await request(`/history/${encodeURIComponent(id)}`)).json();
-      const entry = history?.[id];
+      const history = await (await request(`/history/${encodeURIComponent(promptId)}`)).json();
+      const entry = history?.[promptId];
       const status = entry?.status;
       const failure = status?.messages?.find(([event]) => event === 'execution_error' || event === 'execution_interrupted');
       if (status?.status_str === 'error' || failure) {
@@ -195,5 +253,7 @@ export async function generateComfyUIImage({
       reason:error.httpStatus ? 'http_error' : 'invalid_response',
       ...(error.httpStatus ? { httpStatus:error.httpStatus } : {}),
     } };
+  } finally {
+    try { progressSocket?.close(); } catch {}
   }
 }

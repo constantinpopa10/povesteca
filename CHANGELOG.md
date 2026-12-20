@@ -2,6 +2,14 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.20] - 2026-12-20
+
+### Fixed
+- Timeout-urile foarte mari pentru ComfyUI nu mai sunt tratate ca expirate imediat.
+
+### Changed
+- Panourile ComfyUI arată progresul real al pașilor de sampling când serverul transmite evenimentele WebSocket.
+
 ## [1.75.19] - 2026-12-20
 
 ### Added

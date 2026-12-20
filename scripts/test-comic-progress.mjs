@@ -53,5 +53,9 @@ assert.equal(getComicPanelProgress({
   status:'generating', phase:'illustrating', currentImage:3, stepStartedAt:1000,
   pages:[{ panels:[{}, {}, {}] }],
 }, 0, 31_000, 60_000), 0);
+assert.equal(getComicPanelProgress({
+  status:'generating', phase:'illustrating', currentImage:3, currentImageProgress:42,
+  pages:[{ panels:[{}, {}, {}] }],
+}, 2, 31_000, 60_000), 42, 'actual provider progress takes priority over the duration estimate');
 
 console.log('comic progress: generated, remaining, active panel counts and elapsed time passed');
