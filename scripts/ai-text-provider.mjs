@@ -7,8 +7,26 @@ const TEXT_ENDPOINTS = Object.freeze({
   deepseek:'https://api.deepseek.com/v1/chat/completions',
   glm:'https://api.z.ai/api/coding/paas/v4/chat/completions',
   pollinations:'https://gen.pollinations.ai/v1/chat/completions',
+  'opencode-go':'https://opencode.ai/inference/go/v1/chat/completions',
 });
 export const DEFAULT_TEXT_TIMEOUT_SECONDS = 90;
+const OPENCODE_USER_AGENT = 'Povesteca/1.0';
+
+// OpenCode Go wants one stable session id per conversation. A conversation only grows
+// (retries append messages), so hashing its opening system and user turns keeps the id
+// stable without extra state, while different conversations get different ids.
+function opencodeSessionId(messages) {
+  if (!Array.isArray(messages)) return 'povesteca';
+  const seed = [messages.find(message => message?.role === 'system'),
+    messages.find(message => message?.role === 'user')]
+    .map(message => typeof message?.content === 'string' ? message.content : '').join('\n');
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < seed.length; index++) {
+    hash ^= seed.charCodeAt(index);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return `povesteca-${(hash >>> 0).toString(16).padStart(8, '0')}`;
+}
 
 function combinedSignal(signal, timeoutMs) {
   const timeout = AbortSignal.timeout(timeoutMs);
@@ -17,7 +35,7 @@ function combinedSignal(signal, timeoutMs) {
 
 export async function requestTextCompletion({
   provider, model, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
-  cloudflareAccountId, cloudflareApiToken, request = fetch, body,
+  opencodeApiKey, cloudflareAccountId, cloudflareApiToken, request = fetch, body,
   timeoutSeconds = DEFAULT_TEXT_TIMEOUT_SECONDS, signal, cliRequest = requestCliCompletion, maxOutputTokens,
 }) {
   const resolvedProvider = provider || (model?.startsWith('@cf/') ? 'cloudflare'
@@ -55,15 +73,21 @@ export async function requestTextCompletion({
     : resolvedProvider === 'deepseek' ? deepseekApiKey
     : resolvedProvider === 'pollinations' ? pollinationsApiKey
     : resolvedProvider === 'glm' ? glmApiKey
+    : resolvedProvider === 'opencode-go' ? opencodeApiKey
     : resolvedProvider === 'edenai' ? edenApiKey : apiKey;
   const endpoint = TEXT_ENDPOINTS[resolvedProvider];
   if (!endpoint) return { error:'invalid_text_provider' };
   if (!key) return { error:'not_configured' };
   const providerModel = resolvedProvider === 'edenai' && model.startsWith('edenai:')
     ? model.slice('edenai:'.length) : model;
+  const headers = { 'content-type':'application/json', authorization:`Bearer ${key}` };
+  if (resolvedProvider === 'opencode-go') {
+    headers['user-agent'] = OPENCODE_USER_AGENT;
+    headers['x-opencode-session'] = opencodeSessionId(body?.messages);
+  }
   const response = await request(endpoint, {
     method:'POST',
-    headers:{ 'content-type':'application/json', authorization:`Bearer ${key}` },
+    headers,
     signal:combinedSignal(signal, timeoutSeconds * 1000),
     body:JSON.stringify({ ...requestBody, model:providerModel }),
   });

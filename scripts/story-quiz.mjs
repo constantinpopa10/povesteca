@@ -82,7 +82,7 @@ function removeThinkBlocks(content) {
 }
 export async function generateQuiz({
   story, version, transcript, provider, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
-  cloudflareAccountId, cloudflareApiToken,
+  opencodeApiKey, cloudflareAccountId, cloudflareApiToken,
   request = fetch, model = QUIZ_MODEL, timeoutSeconds, maxOutputTokens, systemPrompt = DEFAULT_QUIZ_PROMPT,
   rulesPrompt = DEFAULT_QUIZ_RULES_PROMPT, cliRequest,
 }) {
@@ -95,6 +95,7 @@ export async function generateQuiz({
     : provider === 'pollinations' ? Boolean(pollinationsApiKey)
     : provider === 'deepseek' ? Boolean(deepseekApiKey)
     : provider === 'glm' ? Boolean(glmApiKey)
+    : provider === 'opencode-go' ? Boolean(opencodeApiKey)
       : provider === 'edenai' ? Boolean(edenApiKey) : Boolean(apiKey);
   if (!configured)
     return { error:'not_configured' };
@@ -115,7 +116,7 @@ export async function generateQuiz({
     try {
       providerRequest = await requestTextCompletion({
         provider, model, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
-        cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds, cliRequest, maxOutputTokens,
+        opencodeApiKey, cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds, cliRequest, maxOutputTokens,
         body:{
           stream:false, temperature:0.1,
           ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:6000 } : {

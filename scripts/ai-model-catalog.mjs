@@ -1,5 +1,5 @@
 import {
-  CLOUDFLARE_TEXT_MODELS, IMAGE_MODELS, MINIMAX_TEXT_MODELS, TEXT_MODELS,
+  CLOUDFLARE_TEXT_MODELS, IMAGE_MODELS, MINIMAX_TEXT_MODELS, OPENCODE_GO_TEXT_MODELS, TEXT_MODELS,
   TRANSCRIPTION_MODELS, POLLINATIONS_TEXT_MODELS, DEEPSEEK_TEXT_MODELS, GLM_TEXT_MODELS,
 } from '../src/ai-models.js';
 import { fetchCliTextModels } from './cli-model-catalog.mjs';
@@ -20,6 +20,7 @@ const POLLINATIONS_TEXT_MODELS_URL = 'https://gen.pollinations.ai/v1/models';
 const POLLINATIONS_VIDEO_MODELS_URL = 'https://gen.pollinations.ai/video/models';
 const MINIMAX_MODELS_URL = 'https://api.minimax.io/v1/models';
 const DEEPSEEK_MODELS_URL = 'https://api.deepseek.com/models';
+const OPENCODE_GO_MODELS_URL = 'https://opencode.ai/inference/go/v1/models';
 const EDENAI_TEXT_MODELS_URL = 'https://api.edenai.run/v3/models?view=endpoints&input_modalities=text&output_modalities=text&max_input_price=0&max_output_price=0';
 const NON_CHAT_MODEL = /(?:gliner|embed|nemoguard|safety-guard|content-safety|synthetic-video-detector|nvclip|pplx-decider)/i;
 const validNvidiaId = value => typeof value === 'string'
@@ -30,6 +31,9 @@ const validPollinationsTextId = value => typeof value === 'string'
   && /^[a-z0-9][a-z0-9.:/_-]{1,200}$/i.test(value);
 const validDeepSeekTextId = value => typeof value === 'string'
   && /^[a-z0-9][a-z0-9._-]{0,120}$/i.test(value);
+const validOpenCodeGoTextId = value => typeof value === 'string'
+  && /^[a-z0-9][a-z0-9._:/-]{0,200}$/i.test(value);
+const NON_TEXT_MODEL = /(?:embed|image|video|audio|speech|transcri|moderation|rerank|guard|safety)/i;
 
 function modelName(id) {
   const found = TEXT_MODELS.find(model => model.id === id);
@@ -412,6 +416,39 @@ export async function fetchDeepSeekTextModels({ deepseekApiKey, request = fetch 
   }
 }
 
+// OpenCode Go publishes an OpenAI-style model list. Entries that carry type or modality
+// metadata are kept only when they can serve text chat; the rest stay available.
+function normalizeOpenCodeGoTextModels(data) {
+  const rows = Array.isArray(data) ? data : Array.isArray(data?.data) ? data.data : [];
+  const models = new Map();
+  for (const row of rows) {
+    const id = typeof row === 'string' ? row : row?.id;
+    if (!validOpenCodeGoTextId(id)) continue;
+    if (row && typeof row === 'object') {
+      const type = row.type || row.category || row.mode;
+      if (typeof type === 'string' && NON_TEXT_MODEL.test(type)) continue;
+      if (Array.isArray(row.output_modalities) && !row.output_modalities.includes('text')) continue;
+      if (Array.isArray(row.input_modalities) && !row.input_modalities.includes('text')) continue;
+      if (Array.isArray(row.capabilities?.output_modalities)
+          && !row.capabilities.output_modalities.includes('text')) continue;
+    }
+    models.set(id, { id, provider:'opencode-go', name:id });
+  }
+  return [...models.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export async function fetchOpenCodeGoTextModels({ opencodeApiKey, request = fetch } = {}) {
+  if (!opencodeApiKey) return [...OPENCODE_GO_TEXT_MODELS];
+  try {
+    const data = await getJson(request, OPENCODE_GO_MODELS_URL, {
+      headers:{ accept:'application/json', authorization:`Bearer ${opencodeApiKey}` },
+    });
+    return normalizeOpenCodeGoTextModels(data);
+  } catch {
+    return [...OPENCODE_GO_TEXT_MODELS];
+  }
+}
+
 // The video catalog is public and carries each model's durations, resolutions and price, so the
 // story video can show a cost estimate before anything is generated. The address can be pointed
 // at another source for isolated tests.
@@ -534,12 +571,12 @@ export async function fetchComfyUIImageModelChoices(options) {
 }
 
 export async function fetchAIModelCatalog({
-  accountId, cloudflareToken, minimaxApiKey, edenApiKey, pollinationsApiKey, deepseekApiKey, request = fetch,
-  includeComfyUI = true,
+  accountId, cloudflareToken, minimaxApiKey, edenApiKey, pollinationsApiKey, deepseekApiKey, opencodeApiKey,
+  request = fetch, includeComfyUI = true,
 } = {}) {
   const [nvidiaText, cloudflareText, edenaiText, cloudflareImage, edenai, edenaiUniversal, pollinations,
     minimaxText, cloudflareTranscription, edenaiTranscription, pollinationsTranscription, cliText,
-    pollinationsText, deepseekText, comfyui] = await Promise.all([
+    pollinationsText, deepseekText, opencodeGoText, comfyui] = await Promise.all([
     fetchNvidiaTextModels({ request }),
     fetchCloudflareTextModels({ accountId, apiToken:cloudflareToken, request }),
     fetchEdenAITextModels({ request }),
@@ -554,11 +591,12 @@ export async function fetchAIModelCatalog({
     fetchCliTextModels(),
     fetchPollinationsTextModels({ request }),
     fetchDeepSeekTextModels({ deepseekApiKey, request }),
+    fetchOpenCodeGoTextModels({ opencodeApiKey, request }),
     includeComfyUI ? fetchComfyUIImageModelChoices({ request }) : [],
   ]);
   return {
     text:[...nvidiaText, ...cloudflareText, ...edenaiText, ...minimaxText, ...cliText, ...pollinationsText,
-      ...deepseekText, ...GLM_TEXT_MODELS],
+      ...deepseekText, ...opencodeGoText, ...GLM_TEXT_MODELS],
     image:[...cloudflareImage, ...edenai, ...edenaiUniversal, ...pollinations,
       ...comfyui,
       ...IMAGE_MODELS.filter(model => ['minimax', 'puter', 'codex-cli', 'antigravity-cli'].includes(model.provider))],

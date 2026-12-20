@@ -126,13 +126,13 @@ Writable state, all JSON files under `POVESTECA_DATA_DIR`:
 
 Provider credentials are **not** in the repository. They come from environment variables
 (`CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `EDEN_AI`, `POLLINATIONS_AI`,
-`MINIMAX_API_KEY`, `PUTER_AUTH_TOKEN`, `PUTER_JS`, and the NVIDIA, DeepSeek and GLM keys).
+`MINIMAX_API_KEY`, `PUTER_AUTH_TOKEN`, `PUTER_JS`, `OPENCODE_API_KEY`, and the NVIDIA, DeepSeek and GLM keys).
 
 ### External providers
 
 | Role | Candidates |
 |---|---|
-| Text | NVIDIA, Cloudflare Workers AI, EdenAI, MiniMax, DeepSeek, GLM (Z.ai), Pollinations, and the local CLI providers Codex CLI and Antigravity CLI |
+| Text | NVIDIA, Cloudflare Workers AI, EdenAI, MiniMax, DeepSeek, GLM (Z.ai), Pollinations, OpenCode Go (subscription models through `https://opencode.ai/inference/go`), and the local CLI providers Codex CLI and Antigravity CLI |
 | Image | Cloudflare, EdenAI, Pollinations, MiniMax, Puter, the CLI providers, and local ComfyUI (no API key or per-image charge) |
 | Speech-to-text | Whisper on Cloudflare, EdenAI, MiniMax ASR |
 | Text-to-video | Pollinations, MiniMax, EdenAI, Cloudflare Workers AI; the CLI providers Codex CLI and Antigravity CLI have no text-to-video models |

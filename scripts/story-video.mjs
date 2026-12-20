@@ -150,7 +150,7 @@ async function requestScript({
 // and an English description the video model can film. A rejected answer is retried with feedback.
 export async function generateVideoScript({
   story, transcript, clipCount, clipSeconds, provider, model,
-  apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
+  apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey, opencodeApiKey,
   cloudflareAccountId, cloudflareApiToken,
   request = fetch, retries = 3, timeoutSeconds, signal, cliRequest, maxOutputTokens,
   onProgress = async () => {},
@@ -165,12 +165,13 @@ export async function generateVideoScript({
     : provider === 'pollinations' ? Boolean(pollinationsApiKey)
     : provider === 'deepseek' ? Boolean(deepseekApiKey)
     : provider === 'glm' ? Boolean(glmApiKey)
+    : provider === 'opencode-go' ? Boolean(opencodeApiKey)
     : provider === 'edenai' ? Boolean(edenApiKey) : Boolean(apiKey);
   if (!configured) return { error:'not_configured' };
   const retryCount = Number.isInteger(retries) ? Math.max(0, Math.min(5, retries)) : 3;
   const totalAttempts = retryCount + 2;
   const keys = {
-    apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
+    apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey, opencodeApiKey,
     cloudflareAccountId, cloudflareApiToken,
   };
   const context = JSON.stringify({ title:String(story?.title || ''), transcript:transcript.trim() });

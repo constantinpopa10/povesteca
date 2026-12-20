@@ -93,6 +93,7 @@ const validTextModel = (provider, value) => typeof value === 'string' && ({
   'antigravity-cli':/^[a-z0-9][a-z0-9._:/-]{0,200}$/i,
   pollinations:/^[a-z0-9][a-z0-9.:/_-]{1,200}$/i,
   deepseek:/^[a-z0-9][a-z0-9._-]{0,120}$/i,
+  'opencode-go':/^[a-z0-9][a-z0-9._:/-]{0,200}$/i,
 }[provider]?.test(value) || false);
 const validImageModel = (provider, value) => typeof value === 'string' && ({
   cloudflare:/^@cf\/[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i,
@@ -117,7 +118,7 @@ export function validateAISettings(value) {
   if (rawTokenLimits != null) {
     if (typeof rawTokenLimits !== 'object' || Array.isArray(rawTokenLimits)) return null;
     for (const [provider, entries] of Object.entries(rawTokenLimits)) {
-      if (!['nvidia', 'cloudflare', 'edenai', 'minimax-coding-plan', 'glm', 'pollinations', 'deepseek'].includes(provider)
+      if (!['nvidia', 'cloudflare', 'edenai', 'minimax-coding-plan', 'glm', 'pollinations', 'deepseek', 'opencode-go'].includes(provider)
           || !entries || typeof entries !== 'object' || Array.isArray(entries)) return null;
       const cleanEntries = {};
       for (const [model, limit] of Object.entries(entries)) {
@@ -174,7 +175,7 @@ export function validateAISettings(value) {
       : imageModel.startsWith('minimax:') ? 'minimax'
         : imageModel.startsWith('puter:') ? 'puter'
           : imageModel.startsWith('comfyui:') ? 'comfyui' : 'cloudflare');
-  if (!['nvidia', 'cloudflare', 'edenai', 'minimax-coding-plan', 'codex-cli', 'antigravity-cli', 'pollinations', 'deepseek', 'glm'].includes(textProvider)
+  if (!['nvidia', 'cloudflare', 'edenai', 'minimax-coding-plan', 'codex-cli', 'antigravity-cli', 'pollinations', 'deepseek', 'glm', 'opencode-go'].includes(textProvider)
       && /^[a-z0-9][a-z0-9-]{0,80}$/i.test(textProvider || '')
       && typeof textModel === 'string' && /^[a-z0-9][a-z0-9._/-]{1,250}$/i.test(textModel)) {
     textProvider = DEFAULT_AI_SETTINGS.textProvider;

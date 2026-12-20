@@ -310,6 +310,7 @@ function textModelConfigured(provider) {
   if (provider === 'pollinations') return Boolean(process.env.POLLINATIONS_AI);
   if (provider === 'deepseek') return Boolean(process.env.DEEPSEEK_API_KEY);
   if (provider === 'glm') return Boolean(process.env.GLM_API_KEY);
+  if (provider === 'opencode-go') return Boolean(process.env.OPENCODE_API_KEY);
   if (provider === 'cloudflare')
     return Boolean(process.env.CLOUDFLARE_API_TOKEN && /^[a-f0-9]{32}$/i.test(process.env.CLOUDFLARE_ACCOUNT_ID || ''));
   if (provider === 'edenai') return Boolean(process.env.EDEN_AI);
@@ -588,6 +589,7 @@ async function getCachedAIModelCatalog() {
       edenApiKey:process.env.EDEN_AI,
       pollinationsApiKey:process.env.POLLINATIONS_AI,
       deepseekApiKey:process.env.DEEPSEEK_API_KEY,
+      opencodeApiKey:process.env.OPENCODE_API_KEY,
     });
     aiModelCatalogUntil = Date.now() + 60 * 60 * 1000;
   }
@@ -800,6 +802,7 @@ async function api(req, res, url) {
         minimaxApiKey:process.env.MINIMAX_API_KEY, pollinationsApiKey:process.env.POLLINATIONS_AI,
         deepseekApiKey:process.env.DEEPSEEK_API_KEY,
         glmApiKey:process.env.GLM_API_KEY,
+        opencodeApiKey:process.env.OPENCODE_API_KEY,
         cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
         cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
         timeoutSeconds:aiSettings.textTimeoutSeconds,
@@ -982,6 +985,7 @@ async function api(req, res, url) {
           minimaxApiKey:process.env.MINIMAX_API_KEY, pollinationsApiKey:process.env.POLLINATIONS_AI,
           deepseekApiKey:process.env.DEEPSEEK_API_KEY,
           glmApiKey:process.env.GLM_API_KEY,
+          opencodeApiKey:process.env.OPENCODE_API_KEY,
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN, model:aiSettings.textModel,
           timeoutSeconds:aiSettings.textTimeoutSeconds, systemPrompt:aiSettings.quizPrompt,
@@ -1234,6 +1238,7 @@ async function api(req, res, url) {
         minimaxApiKey:process.env.MINIMAX_API_KEY, pollinationsApiKey:process.env.POLLINATIONS_AI,
         deepseekApiKey:process.env.DEEPSEEK_API_KEY,
         glmApiKey:process.env.GLM_API_KEY,
+        opencodeApiKey:process.env.OPENCODE_API_KEY,
         cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
         cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
         timeoutSeconds:jobSettings.textTimeoutSeconds,
@@ -1685,6 +1690,7 @@ async function api(req, res, url) {
           minimaxApiKey:process.env.MINIMAX_API_KEY, pollinationsApiKey:process.env.POLLINATIONS_AI,
           deepseekApiKey:process.env.DEEPSEEK_API_KEY,
           glmApiKey:process.env.GLM_API_KEY,
+          opencodeApiKey:process.env.OPENCODE_API_KEY,
           cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
           retries:jobSettings.comicRetries, timeoutSeconds:jobSettings.textTimeoutSeconds,

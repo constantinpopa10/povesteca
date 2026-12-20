@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.78.0] - 2026-12-20
+
+### Added
+- În Administrare poți alege providerul text „OpenCode Go” și modelele abonamentului OpenCode Go.
+
 ## [1.77.0] - 2026-12-20
 
 ### Added

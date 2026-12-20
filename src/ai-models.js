@@ -10,6 +10,7 @@ export const TEXT_PROVIDERS = Object.freeze([
   { id:'antigravity-cli', name:'Antigravity CLI' },
   { id:'pollinations', name:'Pollinations AI' },
   { id:'glm', name:'GLM (Z.ai)' },
+  { id:'opencode-go', name:'OpenCode Go' },
 ]);
 export const GLM_TEXT_MODELS = Object.freeze([
   { id:'glm-5.3-flash', provider:'glm', name:'GLM-5.3 Flash' },
@@ -24,6 +25,8 @@ export const DEEPSEEK_TEXT_MODELS = Object.freeze([
   { id:'deepseek-flash', provider:'deepseek', name:'DeepSeek Flash' },
   { id:'deepseek-v4-pro', provider:'deepseek', name:'DeepSeek V4 Pro' },
 ]);
+// OpenCode Go models are read from the provider's own catalog; there is no built-in list to go stale.
+export const OPENCODE_GO_TEXT_MODELS = Object.freeze([]);
 export const CLI_TEXT_MODELS = Object.freeze([
   { id:'codex-default', provider:'codex-cli', name:'Codex · model implicit' },
   { id:'gpt-6.3-astra', provider:'codex-cli', name:'Codex · GPT-6.3 Astra' },
