@@ -29,6 +29,14 @@ assert.match(comicErrorMessage('provider_unavailable', 'ro', { httpStatus:418 })
 assert.equal(comicErrorMessage('rate_limit', 'ro'), '',
   'comic error translation no longer exposes the removed application-level rate limit');
 assert.match(comicErrorMessage('not_configured', 'ro'), /Administrare.*cheia API/i);
+const cliFailure = comicErrorMessage('cli_failed', 'ro', {
+  provider:'codex-cli', model:'gpt-6.1-terra',
+  attempts:[{ cli:{ summary:'model gpt-6.1-terra is not available' } }],
+});
+assert.match(cliFailure, /Codex CLI.*gpt-6\.1-terra.*nu a putut genera textul.*model gpt-6\.1-terra is not available/i);
+assert.match(cliFailure, /Vezi logurile reale/);
+assert.match(comicErrorMessage('cli_failed', 'en', { provider:'codex-cli', cli:{ summary:'model unavailable' } }),
+  /Codex CLI.*could not generate the text.*model unavailable/i);
 
 assert.match(comicStoryTooShortMessage({ structure:{ pages:3, panelsPerPage:8, panels:24 } }, DICT.ro),
   /Povestea este prea scurtă pentru cele 3 pagini alese\. Alege mai puține pagini/);

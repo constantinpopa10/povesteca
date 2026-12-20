@@ -125,6 +125,21 @@ for (const [provider, status] of [
   assert.ok(r.error);
   assert.equal(seen.length, 1);
 }
+const failed = await requestCliCompletion({ ...base, spawn:fakeSpawn([codexStatus, finish('',
+  'Warning: checking model\nError: model gpt-6.1-terra is not available for this account\n'
+  + 'Authorization: Bearer sk-supersecret123\nContact person@example.invalid', 1)], []) });
+assert.equal(failed.error, 'cli_failed');
+assert.equal(failed.diagnostic.kind, 'model_unavailable');
+assert.equal(failed.diagnostic.exitCode, 1);
+assert.match(failed.diagnostic.summary, /model gpt-6\.1-terra is not available/);
+assert.match(failed.diagnostic.stderr, /Warning: checking model/);
+assert.equal(JSON.stringify(failed.diagnostic).includes('sk-supersecret123'), false);
+assert.equal(JSON.stringify(failed.diagnostic).includes('person@example.invalid'), false);
+const eventFailure = await requestCliCompletion({ ...base, spawn:fakeSpawn([codexStatus,
+  finish(jsonl({ type:'turn.failed', error:{ message:'Usage limit reached; resets in 10 minutes' } }), '', 0)], []) });
+assert.equal(eventFailure.error, 'cli_failed');
+assert.equal(eventFailure.diagnostic.kind, 'rate_limit');
+assert.match(eventFailure.diagnostic.summary, /Usage limit reached/);
 assert.equal((await requestCliCompletion({ ...base, spawn:fakeSpawn([codexStatus, finish('', 'secret', 1)], []) })).error, 'cli_failed');
 assert.equal((await requestCliCompletion({ ...base, spawn:fakeSpawn([codexStatus, finish(' ')], []) })).error, 'empty_output');
 assert.equal((await requestCliCompletion({ ...base, maxOutputBytes:5, spawn:fakeSpawn([c => c.stdout.write('123456')], []) })).error, 'output_limit');

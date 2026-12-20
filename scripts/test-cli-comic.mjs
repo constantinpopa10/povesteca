@@ -9,9 +9,13 @@ const result = await generateComic({
     calls++;
     assert.equal(options.provider, 'codex-cli');
     assert.equal(options.model, undefined);
-    return { error:'mock_cli_unavailable' };
+    return { error:'cli_failed', diagnostic:{
+      kind:'model_unavailable', exitCode:1, summary:'model gpt-6.1-terra is not available',
+    } };
   },
 });
 assert.ok(calls > 0);
-assert.ok(result.error);
+assert.equal(result.error, 'cli_failed');
+assert.equal(result.diagnostic.cli.summary, 'model gpt-6.1-terra is not available');
+assert.equal(result.diagnostic.attempts[0].cli.kind, 'model_unavailable');
 console.log('CLI comic: simulated adapter reached without API credentials.');

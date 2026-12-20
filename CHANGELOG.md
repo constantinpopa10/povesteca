@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.76.2] - 2026-12-20
+
+### Changed
+- Erorile Codex CLI arată acum motivul și detaliile tehnice sigure în logurile benzii desenate.
+
 ## [1.76.1] - 2026-12-20
 
 ### Fixed

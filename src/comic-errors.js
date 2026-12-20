@@ -14,6 +14,8 @@ const PROVIDERS = {
   edenai:'EdenAI',
   minimax:'MiniMax',
   deepseek:'DeepSeek',
+  'codex-cli':'Codex CLI',
+  'antigravity-cli':'Antigravity CLI',
 };
 
 function retryHint(seconds, t) {
@@ -26,6 +28,17 @@ export function comicErrorMessage(code, lang = 'ro', diagnostic = {}, translatio
   if (Object.hasOwn(COMFYUI_ERRORS, code)) return COMFYUI_ERRORS[code];
   if (code === 'not_configured') return translations.comicErrorNoTextConfig;
   if (code === 'image_not_configured') return translations.comicErrorNoImageConfig;
+  if (code === 'cli_failed') {
+    const attempts = Array.isArray(diagnostic.attempts) ? diagnostic.attempts : [];
+    const cli = diagnostic.cli || [...attempts].reverse().find(attempt => attempt?.cli)?.cli || {};
+    const label = PROVIDERS[diagnostic.provider] || diagnostic.provider || (lang === 'en' ? 'The CLI' : 'CLI');
+    const model = diagnostic.model ? ` (${diagnostic.model})` : '';
+    const rawSummary = typeof cli.summary === 'string' ? cli.summary : '';
+    const summary = rawSummary.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 300);
+    return lang === 'en'
+      ? `${label}${model} could not generate the text${summary ? `: ${summary}` : '.'} Open “Show real logs” for details and the rest of the CLI output.`
+      : `${label}${model} nu a putut genera textul${summary ? `: ${summary}` : '.'} Deschide „Vezi logurile reale” pentru detalii și restul ieșirii CLI.`;
+  }
   const attempts = Array.isArray(diagnostic.attempts) ? diagnostic.attempts : [];
   const latestAttempt = [...attempts].reverse().find(attempt => attempt
     && (attempt.httpStatus || attempt.exception || attempt.retryAfterSeconds)) || {};

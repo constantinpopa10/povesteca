@@ -392,7 +392,10 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
       });
       if (providerRequest.error) {
         if (providerRequest.error === 'timeout') noteTimeout();
-        return { ...providerRequest, diagnostic:{ ...diagnostic, reason:providerRequest.error } };
+        return { ...providerRequest, diagnostic:{
+          ...diagnostic, reason:providerRequest.error,
+          ...(providerRequest.diagnostic ? { cli:providerRequest.diagnostic } : {}),
+        } };
       }
       timeoutScale = 1;
       const response = providerRequest.response;
@@ -745,7 +748,11 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
         timeoutRetries++;
         continue;
       }
-      return withUsage({ ...result, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs, ...structureDiagnostic } });
+      return withUsage({ ...result, diagnostic:{
+        stage:'text_generation', provider:providerName, model,
+        ...(result.diagnostic?.cli ? { cli:result.diagnostic.cli } : {}),
+        attempts:attemptLogs, ...structureDiagnostic,
+      } });
     }
     if (result.diagnostic.reason === 'response_truncated') {
       attemptLogs.push({ ...result.diagnostic, schemaValid:false });
@@ -791,7 +798,11 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
   const finalResult = await send(totalAttempts, 'final-attempt', finalMessages);
   if (finalResult.error) {
     attemptLogs.push(finalResult.diagnostic);
-    return withUsage({ ...finalResult, diagnostic:{ stage:'text_generation', provider:providerName, model, attempts:attemptLogs, ...structureDiagnostic } });
+    return withUsage({ ...finalResult, diagnostic:{
+      stage:'text_generation', provider:providerName, model,
+      ...(finalResult.diagnostic?.cli ? { cli:finalResult.diagnostic.cli } : {}),
+      attempts:attemptLogs, ...structureDiagnostic,
+    } });
   }
   const inspectedFinal = inspectComic(finalResult.parsed, { requireContinuity:continuityEnabled, pages, panelsPerPage });
   const shorterComic = finalResult.diagnostic.reason === 'response_truncated' ? null : inspectedFinal.comic;

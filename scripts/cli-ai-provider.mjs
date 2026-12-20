@@ -10,7 +10,96 @@ import { addComicUsage, outputWithReasoning } from './comic-usage.mjs';
 // https://developers.openai.com/codex/cli/reference
 // https://antigravity.google/docs/cli/headless
 // The CLI owns its authentication; this module never reads credential files.
-function run({ spawn, command, args, input, cwd, env, signal, timeoutMs, maxOutputBytes }) {
+
+const ANSI_ESCAPES = /\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07]*(?:\x07|\x1b\\)/g;
+const CLI_SECRET_PATTERNS = [
+  [/\b(Bearer)\s+[^\s"',;]+/gi, '$1 [redacted]'],
+  [/\bsk-[A-Za-z0-9_-]{6,}\b/g, '[redacted]'],
+  [/\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g, '[redacted]'],
+  [/([?&](?:access_token|token|api_key|key)=)[^&#\s]+/gi, '$1[redacted]'],
+  [/\b(api[\s_-]?key|access[\s_-]?token|refresh[\s_-]?token|token|secret|password|authorization|cookie)\b(\s*[:=]\s*["']?)[^\s"',;]+/gi, '$1$2[redacted]'],
+  [/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, '[email]'],
+];
+
+function sanitizeCliText(value, max = 1200) {
+  if (typeof value !== 'string') return '';
+  let text = value.replace(ANSI_ESCAPES, '').replace(/\r\n?/g, '\n')
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '');
+  for (const [pattern, replacement] of CLI_SECRET_PATTERNS) text = text.replace(pattern, replacement);
+  text = text.trim();
+  if (!text || text.length <= max) return text;
+  const head = Math.floor(max / 3);
+  const tail = max - head - 14;
+  return `${text.slice(0, head).trimEnd()}\n[… start omitted …]\n${text.slice(-tail).trimStart()}`;
+}
+
+function parseCliJsonLines(value) {
+  const events = [];
+  for (const line of String(value || '').split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith('{')) continue;
+    try { events.push(JSON.parse(trimmed)); } catch { /* non-JSON diagnostics stay in stderr */ }
+  }
+  return events;
+}
+
+function extractCliErrorMessages(stdout, provider) {
+  const messages = [];
+  for (const event of parseCliJsonLines(stdout)) {
+    if (!event || typeof event !== 'object') continue;
+    const add = value => { if (typeof value === 'string' && value.trim()) messages.push(value); };
+    if (event.type === 'error') {
+      add(event.message);
+      add(event.error?.message);
+    } else if (event.type === 'turn.failed') {
+      add(event.error?.message);
+      add(event.message);
+    } else if (provider === 'antigravity-cli' && event.event === 'result'
+        && event.result && event.result.status !== 'SUCCESS') {
+      add(event.result.error);
+      add(event.result.message);
+      add(event.result.reason);
+    }
+  }
+  return [...new Set(messages.map(message => sanitizeCliText(message, 600)).filter(Boolean))];
+}
+
+function classifyCliFailure(text, signal) {
+  const value = String(text || '').toLowerCase();
+  if (/(rate[ ._-]?limit|too many requests|\b429\b|quota|usage limit|limit reached|reset(?:s)? in)/.test(value)) return 'rate_limit';
+  if (/\bmodel\b/.test(value) && /(not found|unavailable|unsupported|not supported|unknown|does not exist|not available|invalid|not allowed)/.test(value)) return 'model_unavailable';
+  if (/(not logged|login required|logged out|authentication|unauthenticated|unauthorized|invalid.*(?:token|key)|expired.*(?:token|key)|\b401\b)/.test(value)) return 'authentication';
+  if (/(sandbox|bubblewrap|\bbwrap\b|permission denied|operation not permitted|eacces|read-only file system)/.test(value)) return 'sandbox_or_permission';
+  if (/(econn|enotfound|network|dns|temporary failure|timed out|timeout|tls|ssl|certificate)/.test(value)) return 'network';
+  if (/(proot|distro|no such file or directory|enoent|command not found)/.test(value)) return 'runtime_unavailable';
+  if (signal) return 'terminated';
+  return 'command_failed';
+}
+
+function cliFailureDiagnostic({ provider, stdout = '', stderr = '', exitCode, signal, spawnError }) {
+  const messages = extractCliErrorMessages(stdout, provider);
+  const stderrLines = String(stderr || '').replace(ANSI_ESCAPES, '').split(/\r?\n/)
+    .map(line => sanitizeCliText(line, 600)).filter(Boolean);
+  const stderrExcerpt = sanitizeCliText(stderrLines.slice(-12).join('\n'), 1200);
+  const spawnSummary = spawnError
+    ? sanitizeCliText([spawnError.code, spawnError.message].filter(Boolean).join(': '), 500) : '';
+  const summaryLine = [...stderrLines].reverse().find(line =>
+    /(?:error|fail|model|limit|invalid|unavailable|denied|not found|unsupported|timeout)/i.test(line))
+    || stderrLines.at(-1);
+  const summary = messages.at(-1) || summaryLine || spawnSummary;
+  const diagnostic = {
+    kind: classifyCliFailure([messages.join('\n'), stderrExcerpt, spawnSummary].filter(Boolean).join('\n'), signal),
+    ...(Number.isInteger(exitCode) ? { exitCode } : {}),
+    ...(typeof signal === 'string' && signal ? { signal } : {}),
+    ...(spawnError?.code ? { code:String(spawnError.code).slice(0, 40) } : {}),
+    ...(summary ? { summary:summary.slice(0, 500) } : {}),
+    ...(messages.length > 1 ? { errors:messages.slice(0, 4) } : {}),
+    ...(stderrExcerpt ? { stderr:stderrExcerpt } : {}),
+  };
+  return Object.keys(diagnostic).length ? diagnostic : undefined;
+}
+
+function run({ spawn, provider, command, args, input, cwd, env, signal, timeoutMs, maxOutputBytes }) {
   return new Promise(resolve => {
     let child, done = false, size = 0, timer;
     const stdout = [], stderr = [];
@@ -21,19 +110,22 @@ function run({ spawn, command, args, input, cwd, env, signal, timeoutMs, maxOutp
       signal?.removeEventListener('abort', abort);
       resolve(result);
     };
-    const stop = error => {
+    const stop = (error, spawnError) => {
       if (done) return;
       try {
         if (process.platform !== 'win32' && child?.pid) process.kill(-child.pid, 'SIGKILL');
         else child?.kill('SIGKILL');
       } catch { try { child?.kill('SIGKILL'); } catch {} }
-      finish({ error });
+      finish({ error, ...(spawnError ? { diagnostic:cliFailureDiagnostic({ provider, spawnError }) } : {}) });
     };
     const abort = () => stop('aborted');
     try {
       child = spawn(command, args, { cwd, env, shell:false,
         detached:process.platform !== 'win32', stdio:['pipe', 'pipe', 'pipe'] });
-      child.on('error', error => finish({ error:error?.code === 'ENOENT' ? 'cli_not_found' : 'cli_failed' }));
+      child.on('error', error => finish({
+        error:error?.code === 'ENOENT' ? 'cli_not_found' : 'cli_failed',
+        diagnostic:cliFailureDiagnostic({ provider, spawnError:error }),
+      }));
       child.stdin.on('error', () => {});
       const collect = chunks => chunk => {
         size += chunk.length;
@@ -42,13 +134,13 @@ function run({ spawn, command, args, input, cwd, env, signal, timeoutMs, maxOutp
       };
       child.stdout.on('data', collect(stdout));
       child.stderr.on('data', collect(stderr));
-      child.on('close', code => finish({ code, stdout:Buffer.concat(stdout).toString('utf8'),
+      child.on('close', (code, closeSignal) => finish({ code, signal:closeSignal, stdout:Buffer.concat(stdout).toString('utf8'),
         stderr:Buffer.concat(stderr).toString('utf8') }));
       timer = setTimeout(() => stop('timeout'), timeoutMs);
       signal?.addEventListener('abort', abort, { once:true });
       if (signal?.aborted) return abort();
       child.stdin.end(input);
-    } catch { stop('cli_failed'); }
+    } catch (error) { stop('cli_failed', error); }
   });
 }
 
@@ -98,11 +190,11 @@ export async function requestCliCompletion(options = {}) {
       if (signal?.aborted) return Promise.resolve({ error:'aborted' });
       const remaining = deadline - Date.now();
       if (remaining <= 0) return Promise.resolve({ error:'timeout' });
-      return run({ spawn, command, args:[...commandPrefix, ...args], input, cwd:job, env:childEnv, signal,
+      return run({ spawn, provider, command, args:[...commandPrefix, ...args], input, cwd:job, env:childEnv, signal,
         timeoutMs:remaining, maxOutputBytes });
     };
     const status = await runStep(provider === 'codex-cli' ? ['login', 'status'] : ['login', '--status']);
-    if (status.error) return { error:status.error };
+    if (status.error) return { error:status.error, ...(status.diagnostic ? { diagnostic:status.diagnostic } : {}) };
     const statusText = `${status.stdout}\n${status.stderr}`;
     if (status.code !== 0 || /\b(?:not\s+(?:logged|signed)\s+in|unauthenticated|authentication\s+required|api[\s_-]*key)\b/i.test(statusText)) {
       return { error:'not_configured' };
@@ -129,8 +221,13 @@ export async function requestCliCompletion(options = {}) {
       input = JSON.stringify({ event:'user', message:{ content:taskPrompt } }) + '\n';
     }
     const output = await runStep(args, input);
-    if (output.error) return { error:output.error };
-    if (output.code !== 0) return { error:'cli_failed' };
+    if (output.error) return { error:output.error, ...(output.diagnostic ? { diagnostic:output.diagnostic } : {}) };
+    if (output.code !== 0) return {
+      error:'cli_failed',
+      diagnostic:cliFailureDiagnostic({
+        provider, stdout:output.stdout, stderr:output.stderr, exitCode:output.code, signal:output.signal,
+      }),
+    };
     let text, usage;
     if (provider === 'codex-cli') {
       let lastMessage, finalMessage;
@@ -148,6 +245,10 @@ export async function requestCliCompletion(options = {}) {
             cacheWrite:u.cache_write_input_tokens, output:u.output_tokens, reasoningOutput:u.reasoning_output_tokens });
         }
       }
+      if (extractCliErrorMessages(output.stdout, provider).length)
+        return { error:'cli_failed', diagnostic:cliFailureDiagnostic({
+          provider, stdout:output.stdout, stderr:output.stderr, exitCode:output.code, signal:output.signal,
+        }) };
       text = (finalMessage ?? lastMessage)?.trim();
     } else {
       let result;
@@ -159,7 +260,12 @@ export async function requestCliCompletion(options = {}) {
         }
         result = results[0].result;
       } catch { return { error:'invalid_output' }; }
-      if (result.status !== 'SUCCESS') return { error:'cli_failed' };
+      if (result.status !== 'SUCCESS') return {
+        error:'cli_failed',
+        diagnostic:cliFailureDiagnostic({
+          provider, stdout:output.stdout, stderr:output.stderr, exitCode:output.code, signal:output.signal,
+        }),
+      };
       if (typeof result.response !== 'string') return { error:'invalid_output' };
       text = result.response.trim();
       const u = result.usage;
