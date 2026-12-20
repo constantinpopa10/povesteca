@@ -77,8 +77,9 @@ const quizPending = new Map();
 const transcriptionPending = new Map();
 const comicPending = new Map();
 const comicControllers = new Map();
-// The messages of the attempt in flight, for the waiting panel; memory only.
+// Every text request of the run so far, for the waiting panel; memory only, bounded.
 const comicPrompts = new Map();
+const COMIC_PROMPT_LIMIT = 24;
 const videoPending = new Map();
 const videoControllers = new Map();
 const videoReservations = new Set();
@@ -1075,8 +1076,8 @@ async function api(req, res, url) {
     const storyId = url.searchParams.get('story');
     const styleId = url.searchParams.get('style');
     if (!storyId || !styleId || !isComicStyle(styleId)) return send(res, 400, { error:'bad' });
-    const saved = comicPrompts.get(comicKey(storyId, styleId));
-    return send(res, 200, { request:saved ? { at:saved.at, messages:saved.messages } : null });
+    const saved = comicPrompts.get(comicKey(storyId, styleId)) || [];
+    return send(res, 200, { requests:saved });
   }
   if (url.pathname === '/api/comics') {
     if (req.method === 'GET') {
@@ -1287,8 +1288,13 @@ async function api(req, res, url) {
             if (Array.isArray(progress.request?.messages)) {
               const promptCharacters = progress.request.messages.reduce((sum, message) =>
                 sum + (typeof message?.content === 'string' ? message.content.length : 0), 0);
-              comic.currentRequest = { at:Date.now(), messageCount:progress.request.messages.length, promptCharacters };
-              comicPrompts.set(pendingKey, { at:Date.now(), messages:progress.request.messages });
+              comic.currentRequest = { at:Date.now(), messageCount:progress.request.messages.length,
+                promptCharacters, requestCount:progress.requestCount };
+              const entries = comicPrompts.get(pendingKey) || [];
+              entries.push({ at:Date.now(), phase:progress.phase, attempt:progress.attempt,
+                totalAttempts:progress.totalAttempts, messages:progress.request.messages });
+              if (entries.length > COMIC_PROMPT_LIMIT) entries.splice(0, entries.length - COMIC_PROMPT_LIMIT);
+              comicPrompts.set(pendingKey, entries);
             }
             appendComicLog(comic, {
               stage:'text_generation', provider:providerForModel(jobSettings.textModel, jobSettings.textProvider),

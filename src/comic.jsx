@@ -88,9 +88,11 @@ export function Comic({ story, version, onClose }) {
   const [generatedStyleIds, setGeneratedStyleIds] = useState([]);
   const [logsOpen, setLogsOpen] = useState(false);
   const [requestOpen, setRequestOpen] = useState(false);
-  const [requestMessages, setRequestMessages] = useState(null);
+  const [requestEntries, setRequestEntries] = useState([]);
+  const [selectedRequestIndex, setSelectedRequestIndex] = useState(-1);
   const [requestLoading, setRequestLoading] = useState(false);
   const [requestCopied, setRequestCopied] = useState(false);
+  const requestMessages = requestEntries[selectedRequestIndex]?.messages || null;
   const [dismissedToneNotice, setDismissedToneNotice] = useState(null);
   const [now, setNow] = useState(() => Date.now());
   const previousImageStep = useRef({});
@@ -260,7 +262,8 @@ export function Comic({ story, version, onClose }) {
     setPage(0);
     setLogsOpen(false);
     setRequestOpen(false);
-    setRequestMessages(null);
+    setRequestEntries([]);
+    setSelectedRequestIndex(-1);
     if (busyStyles.current.has(styleId)) return;
     const sequence = invalidateRequests(styleId);
     updateStyle(styleId, { error:'', loading:true });
@@ -312,8 +315,10 @@ export function Comic({ story, version, onClose }) {
     try {
       const response = await fetch(`/api/comics/prompt?story=${encodeURIComponent(story.id)}&style=${encodeURIComponent(selectedStyleId)}`);
       const body = await response.json().catch(() => ({}));
-      setRequestMessages(Array.isArray(body.request?.messages) ? body.request.messages : null);
-    } catch { setRequestMessages(null); }
+      const entries = Array.isArray(body.requests) ? body.requests.filter(entry => Array.isArray(entry?.messages)) : [];
+      setRequestEntries(entries);
+      setSelectedRequestIndex(entries.length ? entries.length - 1 : -1);
+    } catch { setRequestEntries([]); setSelectedRequestIndex(-1); }
     finally { setRequestLoading(false); }
   }
 
@@ -590,6 +595,15 @@ export function Comic({ story, version, onClose }) {
               {requestLoading ? <p class="muted">{ui.comicRequestLoading}</p>
                 : requestMessages
                   ? <>
+                    {requestEntries.length > 1 && <label class="comic-request-step">
+                      <span class="muted">{ui.comicRequestStep}</span>
+                      <select value={selectedRequestIndex}
+                        onChange={event => setSelectedRequestIndex(Number(event.currentTarget.value))}>
+                        {requestEntries.map((entry, index) => <option value={index} key={`${entry.at}-${index}`}>
+                          {entry.phase} · {entry.attempt}/{entry.totalAttempts}
+                        </option>)}
+                      </select>
+                    </label>}
                     <button type="button" class="btn ghost small" onClick={copyRequest}>
                       {requestCopied ? ui.comicRequestCopied : ui.comicRequestCopy}
                     </button>

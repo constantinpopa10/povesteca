@@ -375,10 +375,13 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
   let messages = [{ role:'system', content:strictSystem }, { role:'user', content:context }];
   let usage;
   const withUsage = result => usage ? { ...result, usage } : result;
+  let requestCount = 0;
   const send = async (attempt, phase, currentMessages, progressTotal = totalAttempts, panels = targetPanels) => {
     // The sent messages travel with the progress event so the server can show what is
     // being awaited; they are kept in memory only, never saved with the comic.
-    await onProgress({ phase, attempt, totalAttempts:progressTotal, request:{ messages:currentMessages } });
+    requestCount++;
+    await onProgress({ phase, attempt, totalAttempts:progressTotal, requestCount,
+      request:{ messages:currentMessages } });
     const diagnostic = { stage:'text_generation', provider:providerName, model, phase, attempt, totalAttempts:progressTotal };
     const structureTokenBudget = provider === 'minimax-coding-plan' ? outputTokens(12000)
       : provider === 'deepseek' ? 64000 : outputTokens(3500);
