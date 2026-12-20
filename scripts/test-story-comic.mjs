@@ -794,6 +794,15 @@ assert.ok(progress.filter(item => item.outcome).every(item => typeof item.outcom
   && item.outcome.reason), 'the rejection reason is recorded');
 assert.deepEqual(retried.comic.pages.map(page => page.panels.length), [4, 4, 4, 4]);
 assert.ok(validateComic(fallbackComic));
+let networkCalls = 0;
+assert.deepEqual(await generateComic({
+  story, transcript, apiKey:'test', retries:0,
+  request:async (_url, opts) => {
+    if (networkCalls++ === 0) throw new TypeError('fetch failed');
+    return mockedTextResponse(JSON.parse(opts.body));
+  },
+}), { comic }, 'a dropped connection is retried instead of ending the comic');
+assert.equal(networkCalls, 3, 'the retried request then finishes generation and proofreading');
 let unavailableAttempts = 0;
 const unavailableComic = await generateComic({
   story, transcript, apiKey:'test', retries:0,

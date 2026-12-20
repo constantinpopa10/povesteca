@@ -302,6 +302,9 @@ export async function generateComic({
   };
   const timedOut = result => result?.error === 'timeout'
     || (result?.diagnostic?.reason === 'request_exception' && result?.diagnostic?.exception === 'TimeoutError');
+  // `fetch failed` arrives as a TypeError; an answer the model produced is never a TypeError.
+  const isNetworkFailure = result => result?.diagnostic?.reason === 'request_exception'
+    && result?.diagnostic?.exception === 'TypeError';
   const noteTimeout = () => { timeoutScale = Math.min(4, timeoutScale * 1.5); };
   const structureDiagnostic = targetPanels === 16 ? {} : { structure:{ pages, panelsPerPage, panels:targetPanels } };
   const creative = storyFreedom !== 'faithful';
@@ -755,6 +758,8 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
     return rewriteComicTone(proofread.comic);
   };
   let timeoutRetries = 0;
+  let networkRetries = 0;
+  const MAX_NETWORK_RETRIES = 2;
   let truncatedRetries = 0;
   let tokenBudgetScale = 1;
   for (let attempt = 1; attempt <= fullAttempts; attempt++) {
@@ -764,6 +769,13 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
       // A bigger comic needs more time than the first budget; ask again with more of it.
       if (targetPanels !== 16 && timedOut(result) && timeoutRetries < MAX_TIMEOUT_RETRIES) {
         timeoutRetries++;
+        continue;
+      }
+      // A long request can lose its connection; the network error says nothing about the model.
+      if (isNetworkFailure(result) && networkRetries < MAX_NETWORK_RETRIES) {
+        networkRetries++;
+        await onProgress({ phase:textPhase, attempt, totalAttempts,
+          outcome:{ reason:'network_retry', exception:'TypeError' } });
         continue;
       }
       return withUsage({ ...result, diagnostic:{
