@@ -150,7 +150,7 @@ try {
   await expectError({ versionId:version.id, confirmed:true }, 400, 'bad');
   await expectError({ storyId:'no-such-story', versionId:version.id, confirmed:true }, 404, 'not_found');
   await expectError({ storyId, versionId:'no-such-version', confirmed:true }, 404, 'not_found');
-  await expectError({ storyId, versionId:version.id, styleId:'minecraft', confirmed:true }, 400, 'bad_style');
+  await expectError({ storyId, versionId:version.id, styleId:'not-a-style', confirmed:true }, 400, 'bad_style');
   await expectError({ storyId, versionId:version.id, action:'explode', confirmed:true }, 400, 'bad');
   await expectError({ storyId, versionId:version.id, transcript }, 400, 'confirmation_required');
   await expectError({ storyId, versionId:version.id, confirmed:true }, 422, 'transcription_required');

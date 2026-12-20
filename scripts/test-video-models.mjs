@@ -9,6 +9,7 @@ import {
 import {
   DEFAULT_VIDEO_STYLE, DEFAULT_VIDEO_STYLE_PROMPTS, VIDEO_STYLES, getVideoStyle, isVideoStyle,
 } from '../src/video-styles.js';
+import { COMIC_STYLES } from '../src/comic-styles.js';
 
 // The six providers the administration asks for; the two CLI providers have no text-to-video model.
 assert.deepEqual(VIDEO_PROVIDERS.map(provider => provider.id),
@@ -205,16 +206,16 @@ assert.equal(formatVideoCost(0.9248), '0,925');
 assert.equal(formatVideoCost(2), '2');
 assert.equal(formatVideoCost(NaN), '0');
 
-// The ten styles the generation page offers.
-assert.deepEqual(VIDEO_STYLES.map(style => style.id),
-  ['acuarela', 'animatie', 'plastilina', 'colaj', 'manga', 'retro', 'pixel', 'miniaturi', 'real-world', 'somn']);
+// The generation page offers the same styles as the comic artwork.
+assert.deepEqual(VIDEO_STYLES.map(style => style.id), COMIC_STYLES.map(style => style.id));
 for (const style of VIDEO_STYLES)
   for (const key of ['ro', 'en', 'descriptionRo', 'descriptionEn', 'videoPrompt'])
     assert.ok(style[key]?.trim(), style.id + ' has ' + key);
 assert.deepEqual(Object.keys(DEFAULT_VIDEO_STYLE_PROMPTS).sort(), VIDEO_STYLES.map(style => style.id).sort());
 assert.equal(isVideoStyle('pixel'), true);
-assert.equal(isVideoStyle('minecraft'), false);
+assert.equal(isVideoStyle('minecraft'), true);
+assert.equal(isVideoStyle('not-a-style'), false);
 assert.equal(getVideoStyle('pixel').id, 'pixel');
-assert.equal(getVideoStyle('minecraft').id, DEFAULT_VIDEO_STYLE);
+assert.equal(getVideoStyle('not-a-style').id, DEFAULT_VIDEO_STYLE);
 
 console.log('Video models: providers, rules, clip plans, cost estimates and styles passed.');

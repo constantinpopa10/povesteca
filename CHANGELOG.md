@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.79.2] - 2026-12-21
+
+### Changed
+- Selectorul de stil pentru videoclip oferă aceleași stiluri ca generarea ilustrațiilor de bandă desenată.
+
 ## [1.79.1] - 2026-12-21
 
 ### Changed
