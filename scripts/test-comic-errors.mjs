@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { comicErrorMessage, comicStoryTooShortMessage, comicStructureTimeoutMessage } from '../src/comic-errors.js';
 import { DICT } from '../src/i18n.js';
 
+assert.equal(comicErrorMessage(null, 'ro', null), '', 'saved comics can have a null diagnostic');
+
 const limited = comicErrorMessage('provider_unavailable', 'ro', {
   provider:'minimax-coding-plan', model:'MiniMax-M3', httpStatus:429,
 });

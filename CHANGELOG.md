@@ -6,6 +6,7 @@ Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare î
 
 ### Fixed
 - Lista stilurilor de benzi desenate poate fi derulată fără să iasă de pe ecran.
+- Benzile desenate salvate se deschid și când nu au un diagnostic de generare.
 
 ## [1.76.0] - 2026-12-20
 

@@ -22,6 +22,7 @@ function retryHint(seconds, t) {
 }
 
 export function comicErrorMessage(code, lang = 'ro', diagnostic = {}, translations = DICT[lang] || DICT.ro) {
+  diagnostic = diagnostic && typeof diagnostic === 'object' ? diagnostic : {};
   if (Object.hasOwn(COMFYUI_ERRORS, code)) return COMFYUI_ERRORS[code];
   if (code === 'not_configured') return translations.comicErrorNoTextConfig;
   if (code === 'image_not_configured') return translations.comicErrorNoImageConfig;
