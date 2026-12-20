@@ -376,16 +376,18 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
     const diagnostic = { stage:'text_generation', provider:providerName, model, phase, attempt, totalAttempts:progressTotal };
     const structureTokenBudget = provider === 'minimax-coding-plan' ? outputTokens(12000)
       : provider === 'deepseek' ? 64000 : outputTokens(3500);
+    const usesCliProvider = provider === 'codex-cli' || provider === 'antigravity-cli';
     const configuredTokenBudget = Number.isInteger(maxOutputTokens) ? maxOutputTokens : null;
+    const effectiveTokenBudget = () => Math.min(32000, Math.round(structureTokenBudget * tokenBudgetScale));
     try {
       const providerRequest = await requestTextCompletion({
         provider, model, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
         opencodeApiKey, cloudflareAccountId, cloudflareApiToken, request, timeoutSeconds:requestTimeoutSeconds(panels), signal, cliRequest,
-        maxOutputTokens,
+        maxOutputTokens:usesCliProvider ? undefined : effectiveTokenBudget(),
         body:{
           stream:false, temperature:0.2,
-          ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:structureTokenBudget }
-            : provider === 'deepseek' ? { max_tokens:structureTokenBudget } : { max_tokens:structureTokenBudget }),
+          ...(provider === 'minimax-coding-plan' ? { max_completion_tokens:effectiveTokenBudget() }
+            : { max_tokens:effectiveTokenBudget() }),
           ...(provider === 'nvidia' ? { chat_template_kwargs:{ enable_thinking:false } } : {}),
           ...(provider === 'minimax-coding-plan' ? {
             reasoning_split:true,
@@ -748,6 +750,9 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
     return rewriteComicTone(proofread.comic);
   };
   let timeoutRetries = 0;
+  let truncatedRetries = 0;
+  let tokenBudgetScale = 1;
+  const autoTokenRetry = targetPanels !== 16;
   for (let attempt = 1; attempt <= fullAttempts; attempt++) {
     const result = await send(attempt, textPhase, messages);
     if (result.error) {
@@ -765,6 +770,13 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
     }
     if (result.diagnostic.reason === 'response_truncated') {
       attemptLogs.push({ ...result.diagnostic, schemaValid:false });
+      // The configured per-model limit can be lower than the comic needs. Retry with a
+      // larger budget instead of asking the owner to change it by hand.
+      if (autoTokenRetry && tokenBudgetScale < 4 && truncatedRetries < 2) {
+        tokenBudgetScale = Math.min(4, tokenBudgetScale * 2);
+        truncatedRetries++;
+        continue;
+      }
     } else if (result.parsed?.unavailable !== true) {
       const inspected = inspectComic(result.parsed, { requireContinuity:continuityEnabled, pages, panelsPerPage });
       const comic = inspected.comic;

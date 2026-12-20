@@ -929,6 +929,25 @@ assert.ok((await generateComic({
 })).comic);
 assert.deepEqual(sixteenBudgets, [90000, 90000], 'a sixteen-panel comic keeps the configured budget');
 
+let truncatedCalls = 0;
+const tokenBudgets = [];
+const retriedTruncation = await generateComic({
+  story, transcript, apiKey:'test', pages:3, panelsPerPage:8, maxOutputTokens:1000,
+  request:async (_url, options) => {
+    const body = JSON.parse(options.body);
+    tokenBudgets.push(body.max_tokens);
+    truncatedCalls++;
+    if (truncatedCalls === 1)
+      return { ok:true, json:async () => ({ choices:[{
+        finish_reason:'length', message:{ content:'{"continuity":' },
+      }] }) };
+    return mockedTextResponse(body, twentyFourPanelComic);
+  },
+});
+assert.ok(retriedTruncation.comic, 'a truncated answer is retried with a larger token budget');
+assert.deepEqual(tokenBudgets.slice(0, 2), [5250, 10500],
+  'the retry doubles the budget without editing the admin setting');
+
 let timeoutCalls = 0;
 const retriedBudgets = [];
 const timeoutPhases = [];
