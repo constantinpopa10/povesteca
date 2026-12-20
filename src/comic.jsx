@@ -90,6 +90,7 @@ export function Comic({ story, version, onClose }) {
   const [requestOpen, setRequestOpen] = useState(false);
   const [requestMessages, setRequestMessages] = useState(null);
   const [requestLoading, setRequestLoading] = useState(false);
+  const [requestCopied, setRequestCopied] = useState(false);
   const [dismissedToneNotice, setDismissedToneNotice] = useState(null);
   const [now, setNow] = useState(() => Date.now());
   const previousImageStep = useRef({});
@@ -275,6 +276,32 @@ export function Comic({ story, version, onClose }) {
     } catch {
       if (requestSequences.current[styleId] === sequence) updateStyle(styleId, { loading:false, error:t.error });
     }
+  }
+
+  function requestText(messages) {
+    return messages.map(message => `${String(message?.role || '').toUpperCase()}:\n${typeof message?.content === 'string'
+      ? message.content : JSON.stringify(message?.content)}`).join('\n\n────\n\n');
+  }
+
+  // The clipboard API needs a secure context; over plain http the selection fallback works.
+  async function copyRequest() {
+    if (!requestMessages) return;
+    const text = requestText(requestMessages);
+    let copied = false;
+    try { await navigator.clipboard.writeText(text); copied = true; }
+    catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try { copied = document.execCommand('copy'); } catch { copied = false; }
+      area.remove();
+    }
+    setRequestCopied(copied);
+    setTimeout(() => setRequestCopied(false), 2000);
   }
 
   // The messages of the attempt in flight are kept by the server in memory only.
@@ -562,9 +589,12 @@ export function Comic({ story, version, onClose }) {
             {requestOpen && <div class="comic-request">
               {requestLoading ? <p class="muted">{ui.comicRequestLoading}</p>
                 : requestMessages
-                  ? <pre class="comic-logs comic-request-log">{requestMessages.map(message =>
-                    `${String(message?.role || '').toUpperCase()}:\n${typeof message?.content === 'string'
-                      ? message.content : JSON.stringify(message?.content)}`).join('\n\n────\n\n')}</pre>
+                  ? <>
+                    <button type="button" class="btn ghost small" onClick={copyRequest}>
+                      {requestCopied ? ui.comicRequestCopied : ui.comicRequestCopy}
+                    </button>
+                    <pre class="comic-logs comic-request-log">{requestText(requestMessages)}</pre>
+                  </>
                   : <p class="muted">{ui.comicRequestUnavailable}</p>}
             </div>}
           </>}

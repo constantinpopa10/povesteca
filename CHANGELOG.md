@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.78.9] - 2026-12-21
+
+### Added
+- Poți copia cererea trimisă modelului din panoul benzii desenate, ca s-o testezi separat.
+
 ## [1.78.8] - 2026-12-20
 
 ### Added
