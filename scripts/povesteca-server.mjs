@@ -1509,7 +1509,8 @@ async function api(req, res, url) {
     return send(res, 200, {
       provider:aiSettings.videoProvider, model:model.id, modelName:model.name, resolution:model.resolution,
       ...plan,
-      ...(soundtrack ? { videoEstimatedUsd:plan.estimatedUsd,
+      ...(soundtrack ? { silent:!soundtrack.error && !Object.keys(soundtrack.tracks || {}).length,
+        videoEstimatedUsd:plan.estimatedUsd,
         soundtrackEstimatedUsd:!Number.isFinite(soundtrack.estimatedUsd) ? null
           : Math.round(soundtrack.estimatedUsd * plan.clips * 10000) / 10000,
         estimatedUsd:!Number.isFinite(soundtrack.estimatedUsd) ? null

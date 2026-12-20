@@ -5,7 +5,8 @@ import { VIDEO_SOUNDTRACK_KINDS, validVideoSoundtrack } from '../src/video-sound
 export function planSoundtracks(settings, models, clipSeconds, { apiKey, muxAvailable } = {}) {
   if (!validVideoSoundtrack(settings)) return { error:'soundtrack_not_configured' };
   const kinds = VIDEO_SOUNDTRACK_KINDS.filter(kind => settings[kind].enabled);
-  if (!kinds.length) return { error:'soundtrack_not_configured' };
+  // Nothing chosen is allowed: the local clip is then stored without a soundtrack.
+  if (!kinds.length) return { tracks:{}, estimatedUsd:0 };
   const tracks = {};
   let cost = 0;
   for (const kind of kinds) {

@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.79.3] - 2026-12-21
+
+### Changed
+- Videoclipul local poate fi generat și fără muzică sau efecte sonore, dacă niciuna nu este aleasă în Administrare; în acest caz clipul rămâne fără sunet, iar confirmarea spune asta clar.
+
 ## [1.79.2] - 2026-12-21
 
 ### Changed

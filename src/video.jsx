@@ -328,7 +328,8 @@ export function StoryVideo({ story, version, onClose }) {
               <strong id="video-estimate-title">{ui.videoEstimateTitle}</strong>
               <p>{ui.videoEstimateLine(estimate.modelName, estimate.clips, estimate.clipSeconds)}</p>
               <p>{ui.videoEstimateTotal(estimate.totalSeconds)} · {estimate.sound === 'separate'
-                ? Number.isFinite(estimate.estimatedUsd) ? ui.videoLocalKnownCost(cost) : ui.videoLocalCost
+                ? estimate.silent ? ui.videoLocalSilent
+                  : Number.isFinite(estimate.estimatedUsd) ? ui.videoLocalKnownCost(cost) : ui.videoLocalCost
                 : ui.videoEstimateCost(cost)}</p>
               {!estimate.exact && <p><small>{ui.videoEstimateAdjusted(estimate.requestedSeconds, estimate.totalSeconds)}</small></p>}
               <small>{estimate.sound === 'separate' ? ui.adminLocalVideoNote : ui.videoEstimateNote(estimate.resolution)}{estimate.sound === 'native' ? ` ${ui.videoEstimateNativeSound}` : ''}</small>
@@ -347,9 +348,11 @@ export function StoryVideo({ story, version, onClose }) {
       {confirming && estimate && <section ref={confirmRef} class="video-confirm" role="group" aria-labelledby="video-confirm-title">
         <strong id="video-confirm-title">{ui.videoConfirmTitle}</strong>
         <p>{estimate.sound === 'separate'
-          ? Number.isFinite(estimate.estimatedUsd)
-            ? (confirming === 'regenerate' ? ui.videoLocalKnownConfirmRegenerate : ui.videoLocalKnownConfirm)(estimate.clips, estimate.clipSeconds, cost)
-            : (confirming === 'regenerate' ? ui.videoLocalConfirmRegenerate : ui.videoLocalConfirm)(estimate.clips, estimate.clipSeconds)
+          ? estimate.silent
+            ? (confirming === 'regenerate' ? ui.videoLocalSilentConfirmRegenerate : ui.videoLocalSilentConfirm)(estimate.clips, estimate.clipSeconds)
+            : Number.isFinite(estimate.estimatedUsd)
+              ? (confirming === 'regenerate' ? ui.videoLocalKnownConfirmRegenerate : ui.videoLocalKnownConfirm)(estimate.clips, estimate.clipSeconds, cost)
+              : (confirming === 'regenerate' ? ui.videoLocalConfirmRegenerate : ui.videoLocalConfirm)(estimate.clips, estimate.clipSeconds)
           : (confirming === 'regenerate' ? ui.videoConfirmRegenerate : ui.videoConfirm)(estimate.clips, estimate.clipSeconds, cost)}</p>
         <div class="video-confirm-actions">
           <button type="button" class="btn primary" disabled={working} onClick={() => start(confirming === 'regenerate')}>{ui.videoConfirmYes}</button>

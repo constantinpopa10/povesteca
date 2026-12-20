@@ -56,8 +56,18 @@ const effects = { enabled:true, provider:'pollinations', model:'example/effects'
 const settings = { music, effects };
 assert.ok(validateAISettings({ ...DEFAULT_AI_SETTINGS, videoProvider:'comfyui',
   videoModel:'wan-2.1-t2v-1.3b', videoSoundtrack:settings }));
-assert.equal(planSoundtracks(empty, catalog, 81 / 16, { apiKey:'x', muxAvailable:true }).error,
-  'soundtrack_not_configured');
+assert.deepEqual(planSoundtracks(empty, catalog, 81 / 16, { apiKey:'x', muxAvailable:true }),
+  { tracks:{}, estimatedUsd:0 }, 'no chosen track plans a silent video');
+const silentCalls = [];
+const silent = await generateStoryVideoClip({
+  model:{ ...choices[0], available:true }, prompt:'A scene', seconds:81 / 16,
+  videoSoundtrack:{}, pollinationsApiKey:'x',
+  comfyVideo:async options => { silentCalls.push(['video', options.model]); return { video:Buffer.from('video') }; },
+  soundtrackRequest:async () => { silentCalls.push(['sound']); return { audio:Buffer.from('audio') }; },
+  mux:async () => { silentCalls.push(['mux']); return { bytes:Buffer.from('mp4') }; },
+});
+assert.equal(silent.bytes.toString(), 'video', 'the silent clip is stored as returned');
+assert.deepEqual(silentCalls, [['video', 'wan-2.1-t2v-1.3b']], 'no audio is requested or muxed');
 assert.equal(planSoundtracks(settings, catalog, 81 / 16, { apiKey:'', muxAvailable:true }).error,
   'soundtrack_not_configured');
 assert.equal(planSoundtracks(settings, catalog, 81 / 16, { apiKey:'x', muxAvailable:false }).error,

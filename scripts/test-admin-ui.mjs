@@ -72,6 +72,7 @@ const videoKeys = [
   'videoLocalCost', 'videoLocalKnownCost', 'videoLocalKnownConfirm', 'videoLocalKnownConfirmRegenerate',
   'videoLocalConfirm', 'videoLocalConfirmRegenerate', 'videoLocalUnavailable', 'videoLocalReasons',
   'videoSoundtrackError', 'adminVideoCheckOnUse', 'adminLocalVideoNote', 'adminLocalVideoPlan',
+  'videoLocalSilent', 'videoLocalSilentConfirm', 'videoLocalSilentConfirmRegenerate',
 ];
 for (const key of videoKeys)
   assert.ok((strings.match(new RegExp(`${key}:`,'g')) || []).length >= 1, `${key} exists in the interface strings`);

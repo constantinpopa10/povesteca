@@ -411,7 +411,12 @@ export async function generateStoryVideoClip({
   if (model.provider === 'comfyui') {
     if (model.available === false) return { error:'video_model_unavailable', diagnostic:{ reason:model.reason } };
     const selected = VIDEO_SOUNDTRACK_KINDS.filter(kind => videoSoundtrack?.[kind]?.enabled);
-    if (!selected.length) return { error:'soundtrack_not_configured' };
+    // With no soundtrack chosen the clip is kept silent, exactly as the local model returns it.
+    if (!selected.length) {
+      const silent = await comfyVideo({ model:model.id, prompt, signal });
+      if (silent.error) return silent;
+      return { bytes:silent.video, contentType:silent.contentType || 'video/mp4' };
+    }
     if (selected.some(kind => videoSoundtrack[kind].provider !== 'pollinations' || !videoSoundtrack[kind].model))
       return { error:'soundtrack_provider_unavailable' };
     if (!pollinationsApiKey) return { error:'soundtrack_not_configured' };
