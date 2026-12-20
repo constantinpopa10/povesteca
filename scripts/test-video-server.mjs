@@ -344,7 +344,14 @@ try {
   const stopped = await waitFor('the restored video', video => video.status === 'complete' && video.error === 'cancelled');
   assert.equal(stopped.error, 'cancelled');
   assert.deepEqual(stopped.clips.map(item => item.url), second.clips.map(item => item.url));
-  assert.deepEqual(await storedFiles(), second.clips.map(item => item.url.split('/').pop()).sort());
+  // Every clip of the restored video is kept. A clip stored just as the run was cancelled can
+  // remain on disk, but only as a journaled cleanup candidate for the next startup.
+  const keptFiles = second.clips.map(item => item.url.split('/').pop()).sort();
+  const filesAfterCancel = await storedFiles();
+  for (const kept of keptFiles) assert.ok(filesAfterCancel.includes(kept), `${kept} is kept`);
+  const journaled = JSON.parse(await readFile(path.join(dir, 'video-cleanup-journal.json'), 'utf8'));
+  for (const extra of filesAfterCancel.filter(file => !keptFiles.includes(file)))
+    assert.ok(journaled.includes(`asset:${extra}`), `${extra} is queued for cleanup`);
   for (const oldClip of second.clips) assert.equal((await fetch(base + oldClip.url)).status, 200);
 
   // --- a provider without a key, and a model the catalog does not have ---
