@@ -57,27 +57,23 @@ export async function requestTextCompletion({
     ...(resolvedProvider === 'minimax-coding-plan'
       ? { max_completion_tokens:maxOutputTokens } : { max_tokens:maxOutputTokens }),
   };
+  let endpoint, key;
   if (resolvedProvider === 'cloudflare') {
     if (!cloudflareAccountId || !/^[a-f0-9]{32}$/i.test(cloudflareAccountId)
         || !cloudflareApiToken) return { error:'not_configured' };
-    const endpoint = `https://api.cloudflare.com/client/v4/accounts/${cloudflareAccountId}/ai/v1/chat/completions`;
-    const response = await request(endpoint, {
-      method:'POST',
-      headers:{ 'content-type':'application/json', authorization:`Bearer ${cloudflareApiToken}` },
-      signal:combinedSignal(signal, timeoutSeconds * 1000),
-      body:JSON.stringify({ ...requestBody, model }),
-    });
-    return { response };
+    endpoint = `https://api.cloudflare.com/client/v4/accounts/${cloudflareAccountId}/ai/v1/chat/completions`;
+    key = cloudflareApiToken;
+  } else {
+    key = resolvedProvider === 'minimax-coding-plan' ? minimaxApiKey
+      : resolvedProvider === 'deepseek' ? deepseekApiKey
+      : resolvedProvider === 'pollinations' ? pollinationsApiKey
+      : resolvedProvider === 'glm' ? glmApiKey
+      : resolvedProvider === 'opencode-go' ? opencodeApiKey
+      : resolvedProvider === 'edenai' ? edenApiKey : apiKey;
+    endpoint = TEXT_ENDPOINTS[resolvedProvider];
+    if (!endpoint) return { error:'invalid_text_provider' };
+    if (!key) return { error:'not_configured' };
   }
-  const key = resolvedProvider === 'minimax-coding-plan' ? minimaxApiKey
-    : resolvedProvider === 'deepseek' ? deepseekApiKey
-    : resolvedProvider === 'pollinations' ? pollinationsApiKey
-    : resolvedProvider === 'glm' ? glmApiKey
-    : resolvedProvider === 'opencode-go' ? opencodeApiKey
-    : resolvedProvider === 'edenai' ? edenApiKey : apiKey;
-  const endpoint = TEXT_ENDPOINTS[resolvedProvider];
-  if (!endpoint) return { error:'invalid_text_provider' };
-  if (!key) return { error:'not_configured' };
   const providerModel = resolvedProvider === 'edenai' && model.startsWith('edenai:')
     ? model.slice('edenai:'.length) : model;
   const headers = { 'content-type':'application/json', authorization:`Bearer ${key}` };
@@ -85,18 +81,22 @@ export async function requestTextCompletion({
     headers['user-agent'] = OPENCODE_USER_AGENT;
     headers['x-opencode-session'] = opencodeSessionId(body?.messages);
   }
-  // A long answer can take minutes with no bytes sent back, which is longer than the
-  // HTTP client's own idle limits. Streaming keeps the connection fed; the answer is
-  // assembled into the same JSON shape the callers already read.
-  const stream = resolvedProvider === 'opencode-go';
-  const response = await request(endpoint, {
+  const send = extra => request(endpoint, {
     method:'POST',
     headers,
     signal:combinedSignal(signal, timeoutSeconds * 1000),
-    body:JSON.stringify({ ...requestBody, model:providerModel,
-      ...(stream ? { stream:true, stream_options:{ include_usage:true } } : {}) }),
+    body:JSON.stringify({ ...requestBody, model:providerModel, ...extra }),
   });
-  if (!stream || !response.ok || !response.body) return { response };
+  // A long answer can take minutes with no bytes sent back, which is longer than the
+  // HTTP client's own idle limits. Streaming keeps the connection fed; the answer is
+  // assembled into the same JSON shape the callers already read.
+  let response = await send({ stream:true, stream_options:{ include_usage:true } });
+  if (!response.ok && [400, 422].includes(response.status) && !signal?.aborted) {
+    // A provider that refuses streaming or the usage option still answers the plain request.
+    try { await response.body?.cancel(); } catch {}
+    response = await send({});
+  }
+  if (!response.ok || !response.body) return { response };
   return { response: await assembleStreamedChat(response) };
 }
 
@@ -105,6 +105,7 @@ async function assembleStreamedChat(upstream) {
   const reader = upstream.body.getReader();
   const decoder = new TextDecoder();
   let buffer = '', content = '', reasoning = '', finishReason = null, usage;
+  let sawEvent = false;
   try {
     for (;;) {
       const { done, value } = await reader.read();
@@ -119,16 +120,28 @@ async function assembleStreamedChat(upstream) {
         if (!payload || payload === '[DONE]') continue;
         let event;
         try { event = JSON.parse(payload); } catch { continue; }
+        sawEvent = true;
         const choice = event?.choices?.[0];
         const delta = choice?.delta || {};
-        if (typeof delta.content === 'string') content += delta.content;
-        if (typeof delta.reasoning_content === 'string') reasoning += delta.reasoning_content;
+        const piece = typeof delta.content === 'string' ? delta.content
+          : typeof choice?.message?.content === 'string' ? choice.message.content : '';
+        content += piece;
+        const thought = typeof delta.reasoning_content === 'string' ? delta.reasoning_content
+          : typeof choice?.message?.reasoning_content === 'string' ? choice.message.reasoning_content : '';
+        reasoning += thought;
         if (choice?.finish_reason) finishReason = choice.finish_reason;
         if (event?.usage) usage = event.usage;
       }
     }
   } finally {
     reader.releaseLock();
+  }
+  // A provider that ignored stream:true answered with one plain JSON body.
+  if (!sawEvent) {
+    try {
+      const parsed = JSON.parse(buffer.trim());
+      if (parsed && Array.isArray(parsed.choices)) return Response.json(parsed);
+    } catch { /* not a plain completion */ }
   }
   return Response.json({
     choices:[{ index:0, finish_reason:finishReason || 'stop',

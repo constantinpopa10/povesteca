@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.78.7] - 2026-12-20
+
+### Changed
+- Toți providerii text primesc răspunsurile în streaming, ca cererile lungi să nu mai cadă din cauza inactivității conexiunii; dacă un provider refuză streamingul, cererea se repetă automat în forma normală.
+
 ## [1.78.6] - 2026-12-20
 
 ### Fixed
