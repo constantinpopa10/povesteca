@@ -1279,6 +1279,7 @@ async function api(req, res, url) {
               stage:'text_generation', provider:providerForModel(jobSettings.textModel, jobSettings.textProvider),
               model:jobSettings.textModel, phase:progress.phase,
               attempt:progress.attempt, totalAttempts:progress.totalAttempts,
+              ...(progress.outcome ? { outcome:progress.outcome } : {}),
             });
             comic.updatedAt = Date.now();
             await persistComics();

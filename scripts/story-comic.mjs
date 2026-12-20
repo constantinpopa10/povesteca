@@ -769,6 +769,24 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
       attemptLogs.push({ ...result.diagnostic, schemaValid:false, reason:'model_declined' });
     }
     const validation = attemptLogs.at(-1)?.validation;
+    // Keep the first rejection explainable in the panel logs, without the model's full text.
+    await onProgress({
+      phase:textPhase, attempt, totalAttempts,
+      outcome:{
+        schemaValid:false,
+        reason:validation?.reason || result.diagnostic.reason
+          || (!result.diagnostic.jsonParsed ? 'invalid_json' : 'invalid_comic_schema'),
+        ...(validation?.totalPanelCount !== undefined ? { totalPanelCount:validation.totalPanelCount } : {}),
+        ...(validation?.minimumPanels !== undefined ? { minimumPanels:validation.minimumPanels } : {}),
+        ...(validation?.continuityIndex !== undefined ? { continuityIndex:validation.continuityIndex } : {}),
+        ...(Array.isArray(validation?.panelIssues) && validation.panelIssues.length
+          ? { panelIssues:validation.panelIssues.slice(0, 3) } : {}),
+        ...(result.diagnostic.finishReason ? { finishReason:result.diagnostic.finishReason } : {}),
+        jsonParsed:result.diagnostic.jsonParsed === true,
+        ...(Number.isInteger(result.diagnostic.responseCharacters)
+          ? { responseCharacters:result.diagnostic.responseCharacters } : {}),
+      },
+    });
     const reason = validation?.reason === 'too_few_panels'
       ? `Răspunsul avea ${validation.totalPanelCount} panouri; trebuie exact ${validation.minimumPanels}.`
       : result.diagnostic.reason === 'response_truncated'

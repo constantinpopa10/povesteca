@@ -784,10 +784,14 @@ const retried = await generateComic({
 });
 assert.equal(retryCalls, 5, 'generation attempts finish before a separate proofreading request');
 assert.equal(retried.comic.pages.flatMap(page => page.panels).length, 16);
-assert.deepEqual(progress.map(item => [item.phase, item.attempt]), [
+assert.deepEqual(progress.filter(item => !item.outcome).map(item => [item.phase, item.attempt]), [
   ['sixteen-panels', 1], ['sixteen-panels', 2], ['sixteen-panels', 3], ['final-attempt', 4],
   ['proofreading', 5],
 ]);
+assert.deepEqual(progress.filter(item => item.outcome).map(item => [item.attempt, item.outcome.schemaValid]),
+  [[1, false], [2, false], [3, false]], 'each rejected script attempt reports why it was retried');
+assert.ok(progress.filter(item => item.outcome).every(item => typeof item.outcome.reason === 'string'
+  && item.outcome.reason), 'the rejection reason is recorded');
 assert.deepEqual(retried.comic.pages.map(page => page.panels.length), [4, 4, 4, 4]);
 assert.ok(validateComic(fallbackComic));
 let unavailableAttempts = 0;
@@ -930,7 +934,7 @@ const retriedBudgets = [];
 const timeoutPhases = [];
 const retriedTimeout = await generateComic({
   story, transcript, provider:'codex-cli', model:null, pages:3, panelsPerPage:8, timeoutSeconds:90, retries:3,
-  onProgress:item => timeoutPhases.push(item.phase),
+  onProgress:item => { if (!item.outcome) timeoutPhases.push(item.phase); },
   cliRequest:async options => {
     timeoutCalls++;
     retriedBudgets.push(options.timeoutMs);
