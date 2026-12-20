@@ -69,6 +69,9 @@ const videoKeys = [
   'adminVideoSecondsHint', 'adminVideoNoModels', 'adminVideoNotConfigured', 'adminVideoModelInfo',
   'adminVideoPricePerSecond', 'adminVideoPricePerVideo', 'adminVideoPlan', 'adminVideoPlanAdjusted',
   'adminVideoResolutionNote', 'adminVideoNativeSound', 'adminVideoNativeSoundNote',
+  'videoLocalCost', 'videoLocalKnownCost', 'videoLocalKnownConfirm', 'videoLocalKnownConfirmRegenerate',
+  'videoLocalConfirm', 'videoLocalConfirmRegenerate', 'videoLocalUnavailable', 'videoLocalReasons',
+  'videoSoundtrackError', 'adminVideoCheckOnUse', 'adminLocalVideoNote', 'adminLocalVideoPlan',
 ];
 for (const key of videoKeys)
   assert.ok((strings.match(new RegExp(`${key}:`,'g')) || []).length >= 1, `${key} exists in the interface strings`);
