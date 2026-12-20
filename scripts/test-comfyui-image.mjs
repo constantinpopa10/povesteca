@@ -365,6 +365,8 @@ try {
 } finally {
   if (previousUrl === undefined) delete process.env.COMFYUI_URL;
   else process.env.COMFYUI_URL = previousUrl;
+  // Upgraded WebSocket connections are not closed by closeAllConnections().
+  progressSocket?.destroy();
   await new Promise(resolve => {
     server.close(resolve);
     server.closeAllConnections();

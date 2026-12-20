@@ -54,8 +54,27 @@ export function Comic({ story, version, onClose }) {
   const [ui, lang] = useT();
   const store = useStore();
   const ref = useRef();
-  const [comic, setComic] = useState(null);
   const [selectedStyleId, setSelectedStyleId] = useState(DEFAULT_COMIC_STYLE);
+  const [styleStates, setStyleStates] = useState({});
+  const [initialLoading, setInitialLoading] = useState(true);
+  const requestSequences = useRef({});
+  const busyStyles = useRef(new Set());
+  const selectedStyleRef = useRef(DEFAULT_COMIC_STYLE);
+  const selectedState = styleStates[selectedStyleId] || {};
+  const comic = selectedState.comic || null;
+  const loading = initialLoading || !!selectedState.loading;
+  const working = !!selectedState.working;
+  const cancelling = !!selectedState.cancelling;
+  const preparingPhase = selectedState.preparingPhase || 'starting';
+  const error = selectedState.error || '';
+  const requestStartedAt = selectedState.requestStartedAt || 0;
+  function updateStyle(styleId, patch) {
+    setStyleStates(current => ({ ...current, [styleId]:{ ...current[styleId], ...patch } }));
+  }
+  function invalidateRequests(styleId) {
+    requestSequences.current[styleId] = (requestSequences.current[styleId] || 0) + 1;
+    return requestSequences.current[styleId];
+  }
   const [selectedToneId, setSelectedToneId] = useState(DEFAULT_COMIC_TONE);
   const [defaultToneId, setDefaultToneId] = useState(DEFAULT_COMIC_TONE);
   const [availableStyles, setAvailableStyles] = useState(COMIC_STYLES);
@@ -66,18 +85,14 @@ export function Comic({ story, version, onClose }) {
   const [maxPages, setMaxPages] = useState(DEFAULT_COMIC_MAX_PAGES);
   const [availableStoryFreedoms, setAvailableStoryFreedoms] = useState(COMIC_STORY_FREEDOM_LEVELS);
   const [generatedStyleIds, setGeneratedStyleIds] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [working, setWorking] = useState(false);
-  const [cancelling, setCancelling] = useState(false);
-  const [preparingPhase, setPreparingPhase] = useState('starting');
-  const [error, setError] = useState('');
   const [logsOpen, setLogsOpen] = useState(false);
   const [dismissedToneNotice, setDismissedToneNotice] = useState(null);
   const [now, setNow] = useState(() => Date.now());
-  const previousImageStep = useRef(null);
-  const [requestStartedAt, setRequestStartedAt] = useState(0);
+  const previousImageStep = useRef({});
   const [page, setPage] = useState(0);
-  const sourceVersion = version || versionById.get(comic?.sourceVersionId) || null;
+  const [fallbackVersionId, setFallbackVersionId] = useState(version?.id || null);
+  const sourceVersion = version || versionById.get(comic?.sourceVersionId)
+    || versionById.get(fallbackVersionId) || null;
   const likedStyleIds = store.comicStyleLikes?.[story.id] || [];
   const likedStyles = new Set(likedStyleIds);
   const orderedAvailableStyles = orderComicStylesByLikes(availableStyles, likedStyleIds);
@@ -130,6 +145,10 @@ export function Comic({ story, version, onClose }) {
           ? settings.comicPages : Math.min(DEFAULT_COMIC_PAGES, settingsMaxPages);
         const initialStyle = initialComicStyleId(styles);
         const initialComic = body.comics?.[initialStyle] || (initialStyle === DEFAULT_COMIC_STYLE ? body.comic : null);
+        const savedVersionId = [body.comic, ...Object.values(body.comics || {})]
+          .map(savedComic => savedComic?.sourceVersionId)
+          .find(id => versionById.get(id)?.storyId === story.id);
+        setFallbackVersionId(version?.id || savedVersionId || null);
         setAvailableStyles(styles);
         setAvailableTones(tones);
         setAvailableStoryFreedoms(freedoms);
@@ -140,48 +159,56 @@ export function Comic({ story, version, onClose }) {
           ? settings.comicStoryFreedom : freedoms[0]?.id || DEFAULT_COMIC_STORY_FREEDOM);
         setGeneratedStyleIds(Object.entries(body.comics || {})
           .filter(([, savedComic]) => savedComic?.pages?.length).map(([styleId]) => styleId));
+        selectedStyleRef.current = initialStyle;
         setSelectedStyleId(initialStyle);
-        setComic(initialComic);
+        setStyleStates(Object.fromEntries(Object.entries({
+          ...(body.comics || {}), [initialStyle]:initialComic,
+        }).map(([styleId, savedComic]) => [styleId, {
+          comic:savedComic, error:messageFor(savedComic?.error, savedComic?.diagnostic),
+        }])));
         setDefaultToneId(configuredDefaultTone);
         setSelectedToneId(configuredDefaultTone);
-        setLoading(false);
-        setError(messageFor(initialComic?.error, initialComic?.diagnostic));
-      } catch { if (active) { setLoading(false); setError(t.error); } }
+        setInitialLoading(false);
+      } catch { if (active) { setInitialLoading(false); updateStyle(selectedStyleRef.current, { error:t.error }); } }
     };
     load();
     return () => { active = false; dialog?.close(); };
   }, [story.id]);
 
   async function start({ action, styleId = selectedStyleId, toneId = selectedToneId } = {}) {
-    setError('');
+    if (busyStyles.current.has(styleId)) return;
+    updateStyle(styleId, { error:'' });
     const reimages = action === 'reimages';
     const pages = parseComicCount(pageCountText);
     if (!reimages && (pages === null || !isComicPages(pages, maxPages))) {
       setPageCountTouched(true);
       return;
     }
-    setWorking(true);
-    setRequestStartedAt(Date.now());
-    setPreparingPhase('starting');
+    busyStyles.current.add(styleId);
+    invalidateRequests(styleId);
+    updateStyle(styleId, { working:true, loading:false, requestStartedAt:Date.now(), preparingPhase:'starting' });
     let transcript = reimages || storyFreedom === 'unrelated' ? '' : getTranscript(sourceVersion?.id)?.text || '';
     if (!reimages && storyFreedom !== 'unrelated'
         && (action === 'regenerate' || comic?.styleId !== styleId || comicToneId !== toneId || !comic?.pages?.length)) {
       if (!sourceVersion) {
-        setError(t.sourceUnavailable); setWorking(false); setPreparingPhase('starting'); return;
+        updateStyle(styleId, { error:t.sourceUnavailable, working:false, preparingPhase:'starting' });
+        busyStyles.current.delete(styleId);
+        return;
       }
       if (!transcript) {
-        setPreparingPhase('transcribing');
-        const result = await transcribeVersion(sourceVersion.id);
+        updateStyle(styleId, { preparingPhase:'transcribing' });
+        let result;
+        try { result = await transcribeVersion(sourceVersion.id); }
+        catch { result = { error:'transcription_unavailable' }; }
         transcript = result.transcript;
         if (!transcript) {
-          setError(transcriptionMessage(result.error));
-          setWorking(false);
-          setPreparingPhase('starting');
+          updateStyle(styleId, { error:transcriptionMessage(result.error), working:false, preparingPhase:'starting' });
+          busyStyles.current.delete(styleId);
           return;
         }
       }
     }
-    setPreparingPhase('starting');
+    updateStyle(styleId, { preparingPhase:'starting' });
     try {
       const r = await fetch('/api/comics', {
         method:'POST', headers:{ 'content-type':'application/json' },
@@ -198,66 +225,78 @@ export function Comic({ story, version, onClose }) {
           const refreshed = await fetch(`/api/comics?story=${encodeURIComponent(story.id)}&style=${encodeURIComponent(styleId)}`);
           const refreshedBody = await refreshed.json().catch(() => ({}));
           if (refreshed.ok && refreshedBody.comic?.status === 'generating') {
-            setComic(refreshedBody.comic);
+            invalidateRequests(styleId);
+            updateStyle(styleId, { comic:refreshedBody.comic });
             return;
           }
-          setError(ui.comicAlreadyGenerating);
+          updateStyle(styleId, { error:ui.comicAlreadyGenerating });
           return;
         }
-        setError(body.error === 'insufficient_context' ? t.unavailable
+        updateStyle(styleId, { error:body.error === 'insufficient_context' ? t.unavailable
             : body.error === 'transcription_required' ? t.sourceUnavailable
             : body.error === 'no_text_to_reuse' ? ui.comicNoTextToReuse
-            : messageFor(body.error, body.diagnostic) || t.error);
+            : messageFor(body.error, body.diagnostic) || t.error });
         return;
       }
-      setComic(body.comic || { status:'generating', pages:[] });
+      invalidateRequests(styleId);
+      updateStyle(styleId, { comic:body.comic || { styleId, status:'generating', pages:[] } });
     } catch {
-      setError(ui.comicNetworkError || t.error);
-    } finally { setWorking(false); setPreparingPhase('starting'); }
+      updateStyle(styleId, { error:ui.comicNetworkError || t.error });
+    } finally {
+      busyStyles.current.delete(styleId);
+      updateStyle(styleId, { working:false, preparingPhase:'starting' });
+    }
   }
 
   async function selectStyle(styleId) {
+    selectedStyleRef.current = styleId;
     setSelectedStyleId(styleId);
     setSelectedToneId(defaultToneId);
     setPage(0);
-    setError('');
-    setLoading(true);
+    setLogsOpen(false);
+    if (busyStyles.current.has(styleId)) return;
+    const sequence = invalidateRequests(styleId);
+    updateStyle(styleId, { error:'', loading:true });
     try {
       const response = await fetch(`/api/comics?story=${encodeURIComponent(story.id)}&style=${encodeURIComponent(styleId)}`);
       const body = await response.json().catch(() => ({}));
+      if (requestSequences.current[styleId] !== sequence) return;
       if (!response.ok) throw new Error('request');
-      setComic(body.comic || null);
+      updateStyle(styleId, { comic:body.comic || null, loading:false,
+        error:messageFor(body.comic?.error, body.comic?.diagnostic) });
       if (body.comic?.pages?.length)
         setGeneratedStyleIds(current => current.includes(styleId) ? current : [...current, styleId]);
-      setLoading(false);
-      setError(messageFor(body.comic?.error, body.comic?.diagnostic));
     } catch {
-      setLoading(false);
-      setError(t.error);
+      if (requestSequences.current[styleId] === sequence) updateStyle(styleId, { loading:false, error:t.error });
     }
   }
 
   async function cancelGeneration() {
     if (cancelling || comic?.status !== 'generating') return;
-    setCancelling(true);
+    const styleId = selectedStyleId;
+    invalidateRequests(styleId);
+    updateStyle(styleId, { cancelling:true });
     try {
       const response = await fetch('/api/comics', {
         method:'POST', headers:{ 'content-type':'application/json' },
         body:JSON.stringify({
-          storyId:story.id, versionId:sourceVersion?.id, styleId:selectedStyleId, action:'cancel',
+          storyId:story.id, versionId:sourceVersion?.id, styleId, action:'cancel',
         }),
       });
-      const body = await response.json().catch(() => ({}));
       if (response.status === 409) {
-        const latest = await fetch(`/api/comics?story=${encodeURIComponent(story.id)}&style=${encodeURIComponent(selectedStyleId)}`);
+        const latest = await fetch(`/api/comics?story=${encodeURIComponent(story.id)}&style=${encodeURIComponent(styleId)}`);
         const latestBody = await latest.json().catch(() => ({}));
-        if (latest.ok) setComic(latestBody.comic || null);
+        if (latest.ok) {
+          invalidateRequests(styleId);
+          updateStyle(styleId, { comic:latestBody.comic || null, loading:false,
+            error:messageFor(latestBody.comic?.error, latestBody.comic?.diagnostic) });
+        }
         return;
       }
       if (!response.ok) throw new Error('cancel');
-      if (body.comic) setComic(body.comic);
-    } catch { setError(ui.comicCancelError); }
-    finally { setCancelling(false); }
+      // The response can still be "generating"; let polling fetch the final state.
+    } catch { updateStyle(styleId, { error:ui.comicCancelError }); }
+    finally { updateStyle(styleId, { cancelling:false }); }
   }
 
   function toggleSelectedStyleLike() {
@@ -281,20 +320,24 @@ export function Comic({ story, version, onClose }) {
     if (working || !window.confirm(lang === 'en'
       ? 'Permanently delete the generated images for this style from the server? The story text and panels will remain.'
       : t.confirmDeleteImages)) return;
-    setWorking(true);
-    setError('');
+    const styleId = selectedStyleId;
+    if (busyStyles.current.has(styleId)) return;
+    busyStyles.current.add(styleId);
+    invalidateRequests(styleId);
+    updateStyle(styleId, { working:true, loading:false, error:'' });
     try {
       const response = await fetch('/api/comics', {
         method:'POST', headers:{ 'content-type':'application/json' },
-        body:JSON.stringify({ storyId:story.id, versionId:sourceVersion?.id, styleId:selectedStyleId, action:'delete-images' }),
+        body:JSON.stringify({ storyId:story.id, versionId:sourceVersion?.id, styleId, action:'delete-images' }),
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok || !body.comic) throw new Error('delete-images');
-      setComic(body.comic);
-      setPage(0);
+      invalidateRequests(styleId);
+      updateStyle(styleId, { comic:body.comic });
+      if (selectedStyleRef.current === styleId) setPage(0);
       void loadGeneratedComicStories();
-    } catch { setError(lang === 'en' ? 'Could not delete the images. Try again.' : t.deleteImagesError); }
-    finally { setWorking(false); }
+    } catch { updateStyle(styleId, { error:lang === 'en' ? 'Could not delete the images. Try again.' : t.deleteImagesError }); }
+    finally { busyStyles.current.delete(styleId); updateStyle(styleId, { working:false }); }
   }
 
   function transcriptionMessage(code) {
@@ -306,48 +349,64 @@ export function Comic({ story, version, onClose }) {
     return t.transcriptionUnavailable;
   }
 
+  const generatingStyleIds = Object.entries(styleStates)
+    .filter(([, state]) => state.comic?.status === 'generating')
+    .map(([styleId]) => styleId).sort().join(',');
   useEffect(() => {
-    if (comic?.status !== 'generating') return;
-    let active = true, timer;
-    const poll = async () => {
-      try {
-        const r = await fetch(`/api/comics?story=${encodeURIComponent(story.id)}&style=${encodeURIComponent(selectedStyleId)}`);
-        const body = await r.json();
-        if (!active) return;
-        setComic(body.comic || null);
-        setError('');
-        if (body.comic?.pages?.length)
-          setGeneratedStyleIds(current => current.includes(selectedStyleId) ? current : [...current, selectedStyleId]);
-        if (body.comic?.status === 'generating') timer = setTimeout(poll, 1200);
-        else {
-          if (body.comic?.error) {
-            setError(messageFor(body.comic.error, body.comic.diagnostic));
-          }
-          void loadGeneratedComicStories();
-        }
-      } catch { if (active) timer = setTimeout(poll, 2000); }
+    if (!generatingStyleIds) return;
+    let active = true;
+    const timers = new Set();
+    const schedule = (callback, delay) => {
+      const timer = setTimeout(() => { timers.delete(timer); callback(); }, delay);
+      timers.add(timer);
     };
-    timer = setTimeout(poll, 800);
-    return () => { active = false; clearTimeout(timer); };
-  }, [comic?.status, story.id, selectedStyleId]);
+    for (const styleId of generatingStyleIds.split(',')) {
+      const poll = async () => {
+        if (!active) return;
+        if (!busyStyles.current.has(styleId)) {
+          const sequence = invalidateRequests(styleId);
+          try {
+            const r = await fetch(`/api/comics?story=${encodeURIComponent(story.id)}&style=${encodeURIComponent(styleId)}`);
+            if (!r.ok) throw new Error('request');
+            const body = await r.json();
+            if (!active) return;
+            if (requestSequences.current[styleId] === sequence) {
+              updateStyle(styleId, { comic:body.comic || null, loading:false,
+                error:messageFor(body.comic?.error, body.comic?.diagnostic) });
+              if (body.comic?.pages?.length)
+                setGeneratedStyleIds(current => current.includes(styleId) ? current : [...current, styleId]);
+              if (body.comic?.status !== 'generating') void loadGeneratedComicStories();
+            }
+          } catch {
+            if (active && requestSequences.current[styleId] === sequence)
+              updateStyle(styleId, { loading:false });
+          }
+        }
+        if (active) schedule(poll, styleId === selectedStyleRef.current ? 1200 : 5000);
+      };
+      schedule(poll, styleId === selectedStyleId ? 800 : 5000);
+    }
+    return () => { active = false; timers.forEach(clearTimeout); };
+  }, [generatingStyleIds, story.id, selectedStyleId]);
 
   useEffect(() => {
     if (comic?.status !== 'generating' || comic.phase !== 'illustrating'
         || !Number.isInteger(comic.currentImage) || !comic.stepStartedAt) {
-      if (comic?.status !== 'generating') previousImageStep.current = null;
+      if (comic?.status !== 'generating') delete previousImageStep.current[selectedStyleId];
       return;
     }
     const key = `${comic.imageProvider}:${comic.imageModel}:${comic.currentImage}:${comic.stepStartedAt}`;
-    const previous = previousImageStep.current;
+    const previous = previousImageStep.current[selectedStyleId];
     if (previous && previous.key !== key && previous.provider === comic.imageProvider
-        && previous.model === comic.imageModel) {
+        && previous.model === comic.imageModel && previous.runStartedAt === comic.startedAt
+        && comic.currentImage === previous.panel + 1) {
       rememberComicImageDuration(previous.provider, previous.model, Number(comic.stepStartedAt) - previous.startedAt);
     }
-    previousImageStep.current = {
+    previousImageStep.current[selectedStyleId] = {
       key, provider:comic.imageProvider, model:comic.imageModel,
-      startedAt:Number(comic.stepStartedAt),
+      startedAt:Number(comic.stepStartedAt), runStartedAt:comic.startedAt, panel:comic.currentImage,
     };
-  }, [comic?.status, comic?.phase, comic?.currentImage, comic?.stepStartedAt, comic?.imageProvider, comic?.imageModel]);
+  }, [selectedStyleId, comic?.status, comic?.phase, comic?.currentImage, comic?.stepStartedAt, comic?.imageProvider, comic?.imageModel]);
 
   // The elapsed time keeps ticking between polls, so a slow provider is visible right away.
   useEffect(() => {
@@ -489,25 +548,25 @@ export function Comic({ story, version, onClose }) {
         </div>}
       </>}
       {loading && <p role="status">Se încarcă…</p>}
-      {!loading && comic?.status !== 'generating' &&
+      {!initialLoading &&
         <div class="comic-style-select">
           <label for="comic-style-choice"><strong>{ui.comicStyleLabel}</strong></label>
           <div class="comic-style-picker">
-            <select id="comic-style-choice" value={selectedStyleId} disabled={working}
+            <select id="comic-style-choice" value={selectedStyleId}
               onChange={event => selectStyle(event.currentTarget.value)}>
               {orderedAvailableStyles.map(style =>
                 <option value={style.id} key={style.id}>
                   {generatedStyleIds.includes(style.id) ? '✓ ' : ''}{likedStyles.has(style.id) ? '★ ' : ''}{lang === 'en' ? style.en : style.ro}
                 </option>)}
             </select>
-            <button type="button" class="btn ghost comic-style-like" disabled={working || comic?.status !== 'complete'}
+            <button type="button" class="btn ghost comic-style-like" disabled={loading || working || comic?.status !== 'complete'}
               aria-pressed={selectedStyleLiked} onClick={toggleSelectedStyleLike}>
               {selectedStyleLiked ? `★ ${ui.comicStyleLiked}` : `☆ ${ui.comicStyleLike}`}
             </button>
           </div>
           {generatedStyleIds.includes(selectedStyleId) && <small>{ui.comicGeneratedMarker}</small>}
           <small>{selectedStyle?.[lang === 'en' ? 'descriptionEn' : 'descriptionRo']}</small>
-          {selectedStyle && <figure class="comic-style-sample" key={selectedStyle.id}>
+          {selectedStyle && selectedStyle.sample !== false && <figure class="comic-style-sample" key={selectedStyle.id}>
             <img src={comicStyleSampleSrc(selectedStyle.id)} width="1024" height="1024"
               alt={`${lang === 'en' ? 'Style sample' : 'Exemplu de stil'}: ${lang === 'en' ? selectedStyle.en : selectedStyle.ro}`}
               loading="lazy" decoding="async" />
@@ -515,6 +574,9 @@ export function Comic({ story, version, onClose }) {
               : ['minecraft', 'super-mario'].includes(selectedStyle.id)
                 ? ui.comicStyleEditedSampleCaption : ui.comicStyleSampleCaption}</figcaption>
           </figure>}
+        </div>}
+      {!loading && comic?.status !== 'generating' &&
+        <div class="comic-style-select">
           <label for="comic-tone-choice"><strong>{ui.comicToneLabel}</strong></label>
           <div class="comic-style-picker comic-tone-picker">
             <select id="comic-tone-choice" value={selectedToneId} disabled={working}

@@ -2,6 +2,15 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.76.0] - 2026-12-20
+
+### Added
+- Zece stiluri pentru poveștile în imagini, de la LEGO și Lorax la teatru de păpuși.
+
+### Changed
+- Poți schimba stilul benzii desenate în timp ce alte stiluri se generează.
+- La alegerea unui model ComfyUI se încarcă automat configurația recomandată memorată.
+
 ## [1.75.20] - 2026-12-20
 
 ### Fixed

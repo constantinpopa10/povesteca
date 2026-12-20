@@ -47,6 +47,14 @@ function comfyuiPresetFamily(model) {
   return 'xlturbo';
 }
 
+function withComfyuiPreset(settings, model) {
+  const family = comfyuiPresetFamily(model);
+  const rank = (settings.comfyuiPresetRanks || {})[family] || 1;
+  const [comfyuiSampler, comfyuiScheduler, comfyuiSteps, comfyuiCfg] =
+    COMFYUI_PRESETS[family][rank - 1] || COMFYUI_PRESETS[family][0];
+  return { ...settings, comfyuiSampler, comfyuiScheduler, comfyuiSteps, comfyuiCfg };
+}
+
 // The saved settings always carry the comic structure; older servers or files fall back to the defaults.
 function comicStructureFrom(saved) {
   const maxPages = isComicPages(saved?.comicMaxPages) ? saved.comicMaxPages : DEFAULT_COMIC_MAX_PAGES;
@@ -256,7 +264,10 @@ export function AdminPage() {
     if (test) {
       setImageTestProvider(provider); setImageTestModel(first); setImageChat([]);
     } else {
-      setSettings({ ...settings, imageProvider:provider, imageModel:first });
+      setSettings(current => {
+        const next = { ...current, imageProvider:provider, imageModel:first };
+        return provider === 'comfyui' && first ? withComfyuiPreset(next, first) : next;
+      });
     }
   }
   function chooseTranscriptionProvider(provider) {
@@ -436,7 +447,13 @@ export function AdminPage() {
         <label>
           <strong>{t.adminImageModel}</strong>
           <select value={settings.imageModel}
-            onChange={event => setSettings({ ...settings, imageModel:event.currentTarget.value })}>
+            onChange={event => {
+              const model = event.currentTarget.value;
+              setSettings(current => {
+                const next = { ...current, imageModel:model };
+                return current.imageProvider === 'comfyui' ? withComfyuiPreset(next, model) : next;
+              });
+            }}>
             {withSelected(imageModels, settings.imageModel).map(model =>
               <option value={model.id} key={model.id}>{imageModelName(model)}</option>)}
           </select>
@@ -500,10 +517,7 @@ export function AdminPage() {
             </label>
             <button type="button" class="btn ghost" onClick={() => setSettings(current => {
               if (current.imageProvider !== 'comfyui') return current;
-              const family = comfyuiPresetFamily(current.imageModel);
-              const rank = ((current.comfyuiPresetRanks || {})[family] || 1) - 1;
-              const [comfyuiSampler, comfyuiScheduler, comfyuiSteps, comfyuiCfg] = COMFYUI_PRESETS[family][rank];
-              return { ...current, comfyuiSampler, comfyuiScheduler, comfyuiSteps, comfyuiCfg };
+              return withComfyuiPreset(current, current.imageModel);
             })}>{DICT.ro.adminComfyuiLoadPreset}</button>
           </div>
           <label>

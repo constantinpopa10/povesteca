@@ -46,6 +46,7 @@ function dimensions(bytes) {
 }
 
 for (const style of COMIC_STYLES) {
+  if (style.sample === false) continue;
   const publicPath = comicStyleSampleSrc(style.id);
   const file = path.join('public', publicPath.replace(/^\/+/, ''));
   const info = await stat(file);
@@ -55,4 +56,4 @@ for (const style of COMIC_STYLES) {
     `${style.id} sample must be at least 1024×1024, got ${size.width}×${size.height}`);
 }
 
-console.log(`Comic style samples: ${COMIC_STYLES.length} full-size 1024×1024-or-larger images are present.`);
+console.log(`Comic style samples: ${COMIC_STYLES.filter(style => style.sample !== false).length} full-size 1024×1024-or-larger images are present.`);

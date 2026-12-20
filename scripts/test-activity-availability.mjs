@@ -66,7 +66,7 @@ assert.equal(player.includes('s.showActivitiesEarly)'), false,
   'the player no longer checks the administration setting at each button');
 assert.match(comic, /setPage\(0\);\s*void loadGeneratedComicStories\(\);/,
   'deleting comic images refreshes the generated-comic list');
-assert.match(comic, /void loadGeneratedComicStories\(\);[\s\S]*?\}, \[comic\?\.status, story\.id, selectedStyleId\]\)/,
+assert.match(comic, /if \(body\.comic\?\.status !== 'generating'\) void loadGeneratedComicStories\(\);[\s\S]*?\}, \[generatingStyleIds, story\.id, selectedStyleId\]\)/,
   'finishing a comic generation refreshes the generated-comic list');
 
 assert.match(store, /generatedVideoStories: \[\],/,

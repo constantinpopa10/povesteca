@@ -7,10 +7,12 @@ import {
 import { COMIC_STYLES, DEFAULT_COMIC_STYLE } from '../src/comic-styles.js';
 import { COMIC_TONES, DEFAULT_COMIC_TONE } from '../src/comic-tones.js';
 
-assert.equal(COMIC_STYLES.length, 23, 'the style selector has twenty-three distinct choices');
+assert.equal(COMIC_STYLES.length, 33, 'the style selector has thirty-three distinct choices');
 assert.deepEqual(COMIC_STYLES.slice(10).map(style => style.id), [
   'gouasa', 'plastilina', 'miniaturi', 'pixel', 'cerate',
-  'vitraliu', 'pasla', 'popup', 'animatie', 'art-nouveau', 'minecraft', 'super-mario', 'real-world',
+  'vitraliu', 'pasla', 'popup', 'animatie', 'art-nouveau', 'minecraft', 'super-mario',
+  'studio-ghibli', 'dragon-ball-z', 'transformers', 'sonic', 'lorax', 'lego', 'spongebob',
+  'cartoon-saloon', 'puppet-show', 'bobita-si-buburuza', 'real-world',
 ], 'new styles appear after the existing styles');
 assert.ok(COMIC_STYLES.every(style => style.ro && style.en && style.descriptionRo && style.descriptionEn
   && style.textPrompt && style.imagePrompt), 'each style has localized copy and both generation prompts');
