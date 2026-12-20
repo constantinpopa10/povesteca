@@ -3,7 +3,7 @@ import { storyById, storyFits, versionById, storyPageCover, cover, versionsBySto
 import { Cover, Pick } from './ui.jsx';
 import { DEFAULT_COMIC_SORT, sortSavedComicStories } from './comic-sort.js';
 import { getTranscript, transcribeVersion, usesYouTubeCaptions } from './transcription.js';
-import { getComicImageProgress, getComicProgressTiming, formatComicDuration } from './comic-progress.js';
+import { getComicImageProgress, getComicProgressTiming, formatComicDuration, getComicImageEstimate, rememberComicImageDuration, getComicPanelProgress } from './comic-progress.js';
 import { getComicGenerationInfo } from './comic-generation-info.js';
 import { set, useStore, useT, loadGeneratedComicStories } from './store.js';
 import { play } from './player.jsx';
@@ -74,6 +74,7 @@ export function Comic({ story, version, onClose }) {
   const [logsOpen, setLogsOpen] = useState(false);
   const [dismissedToneNotice, setDismissedToneNotice] = useState(null);
   const [now, setNow] = useState(() => Date.now());
+  const previousImageStep = useRef(null);
   const [requestStartedAt, setRequestStartedAt] = useState(0);
   const [page, setPage] = useState(0);
   const sourceVersion = version || versionById.get(comic?.sourceVersionId) || null;
@@ -330,6 +331,24 @@ export function Comic({ story, version, onClose }) {
     return () => { active = false; clearTimeout(timer); };
   }, [comic?.status, story.id, selectedStyleId]);
 
+  useEffect(() => {
+    if (comic?.status !== 'generating' || comic.phase !== 'illustrating'
+        || !Number.isInteger(comic.currentImage) || !comic.stepStartedAt) {
+      if (comic?.status !== 'generating') previousImageStep.current = null;
+      return;
+    }
+    const key = `${comic.imageProvider}:${comic.imageModel}:${comic.currentImage}:${comic.stepStartedAt}`;
+    const previous = previousImageStep.current;
+    if (previous && previous.key !== key && previous.provider === comic.imageProvider
+        && previous.model === comic.imageModel) {
+      rememberComicImageDuration(previous.provider, previous.model, Number(comic.stepStartedAt) - previous.startedAt);
+    }
+    previousImageStep.current = {
+      key, provider:comic.imageProvider, model:comic.imageModel,
+      startedAt:Number(comic.stepStartedAt),
+    };
+  }, [comic?.status, comic?.phase, comic?.currentImage, comic?.stepStartedAt, comic?.imageProvider, comic?.imageModel]);
+
   // The elapsed time keeps ticking between polls, so a slow provider is visible right away.
   useEffect(() => {
     if (comic?.status !== 'generating' && !working) return;
@@ -357,6 +376,7 @@ export function Comic({ story, version, onClose }) {
   const pageIndex = Math.min(page, Math.max(0, pageTotal - 1));
   const pageData = comic?.error === 'verification_failed' ? null : comic?.pages?.[pageIndex];
   const imageProgress = getComicImageProgress(comic);
+  const imageEstimateMs = getComicImageEstimate(comic?.imageProvider, comic?.imageModel);
   const textAttempts = Math.max(1, comic?.totalAttempts || comic?.attempt || 1);
   // Tone-rewrite and proofreading passes number their attempts beyond the text budget,
   // so their labels show the raw attempt without a denominator.
@@ -563,13 +583,23 @@ export function Comic({ story, version, onClose }) {
       </section>}
       {pageData && <section class={`comic-page comic-style--${comic?.styleId || DEFAULT_COMIC_STYLE}`} aria-label={t.page(pageIndex + 1, pageTotal)}>
         <div class="comic-panels">
-          {pageData.panels.map((panel, i) => <article class="comic-panel" key={`${pageIndex}-${i}`}>
+          {pageData.panels.map((panel, i) => {
+            const panelIndex = comic.pages.slice(0, pageIndex).reduce((sum, item) => sum + item.panels.length, 0) + i;
+            const panelPercent = getComicPanelProgress(comic, panelIndex, now, imageEstimateMs);
+            return <article class="comic-panel" key={`${pageIndex}-${i}`}>
             {panel.artwork && <img src={panel.artwork} alt={panel.alt} loading="lazy" />}
+            {!panel.artwork && comic.status === 'generating' && <div class="comic-panel-progress" role="status">
+              <progress max="100" value={panelPercent} aria-label={lang === 'en'
+                ? `Illustration ${panelIndex + 1}: ${panelPercent}%`
+                : `Ilustrația ${panelIndex + 1}: ${panelPercent}%`} />
+              <span>{panelPercent}%</span>
+            </div>}
             <div class="comic-copy">
               {panel.caption && <p>{panel.caption}</p>}
               {panel.dialogue.map((line, j) => <p class="comic-dialogue" key={j}>{line}</p>)}
             </div>
-          </article>)}
+          </article>;
+          })}
         </div>
         <nav class="comic-nav" aria-label={t.title}>
           <button type="button" class="btn ghost" disabled={pageIndex === 0}

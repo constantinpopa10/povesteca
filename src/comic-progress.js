@@ -29,3 +29,40 @@ export function getComicImageProgress(comic) {
     ? Math.min(comic.currentImage, total) : firstMissing >= 0 ? firstMissing + 1 : null;
   return { generated, total, remaining:Math.max(0, total - generated), currentImage };
 }
+
+const IMAGE_ESTIMATES_KEY = 'povesteca.comic-image-estimates.v1';
+const DEFAULT_IMAGE_ESTIMATE_MS = 90_000;
+
+function estimateKey(provider, model) {
+  return `${provider || 'unknown'}:${model || 'unknown'}`;
+}
+
+export function getComicImageEstimate(provider, model, storage = globalThis.localStorage) {
+  try {
+    const saved = JSON.parse(storage?.getItem(IMAGE_ESTIMATES_KEY) || '{}');
+    const value = saved[estimateKey(provider, model)];
+    return Number.isFinite(value) && value > 0 ? value : DEFAULT_IMAGE_ESTIMATE_MS;
+  } catch { return DEFAULT_IMAGE_ESTIMATE_MS; }
+}
+
+export function rememberComicImageDuration(provider, model, durationMs, storage = globalThis.localStorage) {
+  if (!Number.isFinite(durationMs) || durationMs < 1000) return;
+  try {
+    const saved = JSON.parse(storage?.getItem(IMAGE_ESTIMATES_KEY) || '{}');
+    const key = estimateKey(provider, model);
+    // Smooth out unusually fast/slow requests rather than letting one dominate.
+    saved[key] = Math.round(saved[key] ? saved[key] * 0.7 + durationMs * 0.3 : durationMs);
+    storage?.setItem(IMAGE_ESTIMATES_KEY, JSON.stringify(saved));
+  } catch { /* Storage can be disabled or full; progress remains usable with the fallback. */ }
+}
+
+export function getComicPanelProgress(comic, panelIndex, now, estimateMs) {
+  const panels = comic?.pages?.flatMap(page => page.panels || []) || [];
+  const panel = panels[panelIndex];
+  if (panel?.artwork) return 100;
+  if (comic?.status !== 'generating' || comic?.phase !== 'illustrating'
+      || comic?.currentImage !== panelIndex + 1) return 0;
+  const startedAt = Number(comic?.stepStartedAt);
+  if (!Number.isFinite(startedAt) || startedAt <= 0) return 0;
+  return Math.min(95, Math.floor(Math.max(0, now - startedAt) / estimateMs * 100));
+}

@@ -2,6 +2,11 @@
 
 Every change to Povesteca, newest first. The app shows the same list under “What's new” in the page footer. The Romanian version is [CHANGELOG.md](CHANGELOG.md).
 
+## [1.75.19] - 2026-12-20
+
+### Added
+- While a comic is being generated, each empty panel shows an estimated illustration percentage. The estimate adapts to previous durations for the same provider and model.
+
 ## [1.75.13-cli.25] - 2026-12-19
 
 ### Fixed

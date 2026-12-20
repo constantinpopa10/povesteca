@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { getComicImageProgress, getComicProgressTiming, formatComicDuration } from '../src/comic-progress.js';
+import { getComicImageProgress, getComicProgressTiming, formatComicDuration, getComicImageEstimate, rememberComicImageDuration, getComicPanelProgress } from '../src/comic-progress.js';
 
 const comic = {
   phase:'illustrating',
@@ -36,5 +36,22 @@ assert.equal(formatComicDuration(72000), '1 min 12 s');
 assert.equal(formatComicDuration(3725000), '1 h 02 min');
 assert.equal(formatComicDuration(null), '');
 assert.equal(formatComicDuration(-1), '');
+
+const storage = { value:'{}', getItem() { return this.value; }, setItem(_key, value) { this.value = value; } };
+assert.equal(getComicImageEstimate('cloudflare', 'model-a', storage), 90_000);
+rememberComicImageDuration('cloudflare', 'model-a', 60_000, storage);
+assert.equal(getComicImageEstimate('cloudflare', 'model-a', storage), 60_000);
+assert.equal(getComicPanelProgress({
+  status:'generating', phase:'illustrating', currentImage:3, stepStartedAt:1000,
+  pages:[{ panels:[{}, {}, {}] }],
+}, 2, 31_000, 60_000), 50);
+assert.equal(getComicPanelProgress({
+  status:'generating', phase:'illustrating', currentImage:3, stepStartedAt:1000,
+  pages:[{ panels:[{}, { artwork:'image' }, {}] }],
+}, 1, 31_000, 60_000), 100);
+assert.equal(getComicPanelProgress({
+  status:'generating', phase:'illustrating', currentImage:3, stepStartedAt:1000,
+  pages:[{ panels:[{}, {}, {}] }],
+}, 0, 31_000, 60_000), 0);
 
 console.log('comic progress: generated, remaining, active panel counts and elapsed time passed');

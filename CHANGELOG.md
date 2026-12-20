@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.75.19] - 2026-12-20
+
+### Added
+- În timpul generării, fiecare panou gol arată un procent estimat pentru ilustrație. Estimarea se adaptează după duratele anterioare ale aceluiași provider și model.
+
 ## [1.75.18] - 2026-12-19
 
 ### Added
