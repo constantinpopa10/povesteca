@@ -29,14 +29,18 @@ import {
   readComicImage, removeUnreferencedComicImages, storeComicImage,
 } from './comic-image-store.mjs';
 import { buildVideoPrompt, generateStoryVideoClip, generateVideoScript } from './story-video.mjs';
-import { fetchVideoModelCatalog } from './ai-model-catalog.mjs';
+import { fetchVideoModelCatalog, fetchComfyUIVideoModelChoices, fetchSoundtrackModels } from './ai-model-catalog.mjs';
+import { planSoundtracks } from './video-soundtrack-plan.mjs';
+import { soundtrackMuxAvailable } from './video-soundtrack-mux.mjs';
+import { createStoryVideoJournal } from './story-video-journal.mjs';
 import {
-  isStoryVideoFilename, removeUnreferencedStoryVideos, storyVideoFilename, storyVideoSize,
+  createStoryVideoFileProtection, isStoryVideoFilename, recoverInterruptedStoryVideos,
+  removeUnreferencedStoryVideos, storyVideoFilename, storyVideoSize,
   storyVideoUrl, storeStoryVideo,
 } from './story-video-store.mjs';
 import { DEFAULT_VIDEO_STYLE, getVideoStyle, isVideoStyle } from '../src/video-styles.js';
 import {
-  findVideoModel, isVideoSeconds, planVideoClips, VIDEO_PROVIDERS,
+  COMFYUI_VIDEO_MODELS, findVideoModel, isVideoSeconds, planVideoClips, VIDEO_PROVIDERS,
 } from '../src/video-models.js';
 
 const APP_VERSION = JSON.parse(await fs.readFile(new URL('../package.json', import.meta.url), 'utf8')).version;
@@ -55,6 +59,7 @@ const TRANSCRIPTS_FILE = path.join(DATA_DIR, 'transcripts.json');
 const ADMIN_AUTH_FILE = path.join(DATA_DIR, 'admin-auth.json');
 const COMIC_IMAGES_DIR = path.join(DATA_DIR, 'comic-images');
 const VIDEOS_FILE = path.join(DATA_DIR, 'videos.json');
+const VIDEO_JOURNAL_FILE = path.join(DATA_DIR, 'video-cleanup-journal.json');
 const STORY_VIDEOS_DIR = path.join(DATA_DIR, 'story-videos');
 const HOST = '0.0.0.0';
 const PREFIX = process.env.PREFIX || '/data/data/com.termux/files/usr';
@@ -74,6 +79,10 @@ const comicPending = new Map();
 const comicControllers = new Map();
 const videoPending = new Map();
 const videoControllers = new Map();
+const videoReservations = new Set();
+const videoFileProtection = createStoryVideoFileProtection();
+const videoJournal = createStoryVideoJournal(VIDEO_JOURNAL_FILE);
+let videoStorageSafe = false;
 const imageTestRates = new Map(), textTestRates = new Map();
 const adminSessions = new Map(), adminLoginRates = new Map();
 let adminAuth = null;
@@ -163,15 +172,35 @@ async function loadState() {
         comic.imageProgress = null;
         comic.updatedAt = Date.now();
       }
-  try { videos = JSON.parse(await fs.readFile(VIDEOS_FILE, 'utf8')); }
-  catch (e) { if (e.code !== 'ENOENT') console.error('Story videos unreadable:', e.message); }
-  for (const variants of Object.values(videos))
-    for (const video of Object.values(variants || {}))
-      if (video?.status === 'generating') {
-        video.status = 'failed';
-        video.error = 'interrupted';
-        video.updatedAt = Date.now();
-      }
+  let videoSnapshotMissing = false;
+  let snapshotValid = true;
+  try {
+    const savedVideos = JSON.parse(await fs.readFile(VIDEOS_FILE, 'utf8'));
+    if (!savedVideos || typeof savedVideos !== 'object' || Array.isArray(savedVideos)
+        || Object.values(savedVideos).some(variants => !variants || typeof variants !== 'object' || Array.isArray(variants)))
+      throw new Error('Invalid story videos snapshot');
+    videos = savedVideos;
+  } catch (e) {
+    if (e.code === 'ENOENT') videoSnapshotMissing = true;
+    else { snapshotValid = false; console.error('Story videos unreadable:', e.message); }
+  }
+  try {
+    const journalEntries = await videoJournal.load();
+    if (!snapshotValid || (videoSnapshotMissing && journalEntries.length))
+      throw new Error('Story video references unavailable; cleanup disabled');
+    const recoveredVideos = recoverInterruptedStoryVideos(videos);
+    if (recoveredVideos.changed) {
+      // Journal the staged references before publishing the restored snapshot.
+      await videoJournal.record(recoveredVideos.stagedFiles);
+      await persistVideos();
+    }
+    await removeUnreferencedStoryVideos([...journalEntries, ...recoveredVideos.stagedFiles],
+      videos, STORY_VIDEOS_DIR, videoFileProtection);
+    await videoJournal.clear();
+    videoStorageSafe = true;
+  } catch (error) {
+    console.error('Could not persist recovered story videos:', error.message);
+  }
 }
 function persist() {
   const snapshot = JSON.stringify(state);
@@ -427,8 +456,9 @@ function appendVideoLog(video, event) {
 }
 function videoView(video) {
   if (!video) return video;
+  const { previousVideo, ...visible } = video;
   return {
-    ...video,
+    ...visible,
     // the client shows elapsed times, so it reads the timestamps with the server's clock
     serverTime:Date.now(),
     clips:(video.clips || []).map(clip => {
@@ -439,6 +469,7 @@ function videoView(video) {
   };
 }
 function videoProviderConfigured(provider) {
+  if (provider === 'comfyui') return true;
   if (provider === 'pollinations') return Boolean(process.env.POLLINATIONS_AI);
   if (provider === 'minimax') return Boolean(process.env.MINIMAX_API_KEY);
   if (provider === 'edenai') return Boolean(process.env.EDEN_AI);
@@ -446,12 +477,24 @@ function videoProviderConfigured(provider) {
     return Boolean(process.env.CLOUDFLARE_API_TOKEN && /^[a-f0-9]{32}$/i.test(process.env.CLOUDFLARE_ACCOUNT_ID || ''));
   return false;
 }
-async function getVideoModelCatalog() {
+async function getVideoModelCatalog({ includeLocal = false } = {}) {
   if (!videoModelCatalog || videoModelCatalogUntil <= Date.now()) {
-    videoModelCatalog = await fetchVideoModelCatalog();
+    videoModelCatalog = await fetchVideoModelCatalog({ includeLocal:false, includeSoundtrack:false });
     videoModelCatalogUntil = Date.now() + 60 * 60 * 1000;
   }
-  return videoModelCatalog;
+  if (!includeLocal) return videoModelCatalog;
+  if (includeLocal === 'choices') {
+    const soundtrack = await fetchSoundtrackModels();
+    return {
+      video:[...videoModelCatalog.video, ...COMFYUI_VIDEO_MODELS.map(model => ({
+        ...model, ...(model.available === false ? {} : { availabilityUnchecked:true }),
+      }))],
+      soundtrack,
+    };
+  }
+  // Local availability and the live audio catalog are not cached with the cloud model list.
+  const [local, soundtrack] = await Promise.all([fetchComfyUIVideoModelChoices(), fetchSoundtrackModels()]);
+  return { video:[...videoModelCatalog.video, ...local], soundtrack };
 }
 // A saved video counts as generated only when it is complete and every clip file is still on disk.
 async function isEffectivelyGeneratedVideo(video) {
@@ -713,10 +756,10 @@ async function api(req, res, url) {
   }
   if (url.pathname === '/api/admin/ai-models' && req.method === 'GET') {
     const [models, videoModels, { samplers, schedulers }] = await Promise.all([
-      getAIModelCatalog({ includeComfyUI:true }), getVideoModelCatalog(), fetchComfyUISamplerOptions(),
+      getAIModelCatalog({ includeComfyUI:true }), getVideoModelCatalog({ includeLocal:'choices' }), fetchComfyUISamplerOptions(),
     ]);
     return send(res, 200, {
-      models:{ ...models, video:videoModels.video },
+      models:{ ...models, video:videoModels.video, soundtrack:videoModels.soundtrack },
       comfyuiSamplers:[...new Set([...samplers, 'euler', 'lcm', 'dpmpp_sde', 'dpmpp_2m', 'uni_pc', 'ddim'])],
       comfyuiSchedulers:[...new Set([...schedulers, 'simple', 'sgm_uniform', 'karras', 'exponential',
         'beta', 'normal', 'ddim_uniform', 'linear_quadratic', 'kl_optimal'])],
@@ -1428,12 +1471,26 @@ async function api(req, res, url) {
     const requested = url.searchParams.get('seconds');
     const seconds = requested === null ? aiSettings.videoSeconds : Number(requested);
     if (!isVideoSeconds(seconds)) return send(res, 400, { error:'bad_seconds' });
-    const model = findVideoModel((await getVideoModelCatalog()).video, aiSettings.videoProvider, aiSettings.videoModel);
+    const catalog = await getVideoModelCatalog({ includeLocal:aiSettings.videoProvider === 'comfyui' });
+    const model = findVideoModel(catalog.video, aiSettings.videoProvider, aiSettings.videoModel);
     const plan = model && planVideoClips(seconds, model);
     if (!plan) return send(res, 503, { error:'video_model_unavailable' });
+    const soundtrack = model.provider === 'comfyui'
+      ? planSoundtracks(aiSettings.videoSoundtrack, catalog.soundtrack, plan.clipSeconds,
+        { apiKey:process.env.POLLINATIONS_AI, muxAvailable:soundtrackMuxAvailable() }) : null;
     return send(res, 200, {
       provider:aiSettings.videoProvider, model:model.id, modelName:model.name, resolution:model.resolution,
-      ...plan, configured:videoProviderConfigured(aiSettings.videoProvider), sound:model.sound,
+      ...plan,
+      ...(soundtrack ? { videoEstimatedUsd:plan.estimatedUsd,
+        soundtrackEstimatedUsd:!Number.isFinite(soundtrack.estimatedUsd) ? null
+          : Math.round(soundtrack.estimatedUsd * plan.clips * 10000) / 10000,
+        estimatedUsd:!Number.isFinite(soundtrack.estimatedUsd) ? null
+          : Math.round((plan.estimatedUsd + soundtrack.estimatedUsd * plan.clips) * 10000) / 10000,
+        soundtrackError:soundtrack.error || null } : {}),
+      configured:videoProviderConfigured(aiSettings.videoProvider) && model.available !== false && !soundtrack?.error,
+      ...(soundtrack ? { unavailableReason:model.available === false
+        ? model.reason || 'comfyui_unavailable' : soundtrack.error || null } : {}),
+      sound:model.sound,
     });
   }
   if (url.pathname === '/api/videos') {
@@ -1482,38 +1539,73 @@ async function api(req, res, url) {
     if (body.styleId !== undefined && !isVideoStyle(body.styleId)) return send(res, 400, { error:'bad_style' });
     const targetStyleId = body.styleId || DEFAULT_VIDEO_STYLE;
     const pendingKey = videoKey(body.storyId, targetStyleId);
-    const existing = videos[body.storyId]?.[targetStyleId];
     if (body.action === 'cancel') {
+      const existing = videos[body.storyId]?.[targetStyleId];
       const controller = videoControllers.get(pendingKey);
       if (!controller || !existing || existing.status !== 'generating')
         return send(res, 409, { error:'video_not_generating' });
       controller.abort();
       return send(res, 202, { video:videoView(existing) });
     }
+    if (!videoStorageSafe) return send(res, 503, { error:'video_storage_unavailable' });
+    // Reserve before looking up the record: catalog discovery and transcript writes both yield.
+    // Cancellation bypasses this reservation so an active generation remains cancellable.
+    if (videoReservations.has(pendingKey)) return send(res, 409, { error:'video_generating' });
+    videoReservations.add(pendingKey);
+    try {
+    const existing = videos[body.storyId]?.[targetStyleId];
     if (body.action === 'delete') {
       if (!existing) return send(res, 404, { error:'not_found' });
-      if (existing.status === 'generating') return send(res, 409, { error:'video_generating' });
+      if (existing.status === 'generating' || videoPending.has(pendingKey))
+        return send(res, 409, { error:'video_generating' });
       const removedFiles = (existing.clips || []).map(clip => clip.file).filter(Boolean);
+      const releaseDeletedFiles = videoFileProtection.protect(removedFiles);
+      try {
+      try { await videoJournal.record(removedFiles); }
+      catch (error) {
+        console.error('Could not journal story video deletion:', error.message);
+        return send(res, 500, { error:'video_storage_unavailable' });
+      }
       delete videos[body.storyId][targetStyleId];
       if (!Object.keys(videos[body.storyId]).length) delete videos[body.storyId];
       try { await persistVideos(); }
       catch (error) {
+        videos[body.storyId] ||= {};
+        videos[body.storyId][targetStyleId] = existing;
         console.error('Could not delete story video:', error.message);
         return send(res, 500, { error:'video_storage_unavailable' });
       }
-      await removeUnreferencedStoryVideos(removedFiles, videos, STORY_VIDEOS_DIR);
+      } finally { releaseDeletedFiles(); }
+      await removeUnreferencedStoryVideos(removedFiles, videos, STORY_VIDEOS_DIR, videoFileProtection);
       return send(res, 200, { video:null });
     }
     if (body.action && body.action !== 'regenerate') return send(res, 400, { error:'bad' });
     const regenerate = body.action === 'regenerate';
     if (existing?.status === 'complete' && !regenerate) return send(res, 200, { video:videoView(existing) });
-    if (regenerate && existing?.status === 'generating') return send(res, 409, { error:'video_generating' });
+    if (regenerate && (existing?.status === 'generating' || videoPending.has(pendingKey)))
+      return send(res, 409, { error:'video_generating' });
     // Every generation costs money at the provider, so the page has to confirm the estimate first.
     if (body.confirmed !== true) return send(res, 400, { error:'confirmation_required' });
     if (!videoProviderConfigured(aiSettings.videoProvider)) return send(res, 503, { error:'video_not_configured' });
-    const model = findVideoModel((await getVideoModelCatalog()).video, aiSettings.videoProvider, aiSettings.videoModel);
+    const catalog = await getVideoModelCatalog({ includeLocal:aiSettings.videoProvider === 'comfyui' });
+    const model = findVideoModel(catalog.video, aiSettings.videoProvider, aiSettings.videoModel);
     const plan = model && planVideoClips(aiSettings.videoSeconds, model);
-    if (!plan) return send(res, 503, { error:'video_model_unavailable' });
+    if (!plan || model.available === false) return send(res, 503, { error:'video_model_unavailable' });
+    const soundtrack = model.provider === 'comfyui'
+      ? planSoundtracks(aiSettings.videoSoundtrack, catalog.soundtrack, plan.clipSeconds,
+        { apiKey:process.env.POLLINATIONS_AI, muxAvailable:soundtrackMuxAvailable() }) : null;
+    if (soundtrack?.error) return send(res, 503, soundtrack);
+    const estimatedUsd = soundtrack
+      ? Number.isFinite(soundtrack.estimatedUsd)
+        ? Math.round((plan.estimatedUsd + soundtrack.estimatedUsd * plan.clips) * 10000) / 10000
+        : null
+      : plan.estimatedUsd;
+    const soundtrackSignature = soundtrack ? JSON.stringify(soundtrack.tracks) : null;
+    if (!regenerate && (model.provider === 'comfyui' || existing?.provider === 'comfyui')
+        && existing?.clips?.some(clip => clip.file)
+        && (existing.provider !== model.provider || existing.model !== model.id
+          || (existing.soundtrackSignature || null) !== soundtrackSignature))
+      return send(res, 409, { error:'video_settings_changed' });
     // The script is reused only when it still has one scene per planned clip.
     const needsScript = regenerate || !existing?.scenes?.length || existing.scenes.length !== plan.clips;
     if (needsScript && (typeof body.transcript !== 'string'
@@ -1531,10 +1623,21 @@ async function api(req, res, url) {
     }
     if (videoPending.has(pendingKey)) return send(res, 202, { video:videoView(existing) });
     const jobSettings = { ...aiSettings };
-    const hadCompleteVideo = existing?.status === 'complete';
+    const hasRegenerationBackup = Boolean(existing)
+      && (regenerate || (needsScript && existing.clips?.some(clip => clip.file)));
+    const releasePreviousFiles = hasRegenerationBackup
+      ? videoFileProtection.protect((existing.clips || []).map(clip => clip.file).filter(Boolean))
+      : () => {};
+    const stagedCandidates = new Set();
+    const stagedReleases = [];
+    const releaseStagedFiles = () => {
+      for (const release of stagedReleases.splice(0)) release();
+    };
     const controller = new AbortController();
     const pending = (async () => {
-      const video = videos[body.storyId]?.[targetStyleId] || {
+      const video = hasRegenerationBackup ? {
+        ...structuredClone(existing), previousVideo:structuredClone(existing), scenes:[], clips:[],
+      } : videos[body.storyId]?.[targetStyleId] || {
         storyId:body.storyId, storyTitle:story.title, sourceVersionId:version.id,
         styleId:targetStyleId, status:'generating', scenes:[], clips:[],
         createdAt:Date.now(), updatedAt:Date.now(),
@@ -1542,6 +1645,7 @@ async function api(req, res, url) {
       video.sourceVersionId ||= version.id;
       video.styleId = targetStyleId;
       video.provider = jobSettings.videoProvider;
+      video.soundtrackSignature = soundtrackSignature;
       video.model = model.id;
       video.modelName = model.name;
       video.resolution = model.resolution;
@@ -1550,9 +1654,9 @@ async function api(req, res, url) {
       video.requestedSeconds = jobSettings.videoSeconds;
       video.plan = {
         clips:plan.clips, clipSeconds:plan.clipSeconds, totalSeconds:plan.totalSeconds,
-        estimatedUsd:plan.estimatedUsd,
+        estimatedUsd,
       };
-      video.estimatedUsd = plan.estimatedUsd;
+      video.estimatedUsd = estimatedUsd;
       if (regenerate) video.logs = [];
       video.diagnostic = null;
       video.status = 'generating'; video.error = null;
@@ -1599,7 +1703,7 @@ async function api(req, res, url) {
         });
         if (controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
         if (!result.scenes) {
-          video.status = hadCompleteVideo ? 'complete' : 'failed';
+          if (!hasRegenerationBackup) video.status = 'failed';
           video.error = result.error;
           video.updatedAt = Date.now();
           video.timing.finishedAt = video.updatedAt;
@@ -1612,6 +1716,7 @@ async function api(req, res, url) {
           throw new Error(result.error);
         }
         const replacedFiles = (video.clips || []).map(clip => clip.file).filter(Boolean);
+        await videoJournal.record(replacedFiles);
         const style = getVideoStyle(targetStyleId);
         video.continuity = result.continuity || '';
         video.scenes = result.scenes;
@@ -1628,7 +1733,7 @@ async function api(req, res, url) {
         video.timing.clipsStartedAt = video.timing.scriptFinishedAt;
         await persistVideos();
         if (replacedFiles.length) {
-          try { await removeUnreferencedStoryVideos(replacedFiles, videos, STORY_VIDEOS_DIR); }
+          try { await removeUnreferencedStoryVideos(replacedFiles, videos, STORY_VIDEOS_DIR, videoFileProtection); }
           catch (error) { console.error('Could not clean replaced story videos:', error.message); }
         }
       }
@@ -1646,13 +1751,22 @@ async function api(req, res, url) {
           pollinationsApiKey:process.env.POLLINATIONS_AI, minimaxApiKey:process.env.MINIMAX_API_KEY,
           edenApiKey:process.env.EDEN_AI, cloudflareAccountId:process.env.CLOUDFLARE_ACCOUNT_ID,
           cloudflareApiToken:process.env.CLOUDFLARE_API_TOKEN,
+          videoSoundtrack:soundtrack?.tracks,
           signal:controller.signal,
         });
         if (controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
         const stored = result.error ? result
-          : await storeStoryVideo(result, STORY_VIDEOS_DIR, { signal:controller.signal });
+          : await storeStoryVideo(result, STORY_VIDEOS_DIR, {
+            signal:controller.signal,
+            beforePublish:async file => {
+              const release = videoFileProtection.protect([file]);
+              stagedReleases.push(release);
+              stagedCandidates.add(file);
+              await videoJournal.record([file]);
+            },
+          });
         if (stored.error) {
-          video.status = 'failed';
+          if (!hasRegenerationBackup) video.status = 'failed';
           video.error = stored.error;
           video.updatedAt = Date.now();
           video.diagnostic = {
@@ -1663,6 +1777,7 @@ async function api(req, res, url) {
             ...(stored.providerStatus ? { providerStatus:stored.providerStatus } : {}),
             ...(stored.exception ? { exception:stored.exception } : {}),
             ...(stored.message ? { message:stored.message } : {}),
+            ...(stored.diagnostic ? { detail:stored.diagnostic } : {}),
           };
           appendVideoLog(video, { event:'failed', ...video.diagnostic });
           await persistVideos();
@@ -1680,10 +1795,38 @@ async function api(req, res, url) {
       video.status = 'complete'; video.phase = 'complete'; video.currentClip = null;
       video.error = null; video.updatedAt = Date.now();
       video.timing.finishedAt = video.updatedAt;
+      const previousVideo = video.previousVideo;
+      if (previousVideo) await videoJournal.record((previousVideo.clips || []).map(clip => clip.file).filter(Boolean));
+      delete video.previousVideo;
+      // The old record remains embedded in the last durable snapshot until this write succeeds.
       await persistVideos();
+      releasePreviousFiles();
+      releaseStagedFiles();
+      if (previousVideo) {
+        try {
+          await removeUnreferencedStoryVideos((previousVideo.clips || []).map(clip => clip.file).filter(Boolean),
+            videos, STORY_VIDEOS_DIR, videoFileProtection);
+        } catch (error) { console.error('Could not clean replaced story videos:', error.message); }
+      }
       return video;
     })().catch(async e => {
       const video = videos[body.storyId]?.[targetStyleId];
+      if (hasRegenerationBackup && video) {
+        const stagedFiles = [...stagedCandidates, ...(video.clips || []).map(clip => clip.file).filter(Boolean)];
+        const cancelled = controller.signal.aborted || e.name === 'AbortError';
+        const restored = {
+          ...existing, error:cancelled ? 'cancelled' : video.error || 'provider_unavailable',
+          diagnostic:video.diagnostic || null, updatedAt:Date.now(),
+        };
+        videos[body.storyId][targetStyleId] = restored;
+        try {
+          await persistVideos();
+          releasePreviousFiles();
+          releaseStagedFiles();
+          await removeUnreferencedStoryVideos(stagedFiles, videos, STORY_VIDEOS_DIR, videoFileProtection);
+        } catch (error) { console.error('Could not restore story video:', error.message); }
+        throw e;
+      }
       if (video && video.status === 'generating') {
         if (controller.signal.aborted || e.name === 'AbortError') {
           video.status = 'cancelled';
@@ -1713,11 +1856,16 @@ async function api(req, res, url) {
     videoPending.set(pendingKey, pending);
     videoControllers.set(pendingKey, controller);
     pending.finally(() => {
+      releasePreviousFiles();
+      releaseStagedFiles();
       videoPending.delete(pendingKey);
       videoControllers.delete(pendingKey);
     }).catch(() => {});
     pending.catch(e => console.error('Story video generation failed:', e.message));
     return send(res, 202, { video:videoView(videos[body.storyId]?.[targetStyleId]) });
+    } finally {
+      videoReservations.delete(pendingKey);
+    }
   }
   if (url.pathname === '/api/shared') {
     if (req.method === 'GET') return send(res, 200, shared);

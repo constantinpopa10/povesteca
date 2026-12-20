@@ -5,9 +5,10 @@ import {
 import { fetchCliTextModels } from './cli-model-catalog.mjs';
 import { FLUX_SCHNELL_MODEL, Z_IMAGE_MODEL, FLUXDEV_MODEL, hasComfyUIFluxSchnell, hasComfyUIZImage, hasComfyUIFluxDev } from './comfyui-image.mjs';
 import {
-  CLOUDFLARE_VIDEO_MODELS, EDENAI_VIDEO_MODELS, MINIMAX_VIDEO_MODELS, POLLINATIONS_VIDEO_MODELS,
+  CLOUDFLARE_VIDEO_MODELS, COMFYUI_VIDEO_MODELS, EDENAI_VIDEO_MODELS, MINIMAX_VIDEO_MODELS, POLLINATIONS_VIDEO_MODELS,
   normalizePollinationsVideoModels,
 } from '../src/video-models.js';
+import { inspectComfyUIVideo } from './comfyui-video.mjs';
 
 const NVIDIA_MODELS_URL = 'https://integrate.api.nvidia.com/v1/models';
 const CLOUDFLARE_MODELS_URL = 'https://api.cloudflare.com/client/v4/accounts';
@@ -425,11 +426,59 @@ export async function fetchPollinationsVideoModels({ request = fetch, url } = {}
   }
 }
 
-export async function fetchVideoModelCatalog({ request = fetch, url } = {}) {
-  const pollinations = await fetchPollinationsVideoModels({ request, url });
+export async function fetchVideoModelCatalog({ request = fetch, url, includeLocal = true, includeSoundtrack = true } = {}) {
+  const [pollinations, comfyui, soundtrack] = await Promise.all([
+    fetchPollinationsVideoModels({ request, url }),
+    includeLocal ? fetchComfyUIVideoModelChoices({ request }) : [],
+    includeSoundtrack ? fetchSoundtrackModels({ request }) : [],
+  ]);
   return {
-    video:[...pollinations, ...MINIMAX_VIDEO_MODELS, ...CLOUDFLARE_VIDEO_MODELS, ...EDENAI_VIDEO_MODELS],
+    video:[...pollinations, ...MINIMAX_VIDEO_MODELS, ...CLOUDFLARE_VIDEO_MODELS, ...EDENAI_VIDEO_MODELS, ...comfyui],
+    soundtrack,
   };
+}
+
+export async function fetchSoundtrackModels({ request = fetch } = {}) {
+  try {
+    const data = await getJson(request, 'https://gen.pollinations.ai/audio/models?reliability=all',
+      { headers:{ accept:'application/json' } });
+    if (!Array.isArray(data)) return [];
+    return data.filter(item => typeof item?.name === 'string'
+      && /^[a-z0-9][a-z0-9._:/-]{1,200}$/i.test(item.name)
+      && item.input_modalities?.includes('text') && item.output_modalities?.includes('audio')
+      && item.supported_endpoints?.includes('/audio/{text}'))
+      .map(item => {
+        const prices = item.pricing || {};
+        const perSecond = prices.completionAudioSeconds;
+        const extras = Object.entries(prices).filter(([key, value]) =>
+          !['currency', 'completionAudioSeconds', 'promptAudioSeconds'].includes(key) && Number(value) !== 0);
+        const simplePrice = typeof perSecond === 'string' && /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(perSecond)
+          && Number(perSecond) > 0 && !extras.length && !item.pricing_variants?.length;
+        return {
+          id:item.name, name:item.title || item.name, provider:'pollinations',
+          description:item.description || '', available:item.health?.status !== 'down',
+          minSeconds:item.min_duration, maxSeconds:item.max_duration, durations:item.allowed_durations,
+          usdPerSecond:simplePrice ? Number(perSecond) : null,
+        };
+      });
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchComfyUIVideoModelChoices({
+  request = fetch, comfyUrl = process.env.COMFYUI_URL || 'http://127.0.0.1:8188',
+} = {}) {
+  const nodes = new Map();
+  const getNodeInfo = node => {
+    if (!nodes.has(node)) nodes.set(node, getJson(request,
+      `${comfyUrl.replace(/\/+$/, '')}/object_info/${encodeURIComponent(node)}`)
+      .then(data => data?.[node]).catch(() => undefined));
+    return nodes.get(node);
+  };
+  return Promise.all(COMFYUI_VIDEO_MODELS.map(async model => ({
+    ...model, ...(await inspectComfyUIVideo(model.id, getNodeInfo)),
+  })));
 }
 
 const COMFYUI_FLUX_ID = `comfyui:${FLUX_SCHNELL_MODEL}`;

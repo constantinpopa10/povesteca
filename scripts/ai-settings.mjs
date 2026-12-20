@@ -1,5 +1,6 @@
 import { dirname } from 'node:path';
 import { textTokenLimit } from '../src/text-token-limits.js';
+import { DEFAULT_VIDEO_SOUNDTRACK, validVideoSoundtrack } from '../src/video-soundtrack.js';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import {
   COMIC_IMAGE_MODEL, COMIC_MODEL, DEFAULT_COMIC_FORMAT_PROMPT, DEFAULT_COMIC_FINAL_PROMPT,
@@ -39,6 +40,7 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
   videoProvider:DEFAULT_VIDEO_PROVIDER,
   videoModel:DEFAULT_VIDEO_MODEL,
   videoSeconds:DEFAULT_VIDEO_SECONDS,
+  videoSoundtrack:DEFAULT_VIDEO_SOUNDTRACK,
   imagePrompt:DEFAULT_IMAGE_PROMPT,
   comicImageResolution:DEFAULT_COMIC_IMAGE_RESOLUTION,
   comfyuiSampler:DEFAULT_COMFYUI_SAMPLER,
@@ -190,6 +192,7 @@ export function validateAISettings(value) {
   const videoProvider = value?.videoProvider ?? DEFAULT_VIDEO_PROVIDER;
   const videoModel = value?.videoModel ?? DEFAULT_VIDEO_MODEL;
   const videoSeconds = value?.videoSeconds ?? DEFAULT_VIDEO_SECONDS;
+  const videoSoundtrack = value?.videoSoundtrack ?? DEFAULT_VIDEO_SOUNDTRACK;
   const savedQuizPrompt = value?.quizPrompt;
   const quizPrompt = savedQuizPrompt === LEGACY_DEFAULT_QUIZ_PROMPT
     ? DEFAULT_QUIZ_PROMPT : savedQuizPrompt ?? DEFAULT_QUIZ_PROMPT;
@@ -264,6 +267,7 @@ export function validateAISettings(value) {
       || new Set(comicEnabledStoryFreedoms).size !== comicEnabledStoryFreedoms.length
       || !comicEnabledStoryFreedoms.includes(comicStoryFreedom)
       || !validVideoModel(videoProvider, videoModel) || !isVideoSeconds(videoSeconds)
+      || !validVideoSoundtrack(videoSoundtrack)
       || !validTranscriptionModel(transcriptionProvider, transcriptionModel)
       || !Number.isInteger(value.comicRetries) || value.comicRetries < 0 || value.comicRetries > 5
       || !Number.isInteger(textTimeoutSeconds) || textTimeoutSeconds < 15 || textTimeoutSeconds > 300
@@ -290,6 +294,7 @@ export function validateAISettings(value) {
     videoProvider,
     videoModel,
     videoSeconds,
+    videoSoundtrack,
     imagePrompt,
     comicImageResolution,
     comfyuiSampler:sanitizeComfyUIOption(value?.comfyuiSampler, DEFAULT_COMFYUI_SAMPLER),

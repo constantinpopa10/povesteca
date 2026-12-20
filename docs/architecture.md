@@ -43,6 +43,7 @@ The client is a Preact single-page app. No router library; `src/main.jsx` decide
 | `activity-availability.js` | decides when the activity buttons (questions, comics, video) unlock for a story |
 | `video-styles.js` | the ten fixed video styles |
 | `video-models.js` | video provider list, model rules, clip planning and cost estimate, shared with the server |
+| `video-soundtrack.js` | shared settings and provider availability for music and sound effects on local video |
 | `video-errors.js` | messages for the errors of a video generation |
 
 ### App server — `scripts/`
@@ -51,12 +52,16 @@ The client is a Preact single-page app. No router library; `src/main.jsx` decide
 |---|---|
 | `povesteca-server.mjs` | HTTP server: static files from `POVESTECA_ROOT` plus every `/api` route; admin sessions; rate limiting; pending-job maps for transcription, comics, quizzes and videos |
 | `admin-auth.mjs` | admin password hashing, verification and session tokens |
-| `ai-settings.mjs` | validates and persists the provider settings, including the video provider, model and total seconds; per-provider model-id rules. The per-instance ComfyUI sampler and scheduler settings also apply to both passes of the FLUX workflow: base generation and refinement of the upscaled latent. |
+| `ai-settings.mjs` | validates and persists provider settings, including a separate optional output-token limit for each text provider/model pair and the video provider, model and total seconds; per-provider model-id rules. The per-instance ComfyUI sampler and scheduler settings also apply to both passes of the FLUX and Z-Image workflows: base generation and refinement of the upscaled latent. |
 | `ai-model-catalog.mjs` | fetches and caches the model list of each provider, including the text-to-video models |
 | `ai-text-provider.mjs` | text completions over HTTP providers |
 | `cli-ai-provider.mjs` | text and image requests that go through local CLI providers |
 | `cli-image-artifact.mjs` | turns CLI output into image artifacts |
 | `comfyui-image.mjs` | queues a local ComfyUI workflow, polls for completion, and downloads the finished image |
+| `comfyui-video.mjs` | checks the local ComfyUI nodes and weights, queues a Wan workflow, and fetches the silent clip |
+| `video-soundtrack-plan.mjs` | checks selected audio models, durations, credentials and ffmpeg availability; leaves the price unknown when rates are missing |
+| `video-soundtrack.mjs` | generates each selected music or effects track through Pollinations |
+| `video-soundtrack-mux.mjs` | mixes the selected tracks when both are enabled and uses ffmpeg to mux AAC audio into the MP4 without re-encoding the video |
 | `story-transcription.mjs` | speech-to-text for a recording: fetches the audio, calls the ASR provider |
 | `youtube-captions.mjs` | transcript for recordings that only exist on YouTube |
 | `story-comic.mjs` | comic generation: scene script from the text model, panels from the image model, artwork, retries and recovery |
@@ -64,6 +69,7 @@ The client is a Preact single-page app. No router library; `src/main.jsx` decide
 | `story-video.mjs` | story video generation: scene script from the text model, clips with sound asked from the video provider wherever its API allows it, retries, progress stages and timings |
 | `comic-image-store.mjs` | stores generated artwork as files named after the sha256 of their bytes, and serves them under `/api/comic-images/` |
 | `story-video-store.mjs` | stores generated clips as files named after the sha256 of their bytes, and removes the files no video refers to any more |
+| `story-video-journal.mjs` | records content-addressed clip files awaiting cleanup after replacements or deletion, keeping candidates durable until startup recovery has restored and checked the video snapshot |
 
 ### HTTP API
 
@@ -112,6 +118,7 @@ Writable state, all JSON files under `POVESTECA_DATA_DIR`:
 | `shared-library.json` | favourites, history, positions, comic style likes |
 | `comics.json` | generated comics, per story and per style, with pages and panels, text and image model IDs, their saved display names and billing classes, and timing marks (`startedAt`, `textFinishedAt`, `finishedAt`, accumulated `durationMs`) |
 | `videos.json` | generated story videos, per story and per style, with clips, status, stage timings and diagnostic |
+| `video-cleanup-journal.json` | clip files waiting for safe cleanup after replacement, deletion or interrupted storage |
 | `quizzes.json` | generated quizzes |
 | `transcripts.json` | cached transcripts |
 | `comic-images/` | the artwork files themselves |
@@ -119,16 +126,18 @@ Writable state, all JSON files under `POVESTECA_DATA_DIR`:
 
 Provider credentials are **not** in the repository. They come from environment variables
 (`CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `EDEN_AI`, `POLLINATIONS_AI`,
-`MINIMAX_API_KEY`, `PUTER_AUTH_TOKEN`, `PUTER_JS`, and the NVIDIA and DeepSeek keys).
+`MINIMAX_API_KEY`, `PUTER_AUTH_TOKEN`, `PUTER_JS`, and the NVIDIA, DeepSeek and GLM keys).
 
 ### External providers
 
 | Role | Candidates |
 |---|---|
-| Text | NVIDIA, Cloudflare Workers AI, EdenAI, MiniMax, DeepSeek, Pollinations, and the local CLI providers Codex CLI and Antigravity CLI |
+| Text | NVIDIA, Cloudflare Workers AI, EdenAI, MiniMax, DeepSeek, GLM (Z.ai), Pollinations, and the local CLI providers Codex CLI and Antigravity CLI |
 | Image | Cloudflare, EdenAI, Pollinations, MiniMax, Puter, the CLI providers, and local ComfyUI (no API key or per-image charge) |
 | Speech-to-text | Whisper on Cloudflare, EdenAI, MiniMax ASR |
 | Text-to-video | Pollinations, MiniMax, EdenAI, Cloudflare Workers AI; the CLI providers Codex CLI and Antigravity CLI have no text-to-video models |
+| Local text-to-video | ComfyUI with Wan 2.1 T2V 1.3B or Wan 2.2 TI2V 5B, subject to installed nodes and weights; CogVideoX 2B is unavailable because its wrapper is not integrated |
+| Soundtrack for local video | Pollinations music and sound effects, using explicit model selections; EdenAI, Cloudflare Workers AI, OpenAI and Codex CLI are listed as unavailable because soundtrack generation is unverified |
 | Media | YouTube (captions and playback) |
 | Cast | the `catt` Chromecast CLI, which discovers and controls the speakers |
 
@@ -159,6 +168,13 @@ cancelled and resumed, a finished video can be regenerated, and a saved video ca
 The video button sits next to the comics button on the story and recording pages; it unlocks once
 the story has been listened to, when the early-activities setting is on, or when the story already
 has a saved video.
+
+For the local ComfyUI route, the admin must enable music, sound effects, or both and
+select a Pollinations audio model for each enabled kind. The server renders a silent Wan
+clip, requests the selected tracks for that scene, and muxes them with ffmpeg before
+storing the clip. This path does not generate narration; prompting for no speech or
+singing is not a guarantee. The estimate can have an unknown price when a selected
+audio model has no usable rate. Cloud video still uses the provider's own audio path.
 
 **Quiz.** `/api/quiz` returns the cached quiz of a version, or generates ten questions with the
 text model and stores them in `quizzes.json`.

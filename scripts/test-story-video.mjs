@@ -324,7 +324,7 @@ const asksForSound = ({ url, body }) => {
   const input = body?.input && typeof body.input === 'object' ? body.input : body;
   return Boolean(input) && (input.audio === true || input.generate_audio === true);
 };
-for (const item of STATIC_VIDEO_MODELS) {
+for (const item of STATIC_VIDEO_MODELS.filter(model => model.provider !== 'comfyui')) {
   const sent = [];
   const answer = async (url, options = {}) => {
     sent.push({ url, body:options.body ? JSON.parse(options.body) : null });

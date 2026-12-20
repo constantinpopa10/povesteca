@@ -275,13 +275,14 @@ try {
   const catalog = await (await fetch(base + '/api/admin/ai-models', { headers:admin() })).json();
   assert.equal(catalog.models.video.length, STATIC_VIDEO_MODELS.length);
   for (const item of catalog.models.video)
-    assert.ok(['requested', 'native'].includes(item.sound), item.id + ' declares how its sound is obtained');
+    assert.ok(['requested', 'native', 'separate'].includes(item.sound), item.id + ' declares how its sound is obtained');
   assert.ok(catalog.models.video.some(item => item.provider === 'pollinations' && item.id === DEFAULT_VIDEO_MODEL));
   assert.deepEqual(catalog.videoProviders.map(item => [item.id, item.configured, item.models]), [
     ['pollinations', true, POLLINATIONS_VIDEO_MODELS.length],
     ['minimax', false, MINIMAX_VIDEO_MODELS.length],
     ['edenai', false, EDENAI_VIDEO_MODELS.length],
     ['cloudflare', false, CLOUDFLARE_VIDEO_MODELS.length],
+    ['comfyui', true, 3],
     ['codex-cli', false, 0],
     ['antigravity-cli', false, 0],
   ]);
@@ -323,7 +324,7 @@ try {
   assert.deepEqual(afterRegenerate, second.clips.map(item => item.url.split('/').pop()).sort());
   assert.deepEqual((await requests()).map(item => item.kind), ['text', 'clip', 'text', 'clip', 'clip']);
 
-  // --- cancel while the second clip is generated, then resume ---
+  // --- cancellation while regenerating preserves the previously completed video ---
   const slowTranscript = transcript + ' slow-clip';
   const cancelling = await post({ storyId, versionId:version.id, styleId, confirmed:true, transcript:slowTranscript, action:'regenerate' });
   assert.equal(cancelling.status, 202);
@@ -340,25 +341,11 @@ try {
   assert.equal(joined.status, 202, 'the running generation is joined, not restarted');
   const cancelled = await post({ storyId, versionId:version.id, styleId, action:'cancel' });
   assert.equal(cancelled.status, 202);
-  const stopped = await waitFor('the cancelled video', video => video.status === 'cancelled');
+  const stopped = await waitFor('the restored video', video => video.status === 'complete' && video.error === 'cancelled');
   assert.equal(stopped.error, 'cancelled');
-  assert.equal(stopped.phase, 'cancelled');
-  assert.equal(stopped.currentClip, null);
-  assert.ok(stopped.timing.finishedAt >= stopped.clips[1].startedAt);
-  assert.equal(stopped.clips[0].status, 'ready');
-  assert.equal(stopped.clips[1].status, 'pending');
-  const beforeResume = (await requests()).length;
-  const resumed = await post({ storyId, versionId:version.id, styleId, confirmed:true });
-  assert.equal(resumed.status, 202, 'a saved script is reused without a transcript');
-  const resumedVideo = (await resumed.json()).video;
-  assert.equal(resumedVideo.phase, 'clips');
-  assert.equal(resumedVideo.timing.scriptStartedAt, null);
-  assert.equal(resumedVideo.timing.clipsStartedAt, resumedVideo.timing.startedAt);
-  const finished = await waitFor('the resumed video', video => video.status === 'complete');
-  assert.equal(finished.clips.length, 2);
-  assert.equal(finished.clips[0].finishedAt, stopped.clips[0].finishedAt, 'the clip generated before the cancel is kept');
-  assert.ok(finished.clips[1].finishedAt > stopped.timing.finishedAt);
-  assert.deepEqual((await requests()).slice(beforeResume).map(item => item.kind), ['clip'], 'only the missing clip is generated');
+  assert.deepEqual(stopped.clips.map(item => item.url), second.clips.map(item => item.url));
+  assert.deepEqual(await storedFiles(), second.clips.map(item => item.url.split('/').pop()).sort());
+  for (const oldClip of second.clips) assert.equal((await fetch(base + oldClip.url)).status, 200);
 
   // --- a provider without a key, and a model the catalog does not have ---
   assert.equal((await save({ ...settings, videoProvider:'cloudflare', videoModel:'vidu/q3-pro' })).status, 200);

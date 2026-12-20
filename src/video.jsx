@@ -287,6 +287,10 @@ export function StoryVideo({ story, version, onClose }) {
     if (code === 'invalid_response') return ui.videoInvalidResponse;
     if (code === 'video_not_configured') return ui.videoNotConfigured;
     if (code === 'video_model_unavailable') return ui.videoModelUnavailable;
+    if (code === 'comfyui_unavailable' || code === 'comfyui_error' || code === 'comfyui_timeout')
+      return ui.videoLocalUnavailable(ui.videoLocalReasons.comfyui_unavailable);
+    if (code === 'video_settings_changed') return ui.videoSettingsChanged;
+    if (code?.startsWith('soundtrack_')) return ui.videoSoundtrackError;
     if (code === 'video_too_large') return ui.videoTooLarge;
     if (code === 'invalid_video') return ui.videoInvalidVideo;
     if (code === 'video_storage_unavailable' || code === 'transcript_storage_unavailable')
@@ -323,10 +327,14 @@ export function StoryVideo({ story, version, onClose }) {
           ? <section class="video-estimate" aria-labelledby="video-estimate-title">
               <strong id="video-estimate-title">{ui.videoEstimateTitle}</strong>
               <p>{ui.videoEstimateLine(estimate.modelName, estimate.clips, estimate.clipSeconds)}</p>
-              <p>{ui.videoEstimateTotal(estimate.totalSeconds)} · {ui.videoEstimateCost(cost)}</p>
+              <p>{ui.videoEstimateTotal(estimate.totalSeconds)} · {estimate.sound === 'separate'
+                ? Number.isFinite(estimate.estimatedUsd) ? ui.videoLocalKnownCost(cost) : ui.videoLocalCost
+                : ui.videoEstimateCost(cost)}</p>
               {!estimate.exact && <p><small>{ui.videoEstimateAdjusted(estimate.requestedSeconds, estimate.totalSeconds)}</small></p>}
-              <small>{ui.videoEstimateNote(estimate.resolution)}{estimate.sound === 'native' ? ` ${ui.videoEstimateNativeSound}` : ''}</small>
-              {!estimate.configured && <p role="alert">{ui.videoNotConfigured}</p>}
+              <small>{estimate.sound === 'separate' ? ui.adminLocalVideoNote : ui.videoEstimateNote(estimate.resolution)}{estimate.sound === 'native' ? ` ${ui.videoEstimateNativeSound}` : ''}</small>
+              {!estimate.configured && <p role="alert">{estimate.sound === 'separate'
+                ? ui.videoLocalUnavailable(ui.videoLocalReasons[estimate.unavailableReason] || estimate.unavailableReason || 'ComfyUI')
+                : ui.videoNotConfigured}</p>}
             </section>
           : estimateFailed && <p role="alert">{ui.videoEstimateUnavailable}</p>}
         {switching && <p role="status">{ui.videoLoading}</p>}
@@ -338,7 +346,11 @@ export function StoryVideo({ story, version, onClose }) {
       </div>}
       {confirming && estimate && <section ref={confirmRef} class="video-confirm" role="group" aria-labelledby="video-confirm-title">
         <strong id="video-confirm-title">{ui.videoConfirmTitle}</strong>
-        <p>{(confirming === 'regenerate' ? ui.videoConfirmRegenerate : ui.videoConfirm)(estimate.clips, estimate.clipSeconds, cost)}</p>
+        <p>{estimate.sound === 'separate'
+          ? Number.isFinite(estimate.estimatedUsd)
+            ? (confirming === 'regenerate' ? ui.videoLocalKnownConfirmRegenerate : ui.videoLocalKnownConfirm)(estimate.clips, estimate.clipSeconds, cost)
+            : (confirming === 'regenerate' ? ui.videoLocalConfirmRegenerate : ui.videoLocalConfirm)(estimate.clips, estimate.clipSeconds)
+          : (confirming === 'regenerate' ? ui.videoConfirmRegenerate : ui.videoConfirm)(estimate.clips, estimate.clipSeconds, cost)}</p>
         <div class="video-confirm-actions">
           <button type="button" class="btn primary" disabled={working} onClick={() => start(confirming === 'regenerate')}>{ui.videoConfirmYes}</button>
           <button type="button" class="btn ghost" disabled={working} onClick={() => setConfirming(null)}>{ui.videoConfirmNo}</button>

@@ -7,6 +7,7 @@ export const VIDEO_PROVIDERS = Object.freeze([
   { id:'minimax', name:'MiniMax' },
   { id:'edenai', name:'EdenAI' },
   { id:'cloudflare', name:'Cloudflare Workers AI' },
+  { id:'comfyui', name:'ComfyUI (local)' },
   // Codex CLI and Antigravity CLI are listed because the administration asks for them. Neither
   // offers a text-to-video model, so neither ever has a selectable model.
   { id:'codex-cli', name:'Codex CLI' },
@@ -95,8 +96,25 @@ export const EDENAI_VIDEO_MODELS = Object.freeze([
   videoModel('edenai', 'edenai:xai/grok-imagine-video-1.5', 'xAI · Grok Imagine Video 1.5', 'native', { resolution:'1280x720', minSeconds:1, maxSeconds:15, usdPerSecond:0.25 }),
 ]);
 
+// Encoded duration is frames / fps, not the interval between the first and last frame.
+export const COMFYUI_VIDEO_MODELS = Object.freeze([
+  videoModel('comfyui', 'wan-2.1-t2v-1.3b', 'Wan 2.1 T2V 1.3B', 'separate', {
+    resolution:'832×480', minSeconds:81 / 16, maxSeconds:81 / 16, durations:[81 / 16],
+    usdPerVideo:0,
+  }),
+  videoModel('comfyui', 'wan-2.2-ti2v-5b', 'Wan 2.2 TI2V 5B', 'separate', {
+    resolution:'832×480', minSeconds:121 / 24, maxSeconds:121 / 24, durations:[121 / 24],
+    usdPerVideo:0,
+  }),
+  videoModel('comfyui', 'cogvideox-2b', 'CogVideoX 2B', 'separate', {
+    resolution:'720×480', minSeconds:49 / 8, maxSeconds:49 / 8, durations:[49 / 8],
+    usdPerVideo:0, available:false, reason:'cogvideox_wrapper_unavailable',
+  }),
+]);
+
 export const STATIC_VIDEO_MODELS = Object.freeze([
   ...POLLINATIONS_VIDEO_MODELS, ...MINIMAX_VIDEO_MODELS, ...CLOUDFLARE_VIDEO_MODELS, ...EDENAI_VIDEO_MODELS,
+  ...COMFYUI_VIDEO_MODELS,
 ]);
 
 const VIDEO_MODEL_RULES = Object.freeze({
@@ -104,6 +122,7 @@ const VIDEO_MODEL_RULES = Object.freeze({
   minimax:/^minimax:MiniMax-H3(?:-(?:Highspeed|Lite|Max|Max-Turbo|MG|NC))?$/,
   edenai:/^edenai:[a-z0-9][a-z0-9._-]{0,80}\/[a-z0-9][a-z0-9._-]{0,120}$/i,
   cloudflare:/^[a-z0-9][a-z0-9._-]{0,80}\/[a-z0-9][a-z0-9._-]{0,120}$/i,
+  comfyui:/^(?:wan-2\.1-t2v-1\.3b|wan-2\.2-ti2v-5b|cogvideox-2b)$/,
 });
 
 export function isVideoProvider(id) {
@@ -130,7 +149,7 @@ export function hasVideoSound(model) {
 // Every duration the model accepts, smallest first.
 export function allowedVideoDurations(model) {
   if (Array.isArray(model?.durations) && model.durations.length)
-    return [...new Set(model.durations.filter(Number.isInteger))].sort((a, b) => a - b);
+    return [...new Set(model.durations.filter(value => Number.isFinite(value) && value > 0))].sort((a, b) => a - b);
   const min = Number.isInteger(model?.minSeconds) ? model.minSeconds : 1;
   const max = Number.isInteger(model?.maxSeconds) ? model.maxSeconds : min;
   if (max < min) return [];

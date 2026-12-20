@@ -1,5 +1,9 @@
 import { requestTextCompletion } from './ai-text-provider.mjs';
 import { VIDEO_ASPECT_RATIO, VIDEO_MAX_CLIPS, hasVideoSound } from '../src/video-models.js';
+import { generateComfyUIVideo } from './comfyui-video.mjs';
+import { generateVideoSoundtrack } from './video-soundtrack.mjs';
+import { muxVideoSoundtracks } from './video-soundtrack-mux.mjs';
+import { VIDEO_SOUNDTRACK_KINDS } from '../src/video-soundtrack.js';
 
 // The text model writes the scenes; the video model turns each scene into one clip with sound.
 export const VIDEO_PROMPT_MAX_CHARACTERS = 2000;
@@ -395,12 +399,38 @@ async function cloudflareClip({
 export async function generateStoryVideoClip({
   model, prompt, seconds,
   pollinationsApiKey, minimaxApiKey, edenApiKey, cloudflareAccountId, cloudflareApiToken,
+  videoSoundtrack,
   request = fetch, signal, pollIntervalMs = 10000, maxWaitMs = 20 * 60 * 1000,
+  comfyVideo = generateComfyUIVideo, soundtrackRequest = generateVideoSoundtrack, mux = muxVideoSoundtracks,
 }) {
   if (signal?.aborted) return { error:'cancelled' };
-  if (!model || typeof model.id !== 'string' || !Number.isInteger(seconds) || seconds < 1
+  if (!model || typeof model.id !== 'string' || !Number.isFinite(seconds) || seconds < 1
       || typeof prompt !== 'string' || !prompt.trim())
     return { error:'invalid_request' };
+  if (model.provider === 'comfyui') {
+    if (model.available === false) return { error:'video_model_unavailable', diagnostic:{ reason:model.reason } };
+    const selected = VIDEO_SOUNDTRACK_KINDS.filter(kind => videoSoundtrack?.[kind]?.enabled);
+    if (!selected.length) return { error:'soundtrack_not_configured' };
+    if (selected.some(kind => videoSoundtrack[kind].provider !== 'pollinations' || !videoSoundtrack[kind].model))
+      return { error:'soundtrack_provider_unavailable' };
+    if (!pollinationsApiKey) return { error:'soundtrack_not_configured' };
+    const video = await comfyVideo({ model:model.id, prompt, signal });
+    if (video.error) return video;
+    const tracks = [];
+    for (const kind of selected) {
+      const sound = await soundtrackRequest({
+        ...videoSoundtrack[kind], kind,
+        prompt:`${kind === 'music' ? 'Instrumental background music' : 'Sound effects'} for this scene. No speech or singing. ${prompt}`,
+        duration:videoSoundtrack[kind].duration, apiKey:pollinationsApiKey, request, signal,
+      });
+      if (sound.error) return { error:'soundtrack_generation_failed', diagnostic:{
+        kind, provider:sound.provider, model:videoSoundtrack[kind].model, reason:sound.error,
+        ...(sound.httpStatus ? { httpStatus:sound.httpStatus } : {}),
+      } };
+      tracks.push(sound.audio);
+    }
+    return mux(video.video, tracks, { signal });
+  }
   // A model whose sound is not declared is never called.
   if (!hasVideoSound(model)) return { error:'video_model_unavailable' };
   try {

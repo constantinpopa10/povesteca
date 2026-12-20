@@ -21,6 +21,7 @@ import {
   DEFAULT_VIDEO_MODEL, DEFAULT_VIDEO_PROVIDER, DEFAULT_VIDEO_SECONDS, VIDEO_PROVIDERS, VIDEO_SECONDS_LIMIT,
   findVideoModel, formatVideoCost, planVideoClips,
 } from './video-models.js';
+import { DEFAULT_VIDEO_SOUNDTRACK, VIDEO_SOUNDTRACK_KINDS, VIDEO_SOUNDTRACK_PROVIDERS } from './video-soundtrack.js';
 
 // Each preset stores sampler, scheduler, steps and checkpoint CFG, in that order.
 const COMFYUI_PRESETS = {
@@ -109,6 +110,7 @@ export function AdminPage() {
           videoProvider:body.settings.videoProvider || DEFAULT_VIDEO_PROVIDER,
           videoModel:body.settings.videoModel || DEFAULT_VIDEO_MODEL,
           videoSeconds:Number.isInteger(body.settings.videoSeconds) ? body.settings.videoSeconds : DEFAULT_VIDEO_SECONDS,
+          videoSoundtrack:body.settings.videoSoundtrack || DEFAULT_VIDEO_SOUNDTRACK,
         });
         const structure = comicStructureFrom(body.settings);
         setStructureText({
@@ -243,12 +245,19 @@ export function AdminPage() {
   const videoModel = findVideoModel(models.video || [], settings?.videoProvider, settings?.videoModel);
   const videoPlan = videoModel && planVideoClips(settings?.videoSeconds, videoModel);
   const videoProviderInfo = id => videoProviders.find(provider => provider.id === id);
-  const videoPrice = model => Number.isFinite(model.usdPerVideo)
+  const videoPrice = model => model.provider === 'comfyui' ? ''
+    : Number.isFinite(model.usdPerVideo)
     ? t.adminVideoPricePerVideo(formatVideoCost(model.usdPerVideo, lang))
     : Number.isFinite(model.usdPerSecond)
       ? t.adminVideoPricePerSecond(formatVideoCost(model.usdPerSecond + (model.usdPerAudioSecond || 0), lang))
       : '';
-  const videoModelName = model => `${model.name}${videoPrice(model) ? ` · ${videoPrice(model)}` : ''}${model.sound === 'native' ? ` · ${t.adminVideoNativeSound}` : ''}`;
+  const videoModelName = model => `${model.name}${videoPrice(model) ? ` · ${videoPrice(model)}` : ''}${model.sound === 'native' ? ` · ${t.adminVideoNativeSound}` : ''}${model.available === false ? ` · ${model.reason === 'cogvideox_wrapper_unavailable' ? t.adminCogVideoMissing : t.adminVideoUnavailable}` : model.availabilityUnchecked ? ` · ${t.adminVideoCheckOnUse}` : ''}`;
+
+  function setSoundtrack(kind, changes) {
+    setSettings(current => ({ ...current, videoSoundtrack:{
+      ...current.videoSoundtrack, [kind]:{ ...current.videoSoundtrack[kind], ...changes },
+    } }));
+  }
 
   function chooseTextProvider(provider, test = false) {
     const first = availableTextModels(provider)[0]?.id || '';
@@ -721,12 +730,12 @@ export function AdminPage() {
             <select value={settings.videoModel} disabled={!videoCatalogLoaded || !videoModels.length}
               onChange={event => setSettings({ ...settings, videoModel:event.currentTarget.value })}>
               {withSelected(videoModels, settings.videoModel).map(model =>
-                <option value={model.id} key={model.id}>{videoModelName(model)}</option>)}
+                <option value={model.id} key={model.id} disabled={model.available === false}>{videoModelName(model)}</option>)}
             </select>
           </label>
           {!videoCatalogLoaded ? <p class="muted">{t.adminLoading}</p>
             : !videoModels.length ? <p class="muted">{t.adminVideoNoModels}</p>
-              : videoModel && <p class="muted">{t.adminVideoModelInfo(videoModel.resolution, videoModel.minSeconds, videoModel.maxSeconds)} · {t.adminVideoResolutionNote}{videoModel.sound === 'native' ? ` ${t.adminVideoNativeSoundNote}` : ''}</p>}
+              : videoModel && <p class="muted">{t.adminVideoModelInfo(videoModel.resolution, videoModel.minSeconds, videoModel.maxSeconds)} · {videoModel.provider === 'comfyui' ? t.adminLocalVideoNote : t.adminVideoResolutionNote}{videoModel.sound === 'native' ? ` ${t.adminVideoNativeSoundNote}` : ''}</p>}
           <label>
             <strong>{t.adminVideoSeconds}</strong>
             <select value={settings.videoSeconds}
@@ -737,9 +746,45 @@ export function AdminPage() {
           </label>
           <p class="muted">{t.adminVideoSecondsHint}</p>
           {videoPlan && <p class="muted">
-            {t.adminVideoPlan(videoPlan.clips, videoPlan.clipSeconds, videoPlan.totalSeconds, formatVideoCost(videoPlan.estimatedUsd, lang))}
+            {settings.videoProvider === 'comfyui'
+              ? t.adminLocalVideoPlan(videoPlan.clips, videoPlan.clipSeconds, videoPlan.totalSeconds)
+              : t.adminVideoPlan(videoPlan.clips, videoPlan.clipSeconds, videoPlan.totalSeconds, formatVideoCost(videoPlan.estimatedUsd, lang))}
             {videoPlan.exact ? '' : ` ${t.adminVideoPlanAdjusted}`}
           </p>}
+          {settings.videoProvider === 'comfyui' && <fieldset>
+            <legend>{t.adminSoundtrackTitle}</legend>
+            <p class="muted">{t.adminSoundtrackHint}</p>
+            {VIDEO_SOUNDTRACK_KINDS.map(kind => {
+              const track = settings.videoSoundtrack[kind];
+              const choices = (models.soundtrack || []).filter(model => model.provider === track.provider);
+              return <div key={kind}>
+                <label><input type="checkbox" checked={track.enabled}
+                  onChange={event => setSoundtrack(kind, { enabled:event.currentTarget.checked })} />
+                  {kind === 'music' ? t.adminSoundtrackMusic : t.adminSoundtrackEffects}</label>
+                {track.enabled && <>
+                  <label><strong>{t.adminSoundtrackProvider}</strong>
+                    <select value={track.provider} onChange={event =>
+                      setSoundtrack(kind, { provider:event.currentTarget.value, model:'' })}>
+                      {VIDEO_SOUNDTRACK_PROVIDERS.map(provider => <option value={provider.id} key={provider.id}>
+                        {provider.name}{provider.available ? '' : ` · ${t.adminVideoUnavailable}`}
+                      </option>)}
+                    </select>
+                  </label>
+                  <label><strong>{t.adminSoundtrackModel}</strong>
+                    <select value={track.model} onChange={event => setSoundtrack(kind, { model:event.currentTarget.value })}>
+                      <option value="">{t.adminSoundtrackChoose}</option>
+                      {withSelected(choices, track.model).map(model => <option value={model.id}
+                        key={model.id} disabled={model.available === false}>{model.name} · {model.id}</option>)}
+                    </select>
+                  </label>
+                  {track.provider !== 'pollinations' && <p class="muted">{t.adminSoundtrackUnverified}</p>}
+                  {track.provider === 'pollinations' && !choices.length && <p class="muted">{t.adminSoundtrackCatalogUnavailable}</p>}
+                  {choices.find(model => model.id === track.model)?.description
+                    && <p class="muted">{choices.find(model => model.id === track.model).description}</p>}
+                </>}
+              </div>;
+            })}
+          </fieldset>}
         </section>
       </form>}
       {settings && <section class="admin-image-chat admin-text-chat" aria-labelledby="admin-text-chat-title">

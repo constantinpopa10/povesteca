@@ -2,6 +2,20 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.77.0] - 2026-12-20
+
+### Added
+- Poți genera videoclipuri local, cu ComfyUI, folosind modelele Wan 2.1 și Wan 2.2.
+- Pentru videoclipurile locale poți alege separat muzică și efecte sonore, generate prin Pollinations și adăugate peste imagine.
+- În Administrare alegi providerul audio și modelul pentru fiecare tip de sunet; providerii neconfirmați apar marcați ca indisponibili.
+
+### Changed
+- Estimarea unui videoclip local arată costul sunetului când poate fi calculat și spune clar când nu poate fi estimat.
+- Un videoclip deja salvat rămâne intact dacă regenerarea lui eșuează sau este anulată.
+
+### Fixed
+- Ștergerea și regenerarea aceluiași videoclip în paralel nu mai poate readuce un videoclip șters sau pierde clipurile vechi.
+
 ## [1.76.2] - 2026-12-20
 
 ### Changed

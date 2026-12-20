@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {
-  CLOUDFLARE_VIDEO_MODELS, DEFAULT_VIDEO_MODEL, DEFAULT_VIDEO_PROVIDER, DEFAULT_VIDEO_SECONDS,
+  CLOUDFLARE_VIDEO_MODELS, COMFYUI_VIDEO_MODELS, DEFAULT_VIDEO_MODEL, DEFAULT_VIDEO_PROVIDER, DEFAULT_VIDEO_SECONDS,
   EDENAI_VIDEO_MODELS, MINIMAX_VIDEO_MODELS, POLLINATIONS_VIDEO_MODELS, STATIC_VIDEO_MODELS,
   VIDEO_MAX_CLIPS, VIDEO_PROVIDERS, VIDEO_SECONDS_LIMIT,
   allowedVideoDurations, findVideoModel, formatVideoCost, isVideoProvider, isVideoSeconds,
@@ -12,7 +12,7 @@ import {
 
 // The six providers the administration asks for; the two CLI providers have no text-to-video model.
 assert.deepEqual(VIDEO_PROVIDERS.map(provider => provider.id),
-  ['pollinations', 'minimax', 'edenai', 'cloudflare', 'codex-cli', 'antigravity-cli']);
+  ['pollinations', 'minimax', 'edenai', 'cloudflare', 'comfyui', 'codex-cli', 'antigravity-cli']);
 for (const provider of VIDEO_PROVIDERS) assert.equal(isVideoProvider(provider.id), true);
 assert.equal(isVideoProvider('puter'), false);
 assert.equal(DEFAULT_VIDEO_PROVIDER, 'pollinations');
@@ -26,15 +26,15 @@ for (const [value, expected] of [[1, true], [5, true], [60, true], [0, false], [
 
 // Every offered model passes its provider's rule, has a price and a usable duration range.
 assert.equal(STATIC_VIDEO_MODELS.length, POLLINATIONS_VIDEO_MODELS.length + MINIMAX_VIDEO_MODELS.length
-  + CLOUDFLARE_VIDEO_MODELS.length + EDENAI_VIDEO_MODELS.length);
+  + CLOUDFLARE_VIDEO_MODELS.length + EDENAI_VIDEO_MODELS.length + COMFYUI_VIDEO_MODELS.length);
 for (const model of STATIC_VIDEO_MODELS) {
   assert.equal(validVideoModel(model.provider, model.id), true, model.id + ' passes its provider rule');
   assert.ok(model.name && model.resolution, model.id + ' has a name and a resolution');
   assert.ok(Number.isFinite(model.usdPerSecond) || Number.isFinite(model.usdPerVideo),
     model.id + ' has a published price');
-  assert.ok(Number.isInteger(model.minSeconds) && model.maxSeconds >= model.minSeconds,
+  assert.ok(Number.isFinite(model.minSeconds) && model.maxSeconds >= model.minSeconds,
     model.id + ' has a usable duration range');
-  assert.ok(['requested', 'native'].includes(model.sound), model.id + ' declares how its sound is obtained');
+  assert.ok(['requested', 'native', 'separate'].includes(model.sound), model.id + ' declares how its sound is obtained');
   assert.equal(findVideoModel(STATIC_VIDEO_MODELS, model.provider, model.id), model);
 }
 for (const provider of ['codex-cli', 'antigravity-cli']) {
@@ -114,6 +114,8 @@ assert.equal(planVideoClips(61, kling).requestedSeconds, 60);
 assert.equal(planVideoClips('x', kling).requestedSeconds, 1);
 assert.equal(planVideoClips(5, { ...kling, usdPerSecond:null }), null, 'a model without a price has no plan');
 assert.equal(planVideoClips(5, { minSeconds:5, maxSeconds:4, usdPerSecond:1 }), null);
+assert.equal(planVideoClips(5, model('comfyui', 'wan-2.1-t2v-1.3b')).clipSeconds, 81 / 16);
+assert.equal(planVideoClips(5, model('comfyui', 'wan-2.2-ti2v-5b')).clipSeconds, 121 / 24);
 
 for (const item of STATIC_VIDEO_MODELS) {
   const durations = allowedVideoDurations(item);
