@@ -293,6 +293,7 @@ export async function generateComic({
   // runs out of time is asked again with more of it instead of ending the whole generation.
   const MAX_REQUEST_TIMEOUT_SECONDS = 900;
   const MAX_TIMEOUT_RETRIES = 2;
+  const MAX_AUTO_TOKENS = 262144;
   let timeoutScale = 1;
   const requestTimeoutSeconds = (panels = targetPanels) => {
     if (targetPanels === 16) return timeoutSeconds;
@@ -377,8 +378,12 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
     const structureTokenBudget = provider === 'minimax-coding-plan' ? outputTokens(12000)
       : provider === 'deepseek' ? 64000 : outputTokens(3500);
     const usesCliProvider = provider === 'codex-cli' || provider === 'antigravity-cli';
-    const configuredTokenBudget = Number.isInteger(maxOutputTokens) ? maxOutputTokens : null;
-    const effectiveTokenBudget = () => Math.min(32000, Math.round(structureTokenBudget * tokenBudgetScale));
+    const tokenBudgetBase = Number.isInteger(maxOutputTokens) && maxOutputTokens > 0
+      ? maxOutputTokens : structureTokenBudget;
+    const effectiveTokenBudget = () => Math.max(tokenBudgetBase,
+      Math.min(MAX_AUTO_TOKENS, Math.round(tokenBudgetBase * tokenBudgetScale)));
+    const nextTokenBudget = () => Math.max(tokenBudgetBase,
+      Math.min(MAX_AUTO_TOKENS, Math.round(effectiveTokenBudget() * 2)));
     try {
       const providerRequest = await requestTextCompletion({
         provider, model, apiKey, edenApiKey, minimaxApiKey, pollinationsApiKey, deepseekApiKey, glmApiKey,
@@ -438,9 +443,9 @@ Aceasta este și o rescriere obligatorie de stil, nu doar o corectură gramatica
         diagnostic.reason = 'response_truncated';
         // Say whether the administration's per-model limit, rather than the comic's own budget,
         // cut the answer short, and what limit would leave room for this structure.
-        diagnostic.configuredMaxOutputTokens = configuredTokenBudget;
-        diagnostic.recommendedMaxOutputTokens = Math.min(32000,
-          Math.max(structureTokenBudget, (configuredTokenBudget ?? structureTokenBudget) * 2));
+        diagnostic.configuredMaxOutputTokens = Number.isInteger(maxOutputTokens) ? maxOutputTokens : null;
+        diagnostic.attemptedMaxOutputTokens = effectiveTokenBudget();
+        diagnostic.recommendedMaxOutputTokens = nextTokenBudget();
         Object.assign(diagnostic, responseExcerpt(content, transcript));
       } else if (!parsed) Object.assign(diagnostic, responseExcerpt(content, transcript));
       return { parsed, content, diagnostic };
@@ -752,7 +757,6 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
   let timeoutRetries = 0;
   let truncatedRetries = 0;
   let tokenBudgetScale = 1;
-  const autoTokenRetry = targetPanels !== 16;
   for (let attempt = 1; attempt <= fullAttempts; attempt++) {
     const result = await send(attempt, textPhase, messages);
     if (result.error) {
@@ -772,7 +776,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
       attemptLogs.push({ ...result.diagnostic, schemaValid:false });
       // The configured per-model limit can be lower than the comic needs. Retry with a
       // larger budget instead of asking the owner to change it by hand.
-      if (autoTokenRetry && tokenBudgetScale < 4 && truncatedRetries < 2) {
+      if (tokenBudgetScale < 16 && truncatedRetries < 4) {
         tokenBudgetScale = Math.min(4, tokenBudgetScale * 2);
         truncatedRetries++;
         continue;
@@ -804,6 +808,7 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
         ...(result.diagnostic.finishReason ? { finishReason:result.diagnostic.finishReason } : {}),
         ...(result.diagnostic.recommendedMaxOutputTokens ? {
           configuredMaxOutputTokens:result.diagnostic.configuredMaxOutputTokens,
+          attemptedMaxOutputTokens:result.diagnostic.attemptedMaxOutputTokens,
           recommendedMaxOutputTokens:result.diagnostic.recommendedMaxOutputTokens,
         } : {}),
         jsonParsed:result.diagnostic.jsonParsed === true,

@@ -57,17 +57,21 @@ assert.match(generationBodies[0].messages[0].content, /dialogue.*cel mult 2 repl
   'the initial request states the dialogue limit enforced by validation');
 assert.match(generationBodies[0].messages[0].content, /id.*litere mici/i,
   'the initial request states the continuity-ID restriction enforced by validation');
-assert.equal(generationBodies.length, 3, 'the missing panel is corrected without repeated identical retries');
+assert.equal(generationBodies.length, 3, 'a truncated answer is retried with more tokens, then the missing panel is corrected');
+assert.equal(generationBodies[0].max_completion_tokens, 12000);
+assert.equal(generationBodies[1].max_completion_tokens, 24000, 'the auto retry doubles the token budget');
+assert.equal(generationBodies[2].max_completion_tokens, 24000);
+assert.deepEqual(generationBodies[1].messages, generationBodies[0].messages,
+  'the token-budget retry reuses the same prompt');
 assert.ok(generationBodies.slice(1).every(body =>
   !body.messages.some(message => message.role === 'assistant')),
   'retries start with clean context instead of replaying truncated or invalid output');
 assert.ok(generationBodies.slice(1).every(body =>
   JSON.parse(body.messages.at(-1).content).transcript === transcript),
   'retries retain the same source transcript');
-assert.ok(generationBodies.slice(1).every(body =>
+assert.ok(generationBodies.slice(2).every(body =>
   JSON.parse(body.messages.at(-1).content).feedback.includes('Instrucțiune personalizată de reîncercare.')),
   'retries retain the user-configured retry prompt');
-assert.match(generationBodies[1].messages.at(-1).content, /trunchiat/i);
 assert.match(generationBodies[2].messages.at(-1).content, /15 panouri; trebuie exact 16/);
 assert.equal(proofreadingCalls, 1);
 
