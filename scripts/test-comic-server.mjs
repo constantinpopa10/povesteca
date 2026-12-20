@@ -174,6 +174,7 @@ try {
     videoProvider:'pollinations',
     videoModel:'kwaivgi/kling-v4.0-flash',
     videoSeconds:5,
+    videoSoundtrack:DEFAULT_AI_SETTINGS.videoSoundtrack,
       imagePrompt:DEFAULT_AI_SETTINGS.imagePrompt,
       comicImageResolution:DEFAULT_AI_SETTINGS.comicImageResolution,
        comicContinuityEnabled:DEFAULT_AI_SETTINGS.comicContinuityEnabled,
