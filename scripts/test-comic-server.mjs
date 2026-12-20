@@ -193,7 +193,7 @@ try {
     comicPanelsPerPage:4,
     comicMaxPages:20,
     comicRetries:3,
-    textTimeoutSeconds:90,
+    textTimeoutSeconds:120,
       quizPrompt:DEFAULT_AI_SETTINGS.quizPrompt,
       quizRulesPrompt:DEFAULT_AI_SETTINGS.quizRulesPrompt,
       comicPrompt:DEFAULT_AI_SETTINGS.comicPrompt,

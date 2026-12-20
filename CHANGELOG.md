@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.79.1] - 2026-12-21
+
+### Changed
+- Timpul maxim pentru generările text se scrie liber în Administrare, între 15 și 300 de secunde, iar valoarea implicită este 120 de secunde.
+
 ## [1.79.0] - 2026-12-21
 
 ### Changed

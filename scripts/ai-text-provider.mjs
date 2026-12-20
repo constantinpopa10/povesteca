@@ -9,7 +9,7 @@ const TEXT_ENDPOINTS = Object.freeze({
   pollinations:'https://gen.pollinations.ai/v1/chat/completions',
   'opencode-go':'https://opencode.ai/inference/go/v1/chat/completions',
 });
-export const DEFAULT_TEXT_TIMEOUT_SECONDS = 90;
+export const DEFAULT_TEXT_TIMEOUT_SECONDS = 120;
 const OPENCODE_USER_AGENT = 'Povesteca/1.0';
 
 // OpenCode Go wants one stable session id per conversation. A conversation only grows

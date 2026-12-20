@@ -649,11 +649,11 @@ export function AdminPage() {
         <p class="muted">{t.adminRetriesHint}</p>
         <label>
           <strong>{t.adminTextTimeout}</strong>
-          <select value={settings.textTimeoutSeconds}
-            onChange={event => setSettings({ ...settings, textTimeoutSeconds:Number(event.currentTarget.value) })}>
-            {[30, 45, 60, 90, 120, 180, 240, 300].map(seconds =>
-              <option value={seconds} key={seconds}>{seconds} {lang === 'en' ? 'seconds' : 'secunde'}</option>)}
-          </select>
+          <input type="text" inputMode="numeric" autoComplete="off" value={settings.textTimeoutSeconds}
+            onChange={event => {
+              const digits = event.currentTarget.value.replace(/\D/g, '').slice(0, 3);
+              setSettings({ ...settings, textTimeoutSeconds:digits === '' ? '' : Number(digits) });
+            }} />
         </label>
         <p class="muted">{t.adminTextTimeoutHint}</p>
         <section class="admin-comic-styles" aria-labelledby="admin-comic-styles-title">
