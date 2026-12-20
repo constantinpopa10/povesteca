@@ -85,11 +85,55 @@ export async function requestTextCompletion({
     headers['user-agent'] = OPENCODE_USER_AGENT;
     headers['x-opencode-session'] = opencodeSessionId(body?.messages);
   }
+  // A long answer can take minutes with no bytes sent back, which is longer than the
+  // HTTP client's own idle limits. Streaming keeps the connection fed; the answer is
+  // assembled into the same JSON shape the callers already read.
+  const stream = resolvedProvider === 'opencode-go';
   const response = await request(endpoint, {
     method:'POST',
     headers,
     signal:combinedSignal(signal, timeoutSeconds * 1000),
-    body:JSON.stringify({ ...requestBody, model:providerModel }),
+    body:JSON.stringify({ ...requestBody, model:providerModel,
+      ...(stream ? { stream:true, stream_options:{ include_usage:true } } : {}) }),
   });
-  return { response };
+  if (!stream || !response.ok || !response.body) return { response };
+  return { response: await assembleStreamedChat(response) };
+}
+
+// Reads an OpenAI-compatible SSE stream and returns the final answer as a normal response.
+async function assembleStreamedChat(upstream) {
+  const reader = upstream.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '', content = '', reasoning = '', finishReason = null, usage;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream:true });
+      let newline;
+      while ((newline = buffer.indexOf('\n')) >= 0) {
+        const line = buffer.slice(0, newline).replace(/\r$/, '');
+        buffer = buffer.slice(newline + 1);
+        if (!line.startsWith('data:')) continue;
+        const payload = line.slice(5).trim();
+        if (!payload || payload === '[DONE]') continue;
+        let event;
+        try { event = JSON.parse(payload); } catch { continue; }
+        const choice = event?.choices?.[0];
+        const delta = choice?.delta || {};
+        if (typeof delta.content === 'string') content += delta.content;
+        if (typeof delta.reasoning_content === 'string') reasoning += delta.reasoning_content;
+        if (choice?.finish_reason) finishReason = choice.finish_reason;
+        if (event?.usage) usage = event.usage;
+      }
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return Response.json({
+    choices:[{ index:0, finish_reason:finishReason || 'stop',
+      message:{ role:'assistant', content,
+        ...(reasoning ? { reasoning_content:reasoning } : {}) } }],
+    ...(usage ? { usage } : {}),
+  });
 }

@@ -45,6 +45,32 @@ await requestTextCompletion({
 });
 assert.notEqual(calls[2].options.headers['x-opencode-session'], calls[0].options.headers['x-opencode-session']);
 
+// A streamed answer is assembled into the usual response shape, so long requests keep
+// the connection fed instead of waiting idle for minutes.
+const sse = [
+  'data: {"choices":[{"delta":{"reasoning_content":"Mă gândesc."}}]}',
+  'data: {"choices":[{"delta":{"content":"{\\"ok\\":"}}]}',
+  'data: {"choices":[{"delta":{"content":"true}"},"finish_reason":"stop"}]}',
+  'data: {"choices":[],"usage":{"prompt_tokens":5,"completion_tokens":3}}',
+  'data: [DONE]',
+].join('\n\n') + '\n\n';
+let streamedPayload;
+const streamed = await requestTextCompletion({
+  provider:'opencode-go', model:'test-chat-model', opencodeApiKey:'test-opencode-key',
+  body:{ messages },
+  request:async (_url, options) => {
+    streamedPayload = JSON.parse(options.body);
+    return new Response(sse, { headers:{ 'content-type':'text/event-stream' } });
+  },
+});
+const streamedBody = await streamed.response.json();
+assert.equal(streamedPayload.stream, true);
+assert.deepEqual(streamedPayload.stream_options, { include_usage:true });
+assert.equal(streamedBody.choices[0].message.content, '{"ok":true}');
+assert.equal(streamedBody.choices[0].message.reasoning_content, 'Mă gândesc.');
+assert.equal(streamedBody.choices[0].finish_reason, 'stop');
+assert.deepEqual(streamedBody.usage, { prompt_tokens:5, completion_tokens:3 });
+
 // Without the key the provider is not configured and no request is made.
 assert.deepEqual(await requestTextCompletion({
   provider:'opencode-go', model:'test-chat-model', body:{ messages },

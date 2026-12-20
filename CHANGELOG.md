@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.78.6] - 2026-12-20
+
+### Fixed
+- Răspunsurile lungi de la OpenCode Go sunt primite în streaming, ca cererea să nu mai cadă din cauza inactivității conexiunii.
+
 ## [1.78.5] - 2026-12-20
 
 ### Fixed
