@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.79.11] - 2026-12-21
+
+### Changed
+- Timpul maxim pentru generările text apare în Administrare lângă providerul și modelul text, împreună cu celelalte setări ale modelului.
+
 ## [1.79.10] - 2026-12-21
 
 ### Fixed

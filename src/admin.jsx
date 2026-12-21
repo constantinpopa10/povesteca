@@ -447,6 +447,15 @@ export function AdminPage() {
           <small>{supportsTextTokenLimit(settings.textProvider) ? t.adminTextTokenLimitHint : t.adminTextTokenLimitUnsupported}</small>
         </label>
         <label>
+          <strong>{t.adminTextTimeout}</strong>
+          <input type="text" inputMode="numeric" autoComplete="off" value={settings.textTimeoutSeconds}
+            onChange={event => {
+              const digits = event.currentTarget.value.replace(/\D/g, '');
+              setSettings({ ...settings, textTimeoutSeconds:digits === '' ? '' : Number(digits) });
+            }} />
+          <small>{t.adminTextTimeoutHint}</small>
+        </label>
+        <label>
           <strong>{t.adminImageProvider}</strong>
           <select value={settings.imageProvider}
             onChange={event => chooseImageProvider(event.currentTarget.value)}>
@@ -647,15 +656,6 @@ export function AdminPage() {
           </select>
         </label>
         <p class="muted">{t.adminRetriesHint}</p>
-        <label>
-          <strong>{t.adminTextTimeout}</strong>
-          <input type="text" inputMode="numeric" autoComplete="off" value={settings.textTimeoutSeconds}
-            onChange={event => {
-              const digits = event.currentTarget.value.replace(/\D/g, '');
-              setSettings({ ...settings, textTimeoutSeconds:digits === '' ? '' : Number(digits) });
-            }} />
-        </label>
-        <p class="muted">{t.adminTextTimeoutHint}</p>
         <section class="admin-comic-styles" aria-labelledby="admin-comic-styles-title">
           <h2 id="admin-comic-styles-title">{t.adminComicStyleTitle}</h2>
           <p class="muted">{t.adminComicStyleHint}</p>
