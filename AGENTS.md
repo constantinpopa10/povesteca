@@ -59,6 +59,11 @@ Rules for every AI agent working in this repository. Read this file before makin
 - Check every visible change in the browser (`npm run dev`) before you commit it: every theme, a 320 px phone and a desktop, light and dark, with the player open. Nothing scrolls sideways, tap targets are at least 44 px and everything works from the keyboard.
 - Every UX or UI change (a new control, page, label, layout or style) is checked and fixed in all the themes. The themes in `src/themes.css` move things around, not only the colours (the menu sits at the bottom in one, in a left column in another; shelves become lists, grids or trails), so a change that looks right in one theme can break in another.
 
+## MARM
+
+- Codul acestui proiect este indexat în MARM sub numele `Z-povesteca` (slug-ul căii depozitului), cu numele scurt `povesteca`. La `marm_code_context` și uneltele `marm_graph_*` folosește `cwd: Z:\povesteca` sau `project: Z-povesteca`; numele `povesteca` singur nu găsește proiectul.
+- Pentru întrebări largi despre cod („unde/cum funcționează X”) poți începe cu MARM, apoi verifică fișierul la linia indicată; pentru detalii exacte, caută direct în depozit.
+
 ## Git
 
 - Commit and push every change directly to `main` on `origin`, which must point to the personal fork (`https://github.com/constantinpopa10/povesteca.git`). The canonical repository is `upstream` and is read-only. If `origin` is missing or points elsewhere, stop and ask before pushing. No branches, pull requests or similar unless explicitly asked.
