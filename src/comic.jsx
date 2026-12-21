@@ -283,6 +283,20 @@ export function Comic({ story, version, onClose }) {
     }
   }
 
+  // What the chosen request was for, and what each message inside it does.
+  const requestPurpose = (() => {
+    const phase = requestEntries[selectedRequestIndex]?.phase || '';
+    if (/-panels$/.test(phase)) return ui.comicRequestPurposeScript;
+    if (phase === 'final-attempt') return ui.comicRequestPurposeFinal;
+    if (phase === 'proofreading') return ui.comicRequestPurposeProofreading;
+    if (phase.startsWith('tone')) return ui.comicRequestPurposeTone;
+    return '';
+  })();
+  function messagePurpose(role) {
+    return role === 'system' ? ui.comicRequestRoleSystem
+      : role === 'assistant' ? ui.comicRequestRoleAssistant : ui.comicRequestRoleUser;
+  }
+
   function requestText(messages) {
     return messages.map(message => `${String(message?.role || '').toUpperCase()}:\n${typeof message?.content === 'string'
       ? message.content : JSON.stringify(message?.content)}`).join('\n\n────\n\n');
@@ -606,10 +620,19 @@ export function Comic({ story, version, onClose }) {
                         </option>)}
                       </select>
                     </label>}
+                    <p class="comic-request-purpose">{requestPurpose}</p>
                     <button type="button" class="btn ghost small" onClick={copyRequest}>
                       {requestCopied ? ui.comicRequestCopied : ui.comicRequestCopy}
                     </button>
-                    <pre class="comic-logs comic-request-log">{requestText(requestMessages)}</pre>
+                    {requestMessages.map((message, index) =>
+                      <details class="comic-request-message" key={index} open={index === requestMessages.length - 1}>
+                        <summary>
+                          <strong>{String(message?.role || '').toUpperCase()}</strong>
+                          <span>{messagePurpose(message?.role)}</span>
+                        </summary>
+                        <pre class="comic-logs comic-request-log">{typeof message?.content === 'string'
+                          ? message.content : JSON.stringify(message?.content, null, 2)}</pre>
+                      </details>)}
                   </>
                   : <p class="muted">{ui.comicRequestUnavailable}</p>}
             </div>}

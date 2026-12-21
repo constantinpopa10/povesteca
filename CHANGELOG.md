@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.79.9] - 2026-12-21
+
+### Changed
+- Fereastra cererii trimise explică scopul pasului ales și al fiecărui mesaj (instrucțiuni, conținut, răspuns anterior), cu fiecare mesaj pliabil și mai ușor de citit pe telefon.
+
 ## [1.79.8] - 2026-12-21
 
 ### Changed
