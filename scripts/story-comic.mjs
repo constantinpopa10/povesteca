@@ -296,6 +296,7 @@ export async function generateComic({
   const MAX_AUTO_TOKENS = 262144;
   let timeoutScale = 1;
   const requestTimeoutSeconds = (panels = targetPanels) => {
+    if (timeoutSeconds === 0) return 0;
     if (targetPanels === 16) return timeoutSeconds;
     const base = Number.isFinite(timeoutSeconds) && timeoutSeconds > 0 ? timeoutSeconds : DEFAULT_TEXT_TIMEOUT_SECONDS;
     return Math.min(MAX_REQUEST_TIMEOUT_SECONDS, Math.round(base * Math.max(1, panels / 16) * timeoutScale));

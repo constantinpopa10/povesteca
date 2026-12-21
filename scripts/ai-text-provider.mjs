@@ -10,6 +10,8 @@ const TEXT_ENDPOINTS = Object.freeze({
   'opencode-go':'https://opencode.ai/inference/go/v1/chat/completions',
 });
 export const DEFAULT_TEXT_TIMEOUT_SECONDS = 120;
+// 0 means no application timeout; a provider that never answers can be cancelled by hand.
+export const MAX_TEXT_TIMEOUT_SECONDS = 3600;
 const OPENCODE_USER_AGENT = 'Povesteca/1.0';
 
 // OpenCode Go wants one stable session id per conversation. A conversation only grows
@@ -29,6 +31,7 @@ function opencodeSessionId(messages) {
 }
 
 function combinedSignal(signal, timeoutMs) {
+  if (!(timeoutMs > 0)) return signal;
   const timeout = AbortSignal.timeout(timeoutMs);
   return signal ? AbortSignal.any([signal, timeout]) : timeout;
 }
@@ -51,7 +54,7 @@ export async function requestTextCompletion({
       `${message.role.toUpperCase()}:\n${message.content}`).join('\n\n');
     return cliRequest({ provider:resolvedProvider,
       model:!model || ['codex-default', 'antigravity-default'].includes(model) ? undefined : model, prompt,
-      timeoutMs:timeoutSeconds * 1000, signal });
+      timeoutMs:(timeoutSeconds > 0 ? timeoutSeconds : MAX_TEXT_TIMEOUT_SECONDS) * 1000, signal });
   }
   const requestBody = maxOutputTokens === undefined ? body : { ...body,
     ...(resolvedProvider === 'minimax-coding-plan'

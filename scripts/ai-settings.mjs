@@ -271,7 +271,8 @@ export function validateAISettings(value) {
       || !validVideoSoundtrack(videoSoundtrack)
       || !validTranscriptionModel(transcriptionProvider, transcriptionModel)
       || !Number.isInteger(value.comicRetries) || value.comicRetries < 0 || value.comicRetries > 5
-      || !Number.isInteger(textTimeoutSeconds) || textTimeoutSeconds < 15 || textTimeoutSeconds > 300
+      || !Number.isInteger(textTimeoutSeconds) || textTimeoutSeconds < 0
+      || (textTimeoutSeconds > 0 && textTimeoutSeconds < 15) || textTimeoutSeconds > 3600
       || typeof quizPrompt !== 'string' || !quizPrompt.trim() || quizPrompt.length > 8000
       || typeof quizRulesPrompt !== 'string' || !quizRulesPrompt.trim() || quizRulesPrompt.length > 8000
       || typeof comicPrompt !== 'string' || !comicPrompt.trim() || comicPrompt.length > 8000
