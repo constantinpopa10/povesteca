@@ -651,7 +651,7 @@ export function AdminPage() {
           <strong>{t.adminTextTimeout}</strong>
           <input type="text" inputMode="numeric" autoComplete="off" value={settings.textTimeoutSeconds}
             onChange={event => {
-              const digits = event.currentTarget.value.replace(/\D/g, '').slice(0, 3);
+              const digits = event.currentTarget.value.replace(/\D/g, '');
               setSettings({ ...settings, textTimeoutSeconds:digits === '' ? '' : Number(digits) });
             }} />
         </label>
