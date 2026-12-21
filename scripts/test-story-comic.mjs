@@ -1137,6 +1137,20 @@ assert.deepEqual(separateToned.comic.pages, comic.pages);
 assert.equal(separateProofreadingRequests, 2,
   'the option is off by default: proofreading still runs before and after the tone rewrite');
 assert.equal(separateToneRequests, 4);
+const disabledToneProgress = [];
+let disabledToneRequests = 0;
+const disabledTone = await generateComic({
+  story, transcript, apiKey:'test', tone:funnyTone, toneRewriteEnabled:false,
+  onProgress:item => { if (!item.outcome) disabledToneProgress.push(item.phase); },
+  request:async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (isToneRequest(body)) disabledToneRequests++;
+    return mockedTextResponse(body);
+  },
+});
+assert.ok(disabledTone.comic);
+assert.equal(disabledToneRequests, 0, 'no tone rewrite request is sent when it is disabled');
+assert.equal(disabledToneProgress.includes('tone-rewrite'), false);
 const mergedProgress = [];
 let mergedProofreadingRequests = 0, mergedToneRequests = 0, mergedTonePrompt = '';
 const mergedToned = await generateComic({

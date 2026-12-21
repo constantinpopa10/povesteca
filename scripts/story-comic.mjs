@@ -276,7 +276,7 @@ export async function generateComic({
   retryPrompt = DEFAULT_COMIC_RETRY_PROMPT, finalPrompt = DEFAULT_COMIC_FINAL_PROMPT,
   continuityPrompt = DEFAULT_COMIC_CONTINUITY_PROMPT,
   proofreadingPrompt = DEFAULT_COMIC_PROOFREADING_PROMPT,
-  mergeProofreading = false,
+  mergeProofreading = false, toneRewriteEnabled = true,
   showTextOnVerifyFail = true,
   style, tone, signal, cliRequest,
   onProgress = async () => {},
@@ -758,6 +758,8 @@ Returnează numai JSON valid în forma {"panels":[{"caption":"...","dialogue":["
     });
   };
   const finishComic = async comic => {
+    // Disabling the tone rewrite skips only that extra pass; proofreading still runs.
+    if (!toneRewriteEnabled) return proofreadComic(comic);
     if (mergeProofreading && tone?.textPrompt) return rewriteComicTone(comic, { merged:true });
     const proofread = await proofreadComic(comic);
     if (!proofread.comic || !tone?.textPrompt) return proofread;

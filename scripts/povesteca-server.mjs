@@ -757,6 +757,7 @@ async function api(req, res, url) {
       defaultComicTone:aiSettings.defaultComicTone,
       comicStoryFreedom:aiSettings.comicStoryFreedom,
       comicEnabledStoryFreedoms:aiSettings.comicEnabledStoryFreedoms,
+      comicToneRewriteEnabled:aiSettings.comicToneRewriteEnabled,
     });
   }
   if (url.pathname === '/api/admin/ai-models' && req.method === 'GET') {
@@ -1269,6 +1270,7 @@ async function api(req, res, url) {
            finalPrompt:jobSettings.comicFinalPrompt,
            proofreadingPrompt:jobSettings.comicProofreadingPrompt,
            mergeProofreading:jobSettings.comicMergeProofreading,
+           toneRewriteEnabled:jobSettings.comicToneRewriteEnabled,
            showTextOnVerifyFail:jobSettings.comicShowTextOnVerifyFail,
           signal:controller.signal,
           style:{ ...getComicStyle(targetStyleId), ...{

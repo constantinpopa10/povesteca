@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.79.7] - 2026-12-21
+
+### Added
+- În Administrare poți dezactiva rescrierea tonului; când este oprită, selectorul de ton din fereastra de generare este blocat, iar corectura de limbă rămâne activă.
+
 ## [1.79.6] - 2026-12-21
 
 ### Changed

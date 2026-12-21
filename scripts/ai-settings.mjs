@@ -52,6 +52,7 @@ export const DEFAULT_AI_SETTINGS = Object.freeze({
   comfyuiTimeoutSeconds:300,
   comicContinuityEnabled:true,
   comicMergeProofreading:false,
+  comicToneRewriteEnabled:true,
   comicShowTextOnVerifyFail:true,
   comicPages:DEFAULT_COMIC_PAGES,
   comicPanelsPerPage:DEFAULT_COMIC_PANELS_PER_PAGE,
@@ -162,6 +163,7 @@ export function validateAISettings(value) {
   }
   const comicContinuityEnabled = value?.comicContinuityEnabled ?? true;
   const comicMergeProofreading = value?.comicMergeProofreading ?? false;
+  const comicToneRewriteEnabled = value?.comicToneRewriteEnabled ?? true;
   const comicMaxPages = value?.comicMaxPages ?? DEFAULT_COMIC_MAX_PAGES;
   const comicPages = value?.comicPages ?? DEFAULT_COMIC_PAGES;
   const comicPanelsPerPage = value?.comicPanelsPerPage ?? DEFAULT_COMIC_PANELS_PER_PAGE;
@@ -260,6 +262,7 @@ export function validateAISettings(value) {
       || !isComicImageResolution(comicImageResolution)
       || typeof comicContinuityEnabled !== 'boolean'
       || typeof comicMergeProofreading !== 'boolean'
+      || typeof comicToneRewriteEnabled !== 'boolean'
       || !isComicPages(comicMaxPages) || !isComicPages(comicPages, comicMaxPages)
       || !isComicPanelsPerPage(comicPanelsPerPage)
       || !isComicStoryFreedom(comicStoryFreedom)
@@ -308,6 +311,7 @@ export function validateAISettings(value) {
       ? comfyuiTimeoutSeconds : DEFAULT_AI_SETTINGS.comfyuiTimeoutSeconds,
     comicContinuityEnabled,
     comicMergeProofreading,
+    comicToneRewriteEnabled,
     comicShowTextOnVerifyFail:value?.comicShowTextOnVerifyFail !== false,
     comicPages,
     comicPanelsPerPage,

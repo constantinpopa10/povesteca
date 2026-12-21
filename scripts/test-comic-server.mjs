@@ -183,6 +183,7 @@ try {
       comicImageResolution:DEFAULT_AI_SETTINGS.comicImageResolution,
        comicContinuityEnabled:DEFAULT_AI_SETTINGS.comicContinuityEnabled,
        comicMergeProofreading:DEFAULT_AI_SETTINGS.comicMergeProofreading,
+    comicToneRewriteEnabled:DEFAULT_AI_SETTINGS.comicToneRewriteEnabled,
        comicShowTextOnVerifyFail:DEFAULT_AI_SETTINGS.comicShowTextOnVerifyFail,
         comicStoryFreedom:DEFAULT_AI_SETTINGS.comicStoryFreedom,
         comicEnabledStoryFreedoms:DEFAULT_AI_SETTINGS.comicEnabledStoryFreedoms,
@@ -223,6 +224,7 @@ try {
     comicEnabledStyles:DEFAULT_AI_SETTINGS.comicEnabledStyles,
     comicToneOrder:DEFAULT_AI_SETTINGS.comicToneOrder,
     defaultComicTone:DEFAULT_AI_SETTINGS.defaultComicTone,
+    comicToneRewriteEnabled:DEFAULT_AI_SETTINGS.comicToneRewriteEnabled,
   });
   const reusedTranscriptResponse = await fetch(base + '/api/transcribe', {
     method:'POST', headers:{ 'content-type':'application/json' },
@@ -296,6 +298,7 @@ try {
     defaultComicTone:customSettings.defaultComicTone,
     comicStoryFreedom:customSettings.comicStoryFreedom,
     comicEnabledStoryFreedoms:customSettings.comicEnabledStoryFreedoms,
+    comicToneRewriteEnabled:customSettings.comicToneRewriteEnabled,
   });
   const disabledFreedom = await fetch(base + '/api/comics', {
     method:'POST', headers:{ 'content-type':'application/json' },

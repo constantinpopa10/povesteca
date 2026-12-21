@@ -80,6 +80,7 @@ export function Comic({ story, version, onClose }) {
   const [defaultToneId, setDefaultToneId] = useState(DEFAULT_COMIC_TONE);
   const [availableStyles, setAvailableStyles] = useState(COMIC_STYLES);
   const [availableTones, setAvailableTones] = useState(COMIC_TONES);
+  const [toneRewriteEnabled, setToneRewriteEnabled] = useState(true);
   const [storyFreedom, setStoryFreedom] = useState(DEFAULT_COMIC_STORY_FREEDOM);
   const [pageCountText, setPageCountText] = useState(String(DEFAULT_COMIC_PAGES));
   const [pageCountTouched, setPageCountTouched] = useState(false);
@@ -158,6 +159,7 @@ export function Comic({ story, version, onClose }) {
         setFallbackVersionId(version?.id || savedVersionId || null);
         setAvailableStyles(styles);
         setAvailableTones(tones);
+        setToneRewriteEnabled(settings.comicToneRewriteEnabled !== false);
         setAvailableStoryFreedoms(freedoms);
         setMaxPages(settingsMaxPages);
         setPageCountText(String(settingsPages));
@@ -680,7 +682,7 @@ export function Comic({ story, version, onClose }) {
         <div class="comic-style-select">
           <label for="comic-tone-choice"><strong>{ui.comicToneLabel}</strong></label>
           <div class="comic-style-picker comic-tone-picker">
-            <select id="comic-tone-choice" value={selectedToneId} disabled={working}
+            <select id="comic-tone-choice" value={selectedToneId} disabled={working || !toneRewriteEnabled}
               onChange={event => setSelectedToneId(event.currentTarget.value)}>
               {availableTones.map(tone =>
                 <option value={tone.id} key={tone.id}>
