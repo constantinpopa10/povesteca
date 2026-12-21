@@ -34,6 +34,8 @@ assert.equal(/<select value=\{settings\.comic(MaxPages|Pages|PanelsPerPage)\}/.t
 assert.match(comic, /type="text" id="comic-pages-choice"/, 'the generation window lets the reader type the number of pages');
 assert.match(strings, /comicRegenerateImages:'Regenerează imaginile'/);
 assert.match(comic, /onClick=\{\(\) => start\(\{ action:'reimages' \}\)\}>\s*\{ui\.comicRegenerateImages\}/);
+assert.match(strings, /comicResumeImages:'Reia panourile lipsă'/);
+assert.match(comic, /onClick=\{\(\) => start\(\{ action:'resume-images' \}\)\}>\s*\{ui\.comicResumeImages\}/);
 assert.equal(comic.includes('<select id="comic-pages-choice"'), false,
   'the generation window no longer uses a list for pages');
 

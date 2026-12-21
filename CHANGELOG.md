@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.79.12] - 2026-12-22
+
+### Added
+- Butonul „Reia panourile lipsă” a revenit în fereastra benzilor desenate: desenează doar panourile fără ilustrație și păstrează tot ce a fost deja generat, fără să refacă textul sau toate imaginile.
+
 ## [1.79.11] - 2026-12-21
 
 ### Changed

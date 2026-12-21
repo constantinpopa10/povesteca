@@ -188,16 +188,18 @@ export function Comic({ story, version, onClose }) {
     if (busyStyles.current.has(styleId)) return;
     updateStyle(styleId, { error:'' });
     const reimages = action === 'reimages';
+    const resumeImages = action === 'resume-images';
+    const reuseImages = reimages || resumeImages;
     const pages = parseComicCount(pageCountText);
-    if (!reimages && (pages === null || !isComicPages(pages, maxPages))) {
+    if (!reuseImages && (pages === null || !isComicPages(pages, maxPages))) {
       setPageCountTouched(true);
       return;
     }
     busyStyles.current.add(styleId);
     invalidateRequests(styleId);
     updateStyle(styleId, { working:true, loading:false, requestStartedAt:Date.now(), preparingPhase:'starting' });
-    let transcript = reimages || storyFreedom === 'unrelated' ? '' : getTranscript(sourceVersion?.id)?.text || '';
-    if (!reimages && storyFreedom !== 'unrelated'
+    let transcript = reuseImages || storyFreedom === 'unrelated' ? '' : getTranscript(sourceVersion?.id)?.text || '';
+    if (!reuseImages && storyFreedom !== 'unrelated'
         && (action === 'regenerate' || comic?.styleId !== styleId || comicToneId !== toneId || !comic?.pages?.length)) {
       if (!sourceVersion) {
         updateStyle(styleId, { error:t.sourceUnavailable, working:false, preparingPhase:'starting' });
@@ -224,7 +226,7 @@ export function Comic({ story, version, onClose }) {
         body:JSON.stringify({
           storyId:story.id, versionId:sourceVersion?.id,
           styleId, toneId, storyFreedom,
-          ...(reimages ? {} : { transcript, pages }),
+          ...(reuseImages ? {} : { transcript, pages }),
           ...(action ? { action } : {}),
         }),
       });
@@ -739,6 +741,10 @@ export function Comic({ story, version, onClose }) {
           {comic?.status !== 'generating' &&
             <button type="button" class="btn primary comic-start" disabled={working} onClick={generateSelectedComic}>
               {ui.comicGenerateStyleTone}
+            </button>}
+          {comic?.status !== 'generating' && imageProgress.remaining > 0 &&
+            <button type="button" class="btn primary comic-start" disabled={working} onClick={() => start({ action:'resume-images' })}>
+              {ui.comicResumeImages}
             </button>}
           {comic?.status !== 'generating' && (imageProgress.generated > 0 || comic?.pages?.some(page => page.panels?.length)) &&
             <button type="button" class="btn primary comic-start" disabled={working} onClick={() => start({ action:'reimages' })}>

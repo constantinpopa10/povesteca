@@ -1159,7 +1159,7 @@ async function api(req, res, url) {
       await removeUnreferencedComicImages(removedArtworks, comics, COMIC_IMAGES_DIR);
       return send(res, 200, { comic:comicView(comic) });
     }
-    if (body.action && !['regenerate', 'retone', 'reimages'].includes(body.action)) return send(res, 400, { error:'bad' });
+    if (body.action && !['regenerate', 'retone', 'reimages', 'resume-images'].includes(body.action)) return send(res, 400, { error:'bad' });
     const storyFreedom = body.storyFreedom === undefined ? aiSettings.comicStoryFreedom : body.storyFreedom;
     if (!isComicStoryFreedom(storyFreedom) || !aiSettings.comicEnabledStoryFreedoms.includes(storyFreedom))
       return send(res, 400, { error:'bad_story_freedom' });
@@ -1170,9 +1170,10 @@ async function api(req, res, url) {
     // Keep retone as an alias for older clients, but always regenerate all artwork.
     const regenerate = body.action === 'regenerate' || body.action === 'retone';
     const reimages = body.action === 'reimages';
+    const resumeImages = body.action === 'resume-images';
     const replaceImages = regenerate || reimages;
     const jobSettings = { ...aiSettings, comicStoryFreedom:storyFreedom };
-    if (!reimages && jobSettings.comicStoryFreedom !== 'unrelated' && typeof body.transcript === 'string') {
+    if (!reimages && !resumeImages && jobSettings.comicStoryFreedom !== 'unrelated' && typeof body.transcript === 'string') {
       try {
         await saveTranscript(version, body.transcript, version.links.some(link => link.type === 'youtube')
           && !version.links.some(link => link.type === 'audio' || link.type === 'archive')
@@ -1183,11 +1184,11 @@ async function api(req, res, url) {
       }
     }
     const existing = comics[body.storyId]?.[targetStyleId];
-    if (existing?.status === 'complete' && !replaceImages) return send(res, 200, { comic:comicView(existing) });
-    if (replaceImages && existing?.status === 'generating') return send(res, 409, { error:'comic_generating' });
-    if (reimages && !existing?.pages?.some(page => page.panels?.length))
+    if (existing?.status === 'complete' && !replaceImages && !resumeImages) return send(res, 200, { comic:comicView(existing) });
+    if ((replaceImages || resumeImages) && existing?.status === 'generating') return send(res, 409, { error:'comic_generating' });
+    if ((reimages || resumeImages) && !existing?.pages?.some(page => page.panels?.length))
       return send(res, 409, { error:'no_text_to_reuse' });
-    if (!reimages && jobSettings.comicStoryFreedom !== 'unrelated' && (regenerate || !existing?.pages?.length)
+    if (!reimages && !resumeImages && jobSettings.comicStoryFreedom !== 'unrelated' && (regenerate || !existing?.pages?.length)
         && (typeof body.transcript !== 'string'
         || body.transcript.length < 40 || body.transcript.length > 100000))
       return send(res, 422, { error:'transcription_required' });
@@ -1207,12 +1208,14 @@ async function api(req, res, url) {
       };
       comic.sourceVersionId ||= version.id;
       comic.styleId = targetStyleId;
-      const needsText = !reimages && (regenerate || !comic.pages.length);
-      const needsImages = reimages || needsText || comic.pages.some(page => page.panels.some(panel => !panel.artwork));
+      const needsText = !reimages && !resumeImages && (regenerate || !comic.pages.length);
+      const needsImages = reimages || resumeImages || needsText || comic.pages.some(page => page.panels.some(panel => !panel.artwork));
       if (reimages) {
         comic.pages = comic.pages.map(page => ({
           ...page, panels:page.panels.map(({ artwork, ...panel }) => panel),
         }));
+      }
+      if (reimages || resumeImages) {
         comic.phase = 'illustrating';
         comic.currentImage = null;
       }
@@ -1224,7 +1227,7 @@ async function api(req, res, url) {
       comic.imageProgress = null;
       comic.startedAt = Date.now(); comic.stepStartedAt = comic.startedAt;
       comic.finishedAt = null;
-      if (!reimages) comic.textFinishedAt = null;
+      if (!reimages && !resumeImages) comic.textFinishedAt = null;
       if (regenerate) {
         comic.durationMs = 0;
         delete comic.textUsage;

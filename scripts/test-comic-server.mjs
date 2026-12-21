@@ -638,6 +638,45 @@ try {
       assert.equal((await fetch(base + url)).status, 200);
     }
     for (const url of oldImages) assert.equal((await fetch(base + url)).status, 404, 'replaced files are cleaned up');
+
+    const requestResume = (styleId, extra = {}) => fetch(base + '/api/comics', {
+      method:'POST', headers:{ 'content-type':'application/json' },
+      body:JSON.stringify({ storyId, versionId, styleId, action:'resume-images', ...extra }),
+    });
+    const noTextResume = await requestResume('retro');
+    assert.equal(noTextResume.status, 409);
+    assert.deepEqual(await noTextResume.json(), { error:'no_text_to_reuse' });
+    const variants = (await (await fetch(base + '/api/comics?story=' + encodeURIComponent(storyId))).json()).comics;
+    const partial = Object.values(variants).find(item => {
+      const panels = (item.pages || []).flatMap(page => page.panels || []);
+      return item.status === 'failed' && panels.some(panel => panel.artwork) && panels.some(panel => !panel.artwork);
+    });
+    assert.ok(partial, 'the seeded comic is still half drawn');
+    const partialPanels = partial.pages.flatMap(page => page.panels);
+    const keptArtwork = partialPanels.find(panel => panel.artwork)?.artwork;
+    assert.ok(keptArtwork, 'the seeded comic keeps one drawn panel');
+    assert.ok(partialPanels.some(panel => !panel.artwork), 'the seeded comic is missing the other panels');
+    const transcriptsBeforeResume = await readFile(transcriptFile, 'utf8');
+    const resume = await requestResume(partial.styleId, { transcript:'Text care nu trebuie salvat drept transcriere.' });
+    assert.equal(resume.status, 202);
+    assert.equal((await resume.json()).comic.status, 'generating');
+    assert.equal((await fetch(base + keptArtwork)).status, 200, 'resume keeps the artwork that already exists');
+    let resumed;
+    for (let i = 0; i < 100; i++) {
+      resumed = (await (await fetch(base + '/api/comics?story=' + encodeURIComponent(storyId)
+        + '&style=' + encodeURIComponent(partial.styleId))).json()).comic;
+      if (resumed.status !== 'generating') break;
+      await wait(100);
+    }
+    assert.equal(resumed.status, 'complete', JSON.stringify(resumed.diagnostic));
+    const resumedPanels = resumed.pages.flatMap(page => page.panels);
+    assert.ok(resumedPanels.every(panel => panel.artwork), 'every missing panel is drawn');
+    assert.ok(resumedPanels.some(panel => panel.artwork === keptArtwork), 'the existing artwork is reused, not redrawn');
+    assert.equal(JSON.stringify(withoutArtwork(resumed.pages)), JSON.stringify(withoutArtwork(partial.pages)),
+      'resume keeps the text and the panels');
+    assert.deepEqual(resumed.textUsage, partial.textUsage);
+    assert.equal(resumed.attempt, partial.attempt);
+    assert.equal(await readFile(transcriptFile, 'utf8'), transcriptsBeforeResume, 'resume never saves a transcript');
   }
   const logout = await fetch(base + '/api/admin/logout', { method:'POST', headers:adminHeaders() });
   assert.equal(logout.status, 200);
