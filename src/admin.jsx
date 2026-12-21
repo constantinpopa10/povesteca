@@ -572,11 +572,6 @@ export function AdminPage() {
           <span><strong>{t.adminComicMergeProofreading}</strong><small>{t.adminComicMergeProofreadingHint}</small></span>
         </label>
         <label class="admin-checkbox">
-          <input type="checkbox" checked={settings.comicToneRewriteEnabled !== false}
-            onChange={event => setSettings({ ...settings, comicToneRewriteEnabled:event.currentTarget.checked })} />
-          <span><strong>{t.adminComicToneRewrite}</strong><small>{t.adminComicToneRewriteHint}</small></span>
-        </label>
-        <label class="admin-checkbox">
           <input type="checkbox" checked={settings.comicShowTextOnVerifyFail !== false}
             onChange={event => setSettings({ ...settings, comicShowTextOnVerifyFail:event.currentTarget.checked })} />
           <span><strong>{DICT.ro.adminComicShowTextOnVerifyFail}</strong><small>{DICT.ro.adminComicShowTextOnVerifyFailHint}</small></span>
@@ -690,6 +685,11 @@ export function AdminPage() {
         <section class="admin-comic-styles" aria-labelledby="admin-comic-tones-title">
           <h2 id="admin-comic-tones-title">{t.adminComicToneTitle}</h2>
           <p class="muted">{t.adminComicToneHint}</p>
+          <label class="admin-checkbox">
+            <input type="checkbox" checked={settings.comicToneRewriteEnabled !== false}
+              onChange={event => setSettings({ ...settings, comicToneRewriteEnabled:event.currentTarget.checked })} />
+            <span><strong>{t.adminComicToneRewrite}</strong><small>{t.adminComicToneRewriteHint}</small></span>
+          </label>
           <label>
             <strong>{t.adminComicToneDefault}</strong>
             <select value={settings.defaultComicTone}

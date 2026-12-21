@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.79.8] - 2026-12-21
+
+### Changed
+- Opțiunea de rescriere a tonului apare în Administrare lângă tonurile poveștii, unde sunt și celelalte setări de ton.
+
 ## [1.79.7] - 2026-12-21
 
 ### Added
