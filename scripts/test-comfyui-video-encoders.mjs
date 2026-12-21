@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { generateComfyUIVideo, inspectComfyUIVideo, WAN_21_T2V, WAN_22_TI2V } from './comfyui-video.mjs';
+import { buildComfyUIVideoWorkflow, generateComfyUIVideo, inspectComfyUIVideo, WAN_21_T2V, WAN_22_TI2V } from './comfyui-video.mjs';
 
 const fp16 = 'umt5_xxl_fp16.safetensors';
 const fp8 = 'umt5_xxl_fp8_e4m3fn_scaled.safetensors';
@@ -32,6 +32,18 @@ for (const model of [WAN_21_T2V, WAN_22_TI2V]) {
   assert.equal(unavailableOverride.available, false);
   assert.equal(unavailableOverride.missingOptions.find(item => item.input === 'clip_name').value, fp16);
 }
+
+// The optional local sound reads the decoded frames and saves its own track.
+const withAudio = buildComfyUIVideoWorkflow({ model:WAN_21_T2V, prompt:'A scene',
+  weights:{ encoder:fp16 }, audio:{ prompt:'Waves', duration:5 } });
+assert.equal(withAudio['22'].class_type, 'MMAudioSampler');
+assert.deepEqual(withAudio['22'].inputs.images, ['9', 0], 'the sound is made from the clip frames');
+assert.equal(withAudio['22'].inputs.duration, 5);
+assert.equal(withAudio['13'].class_type, 'SaveAudio');
+assert.equal(withAudio['20'].inputs.mmaudio_model, 'mmaudio_large_44k_v2_fp16.safetensors');
+assert.equal(withAudio['21'].inputs.mode, '44k');
+assert.equal(buildComfyUIVideoWorkflow({ model:WAN_21_T2V, prompt:'A scene', weights:{ encoder:fp16 } })['22'],
+  undefined, 'no sound nodes without a soundtrack');
 
 // Fully simulated ComfyUI; verify the selected option is the one actually sent in the workflow.
 const savedFetch = globalThis.fetch;

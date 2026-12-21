@@ -2,6 +2,11 @@
 
 Toate schimbările din Povesteca, cele mai noi primele. Aceeași listă apare în aplicație, la „Noutăți”, în subsolul paginii. Versiunea în engleză e în [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## [1.79.4] - 2026-12-21
+
+### Added
+- Pentru videoclipurile locale poți alege ca muzica sau efectele sonore să fie generate local, cu ComfyUI, sincronizate cu cadrele clipului, în loc de un provider în cloud.
+
 ## [1.79.3] - 2026-12-21
 
 ### Changed

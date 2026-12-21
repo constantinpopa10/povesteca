@@ -1,6 +1,7 @@
 // The provider list includes unverified choices so they are not mistaken for supported APIs.
 export const VIDEO_SOUNDTRACK_PROVIDERS = Object.freeze([
   { id:'pollinations', name:'Pollinations AI', available:true },
+  { id:'comfyui', name:'ComfyUI (local)', available:true },
   { id:'edenai', name:'EdenAI', available:false },
   { id:'cloudflare', name:'Cloudflare Workers AI', available:false },
   { id:'openai', name:'OpenAI', available:false },

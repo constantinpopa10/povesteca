@@ -763,21 +763,26 @@ export function AdminPage() {
                   {kind === 'music' ? t.adminSoundtrackMusic : t.adminSoundtrackEffects}</label>
                 {track.enabled && <>
                   <label><strong>{t.adminSoundtrackProvider}</strong>
-                    <select value={track.provider} onChange={event =>
-                      setSoundtrack(kind, { provider:event.currentTarget.value, model:'' })}>
+                    <select value={track.provider} onChange={event => {
+                      const provider = event.currentTarget.value;
+                      setSoundtrack(kind, { provider, model:provider === 'comfyui' ? 'mmaudio-large-44k' : '' });
+                    }}>
                       {VIDEO_SOUNDTRACK_PROVIDERS.map(provider => <option value={provider.id} key={provider.id}>
                         {provider.name}{provider.available ? '' : ` · ${t.adminVideoUnavailable}`}
                       </option>)}
                     </select>
                   </label>
-                  <label><strong>{t.adminSoundtrackModel}</strong>
-                    <select value={track.model} onChange={event => setSoundtrack(kind, { model:event.currentTarget.value })}>
-                      <option value="">{t.adminSoundtrackChoose}</option>
-                      {withSelected(choices, track.model).map(model => <option value={model.id}
-                        key={model.id} disabled={model.available === false}>{model.name} · {model.id}</option>)}
-                    </select>
-                  </label>
-                  {track.provider !== 'pollinations' && <p class="muted">{t.adminSoundtrackUnverified}</p>}
+                  {track.provider === 'comfyui'
+                    ? <p class="muted">{t.adminSoundtrackLocalModel}</p>
+                    : <label><strong>{t.adminSoundtrackModel}</strong>
+                      <select value={track.model} onChange={event => setSoundtrack(kind, { model:event.currentTarget.value })}>
+                        <option value="">{t.adminSoundtrackChoose}</option>
+                        {withSelected(choices, track.model).map(model => <option value={model.id}
+                          key={model.id} disabled={model.available === false}>{model.name} · {model.id}</option>)}
+                      </select>
+                    </label>}
+                  {!VIDEO_SOUNDTRACK_PROVIDERS.find(provider => provider.id === track.provider)?.available
+                    && <p class="muted">{t.adminSoundtrackUnverified}</p>}
                   {track.provider === 'pollinations' && !choices.length && <p class="muted">{t.adminSoundtrackCatalogUnavailable}</p>}
                   {choices.find(model => model.id === track.model)?.description
                     && <p class="muted">{choices.find(model => model.id === track.model).description}</p>}

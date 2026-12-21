@@ -417,6 +417,23 @@ export async function generateStoryVideoClip({
       if (silent.error) return silent;
       return { bytes:silent.video, contentType:silent.contentType || 'video/mp4' };
     }
+    const local = selected.filter(kind => videoSoundtrack[kind].provider === 'comfyui');
+    if (local.length) {
+      // One MMAudio pass writes one synchronized track, so the kinds share a single prompt;
+      // mixing a local kind with a cloud kind would need two different audio paths.
+      if (local.length !== selected.length)
+        return { error:'soundtrack_provider_unavailable', diagnostic:{ reason:'mixed_providers' } };
+      const kindsText = local.map(kind => kind === 'music'
+        ? 'gentle instrumental background music' : 'natural sound effects').join(' and ');
+      const video = await comfyVideo({ model:model.id, prompt, signal, audio:{
+        prompt:`${kindsText} synchronized with the action, no speech or singing. ${prompt}`,
+        duration:seconds,
+      } });
+      if (video.error) return video;
+      if (!video.audio?.bytes)
+        return { error:'soundtrack_generation_failed', diagnostic:{ reason:'missing_audio' } };
+      return mux(video.video, [video.audio.bytes], { signal });
+    }
     if (selected.some(kind => videoSoundtrack[kind].provider !== 'pollinations' || !videoSoundtrack[kind].model))
       return { error:'soundtrack_provider_unavailable' };
     if (!pollinationsApiKey) return { error:'soundtrack_not_configured' };

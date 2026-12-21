@@ -25,6 +25,14 @@ export const WAN_ENCODERS = Object.freeze([
   'umt5_xxl_fp16.safetensors',
 ]);
 const SAVE_NODE = '10';
+const AUDIO_SAVE_NODE = '13';
+// Local sound for a clip: MMAudio reads the decoded frames and writes one audio track.
+export const MMAUDIO_MODELS = Object.freeze({
+  model:'mmaudio_large_44k_v2_fp16.safetensors',
+  vae:'mmaudio_vae_44k_fp16.safetensors',
+  synchformer:'mmaudio_synchformer_fp16.safetensors',
+  clip:'apple_DFN5B-CLIP-ViT-H-14-384_fp16.safetensors',
+});
 const jsonHeaders = { 'content-type':'application/json' };
 
 function modelConfig(model, weights = {}) {
@@ -72,6 +80,7 @@ export function buildComfyUIVideoWorkflow({
   model, prompt, negativePrompt = '', weights, width = 832, height = 480,
   frames, fps, steps = 20, cfg = 5, sampler = 'uni_pc', scheduler = 'simple',
   seed = randomInt(2 ** 32), filenamePrefix = `povesteca-video-${randomUUID()}`,
+  audio,
 }) {
   const config = modelConfig(model, weights);
   if (!config) throw new Error(model === COGVIDEOX_2B ? 'cogvideox_wrapper_unavailable' : 'unknown_model');
@@ -88,6 +97,12 @@ export function buildComfyUIVideoWorkflow({
     || typeof sampler !== 'string' || !sampler || typeof scheduler !== 'string' || !scheduler) {
     throw new Error('invalid_video_options');
   }
+  if (audio !== undefined && (!audio || typeof audio.prompt !== 'string' || !audio.prompt.trim()
+      || !Number.isFinite(audio.duration) || audio.duration <= 0 || audio.duration > 600
+      || (audio.steps !== undefined && (!Number.isInteger(audio.steps) || audio.steps < 1))
+      || (audio.cfg !== undefined && (!Number.isFinite(audio.cfg) || audio.cfg < 0)))) {
+    throw new Error('invalid_audio_options');
+  }
   const latent = { width, height, length:frames, batch_size:1 };
   if (model === WAN_22_TI2V) latent.vae = ['3', 0];
   return {
@@ -103,6 +118,20 @@ export function buildComfyUIVideoWorkflow({
     '9':{ class_type:'VAEDecode', inputs:{ samples:['8', 0], vae:['3', 0] } },
     '11':{ class_type:'CreateVideo', inputs:{ images:['9', 0], fps } },
     [SAVE_NODE]:{ class_type:'SaveVideo', inputs:{ video:['11', 0], filename_prefix:filenamePrefix, format:'mp4' } },
+    ...(audio ? {
+      '20':{ class_type:'MMAudioModelLoader',
+        inputs:{ mmaudio_model:MMAUDIO_MODELS.model, base_precision:'fp16' } },
+      '21':{ class_type:'MMAudioFeatureUtilsLoader',
+        inputs:{ vae_model:MMAUDIO_MODELS.vae, synchformer_model:MMAUDIO_MODELS.synchformer,
+          clip_model:MMAUDIO_MODELS.clip, mode:'44k', precision:'fp16' } },
+      '22':{ class_type:'MMAudioSampler',
+        inputs:{ mmaudio_model:['20', 0], feature_utils:['21', 0],
+          duration:audio.duration, steps:audio.steps ?? 25, cfg:audio.cfg ?? 4.5,
+          seed:audio.seed ?? seed, prompt:audio.prompt, negative_prompt:audio.negativePrompt ?? '',
+          mask_away_clip:false, force_offload:true, images:['9', 0] } },
+      [AUDIO_SAVE_NODE]:{ class_type:'SaveAudio',
+        inputs:{ audio:['22', 0], filename_prefix:`${filenamePrefix}-audio` } },
+    } : {}),
   };
 }
 
@@ -145,12 +174,43 @@ export async function generateComfyUIVideo({
     }
     return response;
   };
+  const downloadOutput = async file => {
+    const query = new URLSearchParams({ filename:file.filename, subfolder:file.subfolder ?? '',
+      type:file.type ?? 'output' });
+    const response = await request(`/view?${query}`);
+    const declared = Number(response.headers.get('content-length'));
+    if (Number.isFinite(declared) && declared > VIDEO_MAX_CLIP_BYTES) {
+      await response.body?.cancel();
+      return { error:'video_too_large' };
+    }
+    if (!response.body) return { error:'invalid_video' };
+    const reader = response.body.getReader();
+    const chunks = [];
+    let size = 0;
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > VIDEO_MAX_CLIP_BYTES) {
+          await reader.cancel();
+          return { error:'video_too_large' };
+        }
+        chunks.push(value);
+      }
+    } finally { reader.releaseLock(); }
+    return { bytes:Buffer.concat(chunks, size), contentType:response.headers.get('content-type') };
+  };
   try {
     const capability = await inspectComfyUIVideo(options.model, async node => {
       const body = await (await request(`/object_info/${encodeURIComponent(node)}`)).json();
       return body?.[node];
     }, options.weights);
     if (!capability.available) return { error:'comfyui_unavailable', diagnostic:capability };
+    if (options.audio) {
+      const info = await (await request('/object_info/MMAudioSampler')).json();
+      if (!info?.MMAudioSampler) return { error:'comfyui_unavailable', diagnostic:{ reason:'mmaudio_unavailable' } };
+    }
     let workflow;
     try { workflow = buildComfyUIVideoWorkflow({
       ...options, weights:{ ...options.weights, encoder:capability.encoder },
@@ -180,30 +240,15 @@ export async function generateComfyUIVideo({
       if (entry?.status?.completed === true) {
         const video = entry.outputs?.[SAVE_NODE]?.images?.[0];
         if (!video?.filename) return { error:'comfyui_error', diagnostic:{ reason:'missing_video' } };
-        const query = new URLSearchParams({ filename:video.filename, subfolder:video.subfolder ?? '', type:video.type ?? 'output' });
-        const response = await request(`/view?${query}`);
-        const declared = Number(response.headers.get('content-length'));
-        if (Number.isFinite(declared) && declared > VIDEO_MAX_CLIP_BYTES) {
-          await response.body?.cancel();
-          return { error:'video_too_large' };
-        }
-        if (!response.body) return { error:'invalid_video' };
-        const reader = response.body.getReader();
-        const chunks = [];
-        let size = 0;
-        try {
-          for (;;) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            size += value.byteLength;
-            if (size > VIDEO_MAX_CLIP_BYTES) {
-              await reader.cancel();
-              return { error:'video_too_large' };
-            }
-            chunks.push(value);
-          }
-        } finally { reader.releaseLock(); }
-        return { video:Buffer.concat(chunks, size), contentType:response.headers.get('content-type'), promptId };
+        const savedVideo = await downloadOutput(video);
+        if (savedVideo.error) return savedVideo;
+        if (!options.audio) return { video:savedVideo.bytes, contentType:savedVideo.contentType, promptId };
+        const sound = entry.outputs?.[AUDIO_SAVE_NODE]?.audio?.[0];
+        if (!sound?.filename) return { error:'comfyui_error', diagnostic:{ reason:'missing_audio' } };
+        const savedAudio = await downloadOutput(sound);
+        if (savedAudio.error) return savedAudio;
+        return { video:savedVideo.bytes, audio:{ bytes:savedAudio.bytes, contentType:savedAudio.contentType },
+          contentType:savedVideo.contentType, promptId };
       }
       await delay(2000, undefined, { signal:jobSignal });
     }

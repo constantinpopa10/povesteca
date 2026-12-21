@@ -99,6 +99,29 @@ assert.deepEqual(calls, [
   ['video', 'wan-2.1-t2v-1.3b'], ['music', 'example/music', 10],
   ['effects', 'example/effects', 6], ['mux', 'video', ['music', 'effects']],
 ]);
+const localSettings = { music:{ enabled:true, provider:'comfyui', model:'mmaudio-large-44k' },
+  effects:{ enabled:false, provider:'pollinations', model:'' } };
+const localPlan = planSoundtracks(localSettings, catalog, 81 / 16, { apiKey:'', muxAvailable:true });
+assert.equal(localPlan.tracks.music.duration, 81 / 16, 'the local track lasts exactly as long as the clip');
+assert.equal(localPlan.estimatedUsd, null, 'local sound has no published price');
+const localCalls = [];
+const localAudio = await generateStoryVideoClip({
+  model:{ ...choices[0], available:true }, prompt:'A scene', seconds:81 / 16,
+  videoSoundtrack:localPlan.tracks, pollinationsApiKey:'',
+  comfyVideo:async options => {
+    localCalls.push(['video', options.audio?.duration]);
+    return { video:Buffer.from('video'), audio:{ bytes:Buffer.from('sound') } };
+  },
+  soundtrackRequest:async () => { localCalls.push(['cloud']); return { audio:Buffer.from('x') }; },
+  mux:async (_video, tracks) => {
+    localCalls.push(['mux', tracks.map(track => track.toString())]);
+    return { bytes:Buffer.from('mp4') };
+  },
+});
+assert.equal(localAudio.bytes.toString(), 'mp4');
+assert.deepEqual(localCalls, [['video', 81 / 16], ['mux', ['sound']]],
+  'the synchronized local track is muxed without a cloud request');
+
 const failed = await generateStoryVideoClip({
   model:{ ...choices[0], available:true }, prompt:'A scene', seconds:81 / 16,
   videoSoundtrack:plan.tracks, pollinationsApiKey:'x',

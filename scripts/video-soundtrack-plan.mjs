@@ -11,6 +11,13 @@ export function planSoundtracks(settings, models, clipSeconds, { apiKey, muxAvai
   let cost = 0;
   for (const kind of kinds) {
     const choice = settings[kind];
+    // The local ComfyUI workflow generates one synchronized track from the clip frames,
+    // so it needs no catalog entry and no API key; its cost is only electricity.
+    if (choice.provider === 'comfyui') {
+      tracks[kind] = { ...choice, duration:clipSeconds };
+      cost = null;
+      continue;
+    }
     if (choice.provider !== 'pollinations')
       return { error:'soundtrack_provider_unavailable', kind, provider:choice.provider };
     if (!apiKey) return { error:'soundtrack_not_configured', kind, provider:choice.provider };
